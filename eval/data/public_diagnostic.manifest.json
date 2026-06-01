@@ -1,0 +1,28 @@
+{
+  "kind": "public_diagnostic_not_true_holdout",
+  "seed": 20260601,
+  "per_category_requested": 50,
+  "rows_written": 450,
+  "output": "/Users/satya_anandh/Developer/nemotron/eval/data/public_diagnostic.jsonl",
+  "categories": {
+    "bit_manipulation": 50,
+    "cipher": 50,
+    "cryptarithm_deduce": 50,
+    "cryptarithm_guess": 50,
+    "equation_numeric_deduce": 50,
+    "equation_numeric_guess": 50,
+    "gravity": 50,
+    "numeral": 50,
+    "unit_conversion": 50
+  },
+  "families": {
+    "bit_manipulation": 50,
+    "cipher": 50,
+    "cryptarithm": 100,
+    "equation_numeric": 100,
+    "gravity": 50,
+    "numeral": 50,
+    "unit_conversion": 50
+  },
+  "skipped_categories": {}
+}

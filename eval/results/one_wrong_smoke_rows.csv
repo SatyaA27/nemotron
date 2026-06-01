@@ -1,0 +1,451 @@
+id,category,family,expected_answer,predicted_answer,correct,output
+ec37a5e7,equation_numeric_guess,equation_numeric,-17,definitely_wrong,False,Intentional incorrect smoke test. \boxed{definitely_wrong}
+5d03a8b0,numeral,numeral,XXVIII,XXVIII,True,Reasoning smoke test. \boxed{XXVIII}
+66b1cf74,gravity,gravity,18.21,18.21,True,Reasoning smoke test. \boxed{18.21}
+9dd8adaa,equation_numeric_deduce,equation_numeric,4308,4308,True,Reasoning smoke test. \boxed{4308}
+209e62c5,bit_manipulation,bit_manipulation,01111001,01111001,True,Reasoning smoke test. \boxed{01111001}
+72b15a2a,cipher,cipher,rabbit watches castle,rabbit watches castle,True,Reasoning smoke test. \boxed{rabbit watches castle}
+fb4bc935,equation_numeric_guess,equation_numeric,-6,-6,True,Reasoning smoke test. \boxed{-6}
+a41f056f,unit_conversion,unit_conversion,50.70,50.70,True,Reasoning smoke test. \boxed{50.70}
+38a49ff0,cryptarithm_guess,cryptarithm,&/>?,&/>?,True,Reasoning smoke test. \boxed{&/>?}
+d7d182c5,cipher,cipher,alice sees the hidden story,alice sees the hidden story,True,Reasoning smoke test. \boxed{alice sees the hidden story}
+861cb154,equation_numeric_guess,equation_numeric,2271,2271,True,Reasoning smoke test. \boxed{2271}
+9bbe36f5,unit_conversion,unit_conversion,52.27,52.27,True,Reasoning smoke test. \boxed{52.27}
+fa952980,equation_numeric_deduce,equation_numeric,71,71,True,Reasoning smoke test. \boxed{71}
+5a0d5d2a,equation_numeric_guess,equation_numeric,341,341,True,Reasoning smoke test. \boxed{341}
+86088a1b,cryptarithm_guess,cryptarithm,&,&,True,Reasoning smoke test. \boxed{&}
+1b3f1b19,numeral,numeral,LV,LV,True,Reasoning smoke test. \boxed{LV}
+5e502d98,unit_conversion,unit_conversion,8.31,8.31,True,Reasoning smoke test. \boxed{8.31}
+bf2220e7,cryptarithm_guess,cryptarithm,:,:,True,Reasoning smoke test. \boxed{:}
+38ae6f6a,cipher,cipher,the curious rabbit found,the curious rabbit found,True,Reasoning smoke test. \boxed{the curious rabbit found}
+f519ace9,cryptarithm_guess,cryptarithm,-(,-(,True,Reasoning smoke test. \boxed{-(}
+6d3b9da4,equation_numeric_deduce,equation_numeric,99,99,True,Reasoning smoke test. \boxed{99}
+a0ffbfd2,bit_manipulation,bit_manipulation,11000111,11000111,True,Reasoning smoke test. \boxed{11000111}
+de7b7271,numeral,numeral,LXV,LXV,True,Reasoning smoke test. \boxed{LXV}
+87bc66e7,numeral,numeral,LXI,LXI,True,Reasoning smoke test. \boxed{LXI}
+5923c8f6,unit_conversion,unit_conversion,27.62,27.62,True,Reasoning smoke test. \boxed{27.62}
+27fdca03,cryptarithm_guess,cryptarithm,@!,@!,True,Reasoning smoke test. \boxed{@!}
+dc178d1c,equation_numeric_guess,equation_numeric,04,04,True,Reasoning smoke test. \boxed{04}
+73de6abc,unit_conversion,unit_conversion,30.77,30.77,True,Reasoning smoke test. \boxed{30.77}
+233ba645,numeral,numeral,XCIX,XCIX,True,Reasoning smoke test. \boxed{XCIX}
+d7dea2ba,bit_manipulation,bit_manipulation,00000000,00000000,True,Reasoning smoke test. \boxed{00000000}
+21bb468f,unit_conversion,unit_conversion,47.28,47.28,True,Reasoning smoke test. \boxed{47.28}
+ffd89354,cipher,cipher,student sees the curious mirror,student sees the curious mirror,True,Reasoning smoke test. \boxed{student sees the curious mirror}
+71e6cae8,bit_manipulation,bit_manipulation,00000000,00000000,True,Reasoning smoke test. \boxed{00000000}
+f9c104fa,unit_conversion,unit_conversion,34.25,34.25,True,Reasoning smoke test. \boxed{34.25}
+ce507d39,equation_numeric_deduce,equation_numeric,2861,2861,True,Reasoning smoke test. \boxed{2861}
+3687bc41,equation_numeric_guess,equation_numeric,121,121,True,Reasoning smoke test. \boxed{121}
+5501c054,cryptarithm_guess,cryptarithm,[#>#,[#>#,True,Reasoning smoke test. \boxed{[#>#}
+e45a4109,cipher,cipher,the secret student writes,the secret student writes,True,Reasoning smoke test. \boxed{the secret student writes}
+5d193826,bit_manipulation,bit_manipulation,00010000,00010000,True,Reasoning smoke test. \boxed{00010000}
+2c5943b2,numeral,numeral,LXXIV,LXXIV,True,Reasoning smoke test. \boxed{LXXIV}
+1fcbbb93,cipher,cipher,wizard creates near mountain,wizard creates near mountain,True,Reasoning smoke test. \boxed{wizard creates near mountain}
+e495b8e7,bit_manipulation,bit_manipulation,01000111,01000111,True,Reasoning smoke test. \boxed{01000111}
+e33f1695,equation_numeric_guess,equation_numeric,5554,5554,True,Reasoning smoke test. \boxed{5554}
+c51de6da,gravity,gravity,23.21,23.21,True,Reasoning smoke test. \boxed{23.21}
+67995540,cryptarithm_deduce,cryptarithm,|%@,|%@,True,Reasoning smoke test. \boxed{|%@}
+aa2e27a3,cryptarithm_guess,cryptarithm,$(,$(,True,Reasoning smoke test. \boxed{$(}
+258b796b,cryptarithm_guess,cryptarithm,`]|[,`]|[,True,Reasoning smoke test. \boxed{`]|[}
+209d28ca,equation_numeric_guess,equation_numeric,171,171,True,Reasoning smoke test. \boxed{171}
+f2b1b6a7,numeral,numeral,II,II,True,Reasoning smoke test. \boxed{II}
+893ffb06,cryptarithm_deduce,cryptarithm,-@',-@',True,Reasoning smoke test. \boxed{-@'}
+35672155,equation_numeric_deduce,equation_numeric,4284,4284,True,Reasoning smoke test. \boxed{4284}
+56efc838,cryptarithm_deduce,cryptarithm,}$?(,}$?(,True,Reasoning smoke test. \boxed{}$?(}
+1bfd4975,unit_conversion,unit_conversion,42.45,42.45,True,Reasoning smoke test. \boxed{42.45}
+f32745f1,cipher,cipher,the silver hatter watches,the silver hatter watches,True,Reasoning smoke test. \boxed{the silver hatter watches}
+2b50eb88,bit_manipulation,bit_manipulation,00000111,00000111,True,Reasoning smoke test. \boxed{00000111}
+df876b61,numeral,numeral,LXXVIII,LXXVIII,True,Reasoning smoke test. \boxed{LXXVIII}
+27351c90,numeral,numeral,LXXXVIII,LXXXVIII,True,Reasoning smoke test. \boxed{LXXXVIII}
+2d6922f4,bit_manipulation,bit_manipulation,10000000,10000000,True,Reasoning smoke test. \boxed{10000000}
+cde6cc3c,gravity,gravity,35.56,35.56,True,Reasoning smoke test. \boxed{35.56}
+780d3ceb,gravity,gravity,79.35,79.35,True,Reasoning smoke test. \boxed{79.35}
+b8432f69,cryptarithm_guess,cryptarithm,:&&,:&&,True,Reasoning smoke test. \boxed{:&&}
+84e91011,unit_conversion,unit_conversion,9.91,9.91,True,Reasoning smoke test. \boxed{9.91}
+657bcae9,cryptarithm_deduce,cryptarithm,'}[,'}[,True,Reasoning smoke test. \boxed{'}[}
+9846834b,gravity,gravity,70.45,70.45,True,Reasoning smoke test. \boxed{70.45}
+5356c59d,bit_manipulation,bit_manipulation,01111111,01111111,True,Reasoning smoke test. \boxed{01111111}
+28f7012c,equation_numeric_guess,equation_numeric,7541,7541,True,Reasoning smoke test. \boxed{7541}
+f6db706e,equation_numeric_deduce,equation_numeric,4,4,True,Reasoning smoke test. \boxed{4}
+031a5f02,unit_conversion,unit_conversion,37.89,37.89,True,Reasoning smoke test. \boxed{37.89}
+fdae34f8,gravity,gravity,189.74,189.74,True,Reasoning smoke test. \boxed{189.74}
+57c845a6,cryptarithm_deduce,cryptarithm,]|,]|,True,Reasoning smoke test. \boxed{]|}
+09777ee2,numeral,numeral,LXXVIII,LXXVIII,True,Reasoning smoke test. \boxed{LXXVIII}
+aa0f7c7d,bit_manipulation,bit_manipulation,11000101,11000101,True,Reasoning smoke test. \boxed{11000101}
+af0e4262,cryptarithm_guess,cryptarithm,]{,]{,True,Reasoning smoke test. \boxed{]{}
+2d92a92d,cipher,cipher,rabbit creates beyond ocean,rabbit creates beyond ocean,True,Reasoning smoke test. \boxed{rabbit creates beyond ocean}
+a87565bb,equation_numeric_guess,equation_numeric,67,67,True,Reasoning smoke test. \boxed{67}
+542cf03a,numeral,numeral,LXXIX,LXXIX,True,Reasoning smoke test. \boxed{LXXIX}
+b9bf883d,equation_numeric_deduce,equation_numeric,100,100,True,Reasoning smoke test. \boxed{100}
+f4ecefa4,equation_numeric_deduce,equation_numeric,86,86,True,Reasoning smoke test. \boxed{86}
+2dcfc1a3,bit_manipulation,bit_manipulation,00101000,00101000,True,Reasoning smoke test. \boxed{00101000}
+a8887238,bit_manipulation,bit_manipulation,00101000,00101000,True,Reasoning smoke test. \boxed{00101000}
+9d20c8a7,cryptarithm_deduce,cryptarithm,]]]},]]]},True,Reasoning smoke test. \boxed{]]]}}
+bb742385,gravity,gravity,31.4,31.4,True,Reasoning smoke test. \boxed{31.4}
+f9ddf958,numeral,numeral,LXI,LXI,True,Reasoning smoke test. \boxed{LXI}
+fcc5f83d,bit_manipulation,bit_manipulation,00000000,00000000,True,Reasoning smoke test. \boxed{00000000}
+1f04fa8d,gravity,gravity,172.11,172.11,True,Reasoning smoke test. \boxed{172.11}
+23f98595,equation_numeric_guess,equation_numeric,03,03,True,Reasoning smoke test. \boxed{03}
+4bc4eb22,unit_conversion,unit_conversion,50.19,50.19,True,Reasoning smoke test. \boxed{50.19}
+7ac90433,equation_numeric_deduce,equation_numeric,-23,-23,True,Reasoning smoke test. \boxed{-23}
+da2998b6,cryptarithm_deduce,cryptarithm,-?|,-?|,True,Reasoning smoke test. \boxed{-?|}
+a56a80ac,bit_manipulation,bit_manipulation,01101000,01101000,True,Reasoning smoke test. \boxed{01101000}
+d9bb4212,unit_conversion,unit_conversion,50.27,50.27,True,Reasoning smoke test. \boxed{50.27}
+54e8c553,cryptarithm_guess,cryptarithm,$$<<,$$<<,True,Reasoning smoke test. \boxed{$$<<}
+5e4393fc,cryptarithm_deduce,cryptarithm,"?"">""","?"">""",True,"Reasoning smoke test. \boxed{?"">""}"
+bc60a72a,unit_conversion,unit_conversion,37.86,37.86,True,Reasoning smoke test. \boxed{37.86}
+0fe53bac,cryptarithm_deduce,cryptarithm,"(""","(""",True,"Reasoning smoke test. \boxed{(""}"
+67b4058c,gravity,gravity,13.5,13.5,True,Reasoning smoke test. \boxed{13.5}
+7b47f88d,gravity,gravity,9.0,9.0,True,Reasoning smoke test. \boxed{9.0}
+8740ed31,bit_manipulation,bit_manipulation,01101000,01101000,True,Reasoning smoke test. \boxed{01101000}
+15cf49bb,gravity,gravity,111.46,111.46,True,Reasoning smoke test. \boxed{111.46}
+70c29179,numeral,numeral,LXXXIII,LXXXIII,True,Reasoning smoke test. \boxed{LXXXIII}
+27661a37,equation_numeric_guess,equation_numeric,741,741,True,Reasoning smoke test. \boxed{741}
+5d44a0b2,equation_numeric_deduce,equation_numeric,8035,8035,True,Reasoning smoke test. \boxed{8035}
+93b88a8b,unit_conversion,unit_conversion,60.11,60.11,True,Reasoning smoke test. \boxed{60.11}
+75c8715e,cryptarithm_deduce,cryptarithm,`^$),`^$),True,Reasoning smoke test. \boxed{`^$)}
+6e84a668,cryptarithm_deduce,cryptarithm,|!^{,|!^{,True,Reasoning smoke test. \boxed{|!^{}
+d7c5be92,numeral,numeral,LXIX,LXIX,True,Reasoning smoke test. \boxed{LXIX}
+b271a61c,cryptarithm_guess,cryptarithm,*@^,*@^,True,Reasoning smoke test. \boxed{*@^}
+e7c7010f,cipher,cipher,student writes story,student writes story,True,Reasoning smoke test. \boxed{student writes story}
+e7b87b82,equation_numeric_guess,equation_numeric,10,10,True,Reasoning smoke test. \boxed{10}
+e9eab1d5,gravity,gravity,5.84,5.84,True,Reasoning smoke test. \boxed{5.84}
+0adca57b,numeral,numeral,V,V,True,Reasoning smoke test. \boxed{V}
+70259bd0,cipher,cipher,turtle explores the bright crystal,turtle explores the bright crystal,True,Reasoning smoke test. \boxed{turtle explores the bright crystal}
+cc92d89f,cryptarithm_deduce,cryptarithm,)[,)[,True,Reasoning smoke test. \boxed{)[}
+b045e91a,unit_conversion,unit_conversion,26.10,26.10,True,Reasoning smoke test. \boxed{26.10}
+744a2570,equation_numeric_deduce,equation_numeric,5,5,True,Reasoning smoke test. \boxed{5}
+0a2b9109,cryptarithm_deduce,cryptarithm,-?:,-?:,True,Reasoning smoke test. \boxed{-?:}
+eedd22d7,unit_conversion,unit_conversion,22.91,22.91,True,Reasoning smoke test. \boxed{22.91}
+dceb9ba2,numeral,numeral,XCIV,XCIV,True,Reasoning smoke test. \boxed{XCIV}
+8387401f,gravity,gravity,177.24,177.24,True,Reasoning smoke test. \boxed{177.24}
+82abdd43,numeral,numeral,XXXI,XXXI,True,Reasoning smoke test. \boxed{XXXI}
+3071e57b,numeral,numeral,XXXVII,XXXVII,True,Reasoning smoke test. \boxed{XXXVII}
+15f17f77,unit_conversion,unit_conversion,14.33,14.33,True,Reasoning smoke test. \boxed{14.33}
+c01cebb4,cryptarithm_deduce,cryptarithm,-[},-[},True,Reasoning smoke test. \boxed{-[}}
+9f1ff166,cryptarithm_deduce,cryptarithm,[,[,True,Reasoning smoke test. \boxed{[}
+e8cc1380,numeral,numeral,XXXV,XXXV,True,Reasoning smoke test. \boxed{XXXV}
+1b009079,unit_conversion,unit_conversion,20.93,20.93,True,Reasoning smoke test. \boxed{20.93}
+921da788,equation_numeric_deduce,equation_numeric,5403,5403,True,Reasoning smoke test. \boxed{5403}
+e585410a,cryptarithm_deduce,cryptarithm,"$""!@","$""!@",True,"Reasoning smoke test. \boxed{$""!@}"
+228bd26b,equation_numeric_guess,equation_numeric,4012,4012,True,Reasoning smoke test. \boxed{4012}
+81a732c6,numeral,numeral,LXXXIII,LXXXIII,True,Reasoning smoke test. \boxed{LXXXIII}
+996b88d6,gravity,gravity,15.43,15.43,True,Reasoning smoke test. \boxed{15.43}
+e22b6888,cipher,cipher,the silver rabbit explores,the silver rabbit explores,True,Reasoning smoke test. \boxed{the silver rabbit explores}
+32815b79,equation_numeric_deduce,equation_numeric,96,96,True,Reasoning smoke test. \boxed{96}
+a1230047,cryptarithm_deduce,cryptarithm,%&,%&,True,Reasoning smoke test. \boxed{%&}
+e5d6e090,cryptarithm_guess,cryptarithm,#<@,#<@,True,Reasoning smoke test. \boxed{#<@}
+b48ec372,gravity,gravity,101.6,101.6,True,Reasoning smoke test. \boxed{101.6}
+83dcb60d,gravity,gravity,49.63,49.63,True,Reasoning smoke test. \boxed{49.63}
+a361a1b7,equation_numeric_guess,equation_numeric,:46,:46,True,Reasoning smoke test. \boxed{:46}
+711dc0a0,numeral,numeral,LX,LX,True,Reasoning smoke test. \boxed{LX}
+4b4f1779,bit_manipulation,bit_manipulation,10010110,10010110,True,Reasoning smoke test. \boxed{10010110}
+348d6225,equation_numeric_deduce,equation_numeric,98,98,True,Reasoning smoke test. \boxed{98}
+1907bede,gravity,gravity,109.54,109.54,True,Reasoning smoke test. \boxed{109.54}
+08ad3b0b,cipher,cipher,the silver cat reads,the silver cat reads,True,Reasoning smoke test. \boxed{the silver cat reads}
+a311baec,equation_numeric_deduce,equation_numeric,521,521,True,Reasoning smoke test. \boxed{521}
+c9e16aff,cryptarithm_guess,cryptarithm,]:(],]:(],True,Reasoning smoke test. \boxed{]:(]}
+51a8fdd8,numeral,numeral,XXV,XXV,True,Reasoning smoke test. \boxed{XXV}
+0c4e7430,numeral,numeral,XLVI,XLVI,True,Reasoning smoke test. \boxed{XLVI}
+386b6d03,equation_numeric_guess,equation_numeric,671,671,True,Reasoning smoke test. \boxed{671}
+603ad93b,equation_numeric_guess,equation_numeric,9411,9411,True,Reasoning smoke test. \boxed{9411}
+201255d5,cipher,cipher,the silver rabbit discovers,the silver rabbit discovers,True,Reasoning smoke test. \boxed{the silver rabbit discovers}
+3cb3fd89,cryptarithm_deduce,cryptarithm,[[&],[[&],True,Reasoning smoke test. \boxed{[[&]}
+db4383f3,equation_numeric_deduce,equation_numeric,175,175,True,Reasoning smoke test. \boxed{175}
+747dd795,cryptarithm_deduce,cryptarithm,?}{,?}{,True,Reasoning smoke test. \boxed{?}{}
+190b9dad,cipher,cipher,rabbit studies the colorful crystal,rabbit studies the colorful crystal,True,Reasoning smoke test. \boxed{rabbit studies the colorful crystal}
+3dcaf042,unit_conversion,unit_conversion,36.02,36.02,True,Reasoning smoke test. \boxed{36.02}
+2a5e45a4,cryptarithm_deduce,cryptarithm,`@},`@},True,Reasoning smoke test. \boxed{`@}}
+9a9f5fef,cipher,cipher,wizard sees the golden key,wizard sees the golden key,True,Reasoning smoke test. \boxed{wizard sees the golden key}
+457592c4,gravity,gravity,17.4,17.4,True,Reasoning smoke test. \boxed{17.4}
+3a1f8cf0,bit_manipulation,bit_manipulation,11000000,11000000,True,Reasoning smoke test. \boxed{11000000}
+b9768923,unit_conversion,unit_conversion,69.56,69.56,True,Reasoning smoke test. \boxed{69.56}
+1a493b13,cryptarithm_guess,cryptarithm,-],-],True,Reasoning smoke test. \boxed{-]}
+faf4865b,numeral,numeral,LXVII,LXVII,True,Reasoning smoke test. \boxed{LXVII}
+987a223b,cipher,cipher,the wise princess creates,the wise princess creates,True,Reasoning smoke test. \boxed{the wise princess creates}
+5e1bad40,cipher,cipher,teacher writes beyond garden,teacher writes beyond garden,True,Reasoning smoke test. \boxed{teacher writes beyond garden}
+7e2e8a95,equation_numeric_deduce,equation_numeric,5419,5419,True,Reasoning smoke test. \boxed{5419}
+3dcf15e1,gravity,gravity,106.68,106.68,True,Reasoning smoke test. \boxed{106.68}
+5443cf8e,numeral,numeral,XIX,XIX,True,Reasoning smoke test. \boxed{XIX}
+03e3c7b6,unit_conversion,unit_conversion,40.32,40.32,True,Reasoning smoke test. \boxed{40.32}
+81e49930,unit_conversion,unit_conversion,36.20,36.20,True,Reasoning smoke test. \boxed{36.20}
+9769bade,equation_numeric_deduce,equation_numeric,5163,5163,True,Reasoning smoke test. \boxed{5163}
+078df00e,equation_numeric_guess,equation_numeric,1031,1031,True,Reasoning smoke test. \boxed{1031}
+52d3dfa9,cipher,cipher,dragon found beyond forest,dragon found beyond forest,True,Reasoning smoke test. \boxed{dragon found beyond forest}
+5fa53d16,gravity,gravity,42.12,42.12,True,Reasoning smoke test. \boxed{42.12}
+6bef7413,equation_numeric_guess,equation_numeric,-28,-28,True,Reasoning smoke test. \boxed{-28}
+4bb8c6cd,cryptarithm_guess,cryptarithm,]}\!,]}\!,True,Reasoning smoke test. \boxed{]}\!}
+39b77fed,unit_conversion,unit_conversion,6.34,6.34,True,Reasoning smoke test. \boxed{6.34}
+d096a492,equation_numeric_guess,equation_numeric,-65,-65,True,Reasoning smoke test. \boxed{-65}
+b3745e98,cryptarithm_deduce,cryptarithm,!',!',True,Reasoning smoke test. \boxed{!'}
+32a31236,equation_numeric_guess,equation_numeric,44,44,True,Reasoning smoke test. \boxed{44}
+eb354353,cryptarithm_deduce,cryptarithm,\%<%,\%<%,True,Reasoning smoke test. \boxed{\%<%}
+339c28e1,cryptarithm_deduce,cryptarithm,&:&,&:&,True,Reasoning smoke test. \boxed{&:&}
+cf84c023,equation_numeric_deduce,equation_numeric,13,13,True,Reasoning smoke test. \boxed{13}
+f1106935,cipher,cipher,mouse sees near school,mouse sees near school,True,Reasoning smoke test. \boxed{mouse sees near school}
+d83f2d20,numeral,numeral,VI,VI,True,Reasoning smoke test. \boxed{VI}
+a0e44f72,gravity,gravity,61.06,61.06,True,Reasoning smoke test. \boxed{61.06}
+7c30fc77,gravity,gravity,33.15,33.15,True,Reasoning smoke test. \boxed{33.15}
+5554ce0c,gravity,gravity,69.42,69.42,True,Reasoning smoke test. \boxed{69.42}
+4af42bde,cipher,cipher,cat found the magical garden,cat found the magical garden,True,Reasoning smoke test. \boxed{cat found the magical garden}
+0e7f299d,bit_manipulation,bit_manipulation,01010010,01010010,True,Reasoning smoke test. \boxed{01010010}
+1b3beb8f,equation_numeric_guess,equation_numeric,108,108,True,Reasoning smoke test. \boxed{108}
+4e7d1773,cryptarithm_deduce,cryptarithm,^:?:,^:?:,True,Reasoning smoke test. \boxed{^:?:}
+563bf8f9,cryptarithm_guess,cryptarithm,-'/,-'/,True,Reasoning smoke test. \boxed{-'/}
+281cd56a,numeral,numeral,XLII,XLII,True,Reasoning smoke test. \boxed{XLII}
+bed05e5b,gravity,gravity,152.83,152.83,True,Reasoning smoke test. \boxed{152.83}
+b9f42afb,bit_manipulation,bit_manipulation,10011100,10011100,True,Reasoning smoke test. \boxed{10011100}
+95771a39,bit_manipulation,bit_manipulation,00000100,00000100,True,Reasoning smoke test. \boxed{00000100}
+5ca7d798,numeral,numeral,LVI,LVI,True,Reasoning smoke test. \boxed{LVI}
+c6f514af,cipher,cipher,teacher reads secret,teacher reads secret,True,Reasoning smoke test. \boxed{teacher reads secret}
+21ee162c,cryptarithm_guess,cryptarithm,'&{,'&{,True,Reasoning smoke test. \boxed{'&{}
+64e5ea3c,cipher,cipher,bird creates treasure,bird creates treasure,True,Reasoning smoke test. \boxed{bird creates treasure}
+a8d5c8c2,gravity,gravity,4.83,4.83,True,Reasoning smoke test. \boxed{4.83}
+b0e8cd3e,unit_conversion,unit_conversion,41.03,41.03,True,Reasoning smoke test. \boxed{41.03}
+a169fa86,bit_manipulation,bit_manipulation,11111001,11111001,True,Reasoning smoke test. \boxed{11111001}
+bf6249ea,gravity,gravity,67.37,67.37,True,Reasoning smoke test. \boxed{67.37}
+c885e697,equation_numeric_guess,equation_numeric,8234,8234,True,Reasoning smoke test. \boxed{8234}
+547485e9,bit_manipulation,bit_manipulation,11010010,11010010,True,Reasoning smoke test. \boxed{11010010}
+e563e1b3,numeral,numeral,XXXIII,XXXIII,True,Reasoning smoke test. \boxed{XXXIII}
+9d4ae6b8,equation_numeric_deduce,equation_numeric,16,16,True,Reasoning smoke test. \boxed{16}
+72d909e8,numeral,numeral,IX,IX,True,Reasoning smoke test. \boxed{IX}
+82b32563,cryptarithm_guess,cryptarithm,^\%\,^\%\,True,Reasoning smoke test. \boxed{^\%\}
+642c84f0,cryptarithm_deduce,cryptarithm,{(}%,{(}%,True,Reasoning smoke test. \boxed{{(}%}
+62896e95,cryptarithm_guess,cryptarithm,]]%&,]]%&,True,Reasoning smoke test. \boxed{]]%&}
+a0c3de5f,numeral,numeral,XVII,XVII,True,Reasoning smoke test. \boxed{XVII}
+fd1c8f66,cryptarithm_deduce,cryptarithm,-}@,-}@,True,Reasoning smoke test. \boxed{-}@}
+c4a6d52b,bit_manipulation,bit_manipulation,01000010,01000010,True,Reasoning smoke test. \boxed{01000010}
+cfea27e3,gravity,gravity,9.72,9.72,True,Reasoning smoke test. \boxed{9.72}
+c37e694c,cryptarithm_deduce,cryptarithm,{&\\,{&\\,True,Reasoning smoke test. \boxed{{&\\}
+cc5d037a,gravity,gravity,134.68,134.68,True,Reasoning smoke test. \boxed{134.68}
+9b648851,unit_conversion,unit_conversion,57.54,57.54,True,Reasoning smoke test. \boxed{57.54}
+0b14fbf1,gravity,gravity,44.96,44.96,True,Reasoning smoke test. \boxed{44.96}
+62c58f4b,gravity,gravity,85.7,85.7,True,Reasoning smoke test. \boxed{85.7}
+3d25d502,unit_conversion,unit_conversion,24.59,24.59,True,Reasoning smoke test. \boxed{24.59}
+76e6f646,equation_numeric_deduce,equation_numeric,6557,6557,True,Reasoning smoke test. \boxed{6557}
+a644f19d,cryptarithm_deduce,cryptarithm,#:,#:,True,Reasoning smoke test. \boxed{#:}
+20eecd8a,gravity,gravity,82.71,82.71,True,Reasoning smoke test. \boxed{82.71}
+7a9711b1,equation_numeric_guess,equation_numeric,1838,1838,True,Reasoning smoke test. \boxed{1838}
+5e5182f0,unit_conversion,unit_conversion,10.13,10.13,True,Reasoning smoke test. \boxed{10.13}
+4c327b55,bit_manipulation,bit_manipulation,11011100,11011100,True,Reasoning smoke test. \boxed{11011100}
+5f6b6ea3,equation_numeric_guess,equation_numeric,6,6,True,Reasoning smoke test. \boxed{6}
+50a694de,cryptarithm_deduce,cryptarithm,%],%],True,Reasoning smoke test. \boxed{%]}
+8bd4b4c8,cryptarithm_guess,cryptarithm,??[,??[,True,Reasoning smoke test. \boxed{??[}
+ca109b5e,cryptarithm_guess,cryptarithm,?#?,?#?,True,Reasoning smoke test. \boxed{?#?}
+899e7ce8,equation_numeric_guess,equation_numeric,1@,1@,True,Reasoning smoke test. \boxed{1@}
+2cc274cb,equation_numeric_deduce,equation_numeric,6821,6821,True,Reasoning smoke test. \boxed{6821}
+76c48f67,cryptarithm_guess,cryptarithm,']#|,']#|,True,Reasoning smoke test. \boxed{']#|}
+13912aeb,cipher,cipher,the dark alice discovers,the dark alice discovers,True,Reasoning smoke test. \boxed{the dark alice discovers}
+d2d2de70,gravity,gravity,29.88,29.88,True,Reasoning smoke test. \boxed{29.88}
+724fe70c,numeral,numeral,XXXVIII,XXXVIII,True,Reasoning smoke test. \boxed{XXXVIII}
+094b8eea,numeral,numeral,LXXXVI,LXXXVI,True,Reasoning smoke test. \boxed{LXXXVI}
+c6da25af,equation_numeric_guess,equation_numeric,121,121,True,Reasoning smoke test. \boxed{121}
+f63c1191,cipher,cipher,dragon found the colorful message,dragon found the colorful message,True,Reasoning smoke test. \boxed{dragon found the colorful message}
+b250470b,numeral,numeral,LXXVIII,LXXVIII,True,Reasoning smoke test. \boxed{LXXVIII}
+e9e6b620,equation_numeric_guess,equation_numeric,25,25,True,Reasoning smoke test. \boxed{25}
+f4f92956,cryptarithm_guess,cryptarithm,(`)),(`)),True,Reasoning smoke test. \boxed{(`))}
+945c151e,equation_numeric_guess,equation_numeric,461,461,True,Reasoning smoke test. \boxed{461}
+9cce2d6a,numeral,numeral,LXVI,LXVI,True,Reasoning smoke test. \boxed{LXVI}
+bce10d97,equation_numeric_guess,equation_numeric,2,2,True,Reasoning smoke test. \boxed{2}
+fe6da79d,cryptarithm_deduce,cryptarithm,:&]!,:&]!,True,Reasoning smoke test. \boxed{:&]!}
+656cfb5f,equation_numeric_guess,equation_numeric,17,17,True,Reasoning smoke test. \boxed{17}
+c2d07613,cipher,cipher,teacher studies under island,teacher studies under island,True,Reasoning smoke test. \boxed{teacher studies under island}
+cfb1b2c1,bit_manipulation,bit_manipulation,10100001,10100001,True,Reasoning smoke test. \boxed{10100001}
+3a7fe2a6,cryptarithm_deduce,cryptarithm,&)!,&)!,True,Reasoning smoke test. \boxed{&)!}
+9c91b226,equation_numeric_guess,equation_numeric,03,03,True,Reasoning smoke test. \boxed{03}
+c4ded23c,unit_conversion,unit_conversion,83.47,83.47,True,Reasoning smoke test. \boxed{83.47}
+96837558,gravity,gravity,6.69,6.69,True,Reasoning smoke test. \boxed{6.69}
+a9cc9eee,numeral,numeral,XCVII,XCVII,True,Reasoning smoke test. \boxed{XCVII}
+c4d9c1cb,unit_conversion,unit_conversion,24.94,24.94,True,Reasoning smoke test. \boxed{24.94}
+819c48f8,gravity,gravity,86.36,86.36,True,Reasoning smoke test. \boxed{86.36}
+7f8f89aa,cipher,cipher,teacher creates castle,teacher creates castle,True,Reasoning smoke test. \boxed{teacher creates castle}
+5c5f078d,cipher,cipher,bird chases secret,bird chases secret,True,Reasoning smoke test. \boxed{bird chases secret}
+6d12b823,cipher,cipher,bird discovers map,bird discovers map,True,Reasoning smoke test. \boxed{bird discovers map}
+aa6cc257,numeral,numeral,VIII,VIII,True,Reasoning smoke test. \boxed{VIII}
+69621be9,cipher,cipher,knight follows above cave,knight follows above cave,True,Reasoning smoke test. \boxed{knight follows above cave}
+57e57b3c,bit_manipulation,bit_manipulation,00001000,00001000,True,Reasoning smoke test. \boxed{00001000}
+824d4bcb,equation_numeric_deduce,equation_numeric,64:,64:,True,Reasoning smoke test. \boxed{64:}
+156e8c2c,cryptarithm_deduce,cryptarithm,{[#,{[#,True,Reasoning smoke test. \boxed{{[#}
+fd40e54e,unit_conversion,unit_conversion,34.75,34.75,True,Reasoning smoke test. \boxed{34.75}
+55c7342b,cipher,cipher,princess studies around forest,princess studies around forest,True,Reasoning smoke test. \boxed{princess studies around forest}
+764b4288,equation_numeric_deduce,equation_numeric,72,72,True,Reasoning smoke test. \boxed{72}
+eb1a62f7,cryptarithm_guess,cryptarithm,>!>},>!>},True,Reasoning smoke test. \boxed{>!>}}
+69bc7c1a,numeral,numeral,XIV,XIV,True,Reasoning smoke test. \boxed{XIV}
+121fdc80,numeral,numeral,XIII,XIII,True,Reasoning smoke test. \boxed{XIII}
+e4ff7676,gravity,gravity,86.48,86.48,True,Reasoning smoke test. \boxed{86.48}
+62fc7798,cryptarithm_guess,cryptarithm,}&,}&,True,Reasoning smoke test. \boxed{}&}
+9ff449aa,cryptarithm_guess,cryptarithm,"%"">","%"">",True,"Reasoning smoke test. \boxed{%"">}"
+1c2a3c5b,bit_manipulation,bit_manipulation,00000000,00000000,True,Reasoning smoke test. \boxed{00000000}
+6be00ae9,equation_numeric_guess,equation_numeric,401,401,True,Reasoning smoke test. \boxed{401}
+01fa1f37,cipher,cipher,king studies beyond valley,king studies beyond valley,True,Reasoning smoke test. \boxed{king studies beyond valley}
+c63d55a7,cipher,cipher,king imagines under castle,king imagines under castle,True,Reasoning smoke test. \boxed{king imagines under castle}
+c09035ce,cipher,cipher,turtle imagines around cave,turtle imagines around cave,True,Reasoning smoke test. \boxed{turtle imagines around cave}
+38601470,unit_conversion,unit_conversion,26.05,26.05,True,Reasoning smoke test. \boxed{26.05}
+4f06e1c0,equation_numeric_guess,equation_numeric,351,351,True,Reasoning smoke test. \boxed{351}
+d6f18fc8,cryptarithm_guess,cryptarithm,-},-},True,Reasoning smoke test. \boxed{-}}
+531f3777,unit_conversion,unit_conversion,8.87,8.87,True,Reasoning smoke test. \boxed{8.87}
+f729dd51,unit_conversion,unit_conversion,66.01,66.01,True,Reasoning smoke test. \boxed{66.01}
+791056ce,equation_numeric_deduce,equation_numeric,4922,4922,True,Reasoning smoke test. \boxed{4922}
+f47f9d17,unit_conversion,unit_conversion,20.86,20.86,True,Reasoning smoke test. \boxed{20.86}
+f83ff670,gravity,gravity,130.06,130.06,True,Reasoning smoke test. \boxed{130.06}
+3aec6985,bit_manipulation,bit_manipulation,01000100,01000100,True,Reasoning smoke test. \boxed{01000100}
+e7c7486e,bit_manipulation,bit_manipulation,10000111,10000111,True,Reasoning smoke test. \boxed{10000111}
+b451be8a,equation_numeric_guess,equation_numeric,64,64,True,Reasoning smoke test. \boxed{64}
+adcc6292,cryptarithm_guess,cryptarithm,-}^,-}^,True,Reasoning smoke test. \boxed{-}^}
+dfbcf27a,unit_conversion,unit_conversion,3.41,3.41,True,Reasoning smoke test. \boxed{3.41}
+fc800721,numeral,numeral,XLVII,XLVII,True,Reasoning smoke test. \boxed{XLVII}
+422bc5b4,equation_numeric_deduce,equation_numeric,7,7,True,Reasoning smoke test. \boxed{7}
+177f0c22,cryptarithm_deduce,cryptarithm,/>,/>,True,Reasoning smoke test. \boxed{/>}
+432b1110,cryptarithm_guess,cryptarithm,%[:?,%[:?,True,Reasoning smoke test. \boxed{%[:?}
+7cec4e83,unit_conversion,unit_conversion,79.00,79.00,True,Reasoning smoke test. \boxed{79.00}
+7baaeeb8,unit_conversion,unit_conversion,23.38,23.38,True,Reasoning smoke test. \boxed{23.38}
+4ecacf23,unit_conversion,unit_conversion,23.81,23.81,True,Reasoning smoke test. \boxed{23.81}
+a40497f9,cryptarithm_guess,cryptarithm,%]\<,%]\<,True,Reasoning smoke test. \boxed{%]\<}
+101e6f80,bit_manipulation,bit_manipulation,11100001,11100001,True,Reasoning smoke test. \boxed{11100001}
+18195366,unit_conversion,unit_conversion,67.09,67.09,True,Reasoning smoke test. \boxed{67.09}
+679094db,numeral,numeral,XXXV,XXXV,True,Reasoning smoke test. \boxed{XXXV}
+aa05953e,unit_conversion,unit_conversion,12.22,12.22,True,Reasoning smoke test. \boxed{12.22}
+01cd504a,equation_numeric_deduce,equation_numeric,6644,6644,True,Reasoning smoke test. \boxed{6644}
+40ba1b6f,cryptarithm_guess,cryptarithm,$(,$(,True,Reasoning smoke test. \boxed{$(}
+3a28fb1e,unit_conversion,unit_conversion,42.70,42.70,True,Reasoning smoke test. \boxed{42.70}
+638f93ca,cryptarithm_deduce,cryptarithm,@,@,True,Reasoning smoke test. \boxed{@}
+c23fca57,bit_manipulation,bit_manipulation,00101100,00101100,True,Reasoning smoke test. \boxed{00101100}
+8fad338f,equation_numeric_deduce,equation_numeric,4751,4751,True,Reasoning smoke test. \boxed{4751}
+59231084,gravity,gravity,31.3,31.3,True,Reasoning smoke test. \boxed{31.3}
+3185fdeb,cryptarithm_deduce,cryptarithm,(%|[,(%|[,True,Reasoning smoke test. \boxed{(%|[}
+8df3daad,equation_numeric_guess,equation_numeric,34,34,True,Reasoning smoke test. \boxed{34}
+94a8fe23,cryptarithm_deduce,cryptarithm,(\%,(\%,True,Reasoning smoke test. \boxed{(\%}
+d8b3310a,equation_numeric_deduce,equation_numeric,5491,5491,True,Reasoning smoke test. \boxed{5491}
+67372eaf,bit_manipulation,bit_manipulation,01101000,01101000,True,Reasoning smoke test. \boxed{01101000}
+aa251ec4,equation_numeric_deduce,equation_numeric,%20,%20,True,Reasoning smoke test. \boxed{%20}
+cb7bb0d0,cryptarithm_guess,cryptarithm,}!,}!,True,Reasoning smoke test. \boxed{}!}
+99ff46bb,bit_manipulation,bit_manipulation,11100101,11100101,True,Reasoning smoke test. \boxed{11100101}
+c748b04f,equation_numeric_deduce,equation_numeric,651,651,True,Reasoning smoke test. \boxed{651}
+7c0c5227,equation_numeric_guess,equation_numeric,14,14,True,Reasoning smoke test. \boxed{14}
+01f90423,gravity,gravity,141.52,141.52,True,Reasoning smoke test. \boxed{141.52}
+07aef27f,equation_numeric_guess,equation_numeric,-62,-62,True,Reasoning smoke test. \boxed{-62}
+8a0c1aab,cryptarithm_guess,cryptarithm,<,<,True,Reasoning smoke test. \boxed{<}
+5fab4df0,bit_manipulation,bit_manipulation,00110100,00110100,True,Reasoning smoke test. \boxed{00110100}
+88c93c2c,equation_numeric_deduce,equation_numeric,2842,2842,True,Reasoning smoke test. \boxed{2842}
+b2880cc3,cipher,cipher,teacher studies the dark forest,teacher studies the dark forest,True,Reasoning smoke test. \boxed{teacher studies the dark forest}
+51352792,cryptarithm_guess,cryptarithm,"`""<`","`""<`",True,"Reasoning smoke test. \boxed{`""<`}"
+0bd41b01,numeral,numeral,LXXXV,LXXXV,True,Reasoning smoke test. \boxed{LXXXV}
+750adc0c,cryptarithm_deduce,cryptarithm,^/,^/,True,Reasoning smoke test. \boxed{^/}
+e8f79d26,bit_manipulation,bit_manipulation,00110101,00110101,True,Reasoning smoke test. \boxed{00110101}
+f971f8dd,equation_numeric_guess,equation_numeric,131,131,True,Reasoning smoke test. \boxed{131}
+157228d7,equation_numeric_deduce,equation_numeric,35,35,True,Reasoning smoke test. \boxed{35}
+10f1809a,cipher,cipher,cat draws key,cat draws key,True,Reasoning smoke test. \boxed{cat draws key}
+673d0b1b,cipher,cipher,the colorful turtle explores,the colorful turtle explores,True,Reasoning smoke test. \boxed{the colorful turtle explores}
+ce595dcd,cipher,cipher,wizard explores through mountain,wizard explores through mountain,True,Reasoning smoke test. \boxed{wizard explores through mountain}
+0b6ca613,gravity,gravity,118.54,118.54,True,Reasoning smoke test. \boxed{118.54}
+22e28f23,bit_manipulation,bit_manipulation,01010101,01010101,True,Reasoning smoke test. \boxed{01010101}
+cf447906,bit_manipulation,bit_manipulation,10000111,10000111,True,Reasoning smoke test. \boxed{10000111}
+1302c7df,cipher,cipher,bird writes the curious story,bird writes the curious story,True,Reasoning smoke test. \boxed{bird writes the curious story}
+e4ca4f9e,cryptarithm_guess,cryptarithm,'#{,'#{,True,Reasoning smoke test. \boxed{'#{}
+2d624cab,cryptarithm_guess,cryptarithm,![)],![)],True,Reasoning smoke test. \boxed{![)]}
+5d060d45,bit_manipulation,bit_manipulation,00000000,00000000,True,Reasoning smoke test. \boxed{00000000}
+c31c1019,cipher,cipher,cat follows forest,cat follows forest,True,Reasoning smoke test. \boxed{cat follows forest}
+e5d4eeb8,equation_numeric_deduce,equation_numeric,1162,1162,True,Reasoning smoke test. \boxed{1162}
+71310176,cryptarithm_deduce,cryptarithm,:]{,:]{,True,Reasoning smoke test. \boxed{:]{}
+4c8182b0,bit_manipulation,bit_manipulation,10001100,10001100,True,Reasoning smoke test. \boxed{10001100}
+c6fa3e3f,bit_manipulation,bit_manipulation,00110011,00110011,True,Reasoning smoke test. \boxed{00110011}
+4d8df95b,cryptarithm_deduce,cryptarithm,),),True,Reasoning smoke test. \boxed{)}
+76f535d3,gravity,gravity,10.62,10.62,True,Reasoning smoke test. \boxed{10.62}
+339f3dfa,numeral,numeral,LX,LX,True,Reasoning smoke test. \boxed{LX}
+52a052a0,bit_manipulation,bit_manipulation,00010001,00010001,True,Reasoning smoke test. \boxed{00010001}
+7fcfe0db,numeral,numeral,XCII,XCII,True,Reasoning smoke test. \boxed{XCII}
+411f2872,cipher,cipher,dragon sees through garden,dragon sees through garden,True,Reasoning smoke test. \boxed{dragon sees through garden}
+49ac9daf,equation_numeric_deduce,equation_numeric,27,27,True,Reasoning smoke test. \boxed{27}
+bbcd608d,cryptarithm_guess,cryptarithm,''[,''[,True,Reasoning smoke test. \boxed{''[}
+8d6688e9,bit_manipulation,bit_manipulation,11100111,11100111,True,Reasoning smoke test. \boxed{11100111}
+155b4694,equation_numeric_deduce,equation_numeric,2322,2322,True,Reasoning smoke test. \boxed{2322}
+115de3e2,cipher,cipher,the colorful princess discovers,the colorful princess discovers,True,Reasoning smoke test. \boxed{the colorful princess discovers}
+5e710448,unit_conversion,unit_conversion,14.22,14.22,True,Reasoning smoke test. \boxed{14.22}
+38489191,equation_numeric_guess,equation_numeric,/19,/19,True,Reasoning smoke test. \boxed{/19}
+1da822f1,equation_numeric_guess,equation_numeric,598,598,True,Reasoning smoke test. \boxed{598}
+be5971d7,equation_numeric_guess,equation_numeric,-85,-85,True,Reasoning smoke test. \boxed{-85}
+44f7359a,numeral,numeral,LXXIII,LXXIII,True,Reasoning smoke test. \boxed{LXXIII}
+1e99e10f,gravity,gravity,13.87,13.87,True,Reasoning smoke test. \boxed{13.87}
+c95e023a,cipher,cipher,the dark king chases,the dark king chases,True,Reasoning smoke test. \boxed{the dark king chases}
+5155003c,cipher,cipher,hatter dreams beyond forest,hatter dreams beyond forest,True,Reasoning smoke test. \boxed{hatter dreams beyond forest}
+42299964,unit_conversion,unit_conversion,83.29,83.29,True,Reasoning smoke test. \boxed{83.29}
+58a73331,cipher,cipher,hatter chases garden,hatter chases garden,True,Reasoning smoke test. \boxed{hatter chases garden}
+4c6cf9d9,equation_numeric_deduce,equation_numeric,63,63,True,Reasoning smoke test. \boxed{63}
+d290b24e,bit_manipulation,bit_manipulation,01011100,01011100,True,Reasoning smoke test. \boxed{01011100}
+a04ecffd,equation_numeric_deduce,equation_numeric,!32,!32,True,Reasoning smoke test. \boxed{!32}
+589f4e37,unit_conversion,unit_conversion,21.20,21.20,True,Reasoning smoke test. \boxed{21.20}
+5039d1a0,equation_numeric_guess,equation_numeric,041,041,True,Reasoning smoke test. \boxed{041}
+74914eac,cryptarithm_guess,cryptarithm,::,::,True,Reasoning smoke test. \boxed{::}
+cfebd5f8,gravity,gravity,134.0,134.0,True,Reasoning smoke test. \boxed{134.0}
+1722a63c,unit_conversion,unit_conversion,32.72,32.72,True,Reasoning smoke test. \boxed{32.72}
+f5082693,bit_manipulation,bit_manipulation,11110011,11110011,True,Reasoning smoke test. \boxed{11110011}
+1b019515,equation_numeric_guess,equation_numeric,134,134,True,Reasoning smoke test. \boxed{134}
+e9b69bf8,equation_numeric_deduce,equation_numeric,15,15,True,Reasoning smoke test. \boxed{15}
+ff948917,bit_manipulation,bit_manipulation,00000001,00000001,True,Reasoning smoke test. \boxed{00000001}
+e4525488,bit_manipulation,bit_manipulation,00011011,00011011,True,Reasoning smoke test. \boxed{00011011}
+15950a46,cryptarithm_guess,cryptarithm,}@<[,}@<[,True,Reasoning smoke test. \boxed{}@<[}
+5a763686,equation_numeric_deduce,equation_numeric,7495,7495,True,Reasoning smoke test. \boxed{7495}
+680b66f2,cryptarithm_guess,cryptarithm,}$,}$,True,Reasoning smoke test. \boxed{}$}
+e7dfe7d3,equation_numeric_guess,equation_numeric,0,0,True,Reasoning smoke test. \boxed{0}
+305a3436,cryptarithm_guess,cryptarithm,&{',&{',True,Reasoning smoke test. \boxed{&{'}
+ea6d926a,equation_numeric_guess,equation_numeric,87,87,True,Reasoning smoke test. \boxed{87}
+3686d8d2,numeral,numeral,LXVII,LXVII,True,Reasoning smoke test. \boxed{LXVII}
+5db3cc44,numeral,numeral,XXVI,XXVI,True,Reasoning smoke test. \boxed{XXVI}
+1c48f9aa,equation_numeric_deduce,equation_numeric,8610,8610,True,Reasoning smoke test. \boxed{8610}
+486b3c3f,gravity,gravity,85.48,85.48,True,Reasoning smoke test. \boxed{85.48}
+97c04f50,cryptarithm_deduce,cryptarithm,"`#""&","`#""&",True,"Reasoning smoke test. \boxed{`#""&}"
+8c6a158e,equation_numeric_deduce,equation_numeric,}30,}30,True,Reasoning smoke test. \boxed{}30}
+ca43107b,cryptarithm_guess,cryptarithm,?,?,True,Reasoning smoke test. \boxed{?}
+eb26fb93,gravity,gravity,8.74,8.74,True,Reasoning smoke test. \boxed{8.74}
+87eb6301,cipher,cipher,mouse studies the magical puzzle,mouse studies the magical puzzle,True,Reasoning smoke test. \boxed{mouse studies the magical puzzle}
+9fa9ecdc,equation_numeric_guess,equation_numeric,36,36,True,Reasoning smoke test. \boxed{36}
+09302769,equation_numeric_deduce,equation_numeric,182,182,True,Reasoning smoke test. \boxed{182}
+4166067c,bit_manipulation,bit_manipulation,01110110,01110110,True,Reasoning smoke test. \boxed{01110110}
+3fc076e3,unit_conversion,unit_conversion,48.21,48.21,True,Reasoning smoke test. \boxed{48.21}
+536b705e,cipher,cipher,the dark rabbit writes,the dark rabbit writes,True,Reasoning smoke test. \boxed{the dark rabbit writes}
+66a0856f,equation_numeric_guess,equation_numeric,38,38,True,Reasoning smoke test. \boxed{38}
+19ab8087,cryptarithm_deduce,cryptarithm,^)],^)],True,Reasoning smoke test. \boxed{^)]}
+d3d30b86,cryptarithm_deduce,cryptarithm,!!$,!!$,True,Reasoning smoke test. \boxed{!!$}
+82baf39f,cryptarithm_guess,cryptarithm,`<@,`<@,True,Reasoning smoke test. \boxed{`<@}
+a51b62b6,gravity,gravity,27.51,27.51,True,Reasoning smoke test. \boxed{27.51}
+7a5cfe3e,cryptarithm_deduce,cryptarithm,-#>,-#>,True,Reasoning smoke test. \boxed{-#>}
+6fbdf9d3,cipher,cipher,dragon studies around garden,dragon studies around garden,True,Reasoning smoke test. \boxed{dragon studies around garden}
+b075e716,equation_numeric_guess,equation_numeric,2400,2400,True,Reasoning smoke test. \boxed{2400}
+4fd29059,cryptarithm_guess,cryptarithm,'%%[,'%%[,True,Reasoning smoke test. \boxed{'%%[}
+7db0f3ee,cryptarithm_deduce,cryptarithm,[]|,[]|,True,Reasoning smoke test. \boxed{[]|}
+5b3f9342,numeral,numeral,LXXIII,LXXIII,True,Reasoning smoke test. \boxed{LXXIII}
+ee9239e9,equation_numeric_deduce,equation_numeric,2629,2629,True,Reasoning smoke test. \boxed{2629}
+4b9500ec,unit_conversion,unit_conversion,36.13,36.13,True,Reasoning smoke test. \boxed{36.13}
+d7aec90d,cryptarithm_deduce,cryptarithm,^>\,^>\,True,Reasoning smoke test. \boxed{^>\}
+d211d3f8,gravity,gravity,4.9,4.9,True,Reasoning smoke test. \boxed{4.9}
+7924844c,cryptarithm_guess,cryptarithm,-(,-(,True,Reasoning smoke test. \boxed{-(}
+37aad918,bit_manipulation,bit_manipulation,01100010,01100010,True,Reasoning smoke test. \boxed{01100010}
+e4ebe7ed,gravity,gravity,15.26,15.26,True,Reasoning smoke test. \boxed{15.26}
+546c83f4,unit_conversion,unit_conversion,8.83,8.83,True,Reasoning smoke test. \boxed{8.83}
+c87ce9ea,cryptarithm_deduce,cryptarithm,"""""%","""""%",True,"Reasoning smoke test. \boxed{""""%}"
+bb40f4fa,cipher,cipher,knight found the strange book,knight found the strange book,True,Reasoning smoke test. \boxed{knight found the strange book}
+f9799a68,cryptarithm_guess,cryptarithm,&:/?,&:/?,True,Reasoning smoke test. \boxed{&:/?}
+1779c616,equation_numeric_deduce,equation_numeric,134,134,True,Reasoning smoke test. \boxed{134}
+9081e954,cryptarithm_deduce,cryptarithm,}{#,}{#,True,Reasoning smoke test. \boxed{}{#}
+65c52214,equation_numeric_deduce,equation_numeric,1593,1593,True,Reasoning smoke test. \boxed{1593}
+2077d3da,cipher,cipher,king found mirror,king found mirror,True,Reasoning smoke test. \boxed{king found mirror}
+dad3bf21,cryptarithm_guess,cryptarithm,-}},-}},True,Reasoning smoke test. \boxed{-}}}
+cda3796e,unit_conversion,unit_conversion,46.58,46.58,True,Reasoning smoke test. \boxed{46.58}
+9c46baa8,numeral,numeral,LXXII,LXXII,True,Reasoning smoke test. \boxed{LXXII}
+41e6cbfc,equation_numeric_deduce,equation_numeric,9318,9318,True,Reasoning smoke test. \boxed{9318}
+16ddcf94,cryptarithm_deduce,cryptarithm,"""^","""^",True,"Reasoning smoke test. \boxed{""^}"
+2db53c85,cryptarithm_guess,cryptarithm,)//:,)//:,True,Reasoning smoke test. \boxed{)//:}
+9f00559b,cipher,cipher,cat explores garden,cat explores garden,True,Reasoning smoke test. \boxed{cat explores garden}
+06b3ee9d,gravity,gravity,127.75,127.75,True,Reasoning smoke test. \boxed{127.75}
+c541eb82,equation_numeric_deduce,equation_numeric,-01,-01,True,Reasoning smoke test. \boxed{-01}
+26a2a1b8,cryptarithm_deduce,cryptarithm,(:,(:,True,Reasoning smoke test. \boxed{(:}
+688c807b,equation_numeric_guess,equation_numeric,1793,1793,True,Reasoning smoke test. \boxed{1793}
+368f20dd,bit_manipulation,bit_manipulation,10000101,10000101,True,Reasoning smoke test. \boxed{10000101}
+595fe3dd,unit_conversion,unit_conversion,65.57,65.57,True,Reasoning smoke test. \boxed{65.57}
+d3092ac1,equation_numeric_deduce,equation_numeric,-7,-7,True,Reasoning smoke test. \boxed{-7}
+3680d3b9,gravity,gravity,69.31,69.31,True,Reasoning smoke test. \boxed{69.31}
+f3cdeb29,bit_manipulation,bit_manipulation,01101110,01101110,True,Reasoning smoke test. \boxed{01101110}
+ca055f19,numeral,numeral,XXXVI,XXXVI,True,Reasoning smoke test. \boxed{XXXVI}
+73e0994b,cryptarithm_guess,cryptarithm,)<',)<',True,Reasoning smoke test. \boxed{)<'}
+98bb54f7,equation_numeric_deduce,equation_numeric,5846,5846,True,Reasoning smoke test. \boxed{5846}
+8ed96b4b,gravity,gravity,55.12,55.12,True,Reasoning smoke test. \boxed{55.12}
+63603ee7,cryptarithm_deduce,cryptarithm,-$,-$,True,Reasoning smoke test. \boxed{-$}

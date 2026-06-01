@@ -1,0 +1,145 @@
+{
+  "name": "oracle_smoke",
+  "benchmark": "eval/data/public_diagnostic.jsonl",
+  "predictions": "eval/results/oracle_predictions.jsonl",
+  "overall": {
+    "correct": 450,
+    "total": 450,
+    "accuracy": 1.0,
+    "parsed": 450,
+    "parsed_rate": 1.0,
+    "missing_predictions": 0
+  },
+  "by_category": [
+    {
+      "category": "bit_manipulation",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "cipher",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "cryptarithm_deduce",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "cryptarithm_guess",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "equation_numeric_deduce",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "equation_numeric_guess",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "gravity",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "numeral",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "category": "unit_conversion",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    }
+  ],
+  "by_family": [
+    {
+      "family": "bit_manipulation",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "family": "cipher",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "family": "cryptarithm",
+      "correct": 100,
+      "total": 100,
+      "accuracy": 1.0,
+      "parsed": 100,
+      "parsed_rate": 1.0
+    },
+    {
+      "family": "equation_numeric",
+      "correct": 100,
+      "total": 100,
+      "accuracy": 1.0,
+      "parsed": 100,
+      "parsed_rate": 1.0
+    },
+    {
+      "family": "gravity",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "family": "numeral",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    },
+    {
+      "family": "unit_conversion",
+      "correct": 50,
+      "total": 50,
+      "accuracy": 1.0,
+      "parsed": 50,
+      "parsed_rate": 1.0
+    }
+  ]
+}
