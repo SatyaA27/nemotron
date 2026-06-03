@@ -1,0 +1,38 @@
+{
+  "kind": "public_weighted_quick_not_true_holdout",
+  "seed": 20260602,
+  "target_total": 200,
+  "rows_written": 200,
+  "output": "/Users/satya_anandh/Developer/nemotron/eval/data/public_weighted_quick.jsonl",
+  "source_categories": {
+    "bit_manipulation": 1602,
+    "cipher": 1576,
+    "cryptarithm_deduce": 659,
+    "cryptarithm_guess": 164,
+    "equation_numeric_deduce": 596,
+    "equation_numeric_guess": 136,
+    "gravity": 1597,
+    "numeral": 1576,
+    "unit_conversion": 1594
+  },
+  "selected_categories": {
+    "bit_manipulation": 34,
+    "cipher": 33,
+    "cryptarithm_deduce": 14,
+    "cryptarithm_guess": 3,
+    "equation_numeric_deduce": 12,
+    "equation_numeric_guess": 3,
+    "gravity": 34,
+    "numeral": 33,
+    "unit_conversion": 34
+  },
+  "selected_families": {
+    "bit_manipulation": 34,
+    "cipher": 33,
+    "cryptarithm": 17,
+    "equation_numeric": 15,
+    "gravity": 34,
+    "numeral": 33,
+    "unit_conversion": 34
+  }
+}

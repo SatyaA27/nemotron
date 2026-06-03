@@ -35,6 +35,8 @@ cd ~/Developer/nemotron
 
 python3 eval/export_public_diagnostic.py --per-category 50 --seed 20260601
 
+python3 eval/export_public_weighted_quick.py --target-total 200 --seed 20260602
+
 python3 eval/make_smoke_predictions.py \
   --benchmark eval/data/public_diagnostic.jsonl \
   --output eval/results/oracle_predictions.jsonl \
@@ -102,9 +104,35 @@ python3 eval/kaggle_inference.py \
   --output /kaggle/working/predictions.jsonl
 ```
 
-If the competition Kaggle image needs the packaged metric runtime copied into
-`/tmp`, add `--prepare-metric-runtime`. This mirrors the setup in
-`notebook_tinker.py`. Omit it when `vllm` is already importable.
+Prepare and check the packaged metric runtime in separate cells before inference:
+
+```bash
+python3 eval/kaggle_inference.py --prepare-metric-runtime-only
+python3 eval/kaggle_inference.py --check-metric-runtime
+```
+
+Preparation exits before adapter validation or model loading. It also skips
+itself when the runtime is already ready. This makes notebook interruptions
+easier to diagnose and prevents repeating the runtime copy. The readiness
+command exits nonzero if a required Triton path or import is missing. Runtime
+subprocesses have a configurable timeout and are terminated on Ctrl-C; change
+the default with `--subprocess-timeout-seconds`.
+
+The official metric utility sequence embedded in `notebook_tinker.py` is:
+
+```bash
+uv pip uninstall torch torchvision torchaudio
+tar -cf - -C /kaggle/usr/lib/notebooks/metric/nvidia_metric_utility_script . \
+  | tar -xf - -C /tmp
+chmod +x /tmp/triton/backends/nvidia/bin/ptxas
+chmod +x /tmp/triton/backends/nvidia/bin/ptxas-blackwell
+```
+
+After those commands, the official notebook prepends `/tmp` to `sys.path`, sets
+`TRITON_PTXAS_PATH=/tmp/triton/backends/nvidia/bin/ptxas`, and imports `vllm`.
+The script mirrors that sequence with logs and timeouts. The older
+`--prepare-metric-runtime` spelling remains available as a preparation-only
+alias; it no longer continues into inference.
 
 Before loading the 30B model, validate archive and benchmark wiring cheaply:
 
@@ -125,4 +153,84 @@ python3 eval/score_outputs.py \
   --benchmark eval/data/public_diagnostic.jsonl \
   --predictions /kaggle/working/predictions.jsonl \
   --name adapter_public_diagnostic
+```
+
+## Kaggle multi-adapter comparison
+
+`kaggle_multi_adapter_inference.py` compares several LoRA archives efficiently:
+
+1. loads the benchmark once;
+2. extracts and validates every adapter archive before model loading;
+3. loads the 30B base model once;
+4. evaluates each adapter sequentially with its own `LoRARequest`;
+5. writes per-adapter predictions and summaries; and
+6. writes one `comparison.csv` with weighted overall accuracy, parse rate, and
+   exact-category accuracy columns.
+
+Export the weighted quick benchmark from the public problem distribution:
+
+```bash
+python3 eval/export_public_weighted_quick.py --target-total 200 --seed 20260602
+```
+
+Create a manifest for the adapters you want to compare:
+
+```bash
+mkdir -p /kaggle/working/adapters
+
+cat > /kaggle/working/adapters_manifest.json <<'JSON'
+[
+  {
+    "name": "baseline_086",
+    "submission": "/kaggle/working/adapters/baseline_086.zip"
+  },
+  {
+    "name": "kienngx_086",
+    "submission": "/kaggle/working/adapters/kienngx_086.zip"
+  },
+  {
+    "name": "hammadfarooq470_think_twice_086",
+    "submission": "/kaggle/working/adapters/hammadfarooq470_think_twice_086.zip"
+  },
+  {
+    "name": "wethepeople918_sigilagigold_v8_086",
+    "submission": "/kaggle/working/adapters/wethepeople918_sigilagigold_v8_086.zip"
+  }
+]
+JSON
+```
+
+Prepare and verify the packaged metric runtime in separate cells:
+
+```bash
+python3 eval/kaggle_inference.py --prepare-metric-runtime-only
+python3 eval/kaggle_inference.py --check-metric-runtime
+```
+
+Validate all adapter archives before spending time on model loading:
+
+```bash
+python3 eval/kaggle_multi_adapter_inference.py \
+  --manifest /kaggle/working/adapters_manifest.json \
+  --benchmark eval/data/public_weighted_quick.jsonl \
+  --validate-only
+```
+
+Run the comparison on two RTX GPUs:
+
+```bash
+CUDA_VISIBLE_DEVICES=1,2 python3 eval/kaggle_multi_adapter_inference.py \
+  --manifest /kaggle/working/adapters_manifest.json \
+  --benchmark eval/data/public_weighted_quick.jsonl \
+  --model /kaggle/input/models/metric/nemotron-3-nano-30b-a3b-bf16/transformers/default/1 \
+  --output-dir /kaggle/working/multi_eval \
+  --tensor-parallel-size 2
+```
+
+Outputs:
+
+```text
+/kaggle/working/multi_eval/<adapter_name>_predictions.jsonl
+/kaggle/working/multi_eval/<adapter_name>_summary.json
+/kaggle/working/multi_eval/comparison.csv
 ```

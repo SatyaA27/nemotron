@@ -1,17 +1,24 @@
 import json
 from pathlib import Path
+import stat
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kaggle_inference import (
     PROMPT_SUFFIX,
+    check_metric_runtime,
     extract_submission_zip,
     find_adapter_dir,
     format_prompt,
     load_benchmark,
+    main,
+    metric_runtime_paths,
+    prepare_metric_runtime,
+    run_subprocess,
     validate_adapter_config,
     write_predictions,
 )
@@ -93,6 +100,75 @@ class KaggleInferenceTest(unittest.TestCase):
                 json.loads(output.read_text(encoding="utf-8")),
                 {"id": "a", "output": r"\boxed{42}"},
             )
+
+    @patch("kaggle_inference.run_subprocess", return_value=0)
+    def test_check_metric_runtime_checks_paths_and_imports(self, run_mock) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            target = Path(temp_dir)
+            for binary in metric_runtime_paths(target):
+                binary.parent.mkdir(parents=True, exist_ok=True)
+                binary.write_text("placeholder", encoding="utf-8")
+                binary.chmod(binary.stat().st_mode | stat.S_IXUSR)
+
+            self.assertTrue(check_metric_runtime(target, timeout_seconds=12))
+            run_mock.assert_called_once()
+            self.assertEqual(run_mock.call_args.kwargs["timeout_seconds"], 12)
+
+    @patch("kaggle_inference.run_subprocess")
+    @patch("kaggle_inference.check_metric_runtime", return_value=True)
+    def test_prepare_metric_runtime_skips_when_ready(
+        self, _check_mock, run_mock
+    ) -> None:
+        prepare_metric_runtime(Path("/unused"), timeout_seconds=12)
+        run_mock.assert_not_called()
+
+    @patch("kaggle_inference.run_subprocess", return_value=0)
+    @patch("kaggle_inference.check_metric_runtime", side_effect=[False, True])
+    def test_prepare_metric_runtime_runs_official_sequence(
+        self, _check_mock, run_mock
+    ) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            source = root / "source"
+            target = root / "target"
+            source.mkdir()
+
+            prepare_metric_runtime(source, target, timeout_seconds=12)
+
+            commands = [call.args[0] for call in run_mock.call_args_list]
+            self.assertEqual(
+                commands[0],
+                ["uv", "pip", "uninstall", "torch", "torchvision", "torchaudio"],
+            )
+            self.assertEqual(commands[1][:4], ["bash", "-o", "pipefail", "-c"])
+            self.assertIn("tar -cf - -C", commands[1][4])
+            self.assertIn("| tar -xf - -C", commands[1][4])
+            self.assertEqual(
+                commands[2], ["chmod", "+x", str(metric_runtime_paths(target)[0])]
+            )
+            self.assertEqual(
+                commands[3], ["chmod", "+x", str(metric_runtime_paths(target)[1])]
+            )
+            self.assertTrue(
+                all(
+                    call.kwargs["timeout_seconds"] == 12
+                    for call in run_mock.call_args_list
+                )
+            )
+
+    def test_run_subprocess_times_out_and_cleans_up(self) -> None:
+        with self.assertRaisesRegex(TimeoutError, "Timed out"):
+            run_subprocess(
+                [sys.executable, "-c", "import time; time.sleep(60)"],
+                description="timeout test",
+                timeout_seconds=0.05,
+            )
+
+    @patch("kaggle_inference.prepare_metric_runtime")
+    def test_prepare_only_command_does_not_require_adapter(self, prepare_mock) -> None:
+        result = main(["--prepare-metric-runtime-only"])
+        self.assertEqual(result, 0)
+        prepare_mock.assert_called_once()
 
 
 if __name__ == "__main__":
