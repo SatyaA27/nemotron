@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5 -> 23
+2. 74 -> 5474
+3. 32 -> 1022
+4. 70 -> 4898
+5. 31 -> 959
+
+Query:
+40 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=-2.
+2. digit product.
+3. affine a=2, b=1.
+4. swap digits.
+5. count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - 5: 5^2 + -2 = 23; output 23.
+  - 74: 74^2 + -2 = 5474; output 5474.
+  - 32: 32^2 + -2 = 1022; output 1022.
+  - Matches every demonstration.
+- Candidate 2 fails: 5 would map to 5, but the demonstration output is 23.
+- Candidate 3 fails: 5 would map to 11, but the demonstration output is 23.
+- Candidate 4 fails: 5 would map to 5, but the demonstration output is 23.
+- Candidate 5 fails: 5 would map to 2, but the demonstration output is 23.
+
+Apply:
+- 40^2 + -2 = 1598.
+- Therefore 40 maps to 1598.
+
+Verify:
+- Independent stage check: 40^2 + -2 = 1598.
+- The boxed answer is 1598.
+
+\boxed{1598}

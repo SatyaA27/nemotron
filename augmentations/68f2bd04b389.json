@@ -1,0 +1,127 @@
+{
+  "ambiguity_reason": "",
+  "answer": "17",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "or -> digit sum",
+    "and -> digit sum",
+    "or -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      9617,
+      4224
+    ],
+    [
+      1552,
+      1855
+    ],
+    [
+      8819,
+      2139
+    ],
+    [
+      8614,
+      3805
+    ],
+    [
+      2561,
+      3344
+    ]
+  ],
+  "demonstration_outputs": [
+    "15",
+    "19",
+    "21",
+    "20",
+    "23"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "d90e99441e33",
+  "prompt_style": "plain",
+  "query_input": [
+    3529,
+    3252
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(3529, 3252)",
+      "output": "3581",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "3581",
+      "output": "17",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "or -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_digit_sum"
+}

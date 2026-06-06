@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -38 -> 1442
+2. 87 -> 15
+3. -28 -> 782
+4. 99 -> 18
+5. 70 -> 4898
+
+Query:
+-36 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then square offset b=-2; otherwise digit sum.
+2. if a is greater than b then digit sum; otherwise square offset b=-2.
+3. if x is odd then digit sum; otherwise square offset b=-2.
+
+Testing:
+- Candidate 1 fails: -38 would map to 11, but the demonstration output is 1442.
+- Candidate 2 fails: -38 would map to <invalid>, but the demonstration output is 1442.
+- Candidate 3 checks:
+  - -38: -38: x is odd is False; use square offset b=-2; -38^2 + -2 = 1442; output 1442.
+  - 87: 87: x is odd is True; use digit sum; digit sum(87) = 15; output 15.
+  - -28: -28: x is odd is False; use square offset b=-2; -28^2 + -2 = 782; output 782.
+  - Matches every demonstration.
+
+Apply:
+- -36: x is odd is False; use square offset b=-2.
+- -36^2 + -2 = 1294.
+- Therefore -36 maps to 1294.
+
+Verify:
+- Independent stage check: -36: x is odd is False; use square offset b=-2; -36^2 + -2 = 1294.
+- The boxed answer is 1294.
+
+\boxed{1294}

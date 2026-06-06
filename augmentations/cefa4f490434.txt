@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2649, 752) -> 786
+2. (5648, 1324) -> 704
+3. (7676, 870) -> 1432
+4. (7811, 4350) -> 6922
+5. (4594, 1698) -> 2396
+6. (5473, 2056) -> 2722
+
+Query:
+(4700, 2384) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> left shift shift=1.
+2. left shift shift=1 -> mod.
+
+Testing:
+- Candidate 1 checks:
+  - (2649, 752): 2649 mod 752 = 393; 393 << 1 = 786; output 786.
+  - (5648, 1324): 5648 mod 1324 = 352; 352 << 1 = 704; output 704.
+  - (7676, 870): 7676 mod 870 = 716; 716 << 1 = 1432; output 1432.
+  - Matches every demonstration.
+- Candidate 2 fails: (2649, 752) would map to <invalid>, but the demonstration output is 786.
+
+Apply:
+- 4700 mod 2384 = 2316.
+- 2316 << 1 = 4632.
+- Therefore (4700, 2384) maps to 4632.
+
+Verify:
+- Independent stage check: 4700 mod 2384 = 2316; 2316 << 1 = 4632.
+- The boxed answer is 4632.
+
+\boxed{4632}

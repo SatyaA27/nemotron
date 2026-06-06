@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (188, 31) -> 116528
+2. (102, 4) -> 8128
+3. (237, 51) -> 241708
+4. (236, 72) -> 339808
+5. (173, 137) -> 473988
+6. (137, 78) -> 213688
+7. (278, 51) -> 283528
+
+Query:
+(223, 43) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=4, b=-9 -> affine a=5, b=13.
+2. multiply -> affine a=4, b=-9 -> reverse digits.
+3. multiply -> reverse digits -> affine a=5, b=13.
+
+Testing:
+- Candidate 1 checks:
+  - (188, 31): 4*5828 + -9 = 23303; 5*23303 + 13 = 116528; output 116528.
+  - (102, 4): 4*408 + -9 = 1623; 5*1623 + 13 = 8128; output 8128.
+  - (237, 51): 4*12087 + -9 = 48339; 5*48339 + 13 = 241708; output 241708.
+  - Matches every demonstration.
+- Candidate 2 fails: (188, 31) would map to 30332, but the demonstration output is 116528.
+- Candidate 3 fails: (188, 31) would map to 41438, but the demonstration output is 116528.
+
+Apply:
+- 223 * 43 = 9589.
+- 4*9589 + -9 = 38347.
+- 5*38347 + 13 = 191748.
+- Therefore (223, 43) maps to 191748.
+
+Verify:
+- Independent stage check: 4*9589 + -9 = 38347; 5*38347 + 13 = 191748.
+- The boxed answer is 191748.
+
+\boxed{191748}

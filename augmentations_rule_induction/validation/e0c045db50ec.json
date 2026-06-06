@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "5780865036",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "mask bits mask=7 -> square offset b=12",
+    "reverse digits -> square offset b=12",
+    "swap digits -> count set bits width=8",
+    "swap digits -> square offset b=12"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    30316,
+    15332,
+    37615,
+    39426,
+    47862
+  ],
+  "demonstration_outputs": [
+    "3637657981",
+    "641659573",
+    "3319257781",
+    "4819552941",
+    "776402508"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "swap digits -> square offset b=12"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 12
+        }
+      }
+    ]
+  },
+  "prompt_hash": "1958eed9e5b8",
+  "prompt_style": "plain",
+  "query_input": 26037,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "26037",
+      "output": "76032",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "76032",
+      "output": "5780865036",
+      "stage": "square offset b=12",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 12
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> square offset b=12",
+  "rule_primitives": [
+    "square_offset",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 12
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "swap_digits_then_square_offset"
+}

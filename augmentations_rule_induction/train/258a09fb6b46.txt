@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (57, 16) -> 31
+2. (34, 9) -> 22
+3. (22, 40) -> 35
+4. (86, 35) -> 29
+5. (7, 21) -> 13
+6. (22, 1) -> 20
+7. (92, 13) -> 14
+
+Query:
+(57, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> mask bits mask=7 -> digit sum.
+2. or -> square offset b=-5 -> digit sum.
+3. multiply -> square offset b=-5 -> digit sum.
+4. add -> square offset b=-5 -> digit sum.
+5. multiply -> square offset b=-5 -> digit product.
+
+Testing:
+- Candidate 1 fails: (57, 16) would map to 0, but the demonstration output is 31.
+- Candidate 2 fails: (57, 16) would map to 13, but the demonstration output is 31.
+- Candidate 3 checks:
+  - (57, 16): 912^2 + -5 = 831739; digit sum(831739) = 31; output 31.
+  - (34, 9): 306^2 + -5 = 93631; digit sum(93631) = 22; output 22.
+  - (22, 40): 880^2 + -5 = 774395; digit sum(774395) = 35; output 35.
+  - Matches every demonstration.
+- Candidate 4 fails: (57, 16) would map to 14, but the demonstration output is 31.
+- Candidate 5 fails: (57, 16) would map to 4536, but the demonstration output is 31.
+
+Apply:
+- 57 * 17 = 969.
+- 969^2 + -5 = 938956.
+- digit sum(938956) = 40.
+- Therefore (57, 17) maps to 40.
+
+Verify:
+- Independent stage check: 969^2 + -5 = 938956; digit sum(938956) = 40.
+- The boxed answer is 40.
+
+\boxed{40}

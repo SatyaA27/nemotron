@@ -1,0 +1,126 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "affine a=3, b=-9 -> mask bits mask=11",
+    "affine a=3, b=-9 -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    116,
+    278,
+    204,
+    205,
+    111
+  ],
+  "demonstration_outputs": [
+    "3",
+    "9",
+    "11",
+    "10",
+    "0"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "affine a=3, b=-9 -> mask bits mask=11"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "prompt_hash": "7303dc684521",
+  "prompt_style": "symbol_sequence",
+  "query_input": 142,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "142",
+      "output": "417",
+      "stage": "affine a=3, b=-9",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "417",
+      "output": "1",
+      "stage": "mask bits mask=11",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "affine a=3, b=-9 -> mask bits mask=11",
+  "rule_primitives": [
+    "affine",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [
+    ":",
+    "~"
+  ],
+  "template": "symbol_sequence_affine_mask_bits"
+}

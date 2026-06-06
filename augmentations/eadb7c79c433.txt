@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3322, 3090) -> 9080
+2. (6479, 3411) -> 8679
+3. (2772, 3480) -> 6860
+4. (3337, 3944) -> 9728
+5. (8042, 2976) -> 6082
+6. (2828, 2761) -> 4628
+
+Query:
+(5929, 2160) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. and.
+3. digit product pair.
+
+Testing:
+- Candidate 1 fails: (3322, 3090) would map to 3322, but the demonstration output is 9080.
+- Candidate 2 fails: (3322, 3090) would map to 3090, but the demonstration output is 9080.
+- Candidate 3 checks:
+  - (3322, 3090): 3322 digit_product_pair 3090 = 9080; output 9080.
+  - (6479, 3411): 6479 digit_product_pair 3411 = 8679; output 8679.
+  - (2772, 3480): 2772 digit_product_pair 3480 = 6860; output 6860.
+  - Matches every demonstration.
+
+Apply:
+- 5929 digit_product_pair 2160 = 920.
+- Therefore (5929, 2160) maps to 920.
+
+Verify:
+- Independent stage check: 5929 digit_product_pair 2160 = 920.
+- The boxed answer is 920.
+
+\boxed{920}

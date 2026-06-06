@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4713 -> 4713
+2. 6011 -> 6011
+3. 7362 -> 7362
+4. 9816 -> 9816
+5. 6521 -> 6521
+6. 9433 -> 9433
+
+Query:
+3015 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> right shift shift=2.
+2. left shift shift=2 -> digit product.
+3. reverse digits -> right shift shift=2.
+4. left shift shift=2 -> right shift shift=2.
+5. digit sum -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: 4713 would map to 2356, but the demonstration output is 4713.
+- Candidate 2 fails: 4713 would map to 640, but the demonstration output is 4713.
+- Candidate 3 fails: 4713 would map to 793, but the demonstration output is 4713.
+- Candidate 4 checks:
+  - 4713: 4713 << 2 = 18852; 18852 >> 2 = 4713; output 4713.
+  - 6011: 6011 << 2 = 24044; 24044 >> 2 = 6011; output 6011.
+  - 7362: 7362 << 2 = 29448; 29448 >> 2 = 7362; output 7362.
+  - Matches every demonstration.
+- Candidate 5 fails: 4713 would map to 3, but the demonstration output is 4713.
+
+Apply:
+- 3015 << 2 = 12060.
+- 12060 >> 2 = 3015.
+- Therefore 3015 maps to 3015.
+
+Verify:
+- Independent stage check: 3015 << 2 = 12060; 12060 >> 2 = 3015.
+- The boxed answer is 3015.
+
+\boxed{3015}

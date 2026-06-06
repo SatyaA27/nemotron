@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 2 ^ -> 3
+2. 31 ^ -> 90
+3. 70 ^ -> 207
+4. 15 ^ -> 42
+5. 94 ^ -> 279
+6. 33 ^ -> 96
+
+Query:
+83 ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=-3.
+2. swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 2: 3*2 + -3 = 3; output 3.
+  - 31: 3*31 + -3 = 90; output 90.
+  - 70: 3*70 + -3 = 207; output 207.
+  - Matches every demonstration.
+- Candidate 2 fails: 2 would map to 2, but the demonstration output is 3.
+
+Apply:
+- 3*83 + -3 = 246.
+- Therefore 83 ^ maps to 246.
+
+Verify:
+- Independent stage check: 3*83 + -3 = 246.
+- The boxed answer is 246.
+
+\boxed{246}

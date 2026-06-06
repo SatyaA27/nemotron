@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (127, 67) -> 68072
+2. (112, 79) -> 70784
+3. (76, 28) -> 17024
+4. (174, 68) -> 94656
+
+Query:
+(167, 41) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum.
+2. or -> left shift shift=3.
+3. multiply -> digit product.
+4. and -> left shift shift=3.
+5. multiply -> left shift shift=3.
+
+Testing:
+- Candidate 1 fails: (127, 67) would map to 22, but the demonstration output is 68072.
+- Candidate 2 fails: (127, 67) would map to 1016, but the demonstration output is 68072.
+- Candidate 3 fails: (127, 67) would map to 0, but the demonstration output is 68072.
+- Candidate 4 fails: (127, 67) would map to 536, but the demonstration output is 68072.
+- Candidate 5 checks:
+  - (127, 67): 127 * 67 = 8509; 8509 << 3 = 68072; output 68072.
+  - (112, 79): 112 * 79 = 8848; 8848 << 3 = 70784; output 70784.
+  - (76, 28): 76 * 28 = 2128; 2128 << 3 = 17024; output 17024.
+  - Matches every demonstration.
+
+Apply:
+- 167 * 41 = 6847.
+- 6847 << 3 = 54776.
+- Therefore (167, 41) maps to 54776.
+
+Verify:
+- Independent stage check: 167 * 41 = 6847; 6847 << 3 = 54776.
+- The boxed answer is 54776.
+
+\boxed{54776}

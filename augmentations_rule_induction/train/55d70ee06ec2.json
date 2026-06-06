@@ -1,0 +1,113 @@
+{
+  "ambiguity_reason": "",
+  "answer": "94",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "and",
+    "add"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      16,
+      44
+    ],
+    [
+      95,
+      22
+    ],
+    [
+      60,
+      18
+    ],
+    [
+      40,
+      17
+    ],
+    [
+      5,
+      31
+    ],
+    [
+      72,
+      5
+    ],
+    [
+      88,
+      2
+    ]
+  ],
+  "demonstration_outputs": [
+    "60",
+    "117",
+    "78",
+    "57",
+    "36",
+    "77",
+    "90"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "add"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "c2c31df9ec63",
+  "prompt_style": "plain",
+  "query_input": [
+    91,
+    3
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(91, 3)",
+      "output": "94",
+      "stage": "add",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "add",
+  "rule_primitives": [
+    "add"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add"
+}

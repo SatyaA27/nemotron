@@ -1,0 +1,159 @@
+{
+  "ambiguity_reason": "",
+  "answer": "20",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "and -> mask bits mask=7 -> left shift shift=2",
+    "and -> mask bits mask=7 -> digit product",
+    "and -> digit sum -> left shift shift=2",
+    "abs diff -> mask bits mask=7 -> left shift shift=2",
+    "add -> mask bits mask=7 -> left shift shift=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      55,
+      12
+    ],
+    [
+      71,
+      6
+    ],
+    [
+      114,
+      58
+    ],
+    [
+      35,
+      56
+    ]
+  ],
+  "demonstration_outputs": [
+    "16",
+    "24",
+    "8",
+    "0"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "and -> mask bits mask=7 -> left shift shift=2"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "f834e554b508",
+  "prompt_style": "plain",
+  "query_input": [
+    53,
+    53
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(53, 53)",
+      "output": "53",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "53",
+      "output": "5",
+      "stage": "mask bits mask=7",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "5",
+      "output": "20",
+      "stage": "left shift shift=2",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "and -> mask bits mask=7 -> left shift shift=2",
+  "rule_primitives": [
+    "and",
+    "left_shift",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "and_then_mask_bits_then_left_shift"
+}

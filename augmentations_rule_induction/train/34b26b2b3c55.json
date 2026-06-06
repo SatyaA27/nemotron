@@ -1,0 +1,138 @@
+{
+  "ambiguity_reason": "",
+  "answer": "968",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "mod -> square offset b=7",
+    "mod -> count set bits width=8",
+    "add -> square offset b=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      80,
+      47
+    ],
+    [
+      92,
+      11
+    ],
+    [
+      89,
+      15
+    ],
+    [
+      92,
+      13
+    ],
+    [
+      75,
+      23
+    ],
+    [
+      15,
+      8
+    ]
+  ],
+  "demonstration_outputs": [
+    "1096",
+    "23",
+    "203",
+    "8",
+    "43",
+    "56"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> square offset b=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "f34acf99bfc8",
+  "prompt_style": "plain",
+  "query_input": [
+    63,
+    32
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(63, 32)",
+      "output": "31",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "31",
+      "output": "968",
+      "stage": "square offset b=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> square offset b=7",
+  "rule_primitives": [
+    "mod",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_square_offset"
+}

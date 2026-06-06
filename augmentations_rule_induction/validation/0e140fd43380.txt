@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (88, 76) -> 9
+2. (89, 6) -> 0
+3. (186, 19) -> 36
+4. (188, 57) -> 14
+5. (111, 23) -> 112
+6. (170, 90) -> 40
+
+Query:
+(131, 87) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse bits width=7.
+2. and -> reverse bits width=7.
+3. xor -> reverse bits width=7.
+4. or -> reverse bits width=7.
+
+Testing:
+- Candidate 1 fails: (88, 76) would map to 24, but the demonstration output is 9.
+- Candidate 2 checks:
+  - (88, 76): 88 and 76 = 72; reverse bits(72) = 9; output 9.
+  - (89, 6): 89 and 6 = 0; reverse bits(0) = 0; output 0.
+  - (186, 19): 186 and 19 = 18; reverse bits(18) = 36; output 36.
+  - Matches every demonstration.
+- Candidate 3 fails: (88, 76) would map to 20, but the demonstration output is 9.
+- Candidate 4 fails: (88, 76) would map to 29, but the demonstration output is 9.
+
+Apply:
+- 131 and 87 = 3.
+- reverse bits(3) = 96.
+- Therefore (131, 87) maps to 96.
+
+Verify:
+- Independent stage check: 131 and 87 = 3; reverse bits(3) = 96.
+- The boxed answer is 96.
+
+\boxed{96}

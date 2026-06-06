@@ -1,0 +1,138 @@
+{
+  "ambiguity_reason": "",
+  "answer": "19",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> digit sum",
+    "and -> digit sum",
+    "abs diff -> affine a=2, b=1",
+    "abs diff -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      5556,
+      3277
+    ],
+    [
+      2570,
+      2080
+    ],
+    [
+      1716,
+      3218
+    ],
+    [
+      6255,
+      4341
+    ],
+    [
+      5558,
+      1113
+    ],
+    [
+      6910,
+      439
+    ],
+    [
+      6103,
+      246
+    ]
+  ],
+  "demonstration_outputs": [
+    "20",
+    "13",
+    "8",
+    "15",
+    "17",
+    "18",
+    "25"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "64804d900c2c",
+  "prompt_style": "plain",
+  "query_input": [
+    6716,
+    4042
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(6716, 4042)",
+      "output": "2674",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2674",
+      "output": "19",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> digit sum",
+  "rule_primitives": [
+    "abs_diff",
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_digit_sum"
+}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (94, 35) -> 125
+2. (11, 39) -> 11
+3. (33, 11) -> 42
+4. (18, 26) -> 18
+
+Query:
+(92, 13) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then xor; otherwise mod.
+2. if a is greater than b then xor; otherwise mod.
+3. if a is greater than b then mod; otherwise xor.
+4. if x is nonnegative then xor; otherwise mod.
+5. if a and b have the same digit length then xor; otherwise mod.
+
+Testing:
+- Candidate 1 fails: (94, 35) would map to <invalid>, but the demonstration output is 125.
+- Candidate 2 checks:
+  - (94, 35): (94, 35): a is greater than b is True; use xor; 94 xor 35 = 125; output 125.
+  - (11, 39): (11, 39): a is greater than b is False; use mod; 11 mod 39 = 11; output 11.
+  - (33, 11): (33, 11): a is greater than b is True; use xor; 33 xor 11 = 42; output 42.
+  - Matches every demonstration.
+- Candidate 3 fails: (94, 35) would map to 24, but the demonstration output is 125.
+- Candidate 4 fails: (94, 35) would map to <invalid>, but the demonstration output is 125.
+- Candidate 5 fails: (11, 39) would map to 44, but the demonstration output is 11.
+
+Apply:
+- (92, 13): a is greater than b is True; use xor.
+- 92 xor 13 = 81.
+- Therefore (92, 13) maps to 81.
+
+Verify:
+- Independent stage check: (92, 13): a is greater than b is True; use xor; 92 xor 13 = 81.
+- The boxed answer is 81.
+
+\boxed{81}

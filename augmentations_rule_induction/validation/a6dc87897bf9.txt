@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 278 -> 17|7
+2. 143 -> 341|12
+3. 121 -> 121|2
+4. 229 -> 922|36
+5. 240 -> 6|6
+6. 169 -> 961|54
+7. 227 -> 722|28
+
+Query:
+251 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit sum; otherwise reverse digits -> concatenate intermediate values.
+2. if a is greater than b then reverse digits; otherwise digit sum -> concatenate intermediate values.
+3. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+4. if a and b have the same digit length then reverse digits; otherwise digit sum -> concatenate intermediate values.
+5. concatenate intermediate values -> if x is odd then reverse digits; otherwise digit sum.
+
+Testing:
+- Candidate 1 fails: 278 would map to 872|112, but the demonstration output is 17|7.
+- Candidate 2 fails: 278 would map to <invalid>, but the demonstration output is 17|7.
+- Candidate 3 checks:
+  - 278: digit sum(278) = 17; concatenate intermediate values gives 17|7; output 17|7.
+  - 143: reverse digits(143) = 341; concatenate intermediate values gives 341|12; output 341|12.
+  - 121: reverse digits(121) = 121; concatenate intermediate values gives 121|2; output 121|2.
+  - Matches every demonstration.
+- Candidate 4 fails: 278 would map to <invalid>, but the demonstration output is 17|7.
+- Candidate 5 fails: 278 would map to <invalid>, but the demonstration output is 17|7.
+
+Apply:
+- 251: x is odd is True; use reverse digits.
+- reverse digits(251) = 152.
+- concatenate intermediate values gives 152|10.
+- Therefore 251 maps to 152|10.
+
+Verify:
+- Independent stage check: reverse digits(251) = 152; concatenate intermediate values gives 152|10.
+- The boxed answer is 152|10.
+
+\boxed{152|10}

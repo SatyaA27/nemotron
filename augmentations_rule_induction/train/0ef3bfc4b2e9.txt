@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (80, 47) -> 125
+2. (88, 27) -> 237
+3. (65, 57) -> 25
+4. (59, 10) -> 189
+5. (108, 60) -> 185
+
+Query:
+(113, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> affine a=4, b=-7.
+2. add -> affine a=4, b=-7.
+3. abs diff -> swap digits.
+4. multiply -> affine a=4, b=-7.
+5. abs diff -> affine a=4, b=-7.
+
+Testing:
+- Candidate 1 fails: (80, 47) would map to 501, but the demonstration output is 125.
+- Candidate 2 fails: (80, 47) would map to 501, but the demonstration output is 125.
+- Candidate 3 fails: (80, 47) would map to 33, but the demonstration output is 125.
+- Candidate 4 fails: (80, 47) would map to 15033, but the demonstration output is 125.
+- Candidate 5 checks:
+  - (80, 47): |80 - 47| = 33; 4*33 + -7 = 125; output 125.
+  - (88, 27): |88 - 27| = 61; 4*61 + -7 = 237; output 237.
+  - (65, 57): |65 - 57| = 8; 4*8 + -7 = 25; output 25.
+  - Matches every demonstration.
+
+Apply:
+- |113 - 11| = 102.
+- 4*102 + -7 = 401.
+- Therefore (113, 11) maps to 401.
+
+Verify:
+- Independent stage check: |113 - 11| = 102; 4*102 + -7 = 401.
+- The boxed answer is 401.
+
+\boxed{401}

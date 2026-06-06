@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (80, 19) -> 3040
+2. (55, 42) -> 4620
+3. (90, 16) -> 2880
+4. (17, 34) -> 1156
+5. (6, 10) -> 120
+
+Query:
+(72, 9) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> left shift shift=1.
+2. multiply -> digit product.
+3. and -> left shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (80, 19): 80 * 19 = 1520; 1520 << 1 = 3040; output 3040.
+  - (55, 42): 55 * 42 = 2310; 2310 << 1 = 4620; output 4620.
+  - (90, 16): 90 * 16 = 1440; 1440 << 1 = 2880; output 2880.
+  - Matches every demonstration.
+- Candidate 2 fails: (80, 19) would map to 0, but the demonstration output is 3040.
+- Candidate 3 fails: (80, 19) would map to 32, but the demonstration output is 3040.
+
+Apply:
+- 72 * 9 = 648.
+- 648 << 1 = 1296.
+- Therefore (72, 9) maps to 1296.
+
+Verify:
+- Independent stage check: 72 * 9 = 648; 648 << 1 = 1296.
+- The boxed answer is 1296.
+
+\boxed{1296}

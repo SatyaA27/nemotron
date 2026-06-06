@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3435, 912) -> 7670
+2. (1034, 4386) -> 10832
+3. (5958, 4393) -> 3294
+4. (5764, 4607) -> 3830
+5. (5915, 2908) -> 14478
+6. (5103, 1765) -> 10772
+
+Query:
+(2345, 3673) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> swap digits.
+2. xor -> reverse digits.
+3. xor -> left shift shift=1.
+
+Testing:
+- Candidate 1 fails: (3435, 912) would map to 5833, but the demonstration output is 7670.
+- Candidate 2 fails: (3435, 912) would map to 5383, but the demonstration output is 7670.
+- Candidate 3 checks:
+  - (3435, 912): 3435 xor 912 = 3835; 3835 << 1 = 7670; output 7670.
+  - (1034, 4386): 1034 xor 4386 = 5416; 5416 << 1 = 10832; output 10832.
+  - (5958, 4393): 5958 xor 4393 = 1647; 1647 << 1 = 3294; output 3294.
+  - Matches every demonstration.
+
+Apply:
+- 2345 xor 3673 = 1904.
+- 1904 << 1 = 3808.
+- Therefore (2345, 3673) maps to 3808.
+
+Verify:
+- Independent stage check: 2345 xor 3673 = 1904; 1904 << 1 = 3808.
+- The boxed answer is 3808.
+
+\boxed{3808}

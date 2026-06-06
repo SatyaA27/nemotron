@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (263, 26) -> 334131
+2. (141, 101) -> 234303
+3. (194, 41) -> 220947
+4. (111, 15) -> 63551
+5. (251, 123) -> 559551
+6. (222, 40) -> 274623
+7. (163, 88) -> 252051
+
+Query:
+(276, 63) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=9 -> affine a=4, b=11.
+2. add -> mask bits mask=7 -> affine a=4, b=11.
+3. add -> digit product -> affine a=4, b=11.
+4. add -> digit sum -> affine a=4, b=11.
+5. abs diff -> square offset b=9 -> affine a=4, b=11.
+
+Testing:
+- Candidate 1 checks:
+  - (263, 26): 289^2 + 9 = 83530; 4*83530 + 11 = 334131; output 334131.
+  - (141, 101): 242^2 + 9 = 58573; 4*58573 + 11 = 234303; output 234303.
+  - (194, 41): 235^2 + 9 = 55234; 4*55234 + 11 = 220947; output 220947.
+  - Matches every demonstration.
+- Candidate 2 fails: (263, 26) would map to 15, but the demonstration output is 334131.
+- Candidate 3 fails: (263, 26) would map to 587, but the demonstration output is 334131.
+- Candidate 4 fails: (263, 26) would map to 87, but the demonstration output is 334131.
+- Candidate 5 fails: (263, 26) would map to 224723, but the demonstration output is 334131.
+
+Apply:
+- 276 + 63 = 339.
+- 339^2 + 9 = 114930.
+- 4*114930 + 11 = 459731.
+- Therefore (276, 63) maps to 459731.
+
+Verify:
+- Independent stage check: 339^2 + 9 = 114930; 4*114930 + 11 = 459731.
+- The boxed answer is 459731.
+
+\boxed{459731}

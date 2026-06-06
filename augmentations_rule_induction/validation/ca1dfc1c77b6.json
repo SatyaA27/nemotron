@@ -1,0 +1,127 @@
+{
+  "ambiguity_reason": "",
+  "answer": "14",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "or -> right shift shift=3",
+    "or -> affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      157,
+      28
+    ],
+    [
+      91,
+      63
+    ],
+    [
+      157,
+      54
+    ],
+    [
+      178,
+      33
+    ]
+  ],
+  "demonstration_outputs": [
+    "19",
+    "15",
+    "23",
+    "22"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> right shift shift=3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "6761009e951d",
+  "prompt_style": "plain",
+  "query_input": [
+    66,
+    52
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(66, 52)",
+      "output": "118",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "118",
+      "output": "14",
+      "stage": "right shift shift=3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> right shift shift=3",
+  "rule_primitives": [
+    "or",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "or_then_right_shift"
+}

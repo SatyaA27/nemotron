@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (73, 12) -> 500
+2. (32, 18) -> 124
+3. (14, 8) -> 60
+4. (77, 38) -> 324
+5. (83, 19) -> 524
+
+Query:
+(42, 7) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> affine a=4, b=4 -> affine a=2, b=4.
+2. abs diff -> affine a=4, b=4 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (73, 12): 4*61 + 4 = 248; 2*248 + 4 = 500; output 500.
+  - (32, 18): 4*14 + 4 = 60; 2*60 + 4 = 124; output 124.
+  - (14, 8): 4*6 + 4 = 28; 2*28 + 4 = 60; output 60.
+  - Matches every demonstration.
+- Candidate 2 fails: (73, 12) would map to 64, but the demonstration output is 500.
+
+Apply:
+- |42 - 7| = 35.
+- 4*35 + 4 = 144.
+- 2*144 + 4 = 292.
+- Therefore (42, 7) maps to 292.
+
+Verify:
+- Independent stage check: 4*35 + 4 = 144; 2*144 + 4 = 292.
+- The boxed answer is 292.
+
+\boxed{292}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (137, 42) -> 806
+2. (257, 12) -> 1336
+3. (121, 9) -> 551
+4. (212, 32) -> 1211
+5. (239, 26) -> 1216
+6. (133, 17) -> 731
+
+Query:
+(247, 12) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> affine a=5, b=-9.
+2. xor -> affine a=5, b=-8.
+
+Testing:
+- Candidate 1 checks:
+  - (137, 42): 137 xor 42 = 163; 5*163 + -9 = 806; output 806.
+  - (257, 12): 257 xor 12 = 269; 5*269 + -9 = 1336; output 1336.
+  - (121, 9): 121 xor 9 = 112; 5*112 + -9 = 551; output 551.
+  - Matches every demonstration.
+- Candidate 2 fails: (137, 42) would map to 807, but the demonstration output is 806.
+
+Apply:
+- 247 xor 12 = 251.
+- 5*251 + -9 = 1246.
+- Therefore (247, 12) maps to 1246.
+
+Verify:
+- Independent stage check: 247 xor 12 = 251; 5*251 + -9 = 1246.
+- The boxed answer is 1246.
+
+\boxed{1246}

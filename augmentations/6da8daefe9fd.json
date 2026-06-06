@@ -1,0 +1,113 @@
+{
+  "ambiguity_reason": "",
+  "answer": "5442",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "digit product pair",
+    "and"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      2627,
+      3596
+    ],
+    [
+      7181,
+      3538
+    ],
+    [
+      7795,
+      3118
+    ],
+    [
+      5073,
+      2246
+    ],
+    [
+      2924,
+      4437
+    ],
+    [
+      2834,
+      456
+    ],
+    [
+      1188,
+      42
+    ]
+  ],
+  "demonstration_outputs": [
+    "6082",
+    "1548",
+    "1790",
+    "88",
+    "8668",
+    "254",
+    "26"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "digit product pair"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "cb9eb6aa3ba0",
+  "prompt_style": "plain",
+  "query_input": [
+    5424,
+    3673
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5424, 3673)",
+      "output": "5442",
+      "stage": "digit product pair",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair",
+  "rule_primitives": [
+    "digit_product_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair"
+}

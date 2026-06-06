@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 96 -> 69
+2. -21 -> 2
+3. -5 -> 5
+4. 70 -> 7
+5. 67 -> 76
+6. -37 -> 21
+
+Query:
+-8 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then digit product; otherwise reverse digits.
+2. if x is odd then reverse digits; otherwise digit product.
+3. if x has at least 2 digits then reverse digits; otherwise digit product.
+4. if a and b have the same digit length then reverse digits; otherwise digit product.
+5. if x is nonnegative then reverse digits; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: 96 would map to 54, but the demonstration output is 69.
+- Candidate 2 fails: 96 would map to 54, but the demonstration output is 69.
+- Candidate 3 fails: -21 would map to -12, but the demonstration output is 2.
+- Candidate 4 fails: 96 would map to <invalid>, but the demonstration output is 69.
+- Candidate 5 checks:
+  - 96: 96: x is nonnegative is True; use reverse digits; reverse digits(96) = 69; output 69.
+  - -21: -21: x is nonnegative is False; use digit product; digit product(-21) = 2; output 2.
+  - -5: -5: x is nonnegative is False; use digit product; digit product(-5) = 5; output 5.
+  - Matches every demonstration.
+
+Apply:
+- -8: x is nonnegative is False; use digit product.
+- digit product(-8) = 8.
+- Therefore -8 maps to 8.
+
+Verify:
+- Independent stage check: -8: x is nonnegative is False; use digit product; digit product(-8) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

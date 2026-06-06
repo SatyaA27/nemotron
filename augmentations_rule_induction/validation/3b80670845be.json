@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "0",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "and -> digit product",
+    "and -> affine a=2, b=1",
+    "and -> mask bits mask=11"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      12735,
+      12861
+    ],
+    [
+      17867,
+      16107
+    ],
+    [
+      16086,
+      10243
+    ],
+    [
+      21668,
+      6375
+    ],
+    [
+      43013,
+      22165
+    ],
+    [
+      28590,
+      14907
+    ],
+    [
+      22926,
+      9497
+    ]
+  ],
+  "demonstration_outputs": [
+    "9",
+    "11",
+    "2",
+    "0",
+    "1",
+    "10",
+    "8"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "and -> mask bits mask=11"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "prompt_hash": "786e7de01cb4",
+  "prompt_style": "plain",
+  "query_input": [
+    13312,
+    7724
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(13312, 7724)",
+      "output": "5120",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5120",
+      "output": "0",
+      "stage": "mask bits mask=11",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "and -> mask bits mask=11",
+  "rule_primitives": [
+    "and",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "and_then_mask_bits"
+}

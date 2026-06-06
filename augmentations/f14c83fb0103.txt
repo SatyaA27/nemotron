@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 28) -> 77
+2. (8, 14) -> 14
+3. (21, 33) -> 54
+4. (6, 22) -> 22
+5. (66, 26) -> 92
+6. (2, 49) -> 51
+7. (94, 32) -> 126
+
+Query:
+(67, 45) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then add; otherwise or.
+2. if x is odd then add; otherwise or.
+
+Testing:
+- Candidate 1 checks:
+  - (49, 28): (49, 28): a and b have the same digit length is True; use add; 49 + 28 = 77; output 77.
+  - (8, 14): (8, 14): a and b have the same digit length is False; use or; 8 or 14 = 14; output 14.
+  - (21, 33): (21, 33): a and b have the same digit length is True; use add; 21 + 33 = 54; output 54.
+  - Matches every demonstration.
+- Candidate 2 fails: (49, 28) would map to <invalid>, but the demonstration output is 77.
+
+Apply:
+- (67, 45): a and b have the same digit length is True; use add.
+- 67 + 45 = 112.
+- Therefore (67, 45) maps to 112.
+
+Verify:
+- Independent stage check: (67, 45): a and b have the same digit length is True; use add; 67 + 45 = 112.
+- The boxed answer is 112.
+
+\boxed{112}

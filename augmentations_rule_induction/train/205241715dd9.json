@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "397",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "add -> affine a=4, b=9",
+    "abs diff -> affine a=4, b=9",
+    "or -> affine a=4, b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      4,
+      40
+    ],
+    [
+      67,
+      12
+    ],
+    [
+      35,
+      34
+    ],
+    [
+      125,
+      55
+    ]
+  ],
+  "demonstration_outputs": [
+    "185",
+    "325",
+    "285",
+    "729"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "add -> affine a=4, b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "c33351bd7efc",
+  "prompt_style": "plain",
+  "query_input": [
+    64,
+    33
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(64, 33)",
+      "output": "97",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "97",
+      "output": "397",
+      "stage": "affine a=4, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "add -> affine a=4, b=9",
+  "rule_primitives": [
+    "add",
+    "affine"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_affine"
+}

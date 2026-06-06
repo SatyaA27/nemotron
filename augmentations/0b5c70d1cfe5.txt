@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5605, 2966) -> 883
+2. (1263, 1581) -> 9061
+3. (4362, 1169) -> 0
+4. (8348, 1728) -> 821
+
+Query:
+(8140, 1251) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> swap digits.
+2. and -> digit product.
+3. and -> count set bits width=8.
+4. and -> digit sum.
+5. and -> swap digits.
+
+Testing:
+- Candidate 1 fails: (5605, 2966) would map to 3188, but the demonstration output is 883.
+- Candidate 2 fails: (5605, 2966) would map to 192, but the demonstration output is 883.
+- Candidate 3 fails: (5605, 2966) would map to 2, but the demonstration output is 883.
+- Candidate 4 fails: (5605, 2966) would map to 19, but the demonstration output is 883.
+- Candidate 5 checks:
+  - (5605, 2966): 5605 and 2966 = 388; swap digits(388) = 883; output 883.
+  - (1263, 1581): 1263 and 1581 = 1069; swap digits(1069) = 9061; output 9061.
+  - (4362, 1169): 4362 and 1169 = 0; swap digits(0) = 0; output 0.
+  - Matches every demonstration.
+
+Apply:
+- 8140 and 1251 = 1216.
+- swap digits(1216) = 6211.
+- Therefore (8140, 1251) maps to 6211.
+
+Verify:
+- Independent stage check: 8140 and 1251 = 1216; swap digits(1216) = 6211.
+- The boxed answer is 6211.
+
+\boxed{6211}

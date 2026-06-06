@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 84 -> 48
+2. -31 -> -13
+3. -47 -> -74
+4. 136 -> 10
+5. -76 -> -67
+6. -16 -> -61
+7. 123 -> 6
+
+Query:
+-81 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then digit sum; otherwise swap digits.
+2. if x has at least 3 digits then digit sum; otherwise swap digits.
+3. if a is greater than b then digit sum; otherwise swap digits.
+4. if x has at least 3 digits then swap digits; otherwise digit sum.
+5. if x is odd then digit sum; otherwise swap digits.
+
+Testing:
+- Candidate 1 fails: 84 would map to <invalid>, but the demonstration output is 48.
+- Candidate 2 checks:
+  - 84: 84: x has at least 3 digits is False; use swap digits; swap digits(84) = 48; output 48.
+  - -31: -31: x has at least 3 digits is False; use swap digits; swap digits(-31) = -13; output -13.
+  - -47: -47: x has at least 3 digits is False; use swap digits; swap digits(-47) = -74; output -74.
+  - Matches every demonstration.
+- Candidate 3 fails: 84 would map to <invalid>, but the demonstration output is 48.
+- Candidate 4 fails: 84 would map to 12, but the demonstration output is 48.
+- Candidate 5 fails: -31 would map to 4, but the demonstration output is -13.
+
+Apply:
+- -81: x has at least 3 digits is False; use swap digits.
+- swap digits(-81) = -18.
+- Therefore -81 maps to -18.
+
+Verify:
+- Independent stage check: -81: x has at least 3 digits is False; use swap digits; swap digits(-81) = -18.
+- The boxed answer is -18.
+
+\boxed{-18}

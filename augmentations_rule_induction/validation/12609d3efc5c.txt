@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (123, 3) -> 2566
+2. (215, 84) -> 6026
+3. (273, 105) -> 7606
+4. (111, 2) -> 2306
+
+Query:
+(133, 129) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=4, b=11 -> affine a=5, b=-9.
+2. add -> swap digits -> affine a=5, b=-9.
+
+Testing:
+- Candidate 1 checks:
+  - (123, 3): 4*126 + 11 = 515; 5*515 + -9 = 2566; output 2566.
+  - (215, 84): 4*299 + 11 = 1207; 5*1207 + -9 = 6026; output 6026.
+  - (273, 105): 4*378 + 11 = 1523; 5*1523 + -9 = 7606; output 7606.
+  - Matches every demonstration.
+- Candidate 2 fails: (123, 3) would map to 3096, but the demonstration output is 2566.
+
+Apply:
+- 133 + 129 = 262.
+- 4*262 + 11 = 1059.
+- 5*1059 + -9 = 5286.
+- Therefore (133, 129) maps to 5286.
+
+Verify:
+- Independent stage check: 4*262 + 11 = 1059; 5*1059 + -9 = 5286.
+- The boxed answer is 5286.
+
+\boxed{5286}

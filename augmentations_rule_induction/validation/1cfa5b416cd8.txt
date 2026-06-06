@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 268 ~ 108 -> 28944
+2. 194 ~ 128 -> 24832
+3. 159 ~ 120 -> 19080
+4. 261 ~ 85 -> 22185
+5. 133 ~ 66 -> 8778
+6. 106 ~ 73 -> 7738
+
+Query:
+198 ~ 40 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply.
+2. abs diff.
+3. or.
+4. xor.
+
+Testing:
+- Candidate 1 checks:
+  - (268, 108): 268 * 108 = 28944; output 28944.
+  - (194, 128): 194 * 128 = 24832; output 24832.
+  - (159, 120): 159 * 120 = 19080; output 19080.
+  - Matches every demonstration.
+- Candidate 2 fails: (268, 108) would map to 160, but the demonstration output is 28944.
+- Candidate 3 fails: (268, 108) would map to 364, but the demonstration output is 28944.
+- Candidate 4 fails: (268, 108) would map to 352, but the demonstration output is 28944.
+
+Apply:
+- 198 * 40 = 7920.
+- Therefore 198 ~ 40 maps to 7920.
+
+Verify:
+- Independent stage check: 198 * 40 = 7920.
+- The boxed answer is 7920.
+
+\boxed{7920}

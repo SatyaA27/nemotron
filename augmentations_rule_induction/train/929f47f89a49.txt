@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (29, 35) -> 6
+2. (26, 19) -> 7
+3. (118, 49) -> 15
+4. (83, 57) -> 8
+5. (101, 22) -> 16
+
+Query:
+(5, 46) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> mask bits mask=7.
+2. abs diff -> reverse digits.
+3. xor -> digit sum.
+4. and -> digit sum.
+5. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (118, 49) would map to 5, but the demonstration output is 15.
+- Candidate 2 fails: (118, 49) would map to 96, but the demonstration output is 15.
+- Candidate 3 fails: (29, 35) would map to 8, but the demonstration output is 6.
+- Candidate 4 fails: (29, 35) would map to 1, but the demonstration output is 6.
+- Candidate 5 checks:
+  - (29, 35): |29 - 35| = 6; digit sum(6) = 6; output 6.
+  - (26, 19): |26 - 19| = 7; digit sum(7) = 7; output 7.
+  - (118, 49): |118 - 49| = 69; digit sum(69) = 15; output 15.
+  - Matches every demonstration.
+
+Apply:
+- |5 - 46| = 41.
+- digit sum(41) = 5.
+- Therefore (5, 46) maps to 5.
+
+Verify:
+- Independent stage check: |5 - 46| = 41; digit sum(41) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

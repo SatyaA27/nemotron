@@ -1,0 +1,177 @@
+{
+  "ambiguity_reason": "",
+  "answer": "11",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x has at least 3 digits then left shift shift=3; otherwise square offset b=12 -> reverse digits",
+    "if x has at least 3 digits then left shift shift=3; otherwise square offset b=12 -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    111,
+    149,
+    20,
+    112,
+    65,
+    15,
+    -58
+  ],
+  "demonstration_outputs": [
+    "24",
+    "13",
+    "7",
+    "23",
+    "16",
+    "12",
+    "19"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 3 digits then left shift shift=3; otherwise square offset b=12 -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 12
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 3
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "e8f710e512cb",
+  "prompt_style": "plain",
+  "query_input": 133,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "133",
+      "output": "1064",
+      "stage": "if x has at least 3 digits then left shift shift=3; otherwise square offset b=12",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1064",
+      "output": "11",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 12
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 3
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 3 digits then left shift shift=3; otherwise square offset b=12 -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "left_shift",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 12
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 3
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_digit_length_left_shift_square_offset_then_digit_sum"
+}

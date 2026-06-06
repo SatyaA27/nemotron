@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 ^ & -> 512
+2. 20 ^ & -> 35
+3. 15 ^ & -> 83
+4. 5 ^ & -> 8
+5. 31 ^ & -> 68
+
+Query:
+32 ^ & -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=-7 -> reverse digits.
+2. affine a=3, b=-7 -> digit sum.
+3. affine a=3, b=-7 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 74: 3*74 + -7 = 215; reverse digits(215) = 512; output 512.
+  - 20: 3*20 + -7 = 53; reverse digits(53) = 35; output 35.
+  - 15: 3*15 + -7 = 38; reverse digits(38) = 83; output 83.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 8, but the demonstration output is 512.
+- Candidate 3 fails: 74 would map to 10, but the demonstration output is 512.
+
+Apply:
+- 3*32 + -7 = 89.
+- reverse digits(89) = 98.
+- Therefore 32 ^ & maps to 98.
+
+Verify:
+- Independent stage check: 3*32 + -7 = 89; reverse digits(89) = 98.
+- The boxed answer is 98.
+
+\boxed{98}

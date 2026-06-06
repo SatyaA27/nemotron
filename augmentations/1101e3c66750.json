@@ -1,0 +1,126 @@
+{
+  "ambiguity_reason": "",
+  "answer": "45",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "affine a=2, b=1 -> reverse bits width=6",
+    "reverse bits width=6 -> digit product",
+    "reverse bits width=6 -> swap digits",
+    "digit sum -> affine a=2, b=1",
+    "reverse bits width=6 -> affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    3853,
+    7866,
+    4786,
+    2887,
+    3737
+  ],
+  "demonstration_outputs": [
+    "89",
+    "47",
+    "39",
+    "113",
+    "77"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse bits width=6 -> affine a=2, b=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "54e61ea7e2c8",
+  "prompt_style": "plain",
+  "query_input": 6618,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "6618",
+      "output": "22",
+      "stage": "reverse bits width=6",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "22",
+      "output": "45",
+      "stage": "affine a=2, b=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse bits width=6 -> affine a=2, b=1",
+  "rule_primitives": [
+    "affine",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_bits_then_affine"
+}

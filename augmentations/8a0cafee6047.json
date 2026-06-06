@@ -1,0 +1,144 @@
+{
+  "ambiguity_reason": "",
+  "answer": "150",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then left shift shift=1; otherwise right shift shift=1",
+    "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1",
+    "if x is odd then left shift shift=1; otherwise right shift shift=1",
+    "if x is odd then right shift shift=1; otherwise left shift shift=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    88,
+    54,
+    -9,
+    5
+  ],
+  "demonstration_outputs": [
+    "44",
+    "27",
+    "-18",
+    "10"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is odd then left shift shift=1; otherwise right shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "072777181118",
+  "prompt_style": "plain",
+  "query_input": 75,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "75",
+      "output": "150",
+      "stage": "if x is odd then left shift shift=1; otherwise right shift shift=1",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then left shift shift=1; otherwise right shift shift=1",
+  "rule_primitives": [
+    "left_shift",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_left_shift_right_shift"
+}

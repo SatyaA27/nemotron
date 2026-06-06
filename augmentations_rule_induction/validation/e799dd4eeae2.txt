@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (86, 91) -> 95
+2. (185, 27) -> 187
+3. (140, 78) -> 206
+4. (132, 49) -> 181
+5. (124, 37) -> 125
+6. (161, 63) -> 191
+
+Query:
+(186, 85) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add.
+2. and.
+3. multiply.
+4. mod.
+5. or.
+
+Testing:
+- Candidate 1 fails: (86, 91) would map to 177, but the demonstration output is 95.
+- Candidate 2 fails: (86, 91) would map to 82, but the demonstration output is 95.
+- Candidate 3 fails: (86, 91) would map to 7826, but the demonstration output is 95.
+- Candidate 4 fails: (86, 91) would map to 86, but the demonstration output is 95.
+- Candidate 5 checks:
+  - (86, 91): 86 or 91 = 95; output 95.
+  - (185, 27): 185 or 27 = 187; output 187.
+  - (140, 78): 140 or 78 = 206; output 206.
+  - Matches every demonstration.
+
+Apply:
+- 186 or 85 = 255.
+- Therefore (186, 85) maps to 255.
+
+Verify:
+- Independent stage check: 186 or 85 = 255.
+- The boxed answer is 255.
+
+\boxed{255}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (28, 26) -> 54
+2. (21, 37) -> 16
+3. (68, 16) -> 84
+4. (75, 23) -> 98
+5. (5, 37) -> 32
+6. (34, 15) -> 49
+7. (93, 10) -> 103
+
+Query:
+(75, 45) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then add; otherwise abs diff.
+2. if x has at least 2 digits then add; otherwise abs diff.
+3. if a is greater than b then abs diff; otherwise add.
+4. if x is nonnegative then add; otherwise abs diff.
+5. if a is greater than b then add; otherwise abs diff.
+
+Testing:
+- Candidate 1 fails: (28, 26) would map to <invalid>, but the demonstration output is 54.
+- Candidate 2 fails: (28, 26) would map to <invalid>, but the demonstration output is 54.
+- Candidate 3 fails: (28, 26) would map to 2, but the demonstration output is 54.
+- Candidate 4 fails: (28, 26) would map to <invalid>, but the demonstration output is 54.
+- Candidate 5 checks:
+  - (28, 26): (28, 26): a is greater than b is True; use add; 28 + 26 = 54; output 54.
+  - (21, 37): (21, 37): a is greater than b is False; use abs diff; |21 - 37| = 16; output 16.
+  - (68, 16): (68, 16): a is greater than b is True; use add; 68 + 16 = 84; output 84.
+  - Matches every demonstration.
+
+Apply:
+- (75, 45): a is greater than b is True; use add.
+- 75 + 45 = 120.
+- Therefore (75, 45) maps to 120.
+
+Verify:
+- Independent stage check: (75, 45): a is greater than b is True; use add; 75 + 45 = 120.
+- The boxed answer is 120.
+
+\boxed{120}

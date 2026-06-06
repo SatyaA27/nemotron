@@ -1,0 +1,188 @@
+{
+  "ambiguity_reason": "",
+  "answer": "221",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 4
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then add; otherwise mod -> affine a=3, b=-7",
+    "if a and b have the same digit length then add; otherwise mod -> mask bits mask=7",
+    "if a and b have the same digit length then add; otherwise mod -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      48,
+      5
+    ],
+    [
+      61,
+      12
+    ],
+    [
+      78,
+      48
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      7,
+      34
+    ],
+    [
+      38,
+      29
+    ]
+  ],
+  "demonstration_outputs": [
+    "2",
+    "212",
+    "371",
+    "89",
+    "14",
+    "194"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then add; otherwise mod -> affine a=3, b=-7"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "44fd31546d21",
+  "prompt_style": "plain",
+  "query_input": [
+    44,
+    32
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(44, 32)",
+      "output": "76",
+      "stage": "if a and b have the same digit length then add; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "76",
+      "output": "221",
+      "stage": "affine a=3, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then add; otherwise mod -> affine a=3, b=-7",
+  "rule_primitives": [
+    "add",
+    "affine",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_add_mod_then_affine"
+}

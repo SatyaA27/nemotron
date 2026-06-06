@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (165, 15) -> 11
+2. (194, 20) -> 14
+3. (248, 85) -> 2
+4. (151, 130) -> 17
+5. (253, 87) -> 5
+6. (254, 22) -> 20
+7. (199, 97) -> 26
+
+Query:
+(276, 101) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> affine a=3, b=11 -> digit sum.
+2. add -> affine a=3, b=11 -> digit sum.
+3. add -> mask bits mask=7 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (165, 15) would map to 2, but the demonstration output is 11.
+- Candidate 2 checks:
+  - (165, 15): 3*180 + 11 = 551; digit sum(551) = 11; output 11.
+  - (194, 20): 3*214 + 11 = 653; digit sum(653) = 14; output 14.
+  - (248, 85): 3*333 + 11 = 1010; digit sum(1010) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 3 fails: (165, 15) would map to 4, but the demonstration output is 11.
+
+Apply:
+- 276 + 101 = 377.
+- 3*377 + 11 = 1142.
+- digit sum(1142) = 8.
+- Therefore (276, 101) maps to 8.
+
+Verify:
+- Independent stage check: 3*377 + 11 = 1142; digit sum(1142) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6178, 3235) -> 18830
+2. (4616, 4681) -> 18598
+3. (7912, 97) -> 16022
+4. (1169, 1891) -> 6124
+5. (6272, 2936) -> 18420
+
+Query:
+(7297, 2305) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=4.
+2. add -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (6178, 3235): 6178 + 3235 = 9413; 2*9413 + 4 = 18830; output 18830.
+  - (4616, 4681): 4616 + 4681 = 9297; 2*9297 + 4 = 18598; output 18598.
+  - (7912, 97): 7912 + 97 = 8009; 2*8009 + 4 = 16022; output 16022.
+  - Matches every demonstration.
+- Candidate 2 fails: (6178, 3235) would map to 3149, but the demonstration output is 18830.
+
+Apply:
+- 7297 + 2305 = 9602.
+- 2*9602 + 4 = 19208.
+- Therefore (7297, 2305) maps to 19208.
+
+Verify:
+- Independent stage check: 7297 + 2305 = 9602; 2*9602 + 4 = 19208.
+- The boxed answer is 19208.
+
+\boxed{19208}

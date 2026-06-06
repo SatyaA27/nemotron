@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -14 -> -41
+2. -48 -> -84
+3. 47 -> 248
+4. 135 -> 688
+
+Query:
+74 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then swap digits; otherwise affine a=5, b=13.
+2. if a is greater than b then affine a=5, b=13; otherwise swap digits.
+3. if x has at least 2 digits then affine a=5, b=13; otherwise swap digits.
+4. if x is nonnegative then affine a=5, b=13; otherwise swap digits.
+
+Testing:
+- Candidate 1 fails: -14 would map to -57, but the demonstration output is -41.
+- Candidate 2 fails: -14 would map to <invalid>, but the demonstration output is -41.
+- Candidate 3 fails: -14 would map to -57, but the demonstration output is -41.
+- Candidate 4 checks:
+  - -14: -14: x is nonnegative is False; use swap digits; swap digits(-14) = -41; output -41.
+  - -48: -48: x is nonnegative is False; use swap digits; swap digits(-48) = -84; output -84.
+  - 47: 47: x is nonnegative is True; use affine a=5, b=13; 5*47 + 13 = 248; output 248.
+  - Matches every demonstration.
+
+Apply:
+- 74: x is nonnegative is True; use affine a=5, b=13.
+- 5*74 + 13 = 383.
+- Therefore 74 maps to 383.
+
+Verify:
+- Independent stage check: 74: x is nonnegative is True; use affine a=5, b=13; 5*74 + 13 = 383.
+- The boxed answer is 383.
+
+\boxed{383}

@@ -1,0 +1,135 @@
+{
+  "ambiguity_reason": "",
+  "answer": "630",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> right shift shift=1",
+    "xor -> right shift shift=1",
+    "and -> right shift shift=1",
+    "multiply -> swap digits",
+    "right shift shift=1 -> multiply"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      13,
+      46
+    ],
+    [
+      97,
+      4
+    ],
+    [
+      14,
+      50
+    ],
+    [
+      63,
+      1
+    ],
+    [
+      71,
+      9
+    ]
+  ],
+  "demonstration_outputs": [
+    "299",
+    "194",
+    "350",
+    "31",
+    "319"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> right shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "c23a300cc9c1",
+  "prompt_style": "plain",
+  "query_input": [
+    30,
+    42
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(30, 42)",
+      "output": "1260",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1260",
+      "output": "630",
+      "stage": "right shift shift=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> right shift shift=1",
+  "rule_primitives": [
+    "multiply",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_right_shift"
+}

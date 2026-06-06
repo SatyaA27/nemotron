@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "multiply -> count set bits width=6",
+    "or -> count set bits width=6",
+    "xor -> count set bits width=6",
+    "or -> mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      122,
+      19
+    ],
+    [
+      88,
+      1
+    ],
+    [
+      33,
+      2
+    ],
+    [
+      64,
+      39
+    ],
+    [
+      91,
+      10
+    ],
+    [
+      45,
+      31
+    ]
+  ],
+  "demonstration_outputs": [
+    "5",
+    "3",
+    "3",
+    "4",
+    "4",
+    "6"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> count set bits width=6"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "prompt_hash": "cd3fc73f1b2a",
+  "prompt_style": "plain",
+  "query_input": [
+    60,
+    23
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(60, 23)",
+      "output": "63",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "63",
+      "output": "6",
+      "stage": "count set bits width=6",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> count set bits width=6",
+  "rule_primitives": [
+    "count_set_bits",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_count_set_bits"
+}

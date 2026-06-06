@@ -1,0 +1,127 @@
+{
+  "ambiguity_reason": "",
+  "answer": "753",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "affine a=4, b=1 -> affine a=2, b=1",
+    "digit product -> reverse digits",
+    "affine a=4, b=1 -> mask bits mask=7",
+    "affine a=4, b=2 -> reverse digits",
+    "affine a=4, b=1 -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    32,
+    40,
+    6,
+    61,
+    5,
+    75,
+    31
+  ],
+  "demonstration_outputs": [
+    "921",
+    "161",
+    "52",
+    "542",
+    "12",
+    "103",
+    "521"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "affine a=4, b=1 -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "820c3e391332",
+  "prompt_style": "symbol_sequence",
+  "query_input": 89,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "89",
+      "output": "357",
+      "stage": "affine a=4, b=1",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "357",
+      "output": "753",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "affine a=4, b=1 -> reverse digits",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "?",
+    "$"
+  ],
+  "template": "symbol_sequence_affine_reverse_digits"
+}

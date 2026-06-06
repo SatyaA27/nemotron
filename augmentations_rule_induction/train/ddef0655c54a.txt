@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2879, 2798) -> 1
+2. (4893, 3790) -> 4
+3. (5528, 1755) -> 3
+4. (3857, 1038) -> 0
+5. (9514, 4052) -> 5
+
+Query:
+(6303, 272) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> reverse bits width=4.
+2. digit product pair -> digit product.
+3. or -> reverse bits width=4.
+4. add -> reverse bits width=4.
+5. reverse bits width=4 -> digit product pair.
+
+Testing:
+- Candidate 1 checks:
+  - (2879, 2798): 2879 digit_product_pair 2798 = 4632; reverse bits(4632) = 1; output 1.
+  - (4893, 3790): 4893 digit_product_pair 3790 = 2610; reverse bits(2610) = 4; output 4.
+  - (5528, 1755): 5528 digit_product_pair 1755 = 5500; reverse bits(5500) = 3; output 3.
+  - Matches every demonstration.
+- Candidate 2 fails: (2879, 2798) would map to 144, but the demonstration output is 1.
+- Candidate 3 fails: (2879, 2798) would map to 15, but the demonstration output is 1.
+- Candidate 4 fails: (2879, 2798) would map to 11, but the demonstration output is 1.
+- Candidate 5 fails: (2879, 2798) would map to <invalid>, but the demonstration output is 1.
+
+Apply:
+- 6303 digit_product_pair 272 = 606.
+- reverse bits(606) = 7.
+- Therefore (6303, 272) maps to 7.
+
+Verify:
+- Independent stage check: 6303 digit_product_pair 272 = 606; reverse bits(606) = 7.
+- The boxed answer is 7.
+
+\boxed{7}

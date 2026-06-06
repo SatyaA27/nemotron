@@ -1,0 +1,98 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2254",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "mod",
+    "multiply"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      62,
+      30
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      89,
+      3
+    ]
+  ],
+  "demonstration_outputs": [
+    "1860",
+    "375",
+    "143",
+    "267"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "multiply"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "0a3d5f031d87",
+  "prompt_style": "plain",
+  "query_input": [
+    98,
+    23
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(98, 23)",
+      "output": "2254",
+      "stage": "multiply",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "multiply",
+  "rule_primitives": [
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply"
+}

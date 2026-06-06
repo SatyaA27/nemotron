@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6 -> 31
+2. 18 -> 36
+3. -42 -> -84
+4. 4 -> 11
+
+Query:
+70 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then left shift shift=1; otherwise square offset b=-5.
+2. if a is greater than b then left shift shift=1; otherwise square offset b=-5.
+3. if x has at least 2 digits then square offset b=-5; otherwise left shift shift=1.
+4. if x is nonnegative then left shift shift=1; otherwise square offset b=-5.
+5. if a and b have the same digit length then left shift shift=1; otherwise square offset b=-5.
+
+Testing:
+- Candidate 1 checks:
+  - 6: 6: x has at least 2 digits is False; use square offset b=-5; 6^2 + -5 = 31; output 31.
+  - 18: 18: x has at least 2 digits is True; use left shift shift=1; 18 << 1 = 36; output 36.
+  - -42: -42: x has at least 2 digits is True; use left shift shift=1; -42 << 1 = -84; output -84.
+  - Matches every demonstration.
+- Candidate 2 fails: 6 would map to <invalid>, but the demonstration output is 31.
+- Candidate 3 fails: 6 would map to 12, but the demonstration output is 31.
+- Candidate 4 fails: 6 would map to 12, but the demonstration output is 31.
+- Candidate 5 fails: 6 would map to <invalid>, but the demonstration output is 31.
+
+Apply:
+- 70: x has at least 2 digits is True; use left shift shift=1.
+- 70 << 1 = 140.
+- Therefore 70 maps to 140.
+
+Verify:
+- Independent stage check: 70: x has at least 2 digits is True; use left shift shift=1; 70 << 1 = 140.
+- The boxed answer is 140.
+
+\boxed{140}

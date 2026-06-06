@@ -1,0 +1,161 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4865",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then multiply; otherwise abs diff",
+    "if x has at least 2 digits then multiply; otherwise abs diff",
+    "if a is greater than b then multiply; otherwise abs diff"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      34,
+      57
+    ],
+    [
+      36,
+      33
+    ],
+    [
+      90,
+      42
+    ],
+    [
+      3,
+      31
+    ],
+    [
+      58,
+      49
+    ],
+    [
+      65,
+      37
+    ],
+    [
+      135,
+      9
+    ]
+  ],
+  "demonstration_outputs": [
+    "23",
+    "1188",
+    "3780",
+    "28",
+    "2842",
+    "2405",
+    "1215"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a is greater than b then multiply; otherwise abs diff"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "84838557bd59",
+  "prompt_style": "plain",
+  "query_input": [
+    139,
+    35
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(139, 35)",
+      "output": "4865",
+      "stage": "if a is greater than b then multiply; otherwise abs diff",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then multiply; otherwise abs diff",
+  "rule_primitives": [
+    "abs_diff",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_a_gt_b_multiply_abs_diff"
+}

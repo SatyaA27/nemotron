@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -9 -> 9
+2. 84 -> 3
+3. -30 -> 0
+4. 13 -> 4
+5. -16 -> 6
+6. -7 -> 7
+7. 68 -> 5
+
+Query:
+73 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then digit sum; otherwise digit product -> mask bits mask=7.
+2. if a is greater than b then digit sum; otherwise digit product -> digit sum.
+3. if x is nonnegative then digit sum; otherwise digit product -> count set bits width=8.
+4. if x is nonnegative then digit sum; otherwise digit product -> digit sum.
+5. if x is nonnegative then digit sum; otherwise digit product -> swap digits.
+
+Testing:
+- Candidate 1 fails: -9 would map to 1, but the demonstration output is 9.
+- Candidate 2 fails: -9 would map to <invalid>, but the demonstration output is 9.
+- Candidate 3 fails: -9 would map to 2, but the demonstration output is 9.
+- Candidate 4 checks:
+  - -9: digit product(-9) = 9; digit sum(9) = 9; output 9.
+  - 84: digit sum(84) = 12; digit sum(12) = 3; output 3.
+  - -30: digit product(-30) = 0; digit sum(0) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 5 fails: 84 would map to 21, but the demonstration output is 3.
+
+Apply:
+- 73: x is nonnegative is True; use digit sum.
+- digit sum(73) = 10.
+- digit sum(10) = 1.
+- Therefore 73 maps to 1.
+
+Verify:
+- Independent stage check: digit sum(73) = 10; digit sum(10) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

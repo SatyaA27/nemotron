@@ -1,0 +1,166 @@
+{
+  "ambiguity_reason": "",
+  "answer": "258",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 3
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x is odd then reverse digits; otherwise swap digits -> digit product",
+    "if x is odd then reverse digits; otherwise swap digits -> affine a=5, b=13"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    14,
+    -42,
+    -31,
+    134,
+    45,
+    -89
+  ],
+  "demonstration_outputs": [
+    "218",
+    "-107",
+    "-52",
+    "2168",
+    "283",
+    "-477"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is odd then reverse digits; otherwise swap digits -> affine a=5, b=13"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 13
+        }
+      }
+    ]
+  },
+  "prompt_hash": "0f5329104469",
+  "prompt_style": "plain",
+  "query_input": 94,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "94",
+      "output": "49",
+      "stage": "if x is odd then reverse digits; otherwise swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "49",
+      "output": "258",
+      "stage": "affine a=5, b=13",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 13
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then reverse digits; otherwise swap digits -> affine a=5, b=13",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 13
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_odd_reverse_digits_swap_digits_then_affine"
+}

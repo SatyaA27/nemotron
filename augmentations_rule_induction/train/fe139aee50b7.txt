@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 114 -> 15
+2. 70 -> 13
+3. 40 -> 13
+4. 57 -> 17
+5. 16 -> 11
+6. 127 -> 21
+7. 31 -> 19
+
+Query:
+87 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=6 -> affine a=2, b=9.
+2. count set bits width=6.
+3. count set bits width=6 -> swap digits.
+4. affine a=2, b=9 -> count set bits width=6.
+5. count set bits width=6 -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 114: count set bits(114) = 3; 2*3 + 9 = 15; output 15.
+  - 70: count set bits(70) = 2; 2*2 + 9 = 13; output 13.
+  - 40: count set bits(40) = 2; 2*2 + 9 = 13; output 13.
+  - Matches every demonstration.
+- Candidate 2 fails: 114 would map to 3, but the demonstration output is 15.
+- Candidate 3 fails: 114 would map to 3, but the demonstration output is 15.
+- Candidate 4 fails: 114 would map to 4, but the demonstration output is 15.
+- Candidate 5 fails: 114 would map to 3, but the demonstration output is 15.
+
+Apply:
+- count set bits(87) = 4.
+- 2*4 + 9 = 17.
+- Therefore 87 maps to 17.
+
+Verify:
+- Independent stage check: count set bits(87) = 4; 2*4 + 9 = 17.
+- The boxed answer is 17.
+
+\boxed{17}

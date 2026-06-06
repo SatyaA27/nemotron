@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8818, 76) -> 2010497
+2. (3740, 2208) -> 24773753
+3. (2589, 680) -> 5281553
+4. (6354, 282) -> 5375477
+5. (8954, 4394) -> 118031621
+
+Query:
+(1048, 2951) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> affine a=3, b=-7.
+2. multiply -> count set bits width=8.
+3. multiply -> affine a=3, b=-7.
+
+Testing:
+- Candidate 1 fails: (8818, 76) would map to 26291, but the demonstration output is 2010497.
+- Candidate 2 fails: (8818, 76) would map to 4, but the demonstration output is 2010497.
+- Candidate 3 checks:
+  - (8818, 76): 8818 * 76 = 670168; 3*670168 + -7 = 2010497; output 2010497.
+  - (3740, 2208): 3740 * 2208 = 8257920; 3*8257920 + -7 = 24773753; output 24773753.
+  - (2589, 680): 2589 * 680 = 1760520; 3*1760520 + -7 = 5281553; output 5281553.
+  - Matches every demonstration.
+
+Apply:
+- 1048 * 2951 = 3092648.
+- 3*3092648 + -7 = 9277937.
+- Therefore (1048, 2951) maps to 9277937.
+
+Verify:
+- Independent stage check: 1048 * 2951 = 3092648; 3*3092648 + -7 = 9277937.
+- The boxed answer is 9277937.
+
+\boxed{9277937}

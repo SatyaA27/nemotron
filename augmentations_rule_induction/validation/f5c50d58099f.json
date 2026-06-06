@@ -1,0 +1,101 @@
+{
+  "ambiguity_reason": "",
+  "answer": "65292",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "or",
+    "multiply",
+    "xor",
+    "add",
+    "digit sum pair"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      17277,
+      4276
+    ],
+    [
+      51220,
+      2666
+    ],
+    [
+      35590,
+      2276
+    ],
+    [
+      19020,
+      12120
+    ]
+  ],
+  "demonstration_outputs": [
+    "11443",
+    "53886",
+    "37766",
+    "21140"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "digit sum pair"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "25fb4c3c0feb",
+  "prompt_style": "plain",
+  "query_input": [
+    51622,
+    14670
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(51622, 14670)",
+      "output": "65292",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair",
+  "rule_primitives": [
+    "digit_sum_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "digit_sum_pair"
+}

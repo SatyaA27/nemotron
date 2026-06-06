@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (30, 38) -> 2
+2. (50, 32) -> 4
+3. (92, 13) -> 9
+4. (9, 29) -> 8
+5. (13, 43) -> 10
+6. (35, 7) -> 6
+7. (56, 6) -> 5
+
+Query:
+(67, 27) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> affine a=2, b=4 -> digit sum.
+2. multiply -> affine a=2, b=4 -> digit sum.
+3. add -> affine a=2, b=4 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (30, 38): 2*8 + 4 = 20; digit sum(20) = 2; output 2.
+  - (50, 32): 2*18 + 4 = 40; digit sum(40) = 4; output 4.
+  - (92, 13): 2*79 + 4 = 162; digit sum(162) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 2 fails: (30, 38) would map to 16, but the demonstration output is 2.
+- Candidate 3 fails: (30, 38) would map to 5, but the demonstration output is 2.
+
+Apply:
+- |67 - 27| = 40.
+- 2*40 + 4 = 84.
+- digit sum(84) = 12.
+- Therefore (67, 27) maps to 12.
+
+Verify:
+- Independent stage check: 2*40 + 4 = 84; digit sum(84) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

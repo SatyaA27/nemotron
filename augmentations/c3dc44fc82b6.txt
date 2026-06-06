@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 87 ? @ -> 4
+2. 94 ? @ -> 1
+3. 70 ? @ -> 5
+4. 15 ? @ -> 1
+5. 2 ? @ -> 0
+6. 5 ? @ -> 5
+7. 82 ? @ -> 4
+
+Query:
+97 ? @ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> mask bits mask=5.
+2. reverse digits -> affine a=2, b=1.
+3. reverse digits -> digit product.
+4. mask bits mask=7 -> mask bits mask=5.
+5. count set bits width=8 -> mask bits mask=5.
+
+Testing:
+- Candidate 1 checks:
+  - 87: reverse digits(87) = 78; 78 & 5 = 4; output 4.
+  - 94: reverse digits(94) = 49; 49 & 5 = 1; output 1.
+  - 70: reverse digits(70) = 7; 7 & 5 = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: 87 would map to 157, but the demonstration output is 4.
+- Candidate 3 fails: 87 would map to 56, but the demonstration output is 4.
+- Candidate 4 fails: 87 would map to 5, but the demonstration output is 4.
+- Candidate 5 fails: 87 would map to 5, but the demonstration output is 4.
+
+Apply:
+- reverse digits(97) = 79.
+- 79 & 5 = 5.
+- Therefore 97 ? @ maps to 5.
+
+Verify:
+- Independent stage check: reverse digits(97) = 79; 79 & 5 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

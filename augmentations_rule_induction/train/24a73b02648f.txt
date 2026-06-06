@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 20 -> 5
+2. 89 -> 19
+3. 82 -> 9
+4. 15 -> 30
+5. 24 -> 3
+6. 31 -> 31
+7. 6 -> 12
+
+Query:
+35 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=1 -> digit product.
+2. left shift shift=1 -> swap digits.
+3. left shift shift=1 -> reverse bits width=6.
+4. left shift shift=1 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 20 would map to 0, but the demonstration output is 5.
+- Candidate 2 fails: 20 would map to 4, but the demonstration output is 5.
+- Candidate 3 checks:
+  - 20: 20 << 1 = 40; reverse bits(40) = 5; output 5.
+  - 89: 89 << 1 = 178; reverse bits(178) = 19; output 19.
+  - 82: 82 << 1 = 164; reverse bits(164) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 4 fails: 20 would map to 81, but the demonstration output is 5.
+
+Apply:
+- 35 << 1 = 70.
+- reverse bits(70) = 24.
+- Therefore 35 maps to 24.
+
+Verify:
+- Independent stage check: 35 << 1 = 70; reverse bits(70) = 24.
+- The boxed answer is 24.
+
+\boxed{24}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (58, 62) -> 40
+2. (38, 43) -> 8
+3. (75, 21) -> 4
+4. (119, 14) -> 24
+5. (10, 4) -> 0
+6. (62, 25) -> 32
+
+Query:
+(20, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=15 -> left shift shift=2.
+2. and -> swap digits -> left shift shift=2.
+3. and -> count set bits width=8 -> left shift shift=2.
+4. and -> mask bits mask=15 -> digit sum.
+5. mod -> mask bits mask=15 -> left shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (58, 62): 58 & 15 = 10; 10 << 2 = 40; output 40.
+  - (38, 43): 34 & 15 = 2; 2 << 2 = 8; output 8.
+  - (75, 21): 1 & 15 = 1; 1 << 2 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: (58, 62) would map to 340, but the demonstration output is 40.
+- Candidate 3 fails: (58, 62) would map to 16, but the demonstration output is 40.
+- Candidate 4 fails: (58, 62) would map to 1, but the demonstration output is 40.
+- Candidate 5 fails: (38, 43) would map to 24, but the demonstration output is 8.
+
+Apply:
+- 20 and 21 = 20.
+- 20 & 15 = 4.
+- 4 << 2 = 16.
+- Therefore (20, 21) maps to 16.
+
+Verify:
+- Independent stage check: 20 & 15 = 4; 4 << 2 = 16.
+- The boxed answer is 16.
+
+\boxed{16}

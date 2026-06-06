@@ -1,0 +1,124 @@
+{
+  "ambiguity_reason": "",
+  "answer": "24",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mod -> affine a=2, b=1",
+    "abs diff -> digit sum",
+    "mod -> digit sum",
+    "xor -> digit sum",
+    "and -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      17347,
+      16380
+    ],
+    [
+      40639,
+      18055
+    ],
+    [
+      15407,
+      2351
+    ],
+    [
+      46822,
+      1202
+    ]
+  ],
+  "demonstration_outputs": [
+    "22",
+    "20",
+    "5",
+    "12"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "e3cab7a90911",
+  "prompt_style": "plain",
+  "query_input": [
+    30418,
+    18523
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(30418, 18523)",
+      "output": "11895",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "11895",
+      "output": "24",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "mod_then_digit_sum"
+}

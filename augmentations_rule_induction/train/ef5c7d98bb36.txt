@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (77, 27) -> 8644500
+2. (32, 38) -> 2957330
+3. (97, 32) -> 19269650
+4. (11, 12) -> 34866
+
+Query:
+(48, 47) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=7 -> count set bits width=8.
+2. multiply -> square offset b=7 -> reverse digits.
+3. multiply -> square offset b=7 -> affine a=2, b=4.
+4. multiply -> square offset b=7 -> digit sum.
+5. multiply -> mask bits mask=7 -> affine a=2, b=4.
+
+Testing:
+- Candidate 1 fails: (77, 27) would map to 3, but the demonstration output is 8644500.
+- Candidate 2 fails: (77, 27) would map to 8422234, but the demonstration output is 8644500.
+- Candidate 3 checks:
+  - (77, 27): 2079^2 + 7 = 4322248; 2*4322248 + 4 = 8644500; output 8644500.
+  - (32, 38): 1216^2 + 7 = 1478663; 2*1478663 + 4 = 2957330; output 2957330.
+  - (97, 32): 3104^2 + 7 = 9634823; 2*9634823 + 4 = 19269650; output 19269650.
+  - Matches every demonstration.
+- Candidate 4 fails: (77, 27) would map to 25, but the demonstration output is 8644500.
+- Candidate 5 fails: (77, 27) would map to 18, but the demonstration output is 8644500.
+
+Apply:
+- 48 * 47 = 2256.
+- 2256^2 + 7 = 5089543.
+- 2*5089543 + 4 = 10179090.
+- Therefore (48, 47) maps to 10179090.
+
+Verify:
+- Independent stage check: 2256^2 + 7 = 5089543; 2*5089543 + 4 = 10179090.
+- The boxed answer is 10179090.
+
+\boxed{10179090}

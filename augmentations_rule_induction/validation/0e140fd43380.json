@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "96",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "abs diff -> reverse bits width=7",
+    "and -> reverse bits width=7",
+    "xor -> reverse bits width=7",
+    "or -> reverse bits width=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      88,
+      76
+    ],
+    [
+      89,
+      6
+    ],
+    [
+      186,
+      19
+    ],
+    [
+      188,
+      57
+    ],
+    [
+      111,
+      23
+    ],
+    [
+      170,
+      90
+    ]
+  ],
+  "demonstration_outputs": [
+    "9",
+    "0",
+    "36",
+    "14",
+    "112",
+    "40"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "and -> reverse bits width=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "165c8f9d95f0",
+  "prompt_style": "plain",
+  "query_input": [
+    131,
+    87
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(131, 87)",
+      "output": "3",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "3",
+      "output": "96",
+      "stage": "reverse bits width=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "and -> reverse bits width=7",
+  "rule_primitives": [
+    "and",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "and_then_reverse_bits"
+}

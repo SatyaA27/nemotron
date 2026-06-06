@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1261",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "digit sum -> digit product -> affine a=4, b=1",
+    "affine a=2, b=1 -> digit product -> affine a=4, b=1",
+    "reverse digits -> digit product -> swap digits",
+    "reverse digits -> digit product -> affine a=4, b=2",
+    "reverse digits -> digit product -> affine a=4, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    7506,
+    5128,
+    6484,
+    9816,
+    1223
+  ],
+  "demonstration_outputs": [
+    "1",
+    "321",
+    "3073",
+    "1729",
+    "49"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "reverse digits -> digit product -> affine a=4, b=1"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "9b491de348b5",
+  "prompt_style": "plain",
+  "query_input": 7590,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "7590",
+      "output": "957",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "957",
+      "output": "315",
+      "stage": "digit product",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "315",
+      "output": "1261",
+      "stage": "affine a=4, b=1",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> digit product -> affine a=4, b=1",
+  "rule_primitives": [
+    "affine",
+    "digit_product",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_digits_then_digit_product_then_affine"
+}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (90, 7) -> 1190695
+2. (58, 21) -> 4450567
+3. (67, 13) -> 2275918
+4. (10, 4) -> 4795
+5. (66, 38) -> 18870187
+6. (84, 34) -> 24470203
+
+Query:
+(65, 20) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-2 -> affine a=3, b=1.
+2. multiply -> affine a=2, b=1 -> affine a=3, b=1.
+3. multiply -> square offset b=-2 -> affine a=3, b=1.
+4. multiply -> affine a=3, b=1 -> square offset b=-2.
+5. multiply -> swap digits -> affine a=3, b=1.
+
+Testing:
+- Candidate 1 fails: (90, 7) would map to 20662, but the demonstration output is 1190695.
+- Candidate 2 fails: (90, 7) would map to 3784, but the demonstration output is 1190695.
+- Candidate 3 checks:
+  - (90, 7): 630^2 + -2 = 396898; 3*396898 + 1 = 1190695; output 1190695.
+  - (58, 21): 1218^2 + -2 = 1483522; 3*1483522 + 1 = 4450567; output 4450567.
+  - (67, 13): 871^2 + -2 = 758639; 3*758639 + 1 = 2275918; output 2275918.
+  - Matches every demonstration.
+- Candidate 4 fails: (90, 7) would map to 3575879, but the demonstration output is 1190695.
+- Candidate 5 fails: (90, 7) would map to 109, but the demonstration output is 1190695.
+
+Apply:
+- 65 * 20 = 1300.
+- 1300^2 + -2 = 1689998.
+- 3*1689998 + 1 = 5069995.
+- Therefore (65, 20) maps to 5069995.
+
+Verify:
+- Independent stage check: 1300^2 + -2 = 1689998; 3*1689998 + 1 = 5069995.
+- The boxed answer is 5069995.
+
+\boxed{5069995}

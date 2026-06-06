@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 74 -> 43
+2. 61 -> 27
+3. 75 -> 47
+4. 20 -> 7
+5. 63 -> 35
+6. 40 -> 15
+7. 5 -> 19
+
+Query:
+85 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=4, b=-7 -> affine a=1, b=6.
+2. swap digits -> affine a=4, b=-7 -> affine a=1, b=6.
+3. digit sum -> swap digits -> affine a=1, b=6.
+4. digit product -> affine a=4, b=-7 -> affine a=1, b=6.
+5. affine a=4, b=-7 -> digit sum -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 checks:
+  - 74: 4*11 + -7 = 37; 1*37 + 6 = 43; output 43.
+  - 61: 4*7 + -7 = 21; 1*21 + 6 = 27; output 27.
+  - 75: 4*12 + -7 = 41; 1*41 + 6 = 47; output 47.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 187, but the demonstration output is 43.
+- Candidate 3 fails: 74 would map to 17, but the demonstration output is 43.
+- Candidate 4 fails: 74 would map to 111, but the demonstration output is 43.
+- Candidate 5 fails: 74 would map to 25, but the demonstration output is 43.
+
+Apply:
+- digit sum(85) = 13.
+- 4*13 + -7 = 45.
+- 1*45 + 6 = 51.
+- Therefore 85 maps to 51.
+
+Verify:
+- Independent stage check: 4*13 + -7 = 45; 1*45 + 6 = 51.
+- The boxed answer is 51.
+
+\boxed{51}

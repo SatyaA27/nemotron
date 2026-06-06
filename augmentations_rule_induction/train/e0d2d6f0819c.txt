@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1505, 2652) -> 8186
+2. (8964, 1080) -> 20088
+3. (4724, 1038) -> 11516
+4. (2294, 220) -> 4604
+5. (8389, 642) -> 17806
+6. (3495, 1280) -> 6990
+7. (9674, 708) -> 20380
+
+Query:
+(9408, 3433) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> left shift shift=1.
+2. or -> affine a=2, b=1.
+3. mod -> left shift shift=1.
+4. left shift shift=1 -> or.
+
+Testing:
+- Candidate 1 checks:
+  - (1505, 2652): 1505 or 2652 = 4093; 4093 << 1 = 8186; output 8186.
+  - (8964, 1080): 8964 or 1080 = 10044; 10044 << 1 = 20088; output 20088.
+  - (4724, 1038): 4724 or 1038 = 5758; 5758 << 1 = 11516; output 11516.
+  - Matches every demonstration.
+- Candidate 2 fails: (1505, 2652) would map to 8187, but the demonstration output is 8186.
+- Candidate 3 fails: (1505, 2652) would map to 3010, but the demonstration output is 8186.
+- Candidate 4 fails: (1505, 2652) would map to <invalid>, but the demonstration output is 8186.
+
+Apply:
+- 9408 or 3433 = 11753.
+- 11753 << 1 = 23506.
+- Therefore (9408, 3433) maps to 23506.
+
+Verify:
+- Independent stage check: 9408 or 3433 = 11753; 11753 << 1 = 23506.
+- The boxed answer is 23506.
+
+\boxed{23506}

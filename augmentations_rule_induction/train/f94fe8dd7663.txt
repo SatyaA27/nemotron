@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 75 -> 63
+2. 63 -> 48
+3. 5 -> 28
+4. 6 -> 33
+5. 2 -> 13
+6. 76 -> 68
+
+Query:
+61 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=5, b=-3 -> affine a=1, b=6.
+2. digit sum -> affine a=5, b=-3 -> digit product.
+3. affine a=2, b=1 -> affine a=5, b=-3 -> affine a=1, b=6.
+4. digit sum -> count set bits width=8 -> affine a=1, b=6.
+5. digit sum -> affine a=5, b=-3 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 75 would map to 178, but the demonstration output is 63.
+- Candidate 2 fails: 75 would map to 35, but the demonstration output is 63.
+- Candidate 3 fails: 75 would map to 758, but the demonstration output is 63.
+- Candidate 4 fails: 75 would map to 8, but the demonstration output is 63.
+- Candidate 5 checks:
+  - 75: 5*12 + -3 = 57; 1*57 + 6 = 63; output 63.
+  - 63: 5*9 + -3 = 42; 1*42 + 6 = 48; output 48.
+  - 5: 5*5 + -3 = 22; 1*22 + 6 = 28; output 28.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(61) = 7.
+- 5*7 + -3 = 32.
+- 1*32 + 6 = 38.
+- Therefore 61 maps to 38.
+
+Verify:
+- Independent stage check: 5*7 + -3 = 32; 1*32 + 6 = 38.
+- The boxed answer is 38.
+
+\boxed{38}

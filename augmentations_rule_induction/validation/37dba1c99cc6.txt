@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (113, 57) -> 56
+2. (4, 24) -> 4
+3. (35, 53) -> 22
+4. (11, 32) -> 43
+
+Query:
+(10, 16) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then xor; otherwise mod.
+2. if a is greater than b then xor; otherwise mod.
+3. if x is nonnegative then xor; otherwise mod.
+4. if a and b have the same digit length then xor; otherwise mod.
+
+Testing:
+- Candidate 1 fails: (113, 57) would map to <invalid>, but the demonstration output is 56.
+- Candidate 2 fails: (113, 57) would map to 72, but the demonstration output is 56.
+- Candidate 3 fails: (113, 57) would map to <invalid>, but the demonstration output is 56.
+- Candidate 4 checks:
+  - (113, 57): (113, 57): a and b have the same digit length is False; use mod; 113 mod 57 = 56; output 56.
+  - (4, 24): (4, 24): a and b have the same digit length is False; use mod; 4 mod 24 = 4; output 4.
+  - (35, 53): (35, 53): a and b have the same digit length is True; use xor; 35 xor 53 = 22; output 22.
+  - Matches every demonstration.
+
+Apply:
+- (10, 16): a and b have the same digit length is True; use xor.
+- 10 xor 16 = 26.
+- Therefore (10, 16) maps to 26.
+
+Verify:
+- Independent stage check: (10, 16): a and b have the same digit length is True; use xor; 10 xor 16 = 26.
+- The boxed answer is 26.
+
+\boxed{26}

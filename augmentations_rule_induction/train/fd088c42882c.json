@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise digit product",
+    "if x is nonnegative then reverse digits; otherwise digit product",
+    "if x has at least 2 digits then digit product; otherwise reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    -37,
+    -1,
+    94,
+    18,
+    20,
+    -8,
+    48
+  ],
+  "demonstration_outputs": [
+    "-73",
+    "1",
+    "49",
+    "81",
+    "2",
+    "8",
+    "84"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "24176f6738e5",
+  "prompt_style": "plain",
+  "query_input": 40,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "40",
+      "output": "4",
+      "stage": "if x has at least 2 digits then reverse digits; otherwise digit product",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then reverse digits; otherwise digit product",
+  "rule_primitives": [
+    "digit_product",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_reverse_digits_digit_product"
+}

@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (227, 9) -> 16
+2. (272, 114) -> 40
+3. (152, 135) -> 7
+4. (131, 92) -> 27
+5. (211, 122) -> 72
+6. (113, 41) -> 14
+
+Query:
+(215, 10) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> count set bits width=8.
+2. abs diff -> reverse digits.
+3. multiply -> digit product.
+4. abs diff -> digit product.
+5. digit product -> abs diff.
+
+Testing:
+- Candidate 1 fails: (227, 9) would map to 5, but the demonstration output is 16.
+- Candidate 2 fails: (227, 9) would map to 812, but the demonstration output is 16.
+- Candidate 3 fails: (227, 9) would map to 0, but the demonstration output is 16.
+- Candidate 4 checks:
+  - (227, 9): |227 - 9| = 218; digit product(218) = 16; output 16.
+  - (272, 114): |272 - 114| = 158; digit product(158) = 40; output 40.
+  - (152, 135): |152 - 135| = 17; digit product(17) = 7; output 7.
+  - Matches every demonstration.
+- Candidate 5 fails: (227, 9) would map to <invalid>, but the demonstration output is 16.
+
+Apply:
+- |215 - 10| = 205.
+- digit product(205) = 0.
+- Therefore (215, 10) maps to 0.
+
+Verify:
+- Independent stage check: |215 - 10| = 205; digit product(205) = 0.
+- The boxed answer is 0.
+
+\boxed{0}

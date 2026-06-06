@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5128 -> 8215
+2. 5701 -> 1075
+3. 2137 -> 7312
+4. 4094 -> 4904
+5. 3438 -> 8343
+
+Query:
+2410 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 5128: reverse digits(5128) = 8215; output 8215.
+  - 5701: reverse digits(5701) = 1075; output 1075.
+  - 2137: reverse digits(2137) = 7312; output 7312.
+  - Matches every demonstration.
+- Candidate 2 fails: 5128 would map to 10257, but the demonstration output is 8215.
+
+Apply:
+- reverse digits(2410) = 142.
+- Therefore 2410 maps to 142.
+
+Verify:
+- Independent stage check: reverse digits(2410) = 142.
+- The boxed answer is 142.
+
+\boxed{142}

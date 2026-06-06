@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6029 -> 18421
+2. 1066 -> 13211
+3. 2728 -> 16553
+4. 8098 -> 17825
+
+Query:
+5226 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=2, b=9.
+2. reverse digits -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 fails: 6029 would map to 43, but the demonstration output is 18421.
+- Candidate 2 checks:
+  - 6029: reverse digits(6029) = 9206; 2*9206 + 9 = 18421; output 18421.
+  - 1066: reverse digits(1066) = 6601; 2*6601 + 9 = 13211; output 13211.
+  - 2728: reverse digits(2728) = 8272; 2*8272 + 9 = 16553; output 16553.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(5226) = 6225.
+- 2*6225 + 9 = 12459.
+- Therefore 5226 maps to 12459.
+
+Verify:
+- Independent stage check: reverse digits(5226) = 6225; 2*6225 + 9 = 12459.
+- The boxed answer is 12459.
+
+\boxed{12459}

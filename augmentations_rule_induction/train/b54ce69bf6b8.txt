@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 77 $ & -> -351
+2. 89 $ & -> -771
+3. 83 $ & -> -561
+4. 76 $ & -> -151
+5. 69 $ & -> -731
+6. 97 $ & -> -391
+7. 40 $ & -> -97
+
+Query:
+68 $ & -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=1 -> affine a=2, b=1.
+2. count set bits width=8 -> reverse digits.
+3. affine a=-2, b=1 -> reverse digits.
+4. affine a=-2, b=1 -> mask bits mask=7.
+5. mask bits mask=7 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 77 would map to -305, but the demonstration output is -351.
+- Candidate 2 fails: 77 would map to 4, but the demonstration output is -351.
+- Candidate 3 checks:
+  - 77: -2*77 + 1 = -153; reverse digits(-153) = -351; output -351.
+  - 89: -2*89 + 1 = -177; reverse digits(-177) = -771; output -771.
+  - 83: -2*83 + 1 = -165; reverse digits(-165) = -561; output -561.
+  - Matches every demonstration.
+- Candidate 4 fails: 77 would map to 7, but the demonstration output is -351.
+- Candidate 5 fails: 77 would map to 5, but the demonstration output is -351.
+
+Apply:
+- -2*68 + 1 = -135.
+- reverse digits(-135) = -531.
+- Therefore 68 $ & maps to -531.
+
+Verify:
+- Independent stage check: -2*68 + 1 = -135; reverse digits(-135) = -531.
+- The boxed answer is -531.
+
+\boxed{-531}

@@ -1,0 +1,145 @@
+{
+  "ambiguity_reason": "",
+  "answer": "0",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "abs diff -> mask bits mask=3",
+    "abs diff -> reverse digits",
+    "and -> mask bits mask=3",
+    "or -> mask bits mask=3",
+    "abs diff -> mask bits mask=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      2085,
+      2452
+    ],
+    [
+      6409,
+      2184
+    ],
+    [
+      6321,
+      2858
+    ],
+    [
+      7802,
+      1446
+    ],
+    [
+      2503,
+      1551
+    ],
+    [
+      6930,
+      316
+    ],
+    [
+      9430,
+      1784
+    ]
+  ],
+  "demonstration_outputs": [
+    "3",
+    "1",
+    "3",
+    "0",
+    "0",
+    "2",
+    "2"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> mask bits mask=3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "1d57886a8ee1",
+  "prompt_style": "plain",
+  "query_input": [
+    7675,
+    803
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(7675, 803)",
+      "output": "6872",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "6872",
+      "output": "0",
+      "stage": "mask bits mask=3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> mask bits mask=3",
+  "rule_primitives": [
+    "abs_diff",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_mask_bits"
+}

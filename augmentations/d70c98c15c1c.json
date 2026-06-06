@@ -1,0 +1,144 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> count set bits width=6",
+    "and -> count set bits width=6",
+    "digit sum pair -> count set bits width=6",
+    "digit sum pair -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      9669,
+      4371
+    ],
+    [
+      3875,
+      2622
+    ],
+    [
+      9299,
+      4290
+    ],
+    [
+      2932,
+      1538
+    ],
+    [
+      4719,
+      281
+    ],
+    [
+      5699,
+      30
+    ],
+    [
+      1330,
+      4904
+    ]
+  ],
+  "demonstration_outputs": [
+    "3",
+    "4",
+    "2",
+    "1",
+    "5",
+    "5",
+    "3"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> count set bits width=6"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "prompt_hash": "17da54c37f8d",
+  "prompt_style": "plain",
+  "query_input": [
+    1498,
+    1767
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(1498, 1767)",
+      "output": "2155",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2155",
+      "output": "4",
+      "stage": "count set bits width=6",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> count set bits width=6",
+  "rule_primitives": [
+    "count_set_bits",
+    "digit_sum_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_count_set_bits"
+}

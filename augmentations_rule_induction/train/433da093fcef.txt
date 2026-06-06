@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1644, 2859) -> 2806
+2. (8468, 839) -> 282
+3. (4841, 1587) -> 4027
+4. (6028, 3148) -> 8084
+5. (2217, 3348) -> 6646
+6. (4659, 1709) -> 4201
+7. (2594, 1915) -> 2590
+
+Query:
+(2986, 1376) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod.
+2. or.
+3. abs diff.
+4. add.
+5. digit product pair.
+
+Testing:
+- Candidate 1 fails: (1644, 2859) would map to 1644, but the demonstration output is 2806.
+- Candidate 2 fails: (1644, 2859) would map to 3951, but the demonstration output is 2806.
+- Candidate 3 fails: (1644, 2859) would map to 1215, but the demonstration output is 2806.
+- Candidate 4 fails: (1644, 2859) would map to 4503, but the demonstration output is 2806.
+- Candidate 5 checks:
+  - (1644, 2859): 1644 digit_product_pair 2859 = 2806; output 2806.
+  - (8468, 839): 8468 digit_product_pair 839 = 282; output 282.
+  - (4841, 1587): 4841 digit_product_pair 1587 = 4027; output 4027.
+  - Matches every demonstration.
+
+Apply:
+- 2986 digit_product_pair 1376 = 2766.
+- Therefore (2986, 1376) maps to 2766.
+
+Verify:
+- Independent stage check: 2986 digit_product_pair 1376 = 2766.
+- The boxed answer is 2766.
+
+\boxed{2766}

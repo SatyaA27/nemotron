@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 215 -> 23
+2. 279 -> 63
+3. 159 -> 51
+4. 269 -> 59
+
+Query:
+252 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=4, b=-9.
+2. swap digits -> affine a=4, b=-9.
+
+Testing:
+- Candidate 1 checks:
+  - 215: digit sum(215) = 8; 4*8 + -9 = 23; output 23.
+  - 279: digit sum(279) = 18; 4*18 + -9 = 63; output 63.
+  - 159: digit sum(159) = 15; 4*15 + -9 = 51; output 51.
+  - Matches every demonstration.
+- Candidate 2 fails: 215 would map to 2039, but the demonstration output is 23.
+
+Apply:
+- digit sum(252) = 9.
+- 4*9 + -9 = 27.
+- Therefore 252 maps to 27.
+
+Verify:
+- Independent stage check: digit sum(252) = 9; 4*9 + -9 = 27.
+- The boxed answer is 27.
+
+\boxed{27}

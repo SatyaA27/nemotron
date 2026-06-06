@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (72, 9) -> 21
+2. (24, 33) -> 35
+3. (45, 5) -> 20
+4. (5, 16) -> 2
+5. (81, 49) -> 3
+
+Query:
+(48, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> affine a=2, b=1.
+2. and -> digit product.
+3. or -> digit product.
+
+Testing:
+- Candidate 1 fails: (72, 9) would map to 147, but the demonstration output is 21.
+- Candidate 2 fails: (72, 9) would map to 8, but the demonstration output is 21.
+- Candidate 3 checks:
+  - (72, 9): 72 or 9 = 73; digit product(73) = 21; output 21.
+  - (24, 33): 24 or 33 = 57; digit product(57) = 35; output 35.
+  - (45, 5): 45 or 5 = 45; digit product(45) = 20; output 20.
+  - Matches every demonstration.
+
+Apply:
+- 48 or 35 = 51.
+- digit product(51) = 5.
+- Therefore (48, 35) maps to 5.
+
+Verify:
+- Independent stage check: 48 or 35 = 51; digit product(51) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (71, 6) -> 19
+2. (91, 16) -> 13
+3. (78, 25) -> 10
+4. (89, 46) -> 21
+
+Query:
+(15, 10) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=3 -> digit sum.
+2. xor -> square offset b=3 -> digit sum.
+3. add -> swap digits -> digit sum.
+4. add -> square offset b=3 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (71, 6): 77^2 + 3 = 5932; digit sum(5932) = 19; output 19.
+  - (91, 16): 107^2 + 3 = 11452; digit sum(11452) = 13; output 13.
+  - (78, 25): 103^2 + 3 = 10612; digit sum(10612) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 2 fails: (71, 6) would map to 16, but the demonstration output is 19.
+- Candidate 3 fails: (71, 6) would map to 14, but the demonstration output is 19.
+- Candidate 4 fails: (71, 6) would map to 2935, but the demonstration output is 19.
+
+Apply:
+- 15 + 10 = 25.
+- 25^2 + 3 = 628.
+- digit sum(628) = 16.
+- Therefore (15, 10) maps to 16.
+
+Verify:
+- Independent stage check: 25^2 + 3 = 628; digit sum(628) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

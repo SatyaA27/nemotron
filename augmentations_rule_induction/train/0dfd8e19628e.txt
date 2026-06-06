@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (61, 8) -> 23849
+2. (50, 5) -> 15169
+3. (53, 46) -> 49049
+4. (90, 39) -> 83249
+5. (60, 21) -> 32849
+6. (22, 27) -> 12049
+7. (73, 10) -> 34489
+
+Query:
+(68, 38) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=7 -> affine a=5, b=9.
+2. add -> square offset b=7 -> mask bits mask=7.
+3. add -> swap digits -> affine a=5, b=9.
+4. abs diff -> square offset b=7 -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (61, 8): 69^2 + 7 = 4768; 5*4768 + 9 = 23849; output 23849.
+  - (50, 5): 55^2 + 7 = 3032; 5*3032 + 9 = 15169; output 15169.
+  - (53, 46): 99^2 + 7 = 9808; 5*9808 + 9 = 49049; output 49049.
+  - Matches every demonstration.
+- Candidate 2 fails: (61, 8) would map to 0, but the demonstration output is 23849.
+- Candidate 3 fails: (61, 8) would map to 489, but the demonstration output is 23849.
+- Candidate 4 fails: (61, 8) would map to 14089, but the demonstration output is 23849.
+
+Apply:
+- 68 + 38 = 106.
+- 106^2 + 7 = 11243.
+- 5*11243 + 9 = 56224.
+- Therefore (68, 38) maps to 56224.
+
+Verify:
+- Independent stage check: 106^2 + 7 = 11243; 5*11243 + 9 = 56224.
+- The boxed answer is 56224.
+
+\boxed{56224}

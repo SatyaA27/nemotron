@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 8833 -> 2877
+2. 4178 -> 1117
+3. 2008 -> -3
+4. 5423 -> 597
+5. 8387 -> 6717
+
+Query:
+9480 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit product -> reverse digits.
+2. swap digits -> digit sum -> affine a=5, b=-3.
+3. swap digits -> digit product -> affine a=5, b=-3.
+4. swap digits -> digit product -> swap digits.
+
+Testing:
+- Candidate 1 fails: 8833 would map to 675, but the demonstration output is 2877.
+- Candidate 2 fails: 8833 would map to 107, but the demonstration output is 2877.
+- Candidate 3 checks:
+  - 8833: digit product(3838) = 576; 5*576 + -3 = 2877; output 2877.
+  - 4178: digit product(8174) = 224; 5*224 + -3 = 1117; output 1117.
+  - 2008: digit product(8002) = 0; 5*0 + -3 = -3; output -3.
+  - Matches every demonstration.
+- Candidate 4 fails: 8833 would map to 675, but the demonstration output is 2877.
+
+Apply:
+- swap digits(9480) = 489.
+- digit product(489) = 288.
+- 5*288 + -3 = 1437.
+- Therefore 9480 maps to 1437.
+
+Verify:
+- Independent stage check: digit product(489) = 288; 5*288 + -3 = 1437.
+- The boxed answer is 1437.
+
+\boxed{1437}

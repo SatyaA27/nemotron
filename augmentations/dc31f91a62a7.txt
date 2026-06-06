@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9206, 1079) -> 1
+2. (4006, 3056) -> 4
+3. (6544, 2686) -> 4
+4. (9600, 135) -> 5
+5. (3328, 4242) -> 0
+6. (7643, 4878) -> 5
+
+Query:
+(2846, 4767) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=5.
+2. xor -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (9206, 1079): 9206 xor 1079 = 10177; 10177 & 5 = 1; output 1.
+  - (4006, 3056): 4006 xor 3056 = 1110; 1110 & 5 = 4; output 4.
+  - (6544, 2686): 6544 xor 2686 = 5102; 5102 & 5 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: (9206, 1079) would map to 20355, but the demonstration output is 1.
+
+Apply:
+- 2846 xor 4767 = 6529.
+- 6529 & 5 = 1.
+- Therefore (2846, 4767) maps to 1.
+
+Verify:
+- Independent stage check: 2846 xor 4767 = 6529; 6529 & 5 = 1.
+- The boxed answer is 1.
+
+\boxed{1}

@@ -1,0 +1,129 @@
+{
+  "ambiguity_reason": "",
+  "answer": "12711",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "xor -> digit product",
+    "or -> reverse digits",
+    "xor -> digit sum",
+    "xor -> reverse digits",
+    "and -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      1240,
+      1
+    ],
+    [
+      8954,
+      3801
+    ],
+    [
+      1317,
+      3812
+    ],
+    [
+      2479,
+      1058
+    ],
+    [
+      3600,
+      3069
+    ]
+  ],
+  "demonstration_outputs": [
+    "1421",
+    "99211",
+    "9003",
+    "9643",
+    "7151"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "a10fef786c46",
+  "prompt_style": "plain",
+  "query_input": [
+    8474,
+    3283
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(8474, 3283)",
+      "output": "11721",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "11721",
+      "output": "12711",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> reverse digits",
+  "rule_primitives": [
+    "reverse_digits",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_reverse_digits"
+}

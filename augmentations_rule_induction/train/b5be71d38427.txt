@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7962, 1421) -> 5
+2. (3565, 2971) -> 4
+3. (4053, 1508) -> 1
+4. (1050, 3639) -> 5
+5. (1046, 4432) -> 4
+6. (4227, 4411) -> 0
+7. (2843, 1370) -> 1
+
+Query:
+(5395, 2957) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> affine a=2, b=1.
+2. abs diff -> mask bits mask=5.
+3. xor -> mask bits mask=5.
+4. xor -> digit product.
+5. or -> mask bits mask=5.
+
+Testing:
+- Candidate 1 fails: (7962, 1421) would map to 13615, but the demonstration output is 5.
+- Candidate 2 fails: (3565, 2971) would map to 0, but the demonstration output is 4.
+- Candidate 3 checks:
+  - (7962, 1421): 7962 xor 1421 = 6807; 6807 & 5 = 5; output 5.
+  - (3565, 2971): 3565 xor 2971 = 1654; 1654 & 5 = 4; output 4.
+  - (4053, 1508): 4053 xor 1508 = 2609; 2609 & 5 = 1; output 1.
+  - Matches every demonstration.
+- Candidate 4 fails: (7962, 1421) would map to 0, but the demonstration output is 5.
+- Candidate 5 fails: (3565, 2971) would map to 5, but the demonstration output is 4.
+
+Apply:
+- 5395 xor 2957 = 7838.
+- 7838 & 5 = 4.
+- Therefore (5395, 2957) maps to 4.
+
+Verify:
+- Independent stage check: 5395 xor 2957 = 7838; 7838 & 5 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

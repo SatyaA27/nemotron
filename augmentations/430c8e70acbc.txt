@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 57 ^ -> 221
+2. 74 ^ -> 289
+3. 69 ^ -> 269
+4. 76 ^ -> 297
+5. 40 ^ -> 153
+6. 61 ^ -> 237
+7. 89 ^ -> 349
+
+Query:
+33 ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits.
+2. affine a=4, b=-7.
+3. reverse digits.
+
+Testing:
+- Candidate 1 fails: 57 would map to 75, but the demonstration output is 221.
+- Candidate 2 checks:
+  - 57: 4*57 + -7 = 221; output 221.
+  - 74: 4*74 + -7 = 289; output 289.
+  - 69: 4*69 + -7 = 269; output 269.
+  - Matches every demonstration.
+- Candidate 3 fails: 57 would map to 75, but the demonstration output is 221.
+
+Apply:
+- 4*33 + -7 = 125.
+- Therefore 33 ^ maps to 125.
+
+Verify:
+- Independent stage check: 4*33 + -7 = 125.
+- The boxed answer is 125.
+
+\boxed{125}

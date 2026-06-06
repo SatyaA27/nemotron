@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (92, 25) -> 18395
+2. (77, 5) -> 3075
+3. (28, 2) -> 443
+4. (6, 22) -> 1051
+5. (49, 30) -> 11755
+6. (66, 48) -> 25339
+
+Query:
+(95, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> reverse digits -> affine a=2, b=9.
+2. multiply -> affine a=4, b=-7 -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 fails: (92, 25) would map to 73, but the demonstration output is 18395.
+- Candidate 2 checks:
+  - (92, 25): 4*2300 + -7 = 9193; 2*9193 + 9 = 18395; output 18395.
+  - (77, 5): 4*385 + -7 = 1533; 2*1533 + 9 = 3075; output 3075.
+  - (28, 2): 4*56 + -7 = 217; 2*217 + 9 = 443; output 443.
+  - Matches every demonstration.
+
+Apply:
+- 95 * 39 = 3705.
+- 4*3705 + -7 = 14813.
+- 2*14813 + 9 = 29635.
+- Therefore (95, 39) maps to 29635.
+
+Verify:
+- Independent stage check: 4*3705 + -7 = 14813; 2*14813 + 9 = 29635.
+- The boxed answer is 29635.
+
+\boxed{29635}

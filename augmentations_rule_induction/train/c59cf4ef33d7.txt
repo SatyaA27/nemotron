@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6176, 37) -> 1019
+2. (7735, 2302) -> 4418399
+3. (8887, 250) -> 31679
+4. (7795, 2867) -> 6817316
+5. (2875, 2484) -> 5531899
+6. (5086, 3836) -> 535819
+
+Query:
+(8597, 241) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> square offset b=-5.
+2. or -> square offset b=-5.
+3. add -> square offset b=-5.
+
+Testing:
+- Candidate 1 checks:
+  - (6176, 37): 6176 and 37 = 32; 32^2 + -5 = 1019; output 1019.
+  - (7735, 2302): 7735 and 2302 = 2102; 2102^2 + -5 = 4418399; output 4418399.
+  - (8887, 250): 8887 and 250 = 178; 178^2 + -5 = 31679; output 31679.
+  - Matches every demonstration.
+- Candidate 2 fails: (6176, 37) would map to 38204756, but the demonstration output is 1019.
+- Candidate 3 fails: (6176, 37) would map to 38601364, but the demonstration output is 1019.
+
+Apply:
+- 8597 and 241 = 145.
+- 145^2 + -5 = 21020.
+- Therefore (8597, 241) maps to 21020.
+
+Verify:
+- Independent stage check: 8597 and 241 = 145; 145^2 + -5 = 21020.
+- The boxed answer is 21020.
+
+\boxed{21020}

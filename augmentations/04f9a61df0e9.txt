@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (111, 20) -> 44
+2. (91, 10) -> 4
+3. (113, 34) -> 12
+4. (54, 3) -> 20
+
+Query:
+(95, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> reverse digits -> left shift shift=2.
+2. xor -> mask bits mask=15 -> digit sum.
+3. mask bits mask=15 -> xor -> left shift shift=2.
+4. xor -> digit sum -> left shift shift=2.
+5. xor -> mask bits mask=15 -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (111, 20) would map to 1284, but the demonstration output is 44.
+- Candidate 2 fails: (111, 20) would map to 2, but the demonstration output is 44.
+- Candidate 3 fails: (111, 20) would map to <invalid>, but the demonstration output is 44.
+- Candidate 4 fails: (111, 20) would map to 24, but the demonstration output is 44.
+- Candidate 5 checks:
+  - (111, 20): 123 & 15 = 11; 11 << 2 = 44; output 44.
+  - (91, 10): 81 & 15 = 1; 1 << 2 = 4; output 4.
+  - (113, 34): 83 & 15 = 3; 3 << 2 = 12; output 12.
+  - Matches every demonstration.
+
+Apply:
+- 95 xor 32 = 127.
+- 127 & 15 = 15.
+- 15 << 2 = 60.
+- Therefore (95, 32) maps to 60.
+
+Verify:
+- Independent stage check: 127 & 15 = 15; 15 << 2 = 60.
+- The boxed answer is 60.
+
+\boxed{60}

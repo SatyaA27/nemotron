@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (21, 2) -> 12
+2. (54, 28) -> 27
+3. (37, 42) -> 30
+4. (15, 24) -> 18
+5. (44, 7) -> 19
+6. (15, 35) -> 15
+7. (89, 9) -> 9
+
+Query:
+(61, 19) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> affine a=5, b=9 -> digit sum.
+2. multiply -> reverse digits -> digit sum.
+3. multiply -> affine a=5, b=9 -> digit sum.
+4. and -> affine a=5, b=9 -> digit sum.
+5. multiply -> affine a=5, b=9 -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (21, 2) would map to 5, but the demonstration output is 12.
+- Candidate 2 fails: (21, 2) would map to 6, but the demonstration output is 12.
+- Candidate 3 checks:
+  - (21, 2): 5*42 + 9 = 219; digit sum(219) = 12; output 12.
+  - (54, 28): 5*1512 + 9 = 7569; digit sum(7569) = 27; output 27.
+  - (37, 42): 5*1554 + 9 = 7779; digit sum(7779) = 30; output 30.
+  - Matches every demonstration.
+- Candidate 4 fails: (21, 2) would map to 9, but the demonstration output is 12.
+- Candidate 5 fails: (21, 2) would map to 6, but the demonstration output is 12.
+
+Apply:
+- 61 * 19 = 1159.
+- 5*1159 + 9 = 5804.
+- digit sum(5804) = 17.
+- Therefore (61, 19) maps to 17.
+
+Verify:
+- Independent stage check: 5*1159 + 9 = 5804; digit sum(5804) = 17.
+- The boxed answer is 17.
+
+\boxed{17}

@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (80, 4) -> -3
+2. (111, 2) -> -7
+3. (43, 12) -> -95
+4. (14, 52) -> -119
+5. (47, 30) -> -43
+6. (15, 31) -> -73
+
+Query:
+(111, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=-3 -> digit product pair.
+2. digit product pair -> affine a=-2, b=-3.
+3. mod -> affine a=-2, b=-3.
+4. and -> affine a=-2, b=-3.
+5. abs diff -> affine a=-2, b=-3.
+
+Testing:
+- Candidate 1 fails: (80, 4) would map to <invalid>, but the demonstration output is -3.
+- Candidate 2 checks:
+  - (80, 4): 80 digit_product_pair 4 = 0; -2*0 + -3 = -3; output -3.
+  - (111, 2): 111 digit_product_pair 2 = 2; -2*2 + -3 = -7; output -7.
+  - (43, 12): 43 digit_product_pair 12 = 46; -2*46 + -3 = -95; output -95.
+  - Matches every demonstration.
+- Candidate 3 fails: (111, 2) would map to -5, but the demonstration output is -7.
+- Candidate 4 fails: (43, 12) would map to -19, but the demonstration output is -95.
+- Candidate 5 fails: (80, 4) would map to -155, but the demonstration output is -3.
+
+Apply:
+- 111 digit_product_pair 11 = 11.
+- -2*11 + -3 = -25.
+- Therefore (111, 11) maps to -25.
+
+Verify:
+- Independent stage check: 111 digit_product_pair 11 = 11; -2*11 + -3 = -25.
+- The boxed answer is -25.
+
+\boxed{-25}

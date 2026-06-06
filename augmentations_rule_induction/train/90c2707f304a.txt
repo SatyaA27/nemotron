@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 43 -> 14
+2. -35 -> 7
+3. 75 -> 6
+4. 30 -> 0
+5. 68 -> 12
+6. 5 -> 1
+
+Query:
+74 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then left shift shift=1; otherwise digit product -> digit sum.
+2. if x has at least 2 digits then left shift shift=1; otherwise digit product -> digit sum.
+3. if x is odd then left shift shift=1; otherwise digit product -> digit sum.
+
+Testing:
+- Candidate 1 fails: -35 would map to 6, but the demonstration output is 7.
+- Candidate 2 fails: 30 would map to 6, but the demonstration output is 0.
+- Candidate 3 checks:
+  - 43: 43 << 1 = 86; digit sum(86) = 14; output 14.
+  - -35: -35 << 1 = -70; digit sum(-70) = 7; output 7.
+  - 75: 75 << 1 = 150; digit sum(150) = 6; output 6.
+  - Matches every demonstration.
+
+Apply:
+- 74: x is odd is False; use digit product.
+- digit product(74) = 28.
+- digit sum(28) = 10.
+- Therefore 74 maps to 10.
+
+Verify:
+- Independent stage check: digit product(74) = 28; digit sum(28) = 10.
+- The boxed answer is 10.
+
+\boxed{10}

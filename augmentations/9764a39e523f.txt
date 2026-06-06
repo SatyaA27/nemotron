@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (47, 13) -> 9151
+2. (94, 25) -> 35236
+3. (17, 11) -> 2791
+4. (55, 18) -> 14836
+5. (81, 30) -> 36436
+6. (76, 18) -> 20506
+7. (40, 49) -> 29386
+
+Query:
+(16, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> count set bits width=8 -> affine a=5, b=1.
+2. multiply -> affine a=3, b=-3 -> affine a=5, b=1.
+3. multiply -> affine a=3, b=-3 -> reverse digits.
+4. mod -> affine a=3, b=-3 -> affine a=5, b=1.
+5. multiply -> swap digits -> affine a=5, b=1.
+
+Testing:
+- Candidate 1 fails: (47, 13) would map to 21, but the demonstration output is 9151.
+- Candidate 2 checks:
+  - (47, 13): 3*611 + -3 = 1830; 5*1830 + 1 = 9151; output 9151.
+  - (94, 25): 3*2350 + -3 = 7047; 5*7047 + 1 = 35236; output 35236.
+  - (17, 11): 3*187 + -3 = 558; 5*558 + 1 = 2791; output 2791.
+  - Matches every demonstration.
+- Candidate 3 fails: (47, 13) would map to 381, but the demonstration output is 9151.
+- Candidate 4 fails: (47, 13) would map to 106, but the demonstration output is 9151.
+- Candidate 5 fails: (47, 13) would map to 581, but the demonstration output is 9151.
+
+Apply:
+- 16 * 44 = 704.
+- 3*704 + -3 = 2109.
+- 5*2109 + 1 = 10546.
+- Therefore (16, 44) maps to 10546.
+
+Verify:
+- Independent stage check: 3*704 + -3 = 2109; 5*2109 + 1 = 10546.
+- The boxed answer is 10546.
+
+\boxed{10546}

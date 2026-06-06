@@ -1,0 +1,134 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2758",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "abs diff -> reverse digits",
+    "add -> reverse digits",
+    "mod -> reverse digits",
+    "digit product pair -> reverse digits",
+    "or -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      2383,
+      2736
+    ],
+    [
+      5298,
+      4909
+    ],
+    [
+      9037,
+      4811
+    ],
+    [
+      9025,
+      1062
+    ],
+    [
+      7638,
+      1501
+    ],
+    [
+      5751,
+      2735
+    ]
+  ],
+  "demonstration_outputs": [
+    "8414",
+    "208",
+    "7306",
+    "209",
+    "8007",
+    "559"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "6f6dc7ccc8ea",
+  "prompt_style": "plain",
+  "query_input": [
+    4377,
+    2516
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(4377, 2516)",
+      "output": "8572",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "8572",
+      "output": "2758",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> reverse digits",
+  "rule_primitives": [
+    "digit_product_pair",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair_then_reverse_digits"
+}

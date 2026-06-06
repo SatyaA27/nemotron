@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 59 -> 11
+2. 15 -> 15
+3. 96 -> 16
+4. 8 -> 8
+
+Query:
+74 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=4, b=9; otherwise square offset b=7 -> digit sum.
+2. if x is odd then affine a=4, b=9; otherwise square offset b=7 -> count set bits width=8.
+3. if x is odd then affine a=4, b=9; otherwise square offset b=7 -> swap digits.
+4. if a is greater than b then affine a=4, b=9; otherwise square offset b=7 -> digit sum.
+5. if x is odd then affine a=4, b=9; otherwise square offset b=7 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 59: 4*59 + 9 = 245; digit sum(245) = 11; output 11.
+  - 15: 4*15 + 9 = 69; digit sum(69) = 15; output 15.
+  - 96: 96^2 + 7 = 9223; digit sum(9223) = 16; output 16.
+  - Matches every demonstration.
+- Candidate 2 fails: 59 would map to 6, but the demonstration output is 11.
+- Candidate 3 fails: 59 would map to 542, but the demonstration output is 11.
+- Candidate 4 fails: 59 would map to <invalid>, but the demonstration output is 11.
+- Candidate 5 fails: 59 would map to 491, but the demonstration output is 11.
+
+Apply:
+- 74: x is odd is False; use square offset b=7.
+- 74^2 + 7 = 5483.
+- digit sum(5483) = 20.
+- Therefore 74 maps to 20.
+
+Verify:
+- Independent stage check: 74^2 + 7 = 5483; digit sum(5483) = 20.
+- The boxed answer is 20.
+
+\boxed{20}

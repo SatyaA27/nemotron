@@ -1,0 +1,128 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "abs diff -> mask bits mask=7",
+    "abs diff -> mask bits mask=4",
+    "or -> mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      77,
+      30
+    ],
+    [
+      86,
+      9
+    ],
+    [
+      89,
+      11
+    ],
+    [
+      13,
+      29
+    ]
+  ],
+  "demonstration_outputs": [
+    "7",
+    "5",
+    "6",
+    "0"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> mask bits mask=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "6fc7b4790f41",
+  "prompt_style": "plain",
+  "query_input": [
+    82,
+    30
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(82, 30)",
+      "output": "52",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "52",
+      "output": "4",
+      "stage": "mask bits mask=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> mask bits mask=7",
+  "rule_primitives": [
+    "abs_diff",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_mask_bits"
+}

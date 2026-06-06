@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "32",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "xor -> affine a=3, b=-7",
+    "add -> affine a=3, b=-7",
+    "mod -> affine a=3, b=-7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      42,
+      21
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      7,
+      39
+    ],
+    [
+      88,
+      10
+    ]
+  ],
+  "demonstration_outputs": [
+    "-7",
+    "26",
+    "14",
+    "17"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> affine a=3, b=-7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "91ba767240f9",
+  "prompt_style": "plain",
+  "query_input": [
+    13,
+    46
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(13, 46)",
+      "output": "13",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "13",
+      "output": "32",
+      "stage": "affine a=3, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> affine a=3, b=-7",
+  "rule_primitives": [
+    "affine",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_affine"
+}

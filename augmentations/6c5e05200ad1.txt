@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 78 -> 12
+2. -25 -> 16
+3. -41 -> 19
+4. 73 -> 11
+
+Query:
+70 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then affine a=2, b=9; otherwise square offset b=3 -> digit sum.
+2. if x is nonnegative then affine a=2, b=9; otherwise square offset b=3 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 78: 2*78 + 9 = 165; digit sum(165) = 12; output 12.
+  - -25: -25^2 + 3 = 628; digit sum(628) = 16; output 16.
+  - -41: -41^2 + 3 = 1684; digit sum(1684) = 19; output 19.
+  - Matches every demonstration.
+- Candidate 2 fails: 78 would map to 331, but the demonstration output is 12.
+
+Apply:
+- 70: x is nonnegative is True; use affine a=2, b=9.
+- 2*70 + 9 = 149.
+- digit sum(149) = 14.
+- Therefore 70 maps to 14.
+
+Verify:
+- Independent stage check: 2*70 + 9 = 149; digit sum(149) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

@@ -1,0 +1,115 @@
+{
+  "ambiguity_reason": "",
+  "answer": "9",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "digit product -> affine a=2, b=1",
+    "digit product -> right shift shift=1",
+    "digit product -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    76,
+    5,
+    116,
+    111,
+    75
+  ],
+  "demonstration_outputs": [
+    "21",
+    "2",
+    "3",
+    "0",
+    "17"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product -> right shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "3f9afe6f50b9",
+  "prompt_style": "plain",
+  "query_input": 63,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "63",
+      "output": "18",
+      "stage": "digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "18",
+      "output": "9",
+      "stage": "right shift shift=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product -> right shift shift=1",
+  "rule_primitives": [
+    "digit_product",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_then_right_shift"
+}

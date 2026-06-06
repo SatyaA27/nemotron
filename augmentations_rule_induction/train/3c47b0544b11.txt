@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (25, 25) -> 7
+2. (13, 38) -> 11
+3. (41, 17) -> 22
+4. (76, 28) -> 13
+5. (64, 27) -> 18
+
+Query:
+(42, 29) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise or -> digit sum.
+2. if a is greater than b then multiply; otherwise or -> count set bits width=8.
+3. if a is greater than b then multiply; otherwise or -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (25, 25): 25 or 25 = 25; digit sum(25) = 7; output 7.
+  - (13, 38): 13 or 38 = 47; digit sum(47) = 11; output 11.
+  - (41, 17): 41 * 17 = 697; digit sum(697) = 22; output 22.
+  - Matches every demonstration.
+- Candidate 2 fails: (25, 25) would map to 3, but the demonstration output is 7.
+- Candidate 3 fails: (25, 25) would map to 1, but the demonstration output is 7.
+
+Apply:
+- (42, 29): a is greater than b is True; use multiply.
+- 42 * 29 = 1218.
+- digit sum(1218) = 12.
+- Therefore (42, 29) maps to 12.
+
+Verify:
+- Independent stage check: 42 * 29 = 1218; digit sum(1218) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "92",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "reverse bits width=5 -> reverse digits",
+    "mask bits mask=7 -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    75,
+    111,
+    69,
+    70,
+    61,
+    31
+  ],
+  "demonstration_outputs": [
+    "62",
+    "3",
+    "2",
+    "21",
+    "32",
+    "13"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse bits width=5 -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 5
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "d56012e8a71d",
+  "prompt_style": "plain",
+  "query_input": 87,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "87",
+      "output": "29",
+      "stage": "reverse bits width=5",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "29",
+      "output": "92",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 5
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "reverse bits width=5 -> reverse digits",
+  "rule_primitives": [
+    "reverse_bits",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 5
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_bits_then_reverse_digits"
+}

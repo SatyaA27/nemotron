@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7, 39) -> 6366
+2. (32, 2) -> 3486
+3. (68, 38) -> 33726
+4. (6, 43) -> 7221
+5. (71, 18) -> 23781
+
+Query:
+(78, 26) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> mask bits mask=7 -> affine a=3, b=-3.
+2. add -> square offset b=7 -> affine a=3, b=-3.
+
+Testing:
+- Candidate 1 fails: (7, 39) would map to 15, but the demonstration output is 6366.
+- Candidate 2 checks:
+  - (7, 39): 46^2 + 7 = 2123; 3*2123 + -3 = 6366; output 6366.
+  - (32, 2): 34^2 + 7 = 1163; 3*1163 + -3 = 3486; output 3486.
+  - (68, 38): 106^2 + 7 = 11243; 3*11243 + -3 = 33726; output 33726.
+  - Matches every demonstration.
+
+Apply:
+- 78 + 26 = 104.
+- 104^2 + 7 = 10823.
+- 3*10823 + -3 = 32466.
+- Therefore (78, 26) maps to 32466.
+
+Verify:
+- Independent stage check: 104^2 + 7 = 10823; 3*10823 + -3 = 32466.
+- The boxed answer is 32466.
+
+\boxed{32466}

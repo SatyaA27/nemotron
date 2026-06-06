@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (25, 6) -> 3
+2. (84, 35) -> 9
+3. (12, 8) -> 2
+4. (65, 9) -> 21
+5. (15, 35) -> 28
+
+Query:
+(103, 36) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> reverse digits.
+2. or -> digit product.
+
+Testing:
+- Candidate 1 fails: (25, 6) would map to 13, but the demonstration output is 3.
+- Candidate 2 checks:
+  - (25, 6): 25 or 6 = 31; digit product(31) = 3; output 3.
+  - (84, 35): 84 or 35 = 119; digit product(119) = 9; output 9.
+  - (12, 8): 12 or 8 = 12; digit product(12) = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- 103 or 36 = 103.
+- digit product(103) = 0.
+- Therefore (103, 36) maps to 0.
+
+Verify:
+- Independent stage check: 103 or 36 = 103; digit product(103) = 0.
+- The boxed answer is 0.
+
+\boxed{0}

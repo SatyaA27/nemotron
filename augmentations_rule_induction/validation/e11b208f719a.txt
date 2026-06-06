@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (202, 134) -> 68
+2. (163, 93) -> 70
+3. (137, 101) -> 36
+4. (264, 5) -> 4
+
+Query:
+(211, 34) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. xor.
+3. mod.
+
+Testing:
+- Candidate 1 fails: (202, 134) would map to 206, but the demonstration output is 68.
+- Candidate 2 fails: (202, 134) would map to 76, but the demonstration output is 68.
+- Candidate 3 checks:
+  - (202, 134): 202 mod 134 = 68; output 68.
+  - (163, 93): 163 mod 93 = 70; output 70.
+  - (137, 101): 137 mod 101 = 36; output 36.
+  - Matches every demonstration.
+
+Apply:
+- 211 mod 34 = 7.
+- Therefore (211, 34) maps to 7.
+
+Verify:
+- Independent stage check: 211 mod 34 = 7.
+- The boxed answer is 7.
+
+\boxed{7}

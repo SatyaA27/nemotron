@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (75, 29) -> 401
+2. (24, 8) -> 23
+3. (1, 18) -> 91
+4. (67, 6) -> 37
+5. (120, 17) -> 731
+
+Query:
+(46, 18) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> add.
+2. add -> count set bits width=8.
+3. add -> digit sum.
+4. mod -> swap digits.
+5. add -> swap digits.
+
+Testing:
+- Candidate 1 fails: (75, 29) would map to <invalid>, but the demonstration output is 401.
+- Candidate 2 fails: (75, 29) would map to 3, but the demonstration output is 401.
+- Candidate 3 fails: (75, 29) would map to 5, but the demonstration output is 401.
+- Candidate 4 fails: (75, 29) would map to 71, but the demonstration output is 401.
+- Candidate 5 checks:
+  - (75, 29): 75 + 29 = 104; swap digits(104) = 401; output 401.
+  - (24, 8): 24 + 8 = 32; swap digits(32) = 23; output 23.
+  - (1, 18): 1 + 18 = 19; swap digits(19) = 91; output 91.
+  - Matches every demonstration.
+
+Apply:
+- 46 + 18 = 64.
+- swap digits(64) = 46.
+- Therefore (46, 18) maps to 46.
+
+Verify:
+- Independent stage check: 46 + 18 = 64; swap digits(64) = 46.
+- The boxed answer is 46.
+
+\boxed{46}

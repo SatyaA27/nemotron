@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4544 -> 568
+2. 9177 -> 1147
+3. 9320 -> 1165
+4. 1921 -> 240
+5. 9730 -> 1216
+6. 7584 -> 948
+
+Query:
+3733 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=1 -> affine a=2, b=1.
+2. right shift shift=1 -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: 4544 would map to 4545, but the demonstration output is 568.
+- Candidate 2 checks:
+  - 4544: 4544 >> 1 = 2272; 2272 >> 2 = 568; output 568.
+  - 9177: 9177 >> 1 = 4588; 4588 >> 2 = 1147; output 1147.
+  - 9320: 9320 >> 1 = 4660; 4660 >> 2 = 1165; output 1165.
+  - Matches every demonstration.
+
+Apply:
+- 3733 >> 1 = 1866.
+- 1866 >> 2 = 466.
+- Therefore 3733 maps to 466.
+
+Verify:
+- Independent stage check: 3733 >> 1 = 1866; 1866 >> 2 = 466.
+- The boxed answer is 466.
+
+\boxed{466}

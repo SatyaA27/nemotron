@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 31 ^ ? -> 9
+2. 57 ^ ? -> 5
+3. 75 ^ ? -> 14
+4. 2 ^ ? -> 1
+5. 76 ^ ? -> 18
+6. 97 ^ ? -> 12
+7. 63 ^ ? -> 11
+
+Query:
+69 ^ ? -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=4, b=-7.
+2. affine a=4, b=-7 -> count set bits width=8.
+3. affine a=4, b=-7 -> digit product.
+4. affine a=4, b=-7 -> digit sum.
+5. swap digits -> digit sum.
+
+Testing:
+- Candidate 1 fails: 57 would map to 41, but the demonstration output is 5.
+- Candidate 2 fails: 31 would map to 5, but the demonstration output is 9.
+- Candidate 3 fails: 31 would map to 7, but the demonstration output is 9.
+- Candidate 4 checks:
+  - 31: 4*31 + -7 = 117; digit sum(117) = 9; output 9.
+  - 57: 4*57 + -7 = 221; digit sum(221) = 5; output 5.
+  - 75: 4*75 + -7 = 293; digit sum(293) = 14; output 14.
+  - Matches every demonstration.
+- Candidate 5 fails: 31 would map to 4, but the demonstration output is 9.
+
+Apply:
+- 4*69 + -7 = 269.
+- digit sum(269) = 17.
+- Therefore 69 ^ ? maps to 17.
+
+Verify:
+- Independent stage check: 4*69 + -7 = 269; digit sum(269) = 17.
+- The boxed answer is 17.
+
+\boxed{17}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6592, 1230) -> 672
+2. (8839, 1672) -> 54
+3. (6260, 2342) -> 192
+4. (8430, 2115) -> 0
+
+Query:
+(4698, 1736) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit sum.
+2. xor -> reverse digits.
+3. xor -> count set bits width=8.
+4. xor -> digit product.
+
+Testing:
+- Candidate 1 fails: (6592, 1230) would map to 22, but the demonstration output is 672.
+- Candidate 2 fails: (6592, 1230) would map to 8347, but the demonstration output is 672.
+- Candidate 3 fails: (6592, 1230) would map to 3, but the demonstration output is 672.
+- Candidate 4 checks:
+  - (6592, 1230): 6592 xor 1230 = 7438; digit product(7438) = 672; output 672.
+  - (8839, 1672): 8839 xor 1672 = 9231; digit product(9231) = 54; output 54.
+  - (6260, 2342): 6260 xor 2342 = 4434; digit product(4434) = 192; output 192.
+  - Matches every demonstration.
+
+Apply:
+- 4698 xor 1736 = 5266.
+- digit product(5266) = 360.
+- Therefore (4698, 1736) maps to 360.
+
+Verify:
+- Independent stage check: 4698 xor 1736 = 5266; digit product(5266) = 360.
+- The boxed answer is 360.
+
+\boxed{360}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (71, 6) -> 362945
+2. (13, 36) -> 438041
+3. (3, 39) -> 27371
+4. (36, 7) -> 127001
+5. (74, 22) -> 5300761
+
+Query:
+(30, 26) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-2 -> affine a=2, b=-3.
+2. multiply -> digit product -> affine a=2, b=-3.
+
+Testing:
+- Candidate 1 checks:
+  - (71, 6): 426^2 + -2 = 181474; 2*181474 + -3 = 362945; output 362945.
+  - (13, 36): 468^2 + -2 = 219022; 2*219022 + -3 = 438041; output 438041.
+  - (3, 39): 117^2 + -2 = 13687; 2*13687 + -3 = 27371; output 27371.
+  - Matches every demonstration.
+- Candidate 2 fails: (71, 6) would map to 93, but the demonstration output is 362945.
+
+Apply:
+- 30 * 26 = 780.
+- 780^2 + -2 = 608398.
+- 2*608398 + -3 = 1216793.
+- Therefore (30, 26) maps to 1216793.
+
+Verify:
+- Independent stage check: 780^2 + -2 = 608398; 2*608398 + -3 = 1216793.
+- The boxed answer is 1216793.
+
+\boxed{1216793}

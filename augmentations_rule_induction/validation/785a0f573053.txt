@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 266 -> 53
+2. 169 -> 61
+3. 137 -> 41
+4. 116 -> 29
+5. 253 -> 37
+6. 237 -> 45
+
+Query:
+213 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> reverse digits -> affine a=1, b=6.
+2. digit sum -> affine a=4, b=-9 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 266 would map to 47, but the demonstration output is 53.
+- Candidate 2 checks:
+  - 266: 4*14 + -9 = 47; 1*47 + 6 = 53; output 53.
+  - 169: 4*16 + -9 = 55; 1*55 + 6 = 61; output 61.
+  - 137: 4*11 + -9 = 35; 1*35 + 6 = 41; output 41.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(213) = 6.
+- 4*6 + -9 = 15.
+- 1*15 + 6 = 21.
+- Therefore 213 maps to 21.
+
+Verify:
+- Independent stage check: 4*6 + -9 = 15; 1*15 + 6 = 21.
+- The boxed answer is 21.
+
+\boxed{21}

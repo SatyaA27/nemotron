@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7778, 946) -> 14
+2. (1306, 1158) -> 6
+3. (4174, 2422) -> 4
+4. (8502, 33) -> 7
+
+Query:
+(3949, 1726) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> count set bits width=8.
+2. digit sum pair -> digit sum.
+3. digit sum pair -> mask bits mask=15.
+4. digit sum pair -> mask bits mask=12.
+5. digit sum pair -> digit product.
+
+Testing:
+- Candidate 1 fails: (7778, 946) would map to 6, but the demonstration output is 14.
+- Candidate 2 fails: (7778, 946) would map to 18, but the demonstration output is 14.
+- Candidate 3 checks:
+  - (7778, 946): 7778 digit_sum_pair 946 = 7614; 7614 & 15 = 14; output 14.
+  - (1306, 1158): 1306 digit_sum_pair 1158 = 2454; 2454 & 15 = 6; output 6.
+  - (4174, 2422): 4174 digit_sum_pair 2422 = 6596; 6596 & 15 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 4 fails: (7778, 946) would map to 12, but the demonstration output is 14.
+- Candidate 5 fails: (7778, 946) would map to 168, but the demonstration output is 14.
+
+Apply:
+- 3949 digit_sum_pair 1726 = 4665.
+- 4665 & 15 = 9.
+- Therefore (3949, 1726) maps to 9.
+
+Verify:
+- Independent stage check: 3949 digit_sum_pair 1726 = 4665; 4665 & 15 = 9.
+- The boxed answer is 9.
+
+\boxed{9}

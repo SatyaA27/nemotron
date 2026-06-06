@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 70 $ -> 4895
+2. 74 $ -> 5471
+3. 76 $ -> 5771
+4. 5 $ -> 20
+5. 94 $ -> 8831
+6. 63 $ -> 3964
+
+Query:
+97 $ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. square offset b=-5.
+3. swap digits.
+
+Testing:
+- Candidate 1 fails: 70 would map to 7, but the demonstration output is 4895.
+- Candidate 2 checks:
+  - 70: 70^2 + -5 = 4895; output 4895.
+  - 74: 74^2 + -5 = 5471; output 5471.
+  - 76: 76^2 + -5 = 5771; output 5771.
+  - Matches every demonstration.
+- Candidate 3 fails: 70 would map to 7, but the demonstration output is 4895.
+
+Apply:
+- 97^2 + -5 = 9404.
+- Therefore 97 $ maps to 9404.
+
+Verify:
+- Independent stage check: 97^2 + -5 = 9404.
+- The boxed answer is 9404.
+
+\boxed{9404}

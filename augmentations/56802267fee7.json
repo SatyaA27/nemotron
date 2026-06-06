@@ -1,0 +1,138 @@
+{
+  "ambiguity_reason": "",
+  "answer": "23",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "digit sum pair -> reverse digits",
+    "digit sum pair -> digit sum",
+    "mod -> digit sum",
+    "and -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      8106,
+      952
+    ],
+    [
+      3212,
+      2578
+    ],
+    [
+      9132,
+      1346
+    ],
+    [
+      6761,
+      2797
+    ],
+    [
+      1603,
+      4149
+    ],
+    [
+      3902,
+      2810
+    ],
+    [
+      2884,
+      384
+    ]
+  ],
+  "demonstration_outputs": [
+    "21",
+    "20",
+    "19",
+    "25",
+    "18",
+    "15",
+    "17"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "002aa0c3bd54",
+  "prompt_style": "plain",
+  "query_input": [
+    1745,
+    1041
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(1745, 1041)",
+      "output": "2786",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2786",
+      "output": "23",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "digit_sum_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_digit_sum"
+}

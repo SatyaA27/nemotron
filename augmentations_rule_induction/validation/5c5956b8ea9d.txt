@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 278 -> 12553
+2. 159 -> 2034
+3. 269 -> 11673
+4. 111 -> 10
+
+Query:
+192 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=2, b=1.
+2. digit product -> square offset b=9.
+
+Testing:
+- Candidate 1 fails: 278 would map to 225, but the demonstration output is 12553.
+- Candidate 2 checks:
+  - 278: digit product(278) = 112; 112^2 + 9 = 12553; output 12553.
+  - 159: digit product(159) = 45; 45^2 + 9 = 2034; output 2034.
+  - 269: digit product(269) = 108; 108^2 + 9 = 11673; output 11673.
+  - Matches every demonstration.
+
+Apply:
+- digit product(192) = 18.
+- 18^2 + 9 = 333.
+- Therefore 192 maps to 333.
+
+Verify:
+- Independent stage check: digit product(192) = 18; 18^2 + 9 = 333.
+- The boxed answer is 333.
+
+\boxed{333}

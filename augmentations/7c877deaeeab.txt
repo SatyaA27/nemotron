@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2678 -> 119
+2. 1439 -> 89
+3. 4335 -> 79
+4. 7552 -> 99
+5. 7932 -> 109
+
+Query:
+4901 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=5, b=4.
+2. digit sum -> mask bits mask=7.
+3. digit sum -> reverse digits.
+4. count set bits width=8 -> affine a=5, b=4.
+5. swap digits -> affine a=5, b=4.
+
+Testing:
+- Candidate 1 checks:
+  - 2678: digit sum(2678) = 23; 5*23 + 4 = 119; output 119.
+  - 1439: digit sum(1439) = 17; 5*17 + 4 = 89; output 89.
+  - 4335: digit sum(4335) = 15; 5*15 + 4 = 79; output 79.
+  - Matches every demonstration.
+- Candidate 2 fails: 2678 would map to 7, but the demonstration output is 119.
+- Candidate 3 fails: 2678 would map to 32, but the demonstration output is 119.
+- Candidate 4 fails: 2678 would map to 29, but the demonstration output is 119.
+- Candidate 5 fails: 2678 would map to 43364, but the demonstration output is 119.
+
+Apply:
+- digit sum(4901) = 14.
+- 5*14 + 4 = 74.
+- Therefore 4901 maps to 74.
+
+Verify:
+- Independent stage check: digit sum(4901) = 14; 5*14 + 4 = 74.
+- The boxed answer is 74.
+
+\boxed{74}

@@ -1,0 +1,127 @@
+{
+  "ambiguity_reason": "",
+  "answer": "160",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "right shift shift=3 -> digit sum",
+    "right shift shift=3 -> swap digits",
+    "swap digits -> left shift shift=3",
+    "right shift shift=3 -> left shift shift=3",
+    "affine a=2, b=1 -> left shift shift=3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    188,
+    75,
+    131,
+    69,
+    176,
+    94,
+    137
+  ],
+  "demonstration_outputs": [
+    "184",
+    "72",
+    "128",
+    "64",
+    "176",
+    "88",
+    "136"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "right shift shift=3 -> left shift shift=3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "8667a2713bfc",
+  "prompt_style": "plain",
+  "query_input": 165,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "165",
+      "output": "20",
+      "stage": "right shift shift=3",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "20",
+      "output": "160",
+      "stage": "left shift shift=3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "right shift shift=3 -> left shift shift=3",
+  "rule_primitives": [
+    "left_shift",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "right_shift_then_left_shift"
+}

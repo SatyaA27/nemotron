@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 36) -> 35
+2. (119, 8) -> 7
+3. (54, 29) -> 21
+4. (6, 8) -> 4
+5. (57, 62) -> 9
+6. (14, 35) -> 36
+7. (76, 54) -> 0
+
+Query:
+(64, 22) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit product.
+2. multiply -> digit product.
+3. digit sum pair -> digit product.
+4. digit sum pair -> swap digits.
+
+Testing:
+- Candidate 1 fails: (49, 36) would map to 6, but the demonstration output is 35.
+- Candidate 2 fails: (49, 36) would map to 168, but the demonstration output is 35.
+- Candidate 3 checks:
+  - (49, 36): 49 digit_sum_pair 36 = 75; digit product(75) = 35; output 35.
+  - (119, 8): 119 digit_sum_pair 8 = 117; digit product(117) = 7; output 7.
+  - (54, 29): 54 digit_sum_pair 29 = 73; digit product(73) = 21; output 21.
+  - Matches every demonstration.
+- Candidate 4 fails: (49, 36) would map to 57, but the demonstration output is 35.
+
+Apply:
+- 64 digit_sum_pair 22 = 86.
+- digit product(86) = 48.
+- Therefore (64, 22) maps to 48.
+
+Verify:
+- Independent stage check: 64 digit_sum_pair 22 = 86; digit product(86) = 48.
+- The boxed answer is 48.
+
+\boxed{48}

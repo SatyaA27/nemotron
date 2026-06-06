@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 ? -> 5471
+2. 69 ? -> 4756
+3. 75 ? -> 5620
+4. 83 ? -> 6884
+5. 87 ? -> 7564
+6. 63 ? -> 3964
+7. 24 ? -> 571
+
+Query:
+85 ? -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. mask bits mask=7.
+3. digit product.
+4. affine a=2, b=1.
+5. square offset b=-5.
+
+Testing:
+- Candidate 1 fails: 74 would map to 47, but the demonstration output is 5471.
+- Candidate 2 fails: 74 would map to 2, but the demonstration output is 5471.
+- Candidate 3 fails: 74 would map to 28, but the demonstration output is 5471.
+- Candidate 4 fails: 74 would map to 149, but the demonstration output is 5471.
+- Candidate 5 checks:
+  - 74: 74^2 + -5 = 5471; output 5471.
+  - 69: 69^2 + -5 = 4756; output 4756.
+  - 75: 75^2 + -5 = 5620; output 5620.
+  - Matches every demonstration.
+
+Apply:
+- 85^2 + -5 = 7220.
+- Therefore 85 ? maps to 7220.
+
+Verify:
+- Independent stage check: 85^2 + -5 = 7220.
+- The boxed answer is 7220.
+
+\boxed{7220}

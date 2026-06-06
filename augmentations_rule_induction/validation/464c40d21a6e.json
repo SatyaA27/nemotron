@@ -1,0 +1,185 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 4
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> mask bits mask=7",
+    "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> affine a=3, b=11",
+    "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> digit sum",
+    "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> digit product",
+    "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> affine a=3, b=12"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    6,
+    123,
+    -67,
+    70,
+    -85,
+    58,
+    -38
+  ],
+  "demonstration_outputs": [
+    "38",
+    "1091",
+    "13454",
+    "614",
+    "21662",
+    "506",
+    "4319"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> affine a=3, b=11"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -8
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 3,
+              "b": -9
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 11
+        }
+      }
+    ]
+  },
+  "prompt_hash": "b486325891bd",
+  "prompt_style": "plain",
+  "query_input": 2,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "2",
+      "output": "-3",
+      "stage": "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-3",
+      "output": "2",
+      "stage": "affine a=3, b=11",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -8
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 3,
+              "b": -9
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 11
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> affine a=3, b=11",
+  "rule_primitives": [
+    "affine",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -8
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 3,
+              "b": -9
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 11
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_nonnegative_affine_square_offset_then_affine"
+}

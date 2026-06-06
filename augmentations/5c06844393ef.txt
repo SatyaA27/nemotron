@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (54, 44) -> 432
+2. (51, 33) -> 1328
+3. (83, 3) -> 25632
+4. (32, 18) -> 816
+5. (58, 33) -> 2532
+6. (69, 15) -> 11696
+
+Query:
+(30, 34) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse digits -> affine a=4, b=4.
+2. multiply -> square offset b=7 -> affine a=4, b=4.
+3. abs diff -> square offset b=7 -> affine a=4, b=4.
+
+Testing:
+- Candidate 1 fails: (54, 44) would map to 8, but the demonstration output is 432.
+- Candidate 2 fails: (54, 44) would map to 22581536, but the demonstration output is 432.
+- Candidate 3 checks:
+  - (54, 44): 10^2 + 7 = 107; 4*107 + 4 = 432; output 432.
+  - (51, 33): 18^2 + 7 = 331; 4*331 + 4 = 1328; output 1328.
+  - (83, 3): 80^2 + 7 = 6407; 4*6407 + 4 = 25632; output 25632.
+  - Matches every demonstration.
+
+Apply:
+- |30 - 34| = 4.
+- 4^2 + 7 = 23.
+- 4*23 + 4 = 96.
+- Therefore (30, 34) maps to 96.
+
+Verify:
+- Independent stage check: 4^2 + 7 = 23; 4*23 + 4 = 96.
+- The boxed answer is 96.
+
+\boxed{96}

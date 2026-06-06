@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6481 -> 192
+2. 5385 -> 600
+3. 7017 -> 0
+4. 9721 -> 126
+
+Query:
+5367 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. digit product.
+3. swap digits.
+
+Testing:
+- Candidate 1 fails: 6481 would map to 1846, but the demonstration output is 192.
+- Candidate 2 checks:
+  - 6481: digit product(6481) = 192; output 192.
+  - 5385: digit product(5385) = 600; output 600.
+  - 7017: digit product(7017) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 3 fails: 6481 would map to 1486, but the demonstration output is 192.
+
+Apply:
+- digit product(5367) = 630.
+- Therefore 5367 maps to 630.
+
+Verify:
+- Independent stage check: digit product(5367) = 630.
+- The boxed answer is 630.
+
+\boxed{630}

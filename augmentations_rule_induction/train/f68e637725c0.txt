@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 94 -> 1497
+2. 76 -> 1209
+3. 15 -> 233
+4. 74 -> 1177
+
+Query:
+32 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=2 -> affine a=4, b=-7.
+2. left shift shift=2 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 94: 94 << 2 = 376; 4*376 + -7 = 1497; output 1497.
+  - 76: 76 << 2 = 304; 4*304 + -7 = 1209; output 1209.
+  - 15: 15 << 2 = 60; 4*60 + -7 = 233; output 233.
+  - Matches every demonstration.
+- Candidate 2 fails: 94 would map to 673, but the demonstration output is 1497.
+
+Apply:
+- 32 << 2 = 128.
+- 4*128 + -7 = 505.
+- Therefore 32 maps to 505.
+
+Verify:
+- Independent stage check: 32 << 2 = 128; 4*128 + -7 = 505.
+- The boxed answer is 505.
+
+\boxed{505}

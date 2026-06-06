@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 94 -> 49
+2. -31 -> -124
+3. 18 -> 81
+4. 73 -> 292
+5. 8 -> 8
+6. 15 -> 60
+7. -21 -> -84
+
+Query:
+-9 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=2; otherwise swap digits.
+2. if a and b have the same digit length then left shift shift=2; otherwise swap digits.
+3. if x is odd then swap digits; otherwise left shift shift=2.
+4. if a is greater than b then left shift shift=2; otherwise swap digits.
+5. if x is nonnegative then left shift shift=2; otherwise swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 94: 94: x is odd is False; use swap digits; swap digits(94) = 49; output 49.
+  - -31: -31: x is odd is True; use left shift shift=2; -31 << 2 = -124; output -124.
+  - 18: 18: x is odd is False; use swap digits; swap digits(18) = 81; output 81.
+  - Matches every demonstration.
+- Candidate 2 fails: 94 would map to <invalid>, but the demonstration output is 49.
+- Candidate 3 fails: 94 would map to 376, but the demonstration output is 49.
+- Candidate 4 fails: 94 would map to <invalid>, but the demonstration output is 49.
+- Candidate 5 fails: 94 would map to 376, but the demonstration output is 49.
+
+Apply:
+- -9: x is odd is True; use left shift shift=2.
+- -9 << 2 = -36.
+- Therefore -9 maps to -36.
+
+Verify:
+- Independent stage check: -9: x is odd is True; use left shift shift=2; -9 << 2 = -36.
+- The boxed answer is -36.
+
+\boxed{-36}

@@ -1,0 +1,163 @@
+{
+  "ambiguity_reason": "",
+  "answer": "50",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 4
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then add; otherwise or",
+    "if a is greater than b then or; otherwise add",
+    "if x is nonnegative then add; otherwise or",
+    "if x is odd then add; otherwise or",
+    "if a is greater than b then add; otherwise or"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      11,
+      12
+    ],
+    [
+      44,
+      21
+    ],
+    [
+      56,
+      33
+    ],
+    [
+      32,
+      2
+    ],
+    [
+      12,
+      19
+    ],
+    [
+      36,
+      19
+    ],
+    [
+      20,
+      26
+    ]
+  ],
+  "demonstration_outputs": [
+    "15",
+    "65",
+    "89",
+    "34",
+    "31",
+    "55",
+    "30"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a is greater than b then add; otherwise or"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "1ff2ca6ef09f",
+  "prompt_style": "plain",
+  "query_input": [
+    30,
+    20
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(30, 20)",
+      "output": "50",
+      "stage": "if a is greater than b then add; otherwise or",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then add; otherwise or",
+  "rule_primitives": [
+    "add",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_a_gt_b_add_or"
+}

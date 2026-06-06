@@ -1,0 +1,134 @@
+{
+  "ambiguity_reason": "",
+  "answer": "8",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 2
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if a is greater than b then reverse digits; otherwise digit product",
+    "if a and b have the same digit length then reverse digits; otherwise digit product",
+    "if x is odd then reverse digits; otherwise digit product",
+    "if x is nonnegative then reverse digits; otherwise digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    3,
+    70,
+    -32,
+    53,
+    66
+  ],
+  "demonstration_outputs": [
+    "3",
+    "0",
+    "6",
+    "35",
+    "36"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is odd then reverse digits; otherwise digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "3a2ed47ca3f6",
+  "prompt_style": "plain",
+  "query_input": -42,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "-42",
+      "output": "8",
+      "stage": "if x is odd then reverse digits; otherwise digit product",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then reverse digits; otherwise digit product",
+  "rule_primitives": [
+    "digit_product",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_reverse_digits_digit_product"
+}

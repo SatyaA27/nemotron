@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (43, 25) -> 1289
+2. (98, 14) -> 28217
+3. (14, 14) -> -7
+4. (23, 45) -> 1929
+5. (42, 29) -> 669
+
+Query:
+(94, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-2 -> affine a=4, b=1.
+2. abs diff -> square offset b=-2 -> affine a=4, b=2.
+3. abs diff -> digit sum -> affine a=4, b=1.
+4. add -> square offset b=-2 -> affine a=4, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (43, 25): 18^2 + -2 = 322; 4*322 + 1 = 1289; output 1289.
+  - (98, 14): 84^2 + -2 = 7054; 4*7054 + 1 = 28217; output 28217.
+  - (14, 14): 0^2 + -2 = -2; 4*-2 + 1 = -7; output -7.
+  - Matches every demonstration.
+- Candidate 2 fails: (43, 25) would map to 1290, but the demonstration output is 1289.
+- Candidate 3 fails: (43, 25) would map to 37, but the demonstration output is 1289.
+- Candidate 4 fails: (43, 25) would map to 18489, but the demonstration output is 1289.
+
+Apply:
+- |94 - 17| = 77.
+- 77^2 + -2 = 5927.
+- 4*5927 + 1 = 23709.
+- Therefore (94, 17) maps to 23709.
+
+Verify:
+- Independent stage check: 77^2 + -2 = 5927; 4*5927 + 1 = 23709.
+- The boxed answer is 23709.
+
+\boxed{23709}

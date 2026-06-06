@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (91, 41) -> 5
+2. (88, 27) -> 16
+3. (1, 11) -> 1
+4. (55, 63) -> 8
+5. (43, 25) -> 81
+
+Query:
+(15, 47) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> swap digits.
+2. swap digits -> abs diff.
+3. abs diff -> swap digits.
+4. abs diff -> digit product.
+
+Testing:
+- Candidate 1 fails: (91, 41) would map to 411, but the demonstration output is 5.
+- Candidate 2 fails: (91, 41) would map to <invalid>, but the demonstration output is 5.
+- Candidate 3 checks:
+  - (91, 41): |91 - 41| = 50; swap digits(50) = 5; output 5.
+  - (88, 27): |88 - 27| = 61; swap digits(61) = 16; output 16.
+  - (1, 11): |1 - 11| = 10; swap digits(10) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 4 fails: (91, 41) would map to 0, but the demonstration output is 5.
+
+Apply:
+- |15 - 47| = 32.
+- swap digits(32) = 23.
+- Therefore (15, 47) maps to 23.
+
+Verify:
+- Independent stage check: |15 - 47| = 32; swap digits(32) = 23.
+- The boxed answer is 23.
+
+\boxed{23}

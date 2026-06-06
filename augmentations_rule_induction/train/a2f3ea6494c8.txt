@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (37, 10) -> 27
+2. (35, 61) -> 11
+3. (118, 20) -> 8
+4. (54, 18) -> 4
+5. (47, 23) -> 3
+6. (7, 28) -> 21
+
+Query:
+(31, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse bits width=5.
+2. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (37, 10): |37 - 10| = 27; reverse bits(27) = 27; output 27.
+  - (35, 61): |35 - 61| = 26; reverse bits(26) = 11; output 11.
+  - (118, 20): |118 - 20| = 98; reverse bits(98) = 8; output 8.
+  - Matches every demonstration.
+- Candidate 2 fails: (37, 10) would map to 9, but the demonstration output is 27.
+
+Apply:
+- |31 - 25| = 6.
+- reverse bits(6) = 12.
+- Therefore (31, 25) maps to 12.
+
+Verify:
+- Independent stage check: |31 - 25| = 6; reverse bits(6) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

@@ -1,0 +1,88 @@
+{
+  "ambiguity_reason": "",
+  "answer": "5808",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "digit product",
+    "digit sum",
+    "swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    8904,
+    5286,
+    3737,
+    4341,
+    8090,
+    1207
+  ],
+  "demonstration_outputs": [
+    "4908",
+    "6285",
+    "7733",
+    "1344",
+    "98",
+    "7201"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "swap digits"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "b69d9b3ec34a",
+  "prompt_style": "plain",
+  "query_input": 8805,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "8805",
+      "output": "5808",
+      "stage": "swap digits",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits",
+  "rule_primitives": [
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "swap_digits"
+}

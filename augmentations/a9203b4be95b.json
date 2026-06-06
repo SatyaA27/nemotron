@@ -1,0 +1,162 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "xor -> swap digits -> count set bits",
+    "xor -> mask bits mask=15 -> count set bits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      113,
+      41
+    ],
+    [
+      28,
+      44
+    ],
+    [
+      57,
+      6
+    ],
+    [
+      107,
+      14
+    ],
+    [
+      109,
+      19
+    ],
+    [
+      52,
+      51
+    ]
+  ],
+  "demonstration_outputs": [
+    "1",
+    "0",
+    "4",
+    "2",
+    "3",
+    "3"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "xor -> mask bits mask=15 -> count set bits"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "prompt_hash": "bba63edcdac1",
+  "prompt_style": "plain",
+  "query_input": [
+    91,
+    25
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(91, 25)",
+      "output": "66",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "66",
+      "output": "2",
+      "stage": "mask bits mask=15",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "2",
+      "output": "1",
+      "stage": "count set bits",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> mask bits mask=15 -> count set bits",
+  "rule_primitives": [
+    "count_set_bits",
+    "mask_bits",
+    "xor"
+  ],
+  "simplification_reason": "canonicalized_count_width_after_mask",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_mask_bits_then_count_set_bits"
+}

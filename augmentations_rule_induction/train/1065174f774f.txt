@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3739, 3016) -> 2819206
+2. (6358, 2836) -> 4507822
+3. (4960, 4114) -> 5101360
+4. (8887, 2184) -> 4852302
+5. (5415, 2479) -> 3355946
+6. (1985, 1620) -> 803925
+
+Query:
+(4122, 2838) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> right shift shift=2.
+2. multiply -> right shift shift=2.
+3. and -> right shift shift=2.
+4. mod -> right shift shift=2.
+5. multiply -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (3739, 3016) would map to 180, but the demonstration output is 2819206.
+- Candidate 2 checks:
+  - (3739, 3016): 3739 * 3016 = 11276824; 11276824 >> 2 = 2819206; output 2819206.
+  - (6358, 2836): 6358 * 2836 = 18031288; 18031288 >> 2 = 4507822; output 4507822.
+  - (4960, 4114): 4960 * 4114 = 20405440; 20405440 >> 2 = 5101360; output 5101360.
+  - Matches every demonstration.
+- Candidate 3 fails: (3739, 3016) would map to 674, but the demonstration output is 2819206.
+- Candidate 4 fails: (3739, 3016) would map to 180, but the demonstration output is 2819206.
+- Candidate 5 fails: (3739, 3016) would map to 0, but the demonstration output is 2819206.
+
+Apply:
+- 4122 * 2838 = 11698236.
+- 11698236 >> 2 = 2924559.
+- Therefore (4122, 2838) maps to 2924559.
+
+Verify:
+- Independent stage check: 4122 * 2838 = 11698236; 11698236 >> 2 = 2924559.
+- The boxed answer is 2924559.
+
+\boxed{2924559}

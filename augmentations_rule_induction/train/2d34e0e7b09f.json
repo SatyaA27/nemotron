@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "17741",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> affine a=4, b=-3",
+    "abs diff -> affine a=4, b=-2",
+    "abs diff -> mask bits mask=7",
+    "abs diff -> affine a=4, b=-3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      3247,
+      744
+    ],
+    [
+      4329,
+      2154
+    ],
+    [
+      1641,
+      3
+    ],
+    [
+      2311,
+      2607
+    ],
+    [
+      6330,
+      4743
+    ],
+    [
+      6565,
+      2752
+    ]
+  ],
+  "demonstration_outputs": [
+    "10009",
+    "8697",
+    "6549",
+    "1181",
+    "6345",
+    "15249"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> affine a=4, b=-3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "b9c0f6a4dee0",
+  "prompt_style": "plain",
+  "query_input": [
+    4502,
+    66
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(4502, 66)",
+      "output": "4436",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "4436",
+      "output": "17741",
+      "stage": "affine a=4, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> affine a=4, b=-3",
+  "rule_primitives": [
+    "abs_diff",
+    "affine"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_affine"
+}

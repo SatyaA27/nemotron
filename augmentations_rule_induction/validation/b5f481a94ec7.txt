@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 148 -> 753
+2. 227 -> 1148
+3. 131 -> 668
+4. 137 -> 698
+5. 237 -> 1198
+6. 132 -> 673
+
+Query:
+252 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7.
+2. affine a=5, b=13.
+3. count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 148 would map to 4, but the demonstration output is 753.
+- Candidate 2 checks:
+  - 148: 5*148 + 13 = 753; output 753.
+  - 227: 5*227 + 13 = 1148; output 1148.
+  - 131: 5*131 + 13 = 668; output 668.
+  - Matches every demonstration.
+- Candidate 3 fails: 148 would map to 3, but the demonstration output is 753.
+
+Apply:
+- 5*252 + 13 = 1273.
+- Therefore 252 maps to 1273.
+
+Verify:
+- Independent stage check: 5*252 + 13 = 1273.
+- The boxed answer is 1273.
+
+\boxed{1273}

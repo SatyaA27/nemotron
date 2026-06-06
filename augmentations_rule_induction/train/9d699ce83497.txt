@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9170, 496) -> 26
+2. (1094, 1045) -> 14
+3. (1625, 1096) -> 17
+4. (8527, 2174) -> 47
+5. (2678, 3573) -> 45
+6. (2090, 2946) -> 24
+7. (8517, 1782) -> 36
+
+Query:
+(1699, 4143) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum.
+2. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (9170, 496): 9170 * 496 = 4548320; digit sum(4548320) = 26; output 26.
+  - (1094, 1045): 1094 * 1045 = 1143230; digit sum(1143230) = 14; output 14.
+  - (1625, 1096): 1625 * 1096 = 1781000; digit sum(1781000) = 17; output 17.
+  - Matches every demonstration.
+- Candidate 2 fails: (9170, 496) would map to 25, but the demonstration output is 26.
+
+Apply:
+- 1699 * 4143 = 7038957.
+- digit sum(7038957) = 39.
+- Therefore (1699, 4143) maps to 39.
+
+Verify:
+- Independent stage check: 1699 * 4143 = 7038957; digit sum(7038957) = 39.
+- The boxed answer is 39.
+
+\boxed{39}

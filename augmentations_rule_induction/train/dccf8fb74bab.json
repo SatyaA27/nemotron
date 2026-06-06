@@ -1,0 +1,148 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-74",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 4
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x is odd then left shift shift=1; otherwise square offset b=7",
+    "if a and b have the same digit length then left shift shift=1; otherwise square offset b=7",
+    "if x is nonnegative then left shift shift=1; otherwise square offset b=7",
+    "if x has at least 2 digits then left shift shift=1; otherwise square offset b=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    72,
+    0,
+    75,
+    83,
+    -31,
+    73
+  ],
+  "demonstration_outputs": [
+    "5191",
+    "7",
+    "150",
+    "166",
+    "-62",
+    "146"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is odd then left shift shift=1; otherwise square offset b=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "5bb9f11e74eb",
+  "prompt_style": "plain",
+  "query_input": -37,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "-37",
+      "output": "-74",
+      "stage": "if x is odd then left shift shift=1; otherwise square offset b=7",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then left shift shift=1; otherwise square offset b=7",
+  "rule_primitives": [
+    "left_shift",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_left_shift_square_offset"
+}

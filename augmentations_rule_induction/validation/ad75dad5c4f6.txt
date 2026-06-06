@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (201, 74) -> 4974
+2. (143, 18) -> 12672
+3. (206, 64) -> 29672
+4. (181, 92) -> 9425
+5. (161, 43) -> 4745
+6. (227, 28) -> 40295
+
+Query:
+(186, 8) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. apply reverse digits to each input -> mod -> reverse digits.
+2. apply digit sum to each input -> multiply -> reverse digits.
+3. apply reverse digits to each input -> multiply -> reverse digits.
+4. apply reverse digits to each input -> add -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (201, 74) would map to 8, but the demonstration output is 4974.
+- Candidate 2 fails: (201, 74) would map to 33, but the demonstration output is 4974.
+- Candidate 3 checks:
+  - (201, 74): 102 * 47 = 4794; reverse digits(4794) = 4974; output 4974.
+  - (143, 18): 341 * 81 = 27621; reverse digits(27621) = 12672; output 12672.
+  - (206, 64): 602 * 46 = 27692; reverse digits(27692) = 29672; output 29672.
+  - Matches every demonstration.
+- Candidate 4 fails: (201, 74) would map to 941, but the demonstration output is 4974.
+
+Apply:
+- reverse digits each input: (186, 8) -> (681, 8).
+- 681 * 8 = 5448.
+- reverse digits(5448) = 8445.
+- Therefore (186, 8) maps to 8445.
+
+Verify:
+- Independent stage check: 681 * 8 = 5448; reverse digits(5448) = 8445.
+- The boxed answer is 8445.
+
+\boxed{8445}

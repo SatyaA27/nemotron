@@ -1,0 +1,121 @@
+{
+  "ambiguity_reason": "",
+  "answer": "793",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "right shift shift=3 -> digit sum",
+    "right shift shift=3 -> count set bits width=8",
+    "right shift shift=3 -> square offset b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    204,
+    237,
+    253,
+    166,
+    266
+  ],
+  "demonstration_outputs": [
+    "634",
+    "850",
+    "970",
+    "409",
+    "1098"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "right shift shift=3 -> square offset b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "3853d509ec6d",
+  "prompt_style": "plain",
+  "query_input": 227,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "227",
+      "output": "28",
+      "stage": "right shift shift=3",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "28",
+      "output": "793",
+      "stage": "square offset b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "right shift shift=3 -> square offset b=9",
+  "rule_primitives": [
+    "right_shift",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "right_shift_then_square_offset"
+}

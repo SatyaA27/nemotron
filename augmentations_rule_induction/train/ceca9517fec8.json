@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "24383842",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "mod -> square offset b=-2",
+    "abs diff -> square offset b=-2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      6888,
+      916
+    ],
+    [
+      8179,
+      852
+    ],
+    [
+      6515,
+      2148
+    ],
+    [
+      2926,
+      938
+    ],
+    [
+      7436,
+      1338
+    ],
+    [
+      7395,
+      2784
+    ],
+    [
+      1856,
+      2453
+    ]
+  ],
+  "demonstration_outputs": [
+    "35664782",
+    "53684927",
+    "19070687",
+    "3952142",
+    "37185602",
+    "21261319",
+    "356407"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> square offset b=-2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "581c7e58658b",
+  "prompt_style": "plain",
+  "query_input": [
+    5470,
+    532
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5470, 532)",
+      "output": "4938",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "4938",
+      "output": "24383842",
+      "stage": "square offset b=-2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> square offset b=-2",
+  "rule_primitives": [
+    "abs_diff",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_square_offset"
+}

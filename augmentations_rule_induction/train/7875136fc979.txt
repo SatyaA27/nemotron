@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (72, 34) -> 0
+2. (26, 32) -> 0
+3. (35, 28) -> 5
+4. (65, 39) -> 4
+5. (23, 44) -> 1
+6. (67, 12) -> 5
+7. (78, 24) -> 4
+
+Query:
+(22, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> mask bits mask=5.
+2. xor -> reverse digits.
+3. xor -> affine a=2, b=1.
+4. xor -> swap digits.
+5. xor -> mask bits mask=5.
+
+Testing:
+- Candidate 1 fails: (72, 34) would map to 4, but the demonstration output is 0.
+- Candidate 2 fails: (72, 34) would map to 601, but the demonstration output is 0.
+- Candidate 3 fails: (72, 34) would map to 213, but the demonstration output is 0.
+- Candidate 4 fails: (72, 34) would map to 601, but the demonstration output is 0.
+- Candidate 5 checks:
+  - (72, 34): 72 xor 34 = 106; 106 & 5 = 0; output 0.
+  - (26, 32): 26 xor 32 = 58; 58 & 5 = 0; output 0.
+  - (35, 28): 35 xor 28 = 63; 63 & 5 = 5; output 5.
+  - Matches every demonstration.
+
+Apply:
+- 22 xor 40 = 62.
+- 62 & 5 = 4.
+- Therefore (22, 40) maps to 4.
+
+Verify:
+- Independent stage check: 22 xor 40 = 62; 62 & 5 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

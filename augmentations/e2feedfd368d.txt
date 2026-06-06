@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8521, 4727) -> 18
+2. (5808, 1279) -> 35
+3. (1185, 731) -> 24
+4. (4140, 1936) -> 14
+
+Query:
+(6532, 2442) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse bits width=6.
+2. xor -> reverse bits width=6.
+
+Testing:
+- Candidate 1 checks:
+  - (8521, 4727): |8521 - 4727| = 3794; reverse bits(3794) = 18; output 18.
+  - (5808, 1279): |5808 - 1279| = 4529; reverse bits(4529) = 35; output 35.
+  - (1185, 731): |1185 - 731| = 454; reverse bits(454) = 24; output 24.
+  - Matches every demonstration.
+- Candidate 2 fails: (8521, 4727) would map to 31, but the demonstration output is 18.
+
+Apply:
+- |6532 - 2442| = 4090.
+- reverse bits(4090) = 23.
+- Therefore (6532, 2442) maps to 23.
+
+Verify:
+- Independent stage check: |6532 - 2442| = 4090; reverse bits(4090) = 23.
+- The boxed answer is 23.
+
+\boxed{23}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2335 -> -1157
+2. 4828 -> -2405
+3. 7006 -> -3493
+4. 9491 -> -4735
+5. 5976 -> -2979
+6. 5244 -> -2613
+7. 4856 -> -2419
+
+Query:
+4929 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=2 -> digit product.
+2. swap digits -> affine a=-2, b=9.
+3. right shift shift=2 -> affine a=-2, b=9.
+4. affine a=2, b=1 -> affine a=-2, b=9.
+5. right shift shift=2 -> swap digits.
+
+Testing:
+- Candidate 1 fails: 2335 would map to 120, but the demonstration output is -1157.
+- Candidate 2 fails: 2335 would map to -10655, but the demonstration output is -1157.
+- Candidate 3 checks:
+  - 2335: 2335 >> 2 = 583; -2*583 + 9 = -1157; output -1157.
+  - 4828: 4828 >> 2 = 1207; -2*1207 + 9 = -2405; output -2405.
+  - 7006: 7006 >> 2 = 1751; -2*1751 + 9 = -3493; output -3493.
+  - Matches every demonstration.
+- Candidate 4 fails: 2335 would map to -9333, but the demonstration output is -1157.
+- Candidate 5 fails: 2335 would map to 385, but the demonstration output is -1157.
+
+Apply:
+- 4929 >> 2 = 1232.
+- -2*1232 + 9 = -2455.
+- Therefore 4929 maps to -2455.
+
+Verify:
+- Independent stage check: 4929 >> 2 = 1232; -2*1232 + 9 = -2455.
+- The boxed answer is -2455.
+
+\boxed{-2455}

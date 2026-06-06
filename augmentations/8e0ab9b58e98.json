@@ -1,0 +1,138 @@
+{
+  "ambiguity_reason": "",
+  "answer": "22517",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "xor -> reverse digits",
+    "xor -> affine a=4, b=-7",
+    "add -> affine a=4, b=-7",
+    "abs diff -> affine a=4, b=-7",
+    "xor -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      9292,
+      152
+    ],
+    [
+      9638,
+      2117
+    ],
+    [
+      5632,
+      4913
+    ],
+    [
+      4640,
+      795
+    ],
+    [
+      5149,
+      4371
+    ]
+  ],
+  "demonstration_outputs": [
+    "37705",
+    "46981",
+    "5309",
+    "17637",
+    "5169"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> affine a=4, b=-7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "122f28d1e973",
+  "prompt_style": "plain",
+  "query_input": [
+    6088,
+    567
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(6088, 567)",
+      "output": "5631",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5631",
+      "output": "22517",
+      "stage": "affine a=4, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> affine a=4, b=-7",
+  "rule_primitives": [
+    "affine",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_affine"
+}

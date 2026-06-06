@@ -1,0 +1,124 @@
+{
+  "ambiguity_reason": "",
+  "answer": "378",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mod -> count set bits width=8",
+    "xor -> swap digits",
+    "mod -> swap digits",
+    "abs diff -> swap digits",
+    "mod -> mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      8546,
+      3919
+    ],
+    [
+      5366,
+      3095
+    ],
+    [
+      4331,
+      3300
+    ],
+    [
+      5845,
+      2213
+    ]
+  ],
+  "demonstration_outputs": [
+    "807",
+    "1272",
+    "1031",
+    "9411"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "086db72f96df",
+  "prompt_style": "plain",
+  "query_input": [
+    7747,
+    3437
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(7747, 3437)",
+      "output": "873",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "873",
+      "output": "378",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> swap digits",
+  "rule_primitives": [
+    "mod",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_swap_digits"
+}

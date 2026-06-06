@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 74 -> 120
+2. 87 -> 138
+3. 33 -> 57
+4. 111 -> 174
+5. 24 -> 45
+
+Query:
+112 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=1 -> affine a=3, b=9.
+2. right shift shift=1 -> digit sum.
+3. right shift shift=1 -> swap digits.
+4. count set bits width=8 -> affine a=3, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - 74: 74 >> 1 = 37; 3*37 + 9 = 120; output 120.
+  - 87: 87 >> 1 = 43; 3*43 + 9 = 138; output 138.
+  - 33: 33 >> 1 = 16; 3*16 + 9 = 57; output 57.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 10, but the demonstration output is 120.
+- Candidate 3 fails: 74 would map to 73, but the demonstration output is 120.
+- Candidate 4 fails: 74 would map to 18, but the demonstration output is 120.
+
+Apply:
+- 112 >> 1 = 56.
+- 3*56 + 9 = 177.
+- Therefore 112 maps to 177.
+
+Verify:
+- Independent stage check: 112 >> 1 = 56; 3*56 + 9 = 177.
+- The boxed answer is 177.
+
+\boxed{177}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (23, 23) -> 102
+2. (3, 63) -> 22
+3. (38, 6) -> 20
+4. (38, 11) -> 80
+5. (92, 11) -> 188
+6. (29, 59) -> 6
+7. (102, 35) -> 4
+
+Query:
+(34, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> affine a=2, b=4.
+2. digit product pair -> affine a=2, b=4.
+
+Testing:
+- Candidate 1 fails: (23, 23) would map to 4, but the demonstration output is 102.
+- Candidate 2 checks:
+  - (23, 23): 23 digit_product_pair 23 = 49; 2*49 + 4 = 102; output 102.
+  - (3, 63): 3 digit_product_pair 63 = 9; 2*9 + 4 = 22; output 22.
+  - (38, 6): 38 digit_product_pair 6 = 8; 2*8 + 4 = 20; output 20.
+  - Matches every demonstration.
+
+Apply:
+- 34 digit_product_pair 25 = 60.
+- 2*60 + 4 = 124.
+- Therefore (34, 25) maps to 124.
+
+Verify:
+- Independent stage check: 34 digit_product_pair 25 = 60; 2*60 + 4 = 124.
+- The boxed answer is 124.
+
+\boxed{124}

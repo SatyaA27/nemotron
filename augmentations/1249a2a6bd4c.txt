@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (91, 47) -> 8
+2. (40, 2) -> 0
+3. (20, 16) -> 4
+4. (39, 46) -> 9
+5. (23, 45) -> 13
+6. (13, 2) -> 1
+7. (48, 16) -> 5
+
+Query:
+(50, 38) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then xor; otherwise mod -> swap digits.
+2. if a and b have the same digit length then xor; otherwise mod -> reverse digits.
+3. if a is greater than b then xor; otherwise mod -> digit sum.
+4. if x has at least 2 digits then xor; otherwise mod -> digit sum.
+5. if a and b have the same digit length then xor; otherwise mod -> digit sum.
+
+Testing:
+- Candidate 1 fails: (91, 47) would map to 611, but the demonstration output is 8.
+- Candidate 2 fails: (91, 47) would map to 611, but the demonstration output is 8.
+- Candidate 3 fails: (40, 2) would map to 6, but the demonstration output is 0.
+- Candidate 4 fails: (91, 47) would map to <invalid>, but the demonstration output is 8.
+- Candidate 5 checks:
+  - (91, 47): 91 xor 47 = 116; digit sum(116) = 8; output 8.
+  - (40, 2): 40 mod 2 = 0; digit sum(0) = 0; output 0.
+  - (20, 16): 20 xor 16 = 4; digit sum(4) = 4; output 4.
+  - Matches every demonstration.
+
+Apply:
+- (50, 38): a and b have the same digit length is True; use xor.
+- 50 xor 38 = 20.
+- digit sum(20) = 2.
+- Therefore (50, 38) maps to 2.
+
+Verify:
+- Independent stage check: 50 xor 38 = 20; digit sum(20) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

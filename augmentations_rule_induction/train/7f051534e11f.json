@@ -1,0 +1,126 @@
+{
+  "ambiguity_reason": "",
+  "answer": "31",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "count set bits width=8 -> square offset b=-5",
+    "mask bits mask=7 -> square offset b=-5",
+    "count set bits width=8 -> affine a=2, b=1",
+    "count set bits width=8 -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    6268,
+    4644,
+    9087,
+    8289,
+    9079,
+    8787,
+    4293
+  ],
+  "demonstration_outputs": [
+    "20",
+    "-1",
+    "44",
+    "4",
+    "31",
+    "11",
+    "11"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "count set bits width=8 -> square offset b=-5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "bd17a316e72d",
+  "prompt_style": "plain",
+  "query_input": 5839,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "5839",
+      "output": "6",
+      "stage": "count set bits width=8",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "6",
+      "output": "31",
+      "stage": "square offset b=-5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "count set bits width=8 -> square offset b=-5",
+  "rule_primitives": [
+    "count_set_bits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "count_set_bits_then_square_offset"
+}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -4 -> 14
+2. 6 -> 34
+3. -31 -> -13
+4. 96 -> 69
+5. 99 -> 99
+6. 75 -> 57
+
+Query:
+-26 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then reverse digits; otherwise square offset b=-2.
+2. if x is nonnegative then reverse digits; otherwise square offset b=-2.
+
+Testing:
+- Candidate 1 checks:
+  - -4: -4: x has at least 2 digits is False; use square offset b=-2; -4^2 + -2 = 14; output 14.
+  - 6: 6: x has at least 2 digits is False; use square offset b=-2; 6^2 + -2 = 34; output 34.
+  - -31: -31: x has at least 2 digits is True; use reverse digits; reverse digits(-31) = -13; output -13.
+  - Matches every demonstration.
+- Candidate 2 fails: 6 would map to 6, but the demonstration output is 34.
+
+Apply:
+- -26: x has at least 2 digits is True; use reverse digits.
+- reverse digits(-26) = -62.
+- Therefore -26 maps to -62.
+
+Verify:
+- Independent stage check: -26: x has at least 2 digits is True; use reverse digits; reverse digits(-26) = -62.
+- The boxed answer is -62.
+
+\boxed{-62}

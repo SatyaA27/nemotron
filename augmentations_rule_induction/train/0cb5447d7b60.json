@@ -1,0 +1,122 @@
+{
+  "ambiguity_reason": "",
+  "answer": "17",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "mod -> digit sum",
+    "xor -> digit sum",
+    "xor -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      6852,
+      1480
+    ],
+    [
+      9543,
+      638
+    ],
+    [
+      4527,
+      1321
+    ],
+    [
+      8895,
+      4756
+    ]
+  ],
+  "demonstration_outputs": [
+    "28",
+    "6",
+    "16",
+    "10"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "8ef6baa9422f",
+  "prompt_style": "plain",
+  "query_input": [
+    4085,
+    1282
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(4085, 1282)",
+      "output": "2807",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2807",
+      "output": "17",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_digit_sum"
+}

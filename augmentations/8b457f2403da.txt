@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (55, 42) -> 63
+2. (98, 5) -> 103
+3. (74, 30) -> 94
+4. (45, 5) -> 45
+5. (90, 24) -> 90
+
+Query:
+(3, 12) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor.
+2. abs diff.
+3. or.
+4. add.
+
+Testing:
+- Candidate 1 fails: (55, 42) would map to 29, but the demonstration output is 63.
+- Candidate 2 fails: (55, 42) would map to 13, but the demonstration output is 63.
+- Candidate 3 checks:
+  - (55, 42): 55 or 42 = 63; output 63.
+  - (98, 5): 98 or 5 = 103; output 103.
+  - (74, 30): 74 or 30 = 94; output 94.
+  - Matches every demonstration.
+- Candidate 4 fails: (55, 42) would map to 97, but the demonstration output is 63.
+
+Apply:
+- 3 or 12 = 15.
+- Therefore (3, 12) maps to 15.
+
+Verify:
+- Independent stage check: 3 or 12 = 15.
+- The boxed answer is 15.
+
+\boxed{15}

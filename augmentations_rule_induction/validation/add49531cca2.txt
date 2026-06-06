@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (150, 120) -> 55
+2. (155, 86) -> 56
+3. (252, 26) -> 46
+4. (134, 71) -> 38
+5. (153, 76) -> 28
+6. (233, 38) -> 41
+7. (169, 108) -> 37
+
+Query:
+(253, 112) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=-8 -> digit sum.
+2. multiply -> square offset b=-8 -> mask bits mask=7.
+3. multiply -> affine a=2, b=1 -> digit sum.
+4. multiply -> square offset b=-8 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (150, 120) would map to 23, but the demonstration output is 55.
+- Candidate 2 fails: (150, 120) would map to 0, but the demonstration output is 55.
+- Candidate 3 fails: (150, 120) would map to 10, but the demonstration output is 55.
+- Candidate 4 checks:
+  - (150, 120): 18000^2 + -8 = 323999992; digit sum(323999992) = 55; output 55.
+  - (155, 86): 13330^2 + -8 = 177688892; digit sum(177688892) = 56; output 56.
+  - (252, 26): 6552^2 + -8 = 42928696; digit sum(42928696) = 46; output 46.
+  - Matches every demonstration.
+
+Apply:
+- 253 * 112 = 28336.
+- 28336^2 + -8 = 802928888.
+- digit sum(802928888) = 53.
+- Therefore (253, 112) maps to 53.
+
+Verify:
+- Independent stage check: 28336^2 + -8 = 802928888; digit sum(802928888) = 53.
+- The boxed answer is 53.
+
+\boxed{53}

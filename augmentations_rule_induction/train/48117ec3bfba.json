@@ -1,0 +1,136 @@
+{
+  "ambiguity_reason": "",
+  "answer": "69",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "and -> swap digits",
+    "and -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      8584,
+      4103
+    ],
+    [
+      4992,
+      1686
+    ],
+    [
+      8937,
+      965
+    ],
+    [
+      3483,
+      1896
+    ],
+    [
+      5332,
+      3428
+    ],
+    [
+      7855,
+      995
+    ],
+    [
+      3674,
+      4866
+    ]
+  ],
+  "demonstration_outputs": [
+    "0",
+    "46",
+    "507",
+    "8281",
+    "2091",
+    "576",
+    "415"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "and -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "69a3b8ca7d47",
+  "prompt_style": "plain",
+  "query_input": [
+    6496,
+    247
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(6496, 247)",
+      "output": "96",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "96",
+      "output": "69",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "and -> swap digits",
+  "rule_primitives": [
+    "and",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "and_then_swap_digits"
+}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7777, 3918) -> 17
+2. (6503, 4497) -> 5
+3. (7669, 2458) -> 10
+4. (8376, 2642) -> 24
+
+Query:
+(8983, 2266) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> digit sum.
+2. mod -> digit sum.
+3. digit product pair -> digit sum.
+4. xor -> digit sum.
+
+Testing:
+- Candidate 1 fails: (7777, 3918) would map to 25, but the demonstration output is 17.
+- Candidate 2 fails: (7777, 3918) would map to 25, but the demonstration output is 17.
+- Candidate 3 checks:
+  - (7777, 3918): 7777 digit_product_pair 3918 = 1376; digit sum(1376) = 17; output 17.
+  - (6503, 4497): 6503 digit_product_pair 4497 = 4001; digit sum(4001) = 5; output 5.
+  - (7669, 2458): 7669 digit_product_pair 2458 = 4402; digit sum(4402) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 4 fails: (7777, 3918) would map to 25, but the demonstration output is 17.
+
+Apply:
+- 8983 digit_product_pair 2266 = 6888.
+- digit sum(6888) = 30.
+- Therefore (8983, 2266) maps to 30.
+
+Verify:
+- Independent stage check: 8983 digit_product_pair 2266 = 6888; digit sum(6888) = 30.
+- The boxed answer is 30.
+
+\boxed{30}

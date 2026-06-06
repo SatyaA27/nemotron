@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (83, 38) -> 4065
+2. (89, 38) -> 5217
+3. (83, 10) -> 10673
+4. (15, 28) -> 353
+
+Query:
+(54, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=3 -> affine a=2, b=9.
+2. multiply -> square offset b=3 -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (83, 38): 45^2 + 3 = 2028; 2*2028 + 9 = 4065; output 4065.
+  - (89, 38): 51^2 + 3 = 2604; 2*2604 + 9 = 5217; output 5217.
+  - (83, 10): 73^2 + 3 = 5332; 2*5332 + 9 = 10673; output 10673.
+  - Matches every demonstration.
+- Candidate 2 fails: (83, 38) would map to 19895447, but the demonstration output is 4065.
+
+Apply:
+- |54 - 35| = 19.
+- 19^2 + 3 = 364.
+- 2*364 + 9 = 737.
+- Therefore (54, 35) maps to 737.
+
+Verify:
+- Independent stage check: 19^2 + 3 = 364; 2*364 + 9 = 737.
+- The boxed answer is 737.
+
+\boxed{737}

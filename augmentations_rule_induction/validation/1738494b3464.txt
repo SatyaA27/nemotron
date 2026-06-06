@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (30, 75) -> 276
+2. (79, 72) -> 17055
+3. (61, 64) -> 366
+4. (88, 45) -> 11871
+5. (114, 22) -> 7515
+
+Query:
+(13, 58) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise or -> affine a=3, b=-8.
+2. if x is odd then multiply; otherwise or -> affine a=3, b=-9.
+3. if a is greater than b then multiply; otherwise or -> affine a=3, b=-9.
+4. if a and b have the same digit length then multiply; otherwise or -> affine a=3, b=-9.
+5. if x has at least 2 digits then multiply; otherwise or -> affine a=3, b=-9.
+
+Testing:
+- Candidate 1 fails: (30, 75) would map to 277, but the demonstration output is 276.
+- Candidate 2 fails: (30, 75) would map to <invalid>, but the demonstration output is 276.
+- Candidate 3 checks:
+  - (30, 75): 30 or 75 = 95; 3*95 + -9 = 276; output 276.
+  - (79, 72): 79 * 72 = 5688; 3*5688 + -9 = 17055; output 17055.
+  - (61, 64): 61 or 64 = 125; 3*125 + -9 = 366; output 366.
+  - Matches every demonstration.
+- Candidate 4 fails: (30, 75) would map to 6741, but the demonstration output is 276.
+- Candidate 5 fails: (30, 75) would map to <invalid>, but the demonstration output is 276.
+
+Apply:
+- (13, 58): a is greater than b is False; use or.
+- 13 or 58 = 63.
+- 3*63 + -9 = 180.
+- Therefore (13, 58) maps to 180.
+
+Verify:
+- Independent stage check: 13 or 58 = 63; 3*63 + -9 = 180.
+- The boxed answer is 180.
+
+\boxed{180}

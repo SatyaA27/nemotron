@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (76, 28) -> 6937
+2. (91, 15) -> 17353
+3. (46, 44) -> 37
+4. (97, 28) -> 14308
+
+Query:
+(78, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=7 -> affine a=3, b=4.
+2. multiply -> square offset b=7 -> affine a=3, b=4.
+3. abs diff -> square offset b=7 -> digit product.
+4. add -> square offset b=7 -> affine a=3, b=4.
+5. abs diff -> square offset b=7 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (76, 28): 48^2 + 7 = 2311; 3*2311 + 4 = 6937; output 6937.
+  - (91, 15): 76^2 + 7 = 5783; 3*5783 + 4 = 17353; output 17353.
+  - (46, 44): 2^2 + 7 = 11; 3*11 + 4 = 37; output 37.
+  - Matches every demonstration.
+- Candidate 2 fails: (76, 28) would map to 13585177, but the demonstration output is 6937.
+- Candidate 3 fails: (76, 28) would map to 6, but the demonstration output is 6937.
+- Candidate 4 fails: (76, 28) would map to 32473, but the demonstration output is 6937.
+- Candidate 5 fails: (76, 28) would map to 1312, but the demonstration output is 6937.
+
+Apply:
+- |78 - 40| = 38.
+- 38^2 + 7 = 1451.
+- 3*1451 + 4 = 4357.
+- Therefore (78, 40) maps to 4357.
+
+Verify:
+- Independent stage check: 38^2 + 7 = 1451; 3*1451 + 4 = 4357.
+- The boxed answer is 4357.
+
+\boxed{4357}

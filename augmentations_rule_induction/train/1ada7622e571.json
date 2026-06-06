@@ -1,0 +1,137 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "xor -> mask bits mask=15",
+    "and -> mask bits mask=15"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      7236,
+      1592
+    ],
+    [
+      6318,
+      3856
+    ],
+    [
+      3427,
+      1352
+    ],
+    [
+      7221,
+      1302
+    ],
+    [
+      2494,
+      1723
+    ],
+    [
+      9154,
+      2426
+    ]
+  ],
+  "demonstration_outputs": [
+    "12",
+    "14",
+    "11",
+    "3",
+    "5",
+    "8"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> mask bits mask=15"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "prompt_hash": "03d849b522c9",
+  "prompt_style": "plain",
+  "query_input": [
+    3073,
+    1459
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(3073, 1459)",
+      "output": "2482",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2482",
+      "output": "2",
+      "stage": "mask bits mask=15",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> mask bits mask=15",
+  "rule_primitives": [
+    "mask_bits",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_mask_bits"
+}

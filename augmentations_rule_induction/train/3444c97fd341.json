@@ -1,0 +1,182 @@
+{
+  "ambiguity_reason": "",
+  "answer": "5",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x is odd then affine a=3, b=-7; otherwise right shift shift=1 -> affine a=-2, b=1",
+    "if x is nonnegative then affine a=3, b=-7; otherwise right shift shift=1 -> affine a=-2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    -9,
+    5,
+    6,
+    -21,
+    -36,
+    80,
+    -38
+  ],
+  "demonstration_outputs": [
+    "69",
+    "-15",
+    "-5",
+    "141",
+    "37",
+    "-79",
+    "39"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is odd then affine a=3, b=-7; otherwise right shift shift=1 -> affine a=-2, b=1"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 3,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "bc24441751b3",
+  "prompt_style": "plain",
+  "query_input": -4,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "-4",
+      "output": "-2",
+      "stage": "if x is odd then affine a=3, b=-7; otherwise right shift shift=1",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-2",
+      "output": "5",
+      "stage": "affine a=-2, b=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 3,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then affine a=3, b=-7; otherwise right shift shift=1 -> affine a=-2, b=1",
+  "rule_primitives": [
+    "affine",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 3,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_affine_right_shift_then_affine"
+}

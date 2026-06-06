@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (79, 27) -> 44957
+2. (48, 19) -> 17969
+3. (68, 41) -> 47537
+4. (72, 28) -> 40013
+5. (54, 19) -> 21329
+6. (39, 27) -> 17437
+7. (79, 31) -> 48413
+
+Query:
+(65, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> square offset b=3 -> affine a=4, b=1.
+2. add -> square offset b=3 -> affine a=4, b=1.
+3. add -> digit sum -> affine a=4, b=1.
+4. add -> affine a=2, b=1 -> affine a=4, b=1.
+5. xor -> square offset b=3 -> affine a=4, b=1.
+
+Testing:
+- Candidate 1 fails: (79, 27) would map to 497, but the demonstration output is 44957.
+- Candidate 2 checks:
+  - (79, 27): 106^2 + 3 = 11239; 4*11239 + 1 = 44957; output 44957.
+  - (48, 19): 67^2 + 3 = 4492; 4*4492 + 1 = 17969; output 17969.
+  - (68, 41): 109^2 + 3 = 11884; 4*11884 + 1 = 47537; output 47537.
+  - Matches every demonstration.
+- Candidate 3 fails: (79, 27) would map to 29, but the demonstration output is 44957.
+- Candidate 4 fails: (79, 27) would map to 853, but the demonstration output is 44957.
+- Candidate 5 fails: (79, 27) would map to 28237, but the demonstration output is 44957.
+
+Apply:
+- 65 + 4 = 69.
+- 69^2 + 3 = 4764.
+- 4*4764 + 1 = 19057.
+- Therefore (65, 4) maps to 19057.
+
+Verify:
+- Independent stage check: 69^2 + 3 = 4764; 4*4764 + 1 = 19057.
+- The boxed answer is 19057.
+
+\boxed{19057}

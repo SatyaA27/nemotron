@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (141, 97) -> 29
+2. (189, 110) -> 31
+3. (176, 16) -> 22
+4. (109, 52) -> 15
+5. (276, 137) -> 51
+
+Query:
+(164, 42) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> right shift shift=3.
+2. right shift shift=3 -> or.
+3. mod -> right shift shift=3.
+
+Testing:
+- Candidate 1 checks:
+  - (141, 97): 141 or 97 = 237; 237 >> 3 = 29; output 29.
+  - (189, 110): 189 or 110 = 255; 255 >> 3 = 31; output 31.
+  - (176, 16): 176 or 16 = 176; 176 >> 3 = 22; output 22.
+  - Matches every demonstration.
+- Candidate 2 fails: (141, 97) would map to <invalid>, but the demonstration output is 29.
+- Candidate 3 fails: (141, 97) would map to 5, but the demonstration output is 29.
+
+Apply:
+- 164 or 42 = 174.
+- 174 >> 3 = 21.
+- Therefore (164, 42) maps to 21.
+
+Verify:
+- Independent stage check: 164 or 42 = 174; 174 >> 3 = 21.
+- The boxed answer is 21.
+
+\boxed{21}

@@ -1,0 +1,117 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "swap digits -> mask bits mask=3",
+    "swap digits -> digit sum",
+    "swap digits -> count set bits width=8",
+    "mask bits mask=7 -> mask bits mask=3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    32,
+    5,
+    63,
+    20
+  ],
+  "demonstration_outputs": [
+    "3",
+    "1",
+    "0",
+    "2"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "swap digits -> mask bits mask=3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "fcf28db05be6",
+  "prompt_style": "symbol_sequence",
+  "query_input": 94,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "94",
+      "output": "49",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "49",
+      "output": "1",
+      "stage": "mask bits mask=3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> mask bits mask=3",
+  "rule_primitives": [
+    "mask_bits",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "$",
+    "^"
+  ],
+  "template": "symbol_sequence_swap_digits_mask_bits"
+}

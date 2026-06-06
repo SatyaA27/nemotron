@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (70, 2) -> 0
+2. (87, 24) -> 2088
+3. (2, 32) -> 2
+4. (83, 31) -> 2573
+5. (32, 29) -> 928
+
+Query:
+(12, 18) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then mod; otherwise multiply.
+2. if a and b have the same digit length then multiply; otherwise mod.
+
+Testing:
+- Candidate 1 fails: (70, 2) would map to 140, but the demonstration output is 0.
+- Candidate 2 checks:
+  - (70, 2): (70, 2): a and b have the same digit length is False; use mod; 70 mod 2 = 0; output 0.
+  - (87, 24): (87, 24): a and b have the same digit length is True; use multiply; 87 * 24 = 2088; output 2088.
+  - (2, 32): (2, 32): a and b have the same digit length is False; use mod; 2 mod 32 = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- (12, 18): a and b have the same digit length is True; use multiply.
+- 12 * 18 = 216.
+- Therefore (12, 18) maps to 216.
+
+Verify:
+- Independent stage check: (12, 18): a and b have the same digit length is True; use multiply; 12 * 18 = 216.
+- The boxed answer is 216.
+
+\boxed{216}

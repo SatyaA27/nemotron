@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -17 -> 7
+2. -2 -> 2
+3. 81 -> 6
+4. 99 -> 15
+
+Query:
+70 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then affine a=3, b=-3; otherwise digit product -> digit sum.
+2. if x is nonnegative then affine a=3, b=-3; otherwise digit product -> digit sum.
+3. if x is nonnegative then affine a=3, b=-3; otherwise digit product -> affine a=2, b=1.
+4. if x is nonnegative then affine a=3, b=-3; otherwise digit product -> reverse digits.
+5. if a and b have the same digit length then affine a=3, b=-3; otherwise digit product -> digit sum.
+
+Testing:
+- Candidate 1 fails: -17 would map to 9, but the demonstration output is 7.
+- Candidate 2 checks:
+  - -17: digit product(-17) = 7; digit sum(7) = 7; output 7.
+  - -2: digit product(-2) = 2; digit sum(2) = 2; output 2.
+  - 81: 3*81 + -3 = 240; digit sum(240) = 6; output 6.
+  - Matches every demonstration.
+- Candidate 3 fails: -17 would map to 15, but the demonstration output is 7.
+- Candidate 4 fails: 81 would map to 42, but the demonstration output is 6.
+- Candidate 5 fails: -17 would map to <invalid>, but the demonstration output is 7.
+
+Apply:
+- 70: x is nonnegative is True; use affine a=3, b=-3.
+- 3*70 + -3 = 207.
+- digit sum(207) = 9.
+- Therefore 70 maps to 9.
+
+Verify:
+- Independent stage check: 3*70 + -3 = 207; digit sum(207) = 9.
+- The boxed answer is 9.
+
+\boxed{9}

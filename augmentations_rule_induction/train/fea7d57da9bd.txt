@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2801, 795) -> 9406496
+2. (2939, 4083) -> 16736288
+3. (6962, 3397) -> 64883032
+4. (9841, 3429) -> 147598208
+5. (1732, 4445) -> 37319888
+6. (5623, 1254) -> 31618136
+7. (2563, 99) -> 7070288
+
+Query:
+(6751, 2088) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=7.
+2. or -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (2801, 795): 2801 or 795 = 3067; 3067^2 + 7 = 9406496; output 9406496.
+  - (2939, 4083): 2939 or 4083 = 4091; 4091^2 + 7 = 16736288; output 16736288.
+  - (6962, 3397): 6962 or 3397 = 8055; 8055^2 + 7 = 64883032; output 64883032.
+  - Matches every demonstration.
+- Candidate 2 fails: (2801, 795) would map to 3, but the demonstration output is 9406496.
+
+Apply:
+- 6751 or 2088 = 6783.
+- 6783^2 + 7 = 46009096.
+- Therefore (6751, 2088) maps to 46009096.
+
+Verify:
+- Independent stage check: 6751 or 2088 = 6783; 6783^2 + 7 = 46009096.
+- The boxed answer is 46009096.
+
+\boxed{46009096}

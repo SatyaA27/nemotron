@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7954, 4882) -> 4
+2. (1588, 3021) -> 1
+3. (9543, 473) -> 0
+4. (2882, 104) -> 0
+5. (5542, 4331) -> 1
+6. (3372, 3817) -> 5
+7. (6292, 4826) -> 4
+
+Query:
+(8726, 156) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> mask bits mask=5.
+2. or -> mask bits mask=5.
+3. xor -> mask bits mask=5.
+4. and -> mask bits mask=5.
+5. add -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (7954, 4882): 7954 + 4882 = 12836; 12836 & 5 = 4; output 4.
+  - (1588, 3021): 1588 + 3021 = 4609; 4609 & 5 = 1; output 1.
+  - (9543, 473): 9543 + 473 = 10016; 10016 & 5 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: (7954, 4882) would map to 0, but the demonstration output is 4.
+- Candidate 3 fails: (7954, 4882) would map to 0, but the demonstration output is 4.
+- Candidate 4 fails: (7954, 4882) would map to 0, but the demonstration output is 4.
+- Candidate 5 fails: (7954, 4882) would map to 2, but the demonstration output is 4.
+
+Apply:
+- 8726 + 156 = 8882.
+- 8882 & 5 = 0.
+- Therefore (8726, 156) maps to 0.
+
+Verify:
+- Independent stage check: 8726 + 156 = 8882; 8882 & 5 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

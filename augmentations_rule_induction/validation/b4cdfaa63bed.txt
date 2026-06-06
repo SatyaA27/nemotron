@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 124 @ # -> 5
+2. 266 @ # -> 13
+3. 169 @ # -> 9
+4. 237 @ # -> 9
+5. 268 @ # -> 5
+6. 227 @ # -> 1
+
+Query:
+215 @ # -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> mask bits mask=13.
+2. affine a=4, b=-9 -> digit sum.
+3. mask bits mask=13 -> affine a=4, b=-9.
+4. affine a=4, b=-9 -> mask bits mask=13.
+
+Testing:
+- Candidate 1 fails: 266 would map to 4, but the demonstration output is 13.
+- Candidate 2 fails: 124 would map to 19, but the demonstration output is 5.
+- Candidate 3 fails: 124 would map to 39, but the demonstration output is 5.
+- Candidate 4 checks:
+  - 124: 4*124 + -9 = 487; 487 & 13 = 5; output 5.
+  - 266: 4*266 + -9 = 1055; 1055 & 13 = 13; output 13.
+  - 169: 4*169 + -9 = 667; 667 & 13 = 9; output 9.
+  - Matches every demonstration.
+
+Apply:
+- 4*215 + -9 = 851.
+- 851 & 13 = 1.
+- Therefore 215 @ # maps to 1.
+
+Verify:
+- Independent stage check: 4*215 + -9 = 851; 851 & 13 = 1.
+- The boxed answer is 1.
+
+\boxed{1}

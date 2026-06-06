@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 68 ? 7 -> 75
+2. 27 ? 1 -> 28
+3. 85 ? 38 -> 123
+4. 96 ? 44 -> 140
+5. 12 ? 43 -> 55
+6. 9 ? 24 -> 33
+7. 71 ? 13 -> 84
+
+Query:
+86 ? 46 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add.
+2. multiply.
+
+Testing:
+- Candidate 1 checks:
+  - (68, 7): 68 + 7 = 75; output 75.
+  - (27, 1): 27 + 1 = 28; output 28.
+  - (85, 38): 85 + 38 = 123; output 123.
+  - Matches every demonstration.
+- Candidate 2 fails: (68, 7) would map to 476, but the demonstration output is 75.
+
+Apply:
+- 86 + 46 = 132.
+- Therefore 86 ? 46 maps to 132.
+
+Verify:
+- Independent stage check: 86 + 46 = 132.
+- The boxed answer is 132.
+
+\boxed{132}

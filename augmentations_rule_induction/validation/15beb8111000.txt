@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (218, 88) -> -2992
+2. (182, 109) -> -2842
+3. (267, 92) -> -3522
+4. (174, 18) -> -1852
+5. (234, 54) -> -2812
+
+Query:
+(159, 91) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=-2, b=11 -> digit product.
+2. mod -> affine a=-2, b=11 -> affine a=5, b=13.
+3. add -> affine a=-2, b=11 -> digit sum.
+4. add -> affine a=-2, b=11 -> affine a=5, b=13.
+
+Testing:
+- Candidate 1 fails: (218, 88) would map to 0, but the demonstration output is -2992.
+- Candidate 2 fails: (218, 88) would map to -352, but the demonstration output is -2992.
+- Candidate 3 fails: (218, 88) would map to 7, but the demonstration output is -2992.
+- Candidate 4 checks:
+  - (218, 88): -2*306 + 11 = -601; 5*-601 + 13 = -2992; output -2992.
+  - (182, 109): -2*291 + 11 = -571; 5*-571 + 13 = -2842; output -2842.
+  - (267, 92): -2*359 + 11 = -707; 5*-707 + 13 = -3522; output -3522.
+  - Matches every demonstration.
+
+Apply:
+- 159 + 91 = 250.
+- -2*250 + 11 = -489.
+- 5*-489 + 13 = -2432.
+- Therefore (159, 91) maps to -2432.
+
+Verify:
+- Independent stage check: -2*250 + 11 = -489; 5*-489 + 13 = -2432.
+- The boxed answer is -2432.
+
+\boxed{-2432}

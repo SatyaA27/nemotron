@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 5 & $ -> 3
+2. 34 & $ -> 18
+3. 70 & $ -> 9
+4. 63 & $ -> 15
+5. 69 & $ -> 6
+
+Query:
+86 & $ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit sum.
+2. affine a=3, b=-3 -> swap digits.
+3. affine a=3, b=-3 -> digit sum.
+4. affine a=3, b=-3 -> mask bits mask=7.
+5. affine a=3, b=-3 -> digit product.
+
+Testing:
+- Candidate 1 fails: 5 would map to 5, but the demonstration output is 3.
+- Candidate 2 fails: 5 would map to 21, but the demonstration output is 3.
+- Candidate 3 checks:
+  - 5: 3*5 + -3 = 12; digit sum(12) = 3; output 3.
+  - 34: 3*34 + -3 = 99; digit sum(99) = 18; output 18.
+  - 70: 3*70 + -3 = 207; digit sum(207) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 4 fails: 5 would map to 4, but the demonstration output is 3.
+- Candidate 5 fails: 5 would map to 2, but the demonstration output is 3.
+
+Apply:
+- 3*86 + -3 = 255.
+- digit sum(255) = 12.
+- Therefore 86 & $ maps to 12.
+
+Verify:
+- Independent stage check: 3*86 + -3 = 255; digit sum(255) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

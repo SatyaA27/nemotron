@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (77, 38) -> 35
+2. (62, 30) -> 43
+3. (97, 35) -> 20
+4. (12, 39) -> 16
+5. (41, 18) -> 25
+
+Query:
+(74, 46) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> count set bits width=8.
+2. multiply -> swap digits -> digit sum.
+3. multiply -> square offset b=-2 -> reverse digits.
+4. multiply -> square offset b=-2 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (77, 38) would map to 5, but the demonstration output is 35.
+- Candidate 2 fails: (77, 38) would map to 19, but the demonstration output is 35.
+- Candidate 3 fails: (77, 38) would map to 4741658, but the demonstration output is 35.
+- Candidate 4 checks:
+  - (77, 38): 2926^2 + -2 = 8561474; digit sum(8561474) = 35; output 35.
+  - (62, 30): 1860^2 + -2 = 3459598; digit sum(3459598) = 43; output 43.
+  - (97, 35): 3395^2 + -2 = 11526023; digit sum(11526023) = 20; output 20.
+  - Matches every demonstration.
+
+Apply:
+- 74 * 46 = 3404.
+- 3404^2 + -2 = 11587214.
+- digit sum(11587214) = 29.
+- Therefore (74, 46) maps to 29.
+
+Verify:
+- Independent stage check: 3404^2 + -2 = 11587214; digit sum(11587214) = 29.
+- The boxed answer is 29.
+
+\boxed{29}

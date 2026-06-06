@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 31 # @ -> 1
+2. 74 # @ -> 2
+3. 76 # @ -> 8
+4. 75 # @ -> 5
+5. 6 # @ -> 6
+6. 20 # @ -> 0
+
+Query:
+97 # @ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=15 -> affine a=3, b=4.
+2. affine a=3, b=4 -> mask bits mask=15.
+
+Testing:
+- Candidate 1 fails: 31 would map to 49, but the demonstration output is 1.
+- Candidate 2 checks:
+  - 31: 3*31 + 4 = 97; 97 & 15 = 1; output 1.
+  - 74: 3*74 + 4 = 226; 226 & 15 = 2; output 2.
+  - 76: 3*76 + 4 = 232; 232 & 15 = 8; output 8.
+  - Matches every demonstration.
+
+Apply:
+- 3*97 + 4 = 295.
+- 295 & 15 = 7.
+- Therefore 97 # @ maps to 7.
+
+Verify:
+- Independent stage check: 3*97 + 4 = 295; 295 & 15 = 7.
+- The boxed answer is 7.
+
+\boxed{7}

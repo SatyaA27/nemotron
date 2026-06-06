@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7, 28) -> 115266
+2. (77, 41) -> 29899965
+3. (56, 33) -> 10245330
+4. (50, 20) -> 3000018
+5. (43, 23) -> 2934381
+6. (91, 10) -> 2484318
+
+Query:
+(37, 12) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=3 -> affine a=3, b=9.
+2. multiply -> digit product -> affine a=3, b=9.
+3. multiply -> square offset b=3 -> affine a=3, b=10.
+
+Testing:
+- Candidate 1 checks:
+  - (7, 28): 196^2 + 3 = 38419; 3*38419 + 9 = 115266; output 115266.
+  - (77, 41): 3157^2 + 3 = 9966652; 3*9966652 + 9 = 29899965; output 29899965.
+  - (56, 33): 1848^2 + 3 = 3415107; 3*3415107 + 9 = 10245330; output 10245330.
+  - Matches every demonstration.
+- Candidate 2 fails: (7, 28) would map to 171, but the demonstration output is 115266.
+- Candidate 3 fails: (7, 28) would map to 115267, but the demonstration output is 115266.
+
+Apply:
+- 37 * 12 = 444.
+- 444^2 + 3 = 197139.
+- 3*197139 + 9 = 591426.
+- Therefore (37, 12) maps to 591426.
+
+Verify:
+- Independent stage check: 444^2 + 3 = 197139; 3*197139 + 9 = 591426.
+- The boxed answer is 591426.
+
+\boxed{591426}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (35, 5) -> 1607
+2. (85, 32) -> 13696
+3. (46, 44) -> 8107
+4. (53, 48) -> 10208
+5. (30, 41) -> 5048
+6. (5, 33) -> 1451
+
+Query:
+(2, 9) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=7.
+2. add -> digit sum.
+3. add -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (35, 5): 35 + 5 = 40; 40^2 + 7 = 1607; output 1607.
+  - (85, 32): 85 + 32 = 117; 117^2 + 7 = 13696; output 13696.
+  - (46, 44): 46 + 44 = 90; 90^2 + 7 = 8107; output 8107.
+  - Matches every demonstration.
+- Candidate 2 fails: (35, 5) would map to 4, but the demonstration output is 1607.
+- Candidate 3 fails: (35, 5) would map to 81, but the demonstration output is 1607.
+
+Apply:
+- 2 + 9 = 11.
+- 11^2 + 7 = 128.
+- Therefore (2, 9) maps to 128.
+
+Verify:
+- Independent stage check: 2 + 9 = 11; 11^2 + 7 = 128.
+- The boxed answer is 128.
+
+\boxed{128}

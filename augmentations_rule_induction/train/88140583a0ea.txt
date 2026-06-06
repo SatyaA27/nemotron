@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6001 -> 1006
+2. 5280 -> 825
+3. 3440 -> 443
+4. 8727 -> 7278
+5. 4178 -> 8714
+6. 6498 -> 8946
+7. 9194 -> 4919
+
+Query:
+7085 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. swap digits.
+3. digit product.
+4. reverse digits.
+5. digit sum.
+
+Testing:
+- Candidate 1 fails: 6001 would map to 4, but the demonstration output is 1006.
+- Candidate 2 fails: 5280 would map to 285, but the demonstration output is 825.
+- Candidate 3 fails: 6001 would map to 0, but the demonstration output is 1006.
+- Candidate 4 checks:
+  - 6001: reverse digits(6001) = 1006; output 1006.
+  - 5280: reverse digits(5280) = 825; output 825.
+  - 3440: reverse digits(3440) = 443; output 443.
+  - Matches every demonstration.
+- Candidate 5 fails: 6001 would map to 7, but the demonstration output is 1006.
+
+Apply:
+- reverse digits(7085) = 5807.
+- Therefore 7085 maps to 5807.
+
+Verify:
+- Independent stage check: reverse digits(7085) = 5807.
+- The boxed answer is 5807.
+
+\boxed{5807}

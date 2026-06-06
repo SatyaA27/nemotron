@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (17, 34) -> 8683
+2. (68, 5) -> 5113
+3. (69, 47) -> 48658
+4. (15, 27) -> 6088
+
+Query:
+(81, 49) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=3, b=4 -> affine a=5, b=-7.
+2. multiply -> mask bits mask=7 -> affine a=5, b=-7.
+3. multiply -> affine a=5, b=-7 -> affine a=3, b=4.
+4. multiply -> affine a=3, b=4 -> affine a=5, b=-6.
+
+Testing:
+- Candidate 1 checks:
+  - (17, 34): 3*578 + 4 = 1738; 5*1738 + -7 = 8683; output 8683.
+  - (68, 5): 3*340 + 4 = 1024; 5*1024 + -7 = 5113; output 5113.
+  - (69, 47): 3*3243 + 4 = 9733; 5*9733 + -7 = 48658; output 48658.
+  - Matches every demonstration.
+- Candidate 2 fails: (17, 34) would map to 3, but the demonstration output is 8683.
+- Candidate 3 fails: (17, 34) would map to 8653, but the demonstration output is 8683.
+- Candidate 4 fails: (17, 34) would map to 8684, but the demonstration output is 8683.
+
+Apply:
+- 81 * 49 = 3969.
+- 3*3969 + 4 = 11911.
+- 5*11911 + -7 = 59548.
+- Therefore (81, 49) maps to 59548.
+
+Verify:
+- Independent stage check: 3*3969 + 4 = 11911; 5*11911 + -7 = 59548.
+- The boxed answer is 59548.
+
+\boxed{59548}

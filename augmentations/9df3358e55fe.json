@@ -1,0 +1,94 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "count set bits width=8",
+    "digit product",
+    "affine a=2, b=1",
+    "mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    94,
+    97,
+    32,
+    15,
+    116
+  ],
+  "demonstration_outputs": [
+    "6",
+    "1",
+    "0",
+    "7",
+    "4"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "mask bits mask=7",
+    "mask bits mask=7 -> digit product"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 2,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "09422adf3aa5",
+  "prompt_style": "plain",
+  "query_input": 82,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "82",
+      "output": "2",
+      "stage": "mask bits mask=7",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mask bits mask=7",
+  "rule_primitives": [
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mask_bits"
+}

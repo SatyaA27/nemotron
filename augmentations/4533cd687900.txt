@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 75 @ # -> 19
+2. 61 @ # -> 12
+3. 87 @ # -> 16
+4. 40 @ # -> 6
+5. 32 @ # -> 11
+6. 76 @ # -> 15
+
+Query:
+83 @ # -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=5, b=4 -> digit sum.
+2. affine a=5, b=4 -> digit product.
+3. affine a=5, b=5 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 75: 5*75 + 4 = 379; digit sum(379) = 19; output 19.
+  - 61: 5*61 + 4 = 309; digit sum(309) = 12; output 12.
+  - 87: 5*87 + 4 = 439; digit sum(439) = 16; output 16.
+  - Matches every demonstration.
+- Candidate 2 fails: 75 would map to 189, but the demonstration output is 19.
+- Candidate 3 fails: 75 would map to 11, but the demonstration output is 19.
+
+Apply:
+- 5*83 + 4 = 419.
+- digit sum(419) = 14.
+- Therefore 83 @ # maps to 14.
+
+Verify:
+- Independent stage check: 5*83 + 4 = 419; digit sum(419) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

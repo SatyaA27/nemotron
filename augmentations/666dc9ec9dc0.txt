@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (95, 15) -> -2853
+2. (18, 5) -> -29
+3. (28, 26) -> -1459
+4. (49, 3) -> -95
+5. (96, 23) -> -4419
+
+Query:
+(51, 36) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then multiply; otherwise abs diff -> affine a=-2, b=-2.
+2. if a and b have the same digit length then multiply; otherwise abs diff -> affine a=-2, b=-3.
+
+Testing:
+- Candidate 1 fails: (95, 15) would map to -2852, but the demonstration output is -2853.
+- Candidate 2 checks:
+  - (95, 15): 95 * 15 = 1425; -2*1425 + -3 = -2853; output -2853.
+  - (18, 5): |18 - 5| = 13; -2*13 + -3 = -29; output -29.
+  - (28, 26): 28 * 26 = 728; -2*728 + -3 = -1459; output -1459.
+  - Matches every demonstration.
+
+Apply:
+- (51, 36): a and b have the same digit length is True; use multiply.
+- 51 * 36 = 1836.
+- -2*1836 + -3 = -3675.
+- Therefore (51, 36) maps to -3675.
+
+Verify:
+- Independent stage check: 51 * 36 = 1836; -2*1836 + -3 = -3675.
+- The boxed answer is -3675.
+
+\boxed{-3675}

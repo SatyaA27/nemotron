@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (59, 34) -> 136
+2. (50, 29) -> 64
+3. (50, 57) -> 192
+4. (51, 8) -> 0
+5. (92, 12) -> 48
+6. (47, 35) -> 140
+
+Query:
+(99, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> affine a=2, b=1.
+2. or -> left shift shift=2.
+3. and -> left shift shift=2.
+4. mod -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (59, 34) would map to 69, but the demonstration output is 136.
+- Candidate 2 fails: (59, 34) would map to 236, but the demonstration output is 136.
+- Candidate 3 checks:
+  - (59, 34): 59 and 34 = 34; 34 << 2 = 136; output 136.
+  - (50, 29): 50 and 29 = 16; 16 << 2 = 64; output 64.
+  - (50, 57): 50 and 57 = 48; 48 << 2 = 192; output 192.
+  - Matches every demonstration.
+- Candidate 4 fails: (59, 34) would map to 100, but the demonstration output is 136.
+
+Apply:
+- 99 and 21 = 1.
+- 1 << 2 = 4.
+- Therefore (99, 21) maps to 4.
+
+Verify:
+- Independent stage check: 99 and 21 = 1; 1 << 2 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

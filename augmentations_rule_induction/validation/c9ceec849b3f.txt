@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (102, 11) -> 2
+2. (100, 73) -> 0
+3. (187, 65) -> 40
+4. (163, 78) -> 8
+5. (107, 9) -> 3
+
+Query:
+(161, 46) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> digit product.
+2. add -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (102, 11): 102 digit_product_pair 11 = 2; digit product(2) = 2; output 2.
+  - (100, 73): 100 digit_product_pair 73 = 0; digit product(0) = 0; output 0.
+  - (187, 65): 187 digit_product_pair 65 = 85; digit product(85) = 40; output 40.
+  - Matches every demonstration.
+- Candidate 2 fails: (102, 11) would map to 3, but the demonstration output is 2.
+
+Apply:
+- 161 digit_product_pair 46 = 46.
+- digit product(46) = 24.
+- Therefore (161, 46) maps to 24.
+
+Verify:
+- Independent stage check: 161 digit_product_pair 46 = 46; digit product(46) = 24.
+- The boxed answer is 24.
+
+\boxed{24}

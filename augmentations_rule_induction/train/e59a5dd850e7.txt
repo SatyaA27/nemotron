@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (61, 10) -> 16
+2. (74, 46) -> 17
+3. (52, 38) -> 5
+4. (83, 13) -> 20
+5. (57, 37) -> 11
+6. (19, 6) -> 14
+7. (66, 7) -> 23
+
+Query:
+(11, 1) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=7 -> digit product.
+2. abs diff -> mask bits mask=7 -> digit sum.
+3. abs diff -> count set bits width=8.
+4. abs diff -> square offset b=7 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (61, 10) would map to 0, but the demonstration output is 16.
+- Candidate 2 fails: (61, 10) would map to 3, but the demonstration output is 16.
+- Candidate 3 fails: (61, 10) would map to 4, but the demonstration output is 16.
+- Candidate 4 checks:
+  - (61, 10): 51^2 + 7 = 2608; digit sum(2608) = 16; output 16.
+  - (74, 46): 28^2 + 7 = 791; digit sum(791) = 17; output 17.
+  - (52, 38): 14^2 + 7 = 203; digit sum(203) = 5; output 5.
+  - Matches every demonstration.
+
+Apply:
+- |11 - 1| = 10.
+- 10^2 + 7 = 107.
+- digit sum(107) = 8.
+- Therefore (11, 1) maps to 8.
+
+Verify:
+- Independent stage check: 10^2 + 7 = 107; digit sum(107) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

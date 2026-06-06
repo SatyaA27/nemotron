@@ -1,0 +1,130 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-2455",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "right shift shift=2 -> digit product",
+    "swap digits -> affine a=-2, b=9",
+    "right shift shift=2 -> affine a=-2, b=9",
+    "affine a=2, b=1 -> affine a=-2, b=9",
+    "right shift shift=2 -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    2335,
+    4828,
+    7006,
+    9491,
+    5976,
+    5244,
+    4856
+  ],
+  "demonstration_outputs": [
+    "-1157",
+    "-2405",
+    "-3493",
+    "-4735",
+    "-2979",
+    "-2613",
+    "-2419"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "right shift shift=2 -> affine a=-2, b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "1eab8785c39b",
+  "prompt_style": "plain",
+  "query_input": 4929,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "4929",
+      "output": "1232",
+      "stage": "right shift shift=2",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1232",
+      "output": "-2455",
+      "stage": "affine a=-2, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "right shift shift=2 -> affine a=-2, b=9",
+  "rule_primitives": [
+    "affine",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "right_shift_then_affine"
+}

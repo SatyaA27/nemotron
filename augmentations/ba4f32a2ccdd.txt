@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (91, 7) -> -811537
+2. (12, 39) -> -438047
+3. (75, 22) -> -5444999
+4. (70, 6) -> -352799
+5. (82, 30) -> -12103199
+
+Query:
+(47, 14) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-2 -> affine a=-2, b=-3.
+2. add -> square offset b=-2 -> affine a=-2, b=-3.
+3. multiply -> mask bits mask=7 -> affine a=-2, b=-3.
+4. multiply -> square offset b=-2 -> digit product.
+5. multiply -> digit product -> affine a=-2, b=-3.
+
+Testing:
+- Candidate 1 checks:
+  - (91, 7): 637^2 + -2 = 405767; -2*405767 + -3 = -811537; output -811537.
+  - (12, 39): 468^2 + -2 = 219022; -2*219022 + -3 = -438047; output -438047.
+  - (75, 22): 1650^2 + -2 = 2722498; -2*2722498 + -3 = -5444999; output -5444999.
+  - Matches every demonstration.
+- Candidate 2 fails: (91, 7) would map to -19207, but the demonstration output is -811537.
+- Candidate 3 fails: (91, 7) would map to -13, but the demonstration output is -811537.
+- Candidate 4 fails: (91, 7) would map to 0, but the demonstration output is -811537.
+- Candidate 5 fails: (91, 7) would map to -255, but the demonstration output is -811537.
+
+Apply:
+- 47 * 14 = 658.
+- 658^2 + -2 = 432962.
+- -2*432962 + -3 = -865927.
+- Therefore (47, 14) maps to -865927.
+
+Verify:
+- Independent stage check: 658^2 + -2 = 432962; -2*432962 + -3 = -865927.
+- The boxed answer is -865927.
+
+\boxed{-865927}

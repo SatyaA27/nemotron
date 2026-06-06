@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "17472114",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "multiply -> affine a=5, b=9",
+    "multiply -> digit sum",
+    "xor -> affine a=5, b=9",
+    "mod -> affine a=5, b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      1642,
+      4094
+    ],
+    [
+      4711,
+      130
+    ],
+    [
+      1521,
+      2528
+    ],
+    [
+      5186,
+      1434
+    ],
+    [
+      1892,
+      2695
+    ],
+    [
+      5577,
+      471
+    ]
+  ],
+  "demonstration_outputs": [
+    "33611749",
+    "3062159",
+    "19225449",
+    "37183629",
+    "25494709",
+    "13133844"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> affine a=5, b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "6341dff4891f",
+  "prompt_style": "plain",
+  "query_input": [
+    6163,
+    567
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(6163, 567)",
+      "output": "3494421",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "3494421",
+      "output": "17472114",
+      "stage": "affine a=5, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> affine a=5, b=9",
+  "rule_primitives": [
+    "affine",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_affine"
+}

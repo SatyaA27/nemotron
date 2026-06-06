@@ -1,0 +1,127 @@
+{
+  "ambiguity_reason": "",
+  "answer": "13",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "or -> reverse bits width=4",
+    "or -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      94,
+      9
+    ],
+    [
+      64,
+      39
+    ],
+    [
+      24,
+      13
+    ],
+    [
+      36,
+      33
+    ]
+  ],
+  "demonstration_outputs": [
+    "15",
+    "14",
+    "11",
+    "10"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> reverse bits width=4"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "c9922a8f9e1c",
+  "prompt_style": "plain",
+  "query_input": [
+    19,
+    24
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(19, 24)",
+      "output": "27",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "27",
+      "output": "13",
+      "stage": "reverse bits width=4",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> reverse bits width=4",
+  "rule_primitives": [
+    "or",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_reverse_bits"
+}

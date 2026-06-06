@@ -1,0 +1,110 @@
+{
+  "ambiguity_reason": "",
+  "answer": "62",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "mask bits mask=7 -> reverse digits",
+    "affine a=2, b=1 -> reverse digits",
+    "digit sum -> reverse digits",
+    "count set bits width=8 -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    7081,
+    4099,
+    2042,
+    2916,
+    1431
+  ],
+  "demonstration_outputs": [
+    "61",
+    "22",
+    "8",
+    "81",
+    "9"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "8fef18d3c014",
+  "prompt_style": "plain",
+  "query_input": 9368,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "9368",
+      "output": "26",
+      "stage": "digit sum",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "26",
+      "output": "62",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum -> reverse digits",
+  "rule_primitives": [
+    "digit_sum",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_then_reverse_digits"
+}

@@ -1,0 +1,136 @@
+{
+  "ambiguity_reason": "",
+  "answer": "49",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then reverse digits; otherwise right shift shift=2",
+    "if x is nonnegative then right shift shift=2; otherwise reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    70,
+    -27,
+    -37,
+    61
+  ],
+  "demonstration_outputs": [
+    "7",
+    "-7",
+    "-10",
+    "16"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then reverse digits; otherwise right shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "96bfe2cfa3b3",
+  "prompt_style": "plain",
+  "query_input": 94,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "94",
+      "output": "49",
+      "stage": "if x is nonnegative then reverse digits; otherwise right shift shift=2",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then reverse digits; otherwise right shift shift=2",
+  "rule_primitives": [
+    "reverse_digits",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_nonnegative_reverse_digits_right_shift"
+}

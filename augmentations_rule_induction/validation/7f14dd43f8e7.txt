@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 131 -> 131|3
+2. 136 -> 10|0
+3. 115 -> 511|5
+4. 196 -> 16|6
+
+Query:
+159 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+2. if x is odd then digit sum; otherwise reverse digits -> concatenate intermediate values.
+3. concatenate intermediate values -> if x is odd then reverse digits; otherwise digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 131: reverse digits(131) = 131; concatenate intermediate values gives 131|3; output 131|3.
+  - 136: digit sum(136) = 10; concatenate intermediate values gives 10|0; output 10|0.
+  - 115: reverse digits(115) = 511; concatenate intermediate values gives 511|5; output 511|5.
+  - Matches every demonstration.
+- Candidate 2 fails: 131 would map to 5|5, but the demonstration output is 131|3.
+- Candidate 3 fails: 131 would map to <invalid>, but the demonstration output is 131|3.
+
+Apply:
+- 159: x is odd is True; use reverse digits.
+- reverse digits(159) = 951.
+- concatenate intermediate values gives 951|45.
+- Therefore 159 maps to 951|45.
+
+Verify:
+- Independent stage check: reverse digits(159) = 951; concatenate intermediate values gives 951|45.
+- The boxed answer is 951|45.
+
+\boxed{951|45}

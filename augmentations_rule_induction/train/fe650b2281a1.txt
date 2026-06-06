@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -6 -> 34
+2. 46 -> 124
+3. 53 -> 534
+4. 5 -> 54
+5. 91 -> 914
+6. 31 -> 314
+
+Query:
+-21 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit product; otherwise left shift shift=1 -> affine a=5, b=4.
+2. if x is odd then left shift shift=1; otherwise digit product -> affine a=5, b=4.
+3. if a is greater than b then left shift shift=1; otherwise digit product -> affine a=5, b=4.
+4. if x is odd then left shift shift=1; otherwise digit product -> reverse digits.
+
+Testing:
+- Candidate 1 fails: -6 would map to -56, but the demonstration output is 34.
+- Candidate 2 checks:
+  - -6: digit product(-6) = 6; 5*6 + 4 = 34; output 34.
+  - 46: digit product(46) = 24; 5*24 + 4 = 124; output 124.
+  - 53: 53 << 1 = 106; 5*106 + 4 = 534; output 534.
+  - Matches every demonstration.
+- Candidate 3 fails: -6 would map to <invalid>, but the demonstration output is 34.
+- Candidate 4 fails: -6 would map to 6, but the demonstration output is 34.
+
+Apply:
+- -21: x is odd is True; use left shift shift=1.
+- -21 << 1 = -42.
+- 5*-42 + 4 = -206.
+- Therefore -21 maps to -206.
+
+Verify:
+- Independent stage check: -21 << 1 = -42; 5*-42 + 4 = -206.
+- The boxed answer is -206.
+
+\boxed{-206}

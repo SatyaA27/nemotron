@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 33 -> 141
+2. 76 -> 313
+3. 20 -> 89
+4. 70 -> 289
+5. 25 -> 109
+
+Query:
+85 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product.
+2. affine a=4, b=9.
+
+Testing:
+- Candidate 1 fails: 33 would map to 9, but the demonstration output is 141.
+- Candidate 2 checks:
+  - 33: 4*33 + 9 = 141; output 141.
+  - 76: 4*76 + 9 = 313; output 313.
+  - 20: 4*20 + 9 = 89; output 89.
+  - Matches every demonstration.
+
+Apply:
+- 4*85 + 9 = 349.
+- Therefore 85 maps to 349.
+
+Verify:
+- Independent stage check: 4*85 + 9 = 349.
+- The boxed answer is 349.
+
+\boxed{349}

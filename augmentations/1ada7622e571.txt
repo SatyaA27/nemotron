@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7236, 1592) -> 12
+2. (6318, 3856) -> 14
+3. (3427, 1352) -> 11
+4. (7221, 1302) -> 3
+5. (2494, 1723) -> 5
+6. (9154, 2426) -> 8
+
+Query:
+(3073, 1459) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=15.
+2. and -> mask bits mask=15.
+
+Testing:
+- Candidate 1 checks:
+  - (7236, 1592): 7236 xor 1592 = 6780; 6780 & 15 = 12; output 12.
+  - (6318, 3856): 6318 xor 3856 = 6078; 6078 & 15 = 14; output 14.
+  - (3427, 1352): 3427 xor 1352 = 2091; 2091 & 15 = 11; output 11.
+  - Matches every demonstration.
+- Candidate 2 fails: (7236, 1592) would map to 0, but the demonstration output is 12.
+
+Apply:
+- 3073 xor 1459 = 2482.
+- 2482 & 15 = 2.
+- Therefore (3073, 1459) maps to 2.
+
+Verify:
+- Independent stage check: 3073 xor 1459 = 2482; 2482 & 15 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

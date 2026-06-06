@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 137 -> 58
+2. 111 -> 26
+3. 270 -> 50
+4. 253 -> 54
+5. 251 -> 46
+6. 157 -> 66
+7. 132 -> 38
+
+Query:
+198 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=4, b=11 -> affine a=1, b=3.
+2. digit sum -> mask bits mask=7 -> affine a=1, b=3.
+3. mask bits mask=7 -> affine a=4, b=11 -> affine a=1, b=3.
+4. digit sum -> affine a=1, b=3 -> affine a=4, b=11.
+5. digit sum -> affine a=4, b=11 -> affine a=1, b=3.
+
+Testing:
+- Candidate 1 fails: 137 would map to 98, but the demonstration output is 58.
+- Candidate 2 fails: 137 would map to 6, but the demonstration output is 58.
+- Candidate 3 fails: 137 would map to 18, but the demonstration output is 58.
+- Candidate 4 fails: 137 would map to 67, but the demonstration output is 58.
+- Candidate 5 checks:
+  - 137: 4*11 + 11 = 55; 1*55 + 3 = 58; output 58.
+  - 111: 4*3 + 11 = 23; 1*23 + 3 = 26; output 26.
+  - 270: 4*9 + 11 = 47; 1*47 + 3 = 50; output 50.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(198) = 18.
+- 4*18 + 11 = 83.
+- 1*83 + 3 = 86.
+- Therefore 198 maps to 86.
+
+Verify:
+- Independent stage check: 4*18 + 11 = 83; 1*83 + 3 = 86.
+- The boxed answer is 86.
+
+\boxed{86}

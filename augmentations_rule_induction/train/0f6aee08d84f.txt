@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 31 & ^ -> 55
+2. 74 & ^ -> 141
+3. 97 & ^ -> 781
+4. 70 & ^ -> 331
+5. 75 & ^ -> 341
+
+Query:
+61 & ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=-6 -> reverse digits.
+2. affine a=2, b=-7 -> reverse digits.
+3. affine a=2, b=-7 -> digit product.
+4. affine a=2, b=-7 -> mask bits mask=7.
+5. affine a=2, b=-7 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 31 would map to 65, but the demonstration output is 55.
+- Candidate 2 checks:
+  - 31: 2*31 + -7 = 55; reverse digits(55) = 55; output 55.
+  - 74: 2*74 + -7 = 141; reverse digits(141) = 141; output 141.
+  - 97: 2*97 + -7 = 187; reverse digits(187) = 781; output 781.
+  - Matches every demonstration.
+- Candidate 3 fails: 31 would map to 25, but the demonstration output is 55.
+- Candidate 4 fails: 31 would map to 7, but the demonstration output is 55.
+- Candidate 5 fails: 31 would map to 111, but the demonstration output is 55.
+
+Apply:
+- 2*61 + -7 = 115.
+- reverse digits(115) = 511.
+- Therefore 61 & ^ maps to 511.
+
+Verify:
+- Independent stage check: 2*61 + -7 = 115; reverse digits(115) = 511.
+- The boxed answer is 511.
+
+\boxed{511}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1482, 1083) -> 5642
+2. (5089, 397) -> 6735
+3. (5805, 720) -> 5255
+4. (4997, 3360) -> 7527
+5. (7413, 1181) -> 4958
+
+Query:
+(7273, 1811) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> digit sum.
+2. multiply -> reverse digits.
+3. digit sum pair -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (1482, 1083) would map to 17, but the demonstration output is 5642.
+- Candidate 2 fails: (1482, 1083) would map to 6005061, but the demonstration output is 5642.
+- Candidate 3 checks:
+  - (1482, 1083): 1482 digit_sum_pair 1083 = 2465; reverse digits(2465) = 5642; output 5642.
+  - (5089, 397): 5089 digit_sum_pair 397 = 5376; reverse digits(5376) = 6735; output 6735.
+  - (5805, 720): 5805 digit_sum_pair 720 = 5525; reverse digits(5525) = 5255; output 5255.
+  - Matches every demonstration.
+
+Apply:
+- 7273 digit_sum_pair 1811 = 8084.
+- reverse digits(8084) = 4808.
+- Therefore (7273, 1811) maps to 4808.
+
+Verify:
+- Independent stage check: 7273 digit_sum_pair 1811 = 8084; reverse digits(8084) = 4808.
+- The boxed answer is 4808.
+
+\boxed{4808}

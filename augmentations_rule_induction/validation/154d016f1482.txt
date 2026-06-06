@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (24322, 24148) -> 471
+2. (33045, 14064) -> 7194
+3. (22537, 7019) -> 841
+4. (39521, 4925) -> 121
+5. (14486, 22615) -> 68441
+6. (34420, 9306) -> 2056
+
+Query:
+(42806, 19285) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> digit product.
+2. mod -> swap digits.
+3. reverse digits -> mod.
+4. abs diff -> reverse digits.
+5. mod -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (24322, 24148) would map to 28, but the demonstration output is 471.
+- Candidate 2 fails: (33045, 14064) would map to 7914, but the demonstration output is 7194.
+- Candidate 3 fails: (24322, 24148) would map to <invalid>, but the demonstration output is 471.
+- Candidate 4 fails: (33045, 14064) would map to 18981, but the demonstration output is 7194.
+- Candidate 5 checks:
+  - (24322, 24148): 24322 mod 24148 = 174; reverse digits(174) = 471; output 471.
+  - (33045, 14064): 33045 mod 14064 = 4917; reverse digits(4917) = 7194; output 7194.
+  - (22537, 7019): 22537 mod 7019 = 1480; reverse digits(1480) = 841; output 841.
+  - Matches every demonstration.
+
+Apply:
+- 42806 mod 19285 = 4236.
+- reverse digits(4236) = 6324.
+- Therefore (42806, 19285) maps to 6324.
+
+Verify:
+- Independent stage check: 42806 mod 19285 = 4236; reverse digits(4236) = 6324.
+- The boxed answer is 6324.
+
+\boxed{6324}

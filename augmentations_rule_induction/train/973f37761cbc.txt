@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (55, 8) -> 968032
+2. (28, 1) -> 3952
+3. (53, 21) -> 6193877
+4. (48, 16) -> 2949152
+
+Query:
+(64, 13) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=7 -> reverse digits.
+2. multiply -> reverse digits -> affine a=5, b=-3.
+3. multiply -> square offset b=7 -> affine a=5, b=-2.
+4. multiply -> digit sum -> affine a=5, b=-3.
+5. multiply -> square offset b=7 -> affine a=5, b=-3.
+
+Testing:
+- Candidate 1 fails: (55, 8) would map to 706391, but the demonstration output is 968032.
+- Candidate 2 fails: (55, 8) would map to 217, but the demonstration output is 968032.
+- Candidate 3 fails: (55, 8) would map to 968033, but the demonstration output is 968032.
+- Candidate 4 fails: (55, 8) would map to 37, but the demonstration output is 968032.
+- Candidate 5 checks:
+  - (55, 8): 440^2 + 7 = 193607; 5*193607 + -3 = 968032; output 968032.
+  - (28, 1): 28^2 + 7 = 791; 5*791 + -3 = 3952; output 3952.
+  - (53, 21): 1113^2 + 7 = 1238776; 5*1238776 + -3 = 6193877; output 6193877.
+  - Matches every demonstration.
+
+Apply:
+- 64 * 13 = 832.
+- 832^2 + 7 = 692231.
+- 5*692231 + -3 = 3461152.
+- Therefore (64, 13) maps to 3461152.
+
+Verify:
+- Independent stage check: 832^2 + 7 = 692231; 5*692231 + -3 = 3461152.
+- The boxed answer is 3461152.
+
+\boxed{3461152}

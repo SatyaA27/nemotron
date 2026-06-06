@@ -1,0 +1,134 @@
+{
+  "ambiguity_reason": "",
+  "answer": "35",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> count set bits width=8",
+    "add -> digit sum",
+    "multiply -> digit sum",
+    "multiply -> swap digits",
+    "mod -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      9707,
+      1390
+    ],
+    [
+      3358,
+      2575
+    ],
+    [
+      3382,
+      4645
+    ],
+    [
+      1740,
+      623
+    ],
+    [
+      1148,
+      4526
+    ],
+    [
+      5299,
+      3458
+    ]
+  ],
+  "demonstration_outputs": [
+    "29",
+    "37",
+    "34",
+    "15",
+    "40",
+    "32"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "790d4091e3c8",
+  "prompt_style": "plain",
+  "query_input": [
+    5516,
+    3367
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5516, 3367)",
+      "output": "18572372",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "18572372",
+      "output": "35",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_digit_sum"
+}

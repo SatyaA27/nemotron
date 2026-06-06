@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (48, 3) -> -7
+2. (12, 38) -> 119
+3. (60, 33) -> 80
+4. (79, 9) -> 14
+
+Query:
+(77, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then xor; otherwise mod -> affine a=3, b=-7.
+2. if a and b have the same digit length then xor; otherwise mod -> affine a=3, b=-7.
+
+Testing:
+- Candidate 1 fails: (48, 3) would map to 146, but the demonstration output is -7.
+- Candidate 2 checks:
+  - (48, 3): 48 mod 3 = 0; 3*0 + -7 = -7; output -7.
+  - (12, 38): 12 xor 38 = 42; 3*42 + -7 = 119; output 119.
+  - (60, 33): 60 xor 33 = 29; 3*29 + -7 = 80; output 80.
+  - Matches every demonstration.
+
+Apply:
+- (77, 21): a and b have the same digit length is True; use xor.
+- 77 xor 21 = 88.
+- 3*88 + -7 = 257.
+- Therefore (77, 21) maps to 257.
+
+Verify:
+- Independent stage check: 77 xor 21 = 88; 3*88 + -7 = 257.
+- The boxed answer is 257.
+
+\boxed{257}

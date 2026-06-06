@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (31501, 24240) -> 39
+2. (35993, 5602) -> 35
+3. (33603, 8502) -> 45
+4. (24661, 12324) -> 30
+5. (20298, 10480) -> 21
+6. (26785, 5324) -> 23
+7. (36168, 2041) -> 51
+
+Query:
+(16875, 18248) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> multiply.
+2. multiply -> digit product.
+3. multiply -> count set bits width=8.
+4. multiply -> digit sum.
+5. add -> digit sum.
+
+Testing:
+- Candidate 1 fails: (31501, 24240) would map to <invalid>, but the demonstration output is 39.
+- Candidate 2 fails: (31501, 24240) would map to 0, but the demonstration output is 39.
+- Candidate 3 fails: (31501, 24240) would map to 4, but the demonstration output is 39.
+- Candidate 4 checks:
+  - (31501, 24240): 31501 * 24240 = 763584240; digit sum(763584240) = 39; output 39.
+  - (35993, 5602): 35993 * 5602 = 201632786; digit sum(201632786) = 35; output 35.
+  - (33603, 8502): 33603 * 8502 = 285692706; digit sum(285692706) = 45; output 45.
+  - Matches every demonstration.
+- Candidate 5 fails: (31501, 24240) would map to 22, but the demonstration output is 39.
+
+Apply:
+- 16875 * 18248 = 307935000.
+- digit sum(307935000) = 27.
+- Therefore (16875, 18248) maps to 27.
+
+Verify:
+- Independent stage check: 16875 * 18248 = 307935000; digit sum(307935000) = 27.
+- The boxed answer is 27.
+
+\boxed{27}

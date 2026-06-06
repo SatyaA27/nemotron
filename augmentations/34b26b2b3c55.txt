@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (80, 47) -> 1096
+2. (92, 11) -> 23
+3. (89, 15) -> 203
+4. (92, 13) -> 8
+5. (75, 23) -> 43
+6. (15, 8) -> 56
+
+Query:
+(63, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> square offset b=7.
+2. mod -> count set bits width=8.
+3. add -> square offset b=7.
+
+Testing:
+- Candidate 1 checks:
+  - (80, 47): 80 mod 47 = 33; 33^2 + 7 = 1096; output 1096.
+  - (92, 11): 92 mod 11 = 4; 4^2 + 7 = 23; output 23.
+  - (89, 15): 89 mod 15 = 14; 14^2 + 7 = 203; output 203.
+  - Matches every demonstration.
+- Candidate 2 fails: (80, 47) would map to 2, but the demonstration output is 1096.
+- Candidate 3 fails: (80, 47) would map to 16136, but the demonstration output is 1096.
+
+Apply:
+- 63 mod 32 = 31.
+- 31^2 + 7 = 968.
+- Therefore (63, 32) maps to 968.
+
+Verify:
+- Independent stage check: 63 mod 32 = 31; 31^2 + 7 = 968.
+- The boxed answer is 968.
+
+\boxed{968}

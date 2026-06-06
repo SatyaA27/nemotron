@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (220, 17) -> 37446
+2. (103, 23) -> 23736
+3. (106, 34) -> 36086
+4. (135, 75) -> 101296
+
+Query:
+(224, 106) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=2, b=11 -> affine a=5, b=-9.
+2. multiply -> affine a=2, b=11 -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (220, 17): 2*3740 + 11 = 7491; 5*7491 + -9 = 37446; output 37446.
+  - (103, 23): 2*2369 + 11 = 4749; 5*4749 + -9 = 23736; output 23736.
+  - (106, 34): 2*3604 + 11 = 7219; 5*7219 + -9 = 36086; output 36086.
+  - Matches every demonstration.
+- Candidate 2 fails: (220, 17) would map to 3, but the demonstration output is 37446.
+
+Apply:
+- 224 * 106 = 23744.
+- 2*23744 + 11 = 47499.
+- 5*47499 + -9 = 237486.
+- Therefore (224, 106) maps to 237486.
+
+Verify:
+- Independent stage check: 2*23744 + 11 = 47499; 5*47499 + -9 = 237486.
+- The boxed answer is 237486.
+
+\boxed{237486}

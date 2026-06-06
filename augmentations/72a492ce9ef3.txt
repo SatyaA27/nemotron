@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5 -> 5
+2. 31 -> 4
+3. 8 -> 8
+4. 28 -> 82
+5. 73 -> 10
+6. 15 -> 6
+7. 87 -> 15
+
+Query:
+32 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit sum; otherwise swap digits.
+2. if a and b have the same digit length then digit sum; otherwise swap digits.
+3. if a is greater than b then digit sum; otherwise swap digits.
+4. if x is nonnegative then digit sum; otherwise swap digits.
+5. if x is odd then swap digits; otherwise digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 5: 5: x is odd is True; use digit sum; digit sum(5) = 5; output 5.
+  - 31: 31: x is odd is True; use digit sum; digit sum(31) = 4; output 4.
+  - 8: 8: x is odd is False; use swap digits; swap digits(8) = 8; output 8.
+  - Matches every demonstration.
+- Candidate 2 fails: 5 would map to <invalid>, but the demonstration output is 5.
+- Candidate 3 fails: 5 would map to <invalid>, but the demonstration output is 5.
+- Candidate 4 fails: 28 would map to 10, but the demonstration output is 82.
+- Candidate 5 fails: 31 would map to 13, but the demonstration output is 4.
+
+Apply:
+- 32: x is odd is False; use swap digits.
+- swap digits(32) = 23.
+- Therefore 32 maps to 23.
+
+Verify:
+- Independent stage check: 32: x is odd is False; use swap digits; swap digits(32) = 23.
+- The boxed answer is 23.
+
+\boxed{23}

@@ -1,0 +1,92 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "affine a=2, b=1",
+    "digit sum",
+    "count set bits width=5",
+    "digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    15,
+    95,
+    57,
+    32
+  ],
+  "demonstration_outputs": [
+    "4",
+    "5",
+    "3",
+    "0"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "count set bits width=5",
+    "count set bits width=5 -> swap digits"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 2,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "052a48894c5a",
+  "prompt_style": "plain",
+  "query_input": 68,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "68",
+      "output": "1",
+      "stage": "count set bits width=5",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "count set bits width=5",
+  "rule_primitives": [
+    "count_set_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "count_set_bits"
+}

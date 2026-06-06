@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8124, 1905) -> 92001
+2. (1122, 4139) -> 1625
+3. (5437, 3410) -> 7488
+4. (5151, 1705) -> 6586
+5. (7120, 2209) -> 9239
+6. (4595, 1942) -> 7356
+
+Query:
+(2819, 496) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> reverse digits.
+2. add -> count set bits width=8.
+3. add -> reverse digits.
+4. multiply -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (8124, 1905) would map to 481, but the demonstration output is 92001.
+- Candidate 2 fails: (8124, 1905) would map to 4, but the demonstration output is 92001.
+- Candidate 3 checks:
+  - (8124, 1905): 8124 + 1905 = 10029; reverse digits(10029) = 92001; output 92001.
+  - (1122, 4139): 1122 + 4139 = 5261; reverse digits(5261) = 1625; output 1625.
+  - (5437, 3410): 5437 + 3410 = 8847; reverse digits(8847) = 7488; output 7488.
+  - Matches every demonstration.
+- Candidate 4 fails: (8124, 1905) would map to 2267451, but the demonstration output is 92001.
+
+Apply:
+- 2819 + 496 = 3315.
+- reverse digits(3315) = 5133.
+- Therefore (2819, 496) maps to 5133.
+
+Verify:
+- Independent stage check: 2819 + 496 = 3315; reverse digits(3315) = 5133.
+- The boxed answer is 5133.
+
+\boxed{5133}

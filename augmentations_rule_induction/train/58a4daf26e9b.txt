@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2317, 577) -> 3
+2. (9777, 3710) -> 5
+3. (7028, 4480) -> 2
+4. (2190, 2363) -> 5
+5. (2221, 67) -> 4
+
+Query:
+(9609, 2608) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> digit sum.
+2. or -> count set bits width=5.
+3. or -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: (2317, 577) would map to 22, but the demonstration output is 3.
+- Candidate 2 checks:
+  - (2317, 577): 2317 or 577 = 2893; count set bits(2893) = 3; output 3.
+  - (9777, 3710): 9777 or 3710 = 11903; count set bits(11903) = 5; output 5.
+  - (7028, 4480): 7028 or 4480 = 7156; count set bits(7156) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 3 fails: (2317, 577) would map to 5787, but the demonstration output is 3.
+
+Apply:
+- 9609 or 2608 = 12217.
+- count set bits(12217) = 3.
+- Therefore (9609, 2608) maps to 3.
+
+Verify:
+- Independent stage check: 9609 or 2608 = 12217; count set bits(12217) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

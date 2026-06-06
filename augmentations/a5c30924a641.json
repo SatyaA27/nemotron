@@ -1,0 +1,145 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mod -> mask bits mask=5",
+    "xor -> mask bits mask=5",
+    "add -> affine a=2, b=1",
+    "add -> mask bits mask=5",
+    "add -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      93,
+      24
+    ],
+    [
+      15,
+      47
+    ],
+    [
+      61,
+      37
+    ],
+    [
+      5,
+      22
+    ],
+    [
+      11,
+      26
+    ],
+    [
+      54,
+      43
+    ],
+    [
+      91,
+      25
+    ]
+  ],
+  "demonstration_outputs": [
+    "5",
+    "4",
+    "0",
+    "1",
+    "5",
+    "1",
+    "4"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "add -> mask bits mask=5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "b469cb8ba839",
+  "prompt_style": "plain",
+  "query_input": [
+    83,
+    48
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(83, 48)",
+      "output": "131",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "131",
+      "output": "1",
+      "stage": "mask bits mask=5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "add -> mask bits mask=5",
+  "rule_primitives": [
+    "add",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_mask_bits"
+}

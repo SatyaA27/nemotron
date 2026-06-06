@@ -1,0 +1,121 @@
+{
+  "ambiguity_reason": "",
+  "answer": "0",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "mask bits mask=7 -> mask bits mask=15",
+    "digit sum -> count set bits width=8",
+    "digit sum -> swap digits",
+    "digit sum -> mask bits mask=15"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    82,
+    70,
+    74,
+    89,
+    69,
+    77
+  ],
+  "demonstration_outputs": [
+    "10",
+    "7",
+    "11",
+    "1",
+    "15",
+    "14"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "digit sum -> mask bits mask=15"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "prompt_hash": "533c9b7ec7cd",
+  "prompt_style": "symbol_sequence",
+  "query_input": 88,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "88",
+      "output": "16",
+      "stage": "digit sum",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "16",
+      "output": "0",
+      "stage": "mask bits mask=15",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum -> mask bits mask=15",
+  "rule_primitives": [
+    "digit_sum",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "?",
+    "#"
+  ],
+  "template": "symbol_sequence_digit_sum_mask_bits"
+}

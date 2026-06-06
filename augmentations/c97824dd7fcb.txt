@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7161, 1972) -> 1
+2. (1966, 208) -> 2
+3. (7163, 2269) -> 3
+4. (5940, 1956) -> 0
+
+Query:
+(1818, 1989) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> affine a=2, b=1.
+2. abs diff -> mask bits mask=3.
+3. and -> mask bits mask=3.
+4. or -> mask bits mask=3.
+5. mask bits mask=3 -> or.
+
+Testing:
+- Candidate 1 fails: (7161, 1972) would map to 16379, but the demonstration output is 1.
+- Candidate 2 fails: (7163, 2269) would map to 2, but the demonstration output is 3.
+- Candidate 3 fails: (7161, 1972) would map to 0, but the demonstration output is 1.
+- Candidate 4 checks:
+  - (7161, 1972): 7161 or 1972 = 8189; 8189 & 3 = 1; output 1.
+  - (1966, 208): 1966 or 208 = 2046; 2046 & 3 = 2; output 2.
+  - (7163, 2269): 7163 or 2269 = 7167; 7167 & 3 = 3; output 3.
+  - Matches every demonstration.
+- Candidate 5 fails: (7161, 1972) would map to <invalid>, but the demonstration output is 1.
+
+Apply:
+- 1818 or 1989 = 2015.
+- 2015 & 3 = 3.
+- Therefore (1818, 1989) maps to 3.
+
+Verify:
+- Independent stage check: 1818 or 1989 = 2015; 2015 & 3 = 3.
+- The boxed answer is 3.
+
+\boxed{3}

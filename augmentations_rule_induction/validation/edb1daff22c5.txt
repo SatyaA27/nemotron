@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 169 # ^ -> 0
+2. 137 # ^ -> 9
+3. 188 # ^ -> 1
+4. 175 # ^ -> 13
+5. 213 # ^ -> 4
+6. 212 # ^ -> 5
+
+Query:
+176 # ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=13 -> digit sum.
+2. digit sum -> mask bits mask=13.
+
+Testing:
+- Candidate 1 fails: 169 would map to 9, but the demonstration output is 0.
+- Candidate 2 checks:
+  - 169: digit sum(169) = 16; 16 & 13 = 0; output 0.
+  - 137: digit sum(137) = 11; 11 & 13 = 9; output 9.
+  - 188: digit sum(188) = 17; 17 & 13 = 1; output 1.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(176) = 14.
+- 14 & 13 = 12.
+- Therefore 176 # ^ maps to 12.
+
+Verify:
+- Independent stage check: digit sum(176) = 14; 14 & 13 = 12.
+- The boxed answer is 12.
+
+\boxed{12}

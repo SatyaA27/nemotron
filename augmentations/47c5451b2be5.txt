@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -44 -> 9724
+2. 47 -> 379
+3. 76 -> 344
+4. 7 -> 44
+5. -45 -> 10169
+6. 31 -> 74
+7. 74 -> 244
+
+Query:
+-37 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then reverse digits; otherwise square offset b=7 -> affine a=5, b=10.
+2. if a is greater than b then reverse digits; otherwise square offset b=7 -> affine a=5, b=9.
+3. if x is nonnegative then reverse digits; otherwise square offset b=7 -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 fails: -44 would map to 9725, but the demonstration output is 9724.
+- Candidate 2 fails: -44 would map to <invalid>, but the demonstration output is 9724.
+- Candidate 3 checks:
+  - -44: -44^2 + 7 = 1943; 5*1943 + 9 = 9724; output 9724.
+  - 47: reverse digits(47) = 74; 5*74 + 9 = 379; output 379.
+  - 76: reverse digits(76) = 67; 5*67 + 9 = 344; output 344.
+  - Matches every demonstration.
+
+Apply:
+- -37: x is nonnegative is False; use square offset b=7.
+- -37^2 + 7 = 1376.
+- 5*1376 + 9 = 6889.
+- Therefore -37 maps to 6889.
+
+Verify:
+- Independent stage check: -37^2 + 7 = 1376; 5*1376 + 9 = 6889.
+- The boxed answer is 6889.
+
+\boxed{6889}

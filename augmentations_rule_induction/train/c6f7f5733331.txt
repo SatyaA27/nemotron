@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6071, 2630) -> 1720
+2. (8899, 3764) -> 2567
+3. (6052, 1149) -> 2451
+4. (4630, 4123) -> 253
+5. (7272, 1980) -> 2646
+6. (8250, 187) -> 4031
+7. (5216, 2402) -> 1407
+
+Query:
+(2743, 3813) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> right shift shift=1.
+2. abs diff -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (6071, 2630): |6071 - 2630| = 3441; 3441 >> 1 = 1720; output 1720.
+  - (8899, 3764): |8899 - 3764| = 5135; 5135 >> 1 = 2567; output 2567.
+  - (6052, 1149): |6052 - 1149| = 4903; 4903 >> 1 = 2451; output 2451.
+  - Matches every demonstration.
+- Candidate 2 fails: (6071, 2630) would map to 6883, but the demonstration output is 1720.
+
+Apply:
+- |2743 - 3813| = 1070.
+- 1070 >> 1 = 535.
+- Therefore (2743, 3813) maps to 535.
+
+Verify:
+- Independent stage check: |2743 - 3813| = 1070; 1070 >> 1 = 535.
+- The boxed answer is 535.
+
+\boxed{535}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (105, 92) -> -95
+2. (274, 99) -> -727
+3. (152, 91) -> -379
+4. (107, 53) -> -177
+5. (226, 129) -> -187
+
+Query:
+(220, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> affine a=-2, b=11.
+2. add -> affine a=-2, b=11.
+
+Testing:
+- Candidate 1 checks:
+  - (105, 92): 105 xor 92 = 53; -2*53 + 11 = -95; output -95.
+  - (274, 99): 274 xor 99 = 369; -2*369 + 11 = -727; output -727.
+  - (152, 91): 152 xor 91 = 195; -2*195 + 11 = -379; output -379.
+  - Matches every demonstration.
+- Candidate 2 fails: (105, 92) would map to -383, but the demonstration output is -95.
+
+Apply:
+- 220 xor 40 = 244.
+- -2*244 + 11 = -477.
+- Therefore (220, 40) maps to -477.
+
+Verify:
+- Independent stage check: 220 xor 40 = 244; -2*244 + 11 = -477.
+- The boxed answer is -477.
+
+\boxed{-477}

@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 70 -> 7
+2. -27 -> -7
+3. -37 -> -10
+4. 61 -> 16
+
+Query:
+94 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then reverse digits; otherwise right shift shift=2.
+2. if x is nonnegative then right shift shift=2; otherwise reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 70: 70: x is nonnegative is True; use reverse digits; reverse digits(70) = 7; output 7.
+  - -27: -27: x is nonnegative is False; use right shift shift=2; -27 >> 2 = -7; output -7.
+  - -37: -37: x is nonnegative is False; use right shift shift=2; -37 >> 2 = -10; output -10.
+  - Matches every demonstration.
+- Candidate 2 fails: 70 would map to 17, but the demonstration output is 7.
+
+Apply:
+- 94: x is nonnegative is True; use reverse digits.
+- reverse digits(94) = 49.
+- Therefore 94 maps to 49.
+
+Verify:
+- Independent stage check: 94: x is nonnegative is True; use reverse digits; reverse digits(94) = 49.
+- The boxed answer is 49.
+
+\boxed{49}

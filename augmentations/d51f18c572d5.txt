@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 97 -> 67
+2. 32 -> 23
+3. 76 -> 55
+4. 20 -> 11
+5. 15 -> 27
+6. 75 -> 51
+
+Query:
+40 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> affine a=4, b=-3 -> affine a=1, b=6.
+2. digit sum -> mask bits mask=7 -> affine a=1, b=6.
+3. digit sum -> affine a=4, b=-2 -> affine a=1, b=6.
+4. digit sum -> affine a=4, b=-3 -> digit product.
+5. digit sum -> affine a=4, b=-3 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 97 would map to 319, but the demonstration output is 67.
+- Candidate 2 fails: 97 would map to 6, but the demonstration output is 67.
+- Candidate 3 fails: 97 would map to 68, but the demonstration output is 67.
+- Candidate 4 fails: 97 would map to 6, but the demonstration output is 67.
+- Candidate 5 checks:
+  - 97: 4*16 + -3 = 61; 1*61 + 6 = 67; output 67.
+  - 32: 4*5 + -3 = 17; 1*17 + 6 = 23; output 23.
+  - 76: 4*13 + -3 = 49; 1*49 + 6 = 55; output 55.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(40) = 4.
+- 4*4 + -3 = 13.
+- 1*13 + 6 = 19.
+- Therefore 40 maps to 19.
+
+Verify:
+- Independent stage check: 4*4 + -3 = 13; 1*13 + 6 = 19.
+- The boxed answer is 19.
+
+\boxed{19}

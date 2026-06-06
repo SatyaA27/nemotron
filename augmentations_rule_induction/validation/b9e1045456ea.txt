@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (144, 76) -> 26
+2. (134, 107) -> 23
+3. (222, 11) -> 20
+4. (152, 131) -> 17
+5. (230, 94) -> 28
+6. (206, 61) -> 19
+
+Query:
+(278, 36) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=-8 -> digit sum.
+2. add -> count set bits width=8.
+3. mod -> square offset b=-8 -> digit sum.
+4. add -> digit sum -> square offset b=-8.
+
+Testing:
+- Candidate 1 checks:
+  - (144, 76): 220^2 + -8 = 48392; digit sum(48392) = 26; output 26.
+  - (134, 107): 241^2 + -8 = 58073; digit sum(58073) = 23; output 23.
+  - (222, 11): 233^2 + -8 = 54281; digit sum(54281) = 20; output 20.
+  - Matches every demonstration.
+- Candidate 2 fails: (144, 76) would map to 5, but the demonstration output is 26.
+- Candidate 3 fails: (144, 76) would map to 17, but the demonstration output is 26.
+- Candidate 4 fails: (144, 76) would map to 8, but the demonstration output is 26.
+
+Apply:
+- 278 + 36 = 314.
+- 314^2 + -8 = 98588.
+- digit sum(98588) = 38.
+- Therefore (278, 36) maps to 38.
+
+Verify:
+- Independent stage check: 314^2 + -8 = 98588; digit sum(98588) = 38.
+- The boxed answer is 38.
+
+\boxed{38}

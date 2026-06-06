@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "67",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "add -> affine a=2, b=1",
+    "add -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      6,
+      21
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      49,
+      5
+    ],
+    [
+      55,
+      12
+    ],
+    [
+      37,
+      7
+    ],
+    [
+      36,
+      23
+    ]
+  ],
+  "demonstration_outputs": [
+    "72",
+    "12",
+    "45",
+    "76",
+    "44",
+    "95"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "add -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "d529edc299e3",
+  "prompt_style": "plain",
+  "query_input": [
+    44,
+    32
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(44, 32)",
+      "output": "76",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "76",
+      "output": "67",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "add -> reverse digits",
+  "rule_primitives": [
+    "add",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_reverse_digits"
+}

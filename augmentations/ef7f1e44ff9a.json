@@ -1,0 +1,113 @@
+{
+  "ambiguity_reason": "",
+  "answer": "40",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "reverse bits width=6 -> count set bits width=8",
+    "reverse bits width=6 -> digit sum",
+    "reverse bits width=6 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    63,
+    32,
+    57,
+    89
+  ],
+  "demonstration_outputs": [
+    "18",
+    "1",
+    "27",
+    "24"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse bits width=6 -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "a105c8df13db",
+  "prompt_style": "plain",
+  "query_input": 87,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "87",
+      "output": "58",
+      "stage": "reverse bits width=6",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "58",
+      "output": "40",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "reverse bits width=6 -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_bits_then_digit_product"
+}

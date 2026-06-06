@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 50572 -> 11
+2. 35751 -> 2636
+3. 36252 -> 1811
+4. 19534 -> 2711
+5. 44182 -> 1291
+
+Query:
+44650 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8 -> affine a=5, b=11.
+2. swap digits -> digit product -> affine a=5, b=11.
+3. swap digits -> digit product -> count set bits width=8.
+4. mask bits mask=7 -> digit product -> affine a=5, b=11.
+
+Testing:
+- Candidate 1 fails: 50572 would map to 26, but the demonstration output is 11.
+- Candidate 2 checks:
+  - 50572: digit product(20575) = 0; 5*0 + 11 = 11; output 11.
+  - 35751: digit product(15753) = 525; 5*525 + 11 = 2636; output 2636.
+  - 36252: digit product(26253) = 360; 5*360 + 11 = 1811; output 1811.
+  - Matches every demonstration.
+- Candidate 3 fails: 50572 would map to 0, but the demonstration output is 11.
+- Candidate 4 fails: 50572 would map to 31, but the demonstration output is 11.
+
+Apply:
+- swap digits(44650) = 4654.
+- digit product(4654) = 480.
+- 5*480 + 11 = 2411.
+- Therefore 44650 maps to 2411.
+
+Verify:
+- Independent stage check: digit product(4654) = 480; 5*480 + 11 = 2411.
+- The boxed answer is 2411.
+
+\boxed{2411}

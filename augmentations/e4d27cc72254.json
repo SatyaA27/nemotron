@@ -1,0 +1,155 @@
+{
+  "ambiguity_reason": "",
+  "answer": "31",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "reverse digits -> affine a=4, b=-3 -> affine a=1, b=6",
+    "digit product -> affine a=4, b=-3 -> affine a=1, b=6",
+    "digit sum -> affine a=4, b=-3 -> reverse digits",
+    "count set bits width=8 -> affine a=4, b=-3 -> affine a=1, b=6",
+    "digit sum -> affine a=4, b=-3 -> affine a=1, b=6"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    5,
+    94,
+    74,
+    15,
+    57,
+    89,
+    69
+  ],
+  "demonstration_outputs": [
+    "23",
+    "55",
+    "47",
+    "27",
+    "51",
+    "71",
+    "63"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "digit sum -> affine a=4, b=-3 -> affine a=1, b=6"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 1,
+          "b": 6
+        }
+      }
+    ]
+  },
+  "prompt_hash": "cbc68d1b2eef",
+  "prompt_style": "plain",
+  "query_input": 16,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "16",
+      "output": "7",
+      "stage": "digit sum",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "7",
+      "output": "25",
+      "stage": "affine a=4, b=-3",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "25",
+      "output": "31",
+      "stage": "affine a=1, b=6",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 1,
+          "b": 6
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum -> affine a=4, b=-3 -> affine a=1, b=6",
+  "rule_primitives": [
+    "affine",
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 1,
+          "b": 6
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_affine_offset"
+}

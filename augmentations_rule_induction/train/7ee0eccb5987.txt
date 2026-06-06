@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (63, 37) -> 49
+2. (80, 4) -> 149
+3. (18, 11) -> 11
+4. (85, 62) -> 43
+5. (54, 3) -> 99
+6. (103, 20) -> 163
+7. (112, 5) -> 211
+
+Query:
+(99, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> affine a=2, b=-3.
+2. affine a=2, b=-3 -> abs diff.
+3. or -> affine a=2, b=-3.
+4. abs diff -> digit sum.
+5. xor -> affine a=2, b=-3.
+
+Testing:
+- Candidate 1 checks:
+  - (63, 37): |63 - 37| = 26; 2*26 + -3 = 49; output 49.
+  - (80, 4): |80 - 4| = 76; 2*76 + -3 = 149; output 149.
+  - (18, 11): |18 - 11| = 7; 2*7 + -3 = 11; output 11.
+  - Matches every demonstration.
+- Candidate 2 fails: (63, 37) would map to <invalid>, but the demonstration output is 49.
+- Candidate 3 fails: (63, 37) would map to 123, but the demonstration output is 49.
+- Candidate 4 fails: (63, 37) would map to 8, but the demonstration output is 49.
+- Candidate 5 fails: (80, 4) would map to 165, but the demonstration output is 149.
+
+Apply:
+- |99 - 11| = 88.
+- 2*88 + -3 = 173.
+- Therefore (99, 11) maps to 173.
+
+Verify:
+- Independent stage check: |99 - 11| = 88; 2*88 + -3 = 173.
+- The boxed answer is 173.
+
+\boxed{173}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (125, 24) -> 4
+2. (33, 63) -> 17
+3. (66, 38) -> 16
+4. (33, 1) -> 3
+5. (88, 6) -> 8
+
+Query:
+(29, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> digit product pair.
+2. digit product pair -> digit sum.
+3. xor -> digit sum.
+4. and -> digit sum.
+5. digit product pair -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (125, 24) would map to <invalid>, but the demonstration output is 4.
+- Candidate 2 checks:
+  - (125, 24): 125 digit_product_pair 24 = 40; digit sum(40) = 4; output 4.
+  - (33, 63): 33 digit_product_pair 63 = 89; digit sum(89) = 17; output 17.
+  - (66, 38): 66 digit_product_pair 38 = 88; digit sum(88) = 16; output 16.
+  - Matches every demonstration.
+- Candidate 3 fails: (125, 24) would map to 2, but the demonstration output is 4.
+- Candidate 4 fails: (125, 24) would map to 6, but the demonstration output is 4.
+- Candidate 5 fails: (125, 24) would map to 0, but the demonstration output is 4.
+
+Apply:
+- 29 digit_product_pair 32 = 68.
+- digit sum(68) = 14.
+- Therefore (29, 32) maps to 14.
+
+Verify:
+- Independent stage check: 29 digit_product_pair 32 = 68; digit sum(68) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

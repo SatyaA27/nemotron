@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (59, 50) -> 2
+2. (53, 51) -> 0
+3. (91, 9) -> 20
+4. (12, 39) -> 6
+5. (27, 22) -> 1
+6. (111, 17) -> 23
+7. (78, 25) -> 13
+
+Query:
+(25, 60) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> right shift shift=2.
+2. right shift shift=2 -> abs diff.
+3. abs diff -> mask bits mask=7.
+4. multiply -> right shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (59, 50): |59 - 50| = 9; 9 >> 2 = 2; output 2.
+  - (53, 51): |53 - 51| = 2; 2 >> 2 = 0; output 0.
+  - (91, 9): |91 - 9| = 82; 82 >> 2 = 20; output 20.
+  - Matches every demonstration.
+- Candidate 2 fails: (59, 50) would map to <invalid>, but the demonstration output is 2.
+- Candidate 3 fails: (59, 50) would map to 1, but the demonstration output is 2.
+- Candidate 4 fails: (59, 50) would map to 737, but the demonstration output is 2.
+
+Apply:
+- |25 - 60| = 35.
+- 35 >> 2 = 8.
+- Therefore (25, 60) maps to 8.
+
+Verify:
+- Independent stage check: |25 - 60| = 35; 35 >> 2 = 8.
+- The boxed answer is 8.
+
+\boxed{8}

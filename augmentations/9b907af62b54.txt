@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 85 # ? -> 4
+2. 97 # ? -> 9
+3. 76 # ? -> 6
+4. 57 # ? -> 8
+5. 74 # ? -> 10
+6. 31 # ? -> 3
+
+Query:
+44 # ? -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. digit product -> digit sum.
+
+Testing:
+- Candidate 1 fails: 97 would map to 3, but the demonstration output is 9.
+- Candidate 2 checks:
+  - 85: digit product(85) = 40; digit sum(40) = 4; output 4.
+  - 97: digit product(97) = 63; digit sum(63) = 9; output 9.
+  - 76: digit product(76) = 42; digit sum(42) = 6; output 6.
+  - Matches every demonstration.
+
+Apply:
+- digit product(44) = 16.
+- digit sum(16) = 7.
+- Therefore 44 # ? maps to 7.
+
+Verify:
+- Independent stage check: digit product(44) = 16; digit sum(16) = 7.
+- The boxed answer is 7.
+
+\boxed{7}

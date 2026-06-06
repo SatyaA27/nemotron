@@ -1,0 +1,121 @@
+{
+  "ambiguity_reason": "",
+  "answer": "466",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "right shift shift=1 -> affine a=2, b=1",
+    "right shift shift=1 -> right shift shift=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    4544,
+    9177,
+    9320,
+    1921,
+    9730,
+    7584
+  ],
+  "demonstration_outputs": [
+    "568",
+    "1147",
+    "1165",
+    "240",
+    "1216",
+    "948"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "right shift shift=1 -> right shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "a2be7f92655d",
+  "prompt_style": "plain",
+  "query_input": 3733,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "3733",
+      "output": "1866",
+      "stage": "right shift shift=1",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1866",
+      "output": "466",
+      "stage": "right shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "right shift shift=1 -> right shift shift=2",
+  "rule_primitives": [
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "right_shift_then_right_shift"
+}

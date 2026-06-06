@@ -1,0 +1,160 @@
+{
+  "ambiguity_reason": "",
+  "answer": "31",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 4
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if a is greater than b then or; otherwise xor",
+    "if a is greater than b then xor; otherwise or"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      90,
+      39
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      35,
+      26
+    ],
+    [
+      89,
+      28
+    ],
+    [
+      75,
+      25
+    ],
+    [
+      5,
+      29
+    ],
+    [
+      15,
+      35
+    ]
+  ],
+  "demonstration_outputs": [
+    "125",
+    "11",
+    "57",
+    "69",
+    "82",
+    "29",
+    "47"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a is greater than b then xor; otherwise or"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "211c1fa32116",
+  "prompt_style": "plain",
+  "query_input": [
+    3,
+    29
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "(3, 29)",
+      "output": "31",
+      "stage": "if a is greater than b then xor; otherwise or",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then xor; otherwise or",
+  "rule_primitives": [
+    "or",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_a_gt_b_xor_or"
+}

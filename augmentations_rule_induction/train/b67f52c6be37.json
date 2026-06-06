@@ -1,0 +1,177 @@
+{
+  "ambiguity_reason": "",
+  "answer": "221",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "affine a=4, b=-7 -> if x has at least 2 digits then reverse digits; otherwise square offset b=7",
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=7 -> digit sum",
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=7 -> affine a=4, b=-6",
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=7 -> reverse digits",
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=7 -> affine a=4, b=-7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    47,
+    42,
+    -6,
+    -5
+  ],
+  "demonstration_outputs": [
+    "289",
+    "89",
+    "165",
+    "121"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=7 -> affine a=4, b=-7"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "8d2d4e842813",
+  "prompt_style": "plain",
+  "query_input": 75,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "75",
+      "output": "57",
+      "stage": "if x has at least 2 digits then reverse digits; otherwise square offset b=7",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "57",
+      "output": "221",
+      "stage": "affine a=4, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then reverse digits; otherwise square offset b=7 -> affine a=4, b=-7",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_reverse_digits_square_offset_then_affine"
+}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5249 -> 47118
+2. 7653 -> 17828
+3. 7304 -> 20178
+4. 9065 -> 28038
+
+Query:
+4925 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=5, b=-7.
+2. reverse digits -> affine a=5, b=-7.
+3. reverse digits -> mask bits mask=7.
+4. reverse digits -> digit product.
+5. reverse digits -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 5249 would map to 1793, but the demonstration output is 47118.
+- Candidate 2 checks:
+  - 5249: reverse digits(5249) = 9425; 5*9425 + -7 = 47118; output 47118.
+  - 7653: reverse digits(7653) = 3567; 5*3567 + -7 = 17828; output 17828.
+  - 7304: reverse digits(7304) = 4037; 5*4037 + -7 = 20178; output 20178.
+  - Matches every demonstration.
+- Candidate 3 fails: 5249 would map to 1, but the demonstration output is 47118.
+- Candidate 4 fails: 5249 would map to 360, but the demonstration output is 47118.
+- Candidate 5 fails: 5249 would map to 4, but the demonstration output is 47118.
+
+Apply:
+- reverse digits(4925) = 5294.
+- 5*5294 + -7 = 26463.
+- Therefore 4925 maps to 26463.
+
+Verify:
+- Independent stage check: reverse digits(4925) = 5294; 5*5294 + -7 = 26463.
+- The boxed answer is 26463.
+
+\boxed{26463}

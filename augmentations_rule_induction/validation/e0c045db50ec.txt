@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 30316 -> 3637657981
+2. 15332 -> 641659573
+3. 37615 -> 3319257781
+4. 39426 -> 4819552941
+5. 47862 -> 776402508
+
+Query:
+26037 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> square offset b=12.
+2. reverse digits -> square offset b=12.
+3. swap digits -> count set bits width=8.
+4. swap digits -> square offset b=12.
+
+Testing:
+- Candidate 1 fails: 30316 would map to 28, but the demonstration output is 3637657981.
+- Candidate 2 fails: 30316 would map to 3758057821, but the demonstration output is 3637657981.
+- Candidate 3 fails: 30316 would map to 4, but the demonstration output is 3637657981.
+- Candidate 4 checks:
+  - 30316: swap digits(30316) = 60313; 60313^2 + 12 = 3637657981; output 3637657981.
+  - 15332: swap digits(15332) = 25331; 25331^2 + 12 = 641659573; output 641659573.
+  - 37615: swap digits(37615) = 57613; 57613^2 + 12 = 3319257781; output 3319257781.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(26037) = 76032.
+- 76032^2 + 12 = 5780865036.
+- Therefore 26037 maps to 5780865036.
+
+Verify:
+- Independent stage check: swap digits(26037) = 76032; 76032^2 + 12 = 5780865036.
+- The boxed answer is 5780865036.
+
+\boxed{5780865036}

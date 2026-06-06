@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3892, 4342) -> 67798754
+2. (2795, 3517) -> 39841342
+3. (1600, 2806) -> 19412834
+4. (6804, 4121) -> 119355623
+5. (1354, 3174) -> 20502782
+6. (7237, 3299) -> 111007294
+
+Query:
+(2406, 1208) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=-2.
+2. or -> square offset b=-2.
+
+Testing:
+- Candidate 1 checks:
+  - (3892, 4342): 3892 + 4342 = 8234; 8234^2 + -2 = 67798754; output 67798754.
+  - (2795, 3517): 2795 + 3517 = 6312; 6312^2 + -2 = 39841342; output 39841342.
+  - (1600, 2806): 1600 + 2806 = 4406; 4406^2 + -2 = 19412834; output 19412834.
+  - Matches every demonstration.
+- Candidate 2 fails: (3892, 4342) would map to 66945122, but the demonstration output is 67798754.
+
+Apply:
+- 2406 + 1208 = 3614.
+- 3614^2 + -2 = 13060994.
+- Therefore (2406, 1208) maps to 13060994.
+
+Verify:
+- Independent stage check: 2406 + 1208 = 3614; 3614^2 + -2 = 13060994.
+- The boxed answer is 13060994.
+
+\boxed{13060994}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (103, 38) -> 24
+2. (45, 53) -> 8
+3. (98, 50) -> 1
+4. (118, 48) -> 7
+5. (89, 30) -> 25
+
+Query:
+(26, 33) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> reverse bits width=5.
+2. digit sum pair -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (103, 38): 103 digit_sum_pair 38 = 131; reverse bits(131) = 24; output 24.
+  - (45, 53): 45 digit_sum_pair 53 = 98; reverse bits(98) = 8; output 8.
+  - (98, 50): 98 digit_sum_pair 50 = 48; reverse bits(48) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 2 fails: (103, 38) would map to 131, but the demonstration output is 24.
+
+Apply:
+- 26 digit_sum_pair 33 = 59.
+- reverse bits(59) = 27.
+- Therefore (26, 33) maps to 27.
+
+Verify:
+- Independent stage check: 26 digit_sum_pair 33 = 59; reverse bits(59) = 27.
+- The boxed answer is 27.
+
+\boxed{27}

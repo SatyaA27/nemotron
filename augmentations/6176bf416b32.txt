@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4095, 2143) -> 144
+2. (2117, 4070) -> 336
+3. (8703, 286) -> 5184
+4. (6888, 4276) -> 20
+
+Query:
+(4125, 2116) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> swap digits.
+2. digit sum pair -> mask bits mask=7.
+3. digit sum pair -> digit product.
+4. and -> digit product.
+5. abs diff -> digit product.
+
+Testing:
+- Candidate 1 fails: (4095, 2143) would map to 8136, but the demonstration output is 144.
+- Candidate 2 fails: (4095, 2143) would map to 2, but the demonstration output is 144.
+- Candidate 3 checks:
+  - (4095, 2143): 4095 digit_sum_pair 2143 = 6138; digit product(6138) = 144; output 144.
+  - (2117, 4070): 2117 digit_sum_pair 4070 = 6187; digit product(6187) = 336; output 336.
+  - (8703, 286): 8703 digit_sum_pair 286 = 8989; digit product(8989) = 5184; output 5184.
+  - Matches every demonstration.
+- Candidate 4 fails: (4095, 2143) would map to 24, but the demonstration output is 144.
+- Candidate 5 fails: (4095, 2143) would map to 90, but the demonstration output is 144.
+
+Apply:
+- 4125 digit_sum_pair 2116 = 6231.
+- digit product(6231) = 36.
+- Therefore (4125, 2116) maps to 36.
+
+Verify:
+- Independent stage check: 4125 digit_sum_pair 2116 = 6231; digit product(6231) = 36.
+- The boxed answer is 36.
+
+\boxed{36}

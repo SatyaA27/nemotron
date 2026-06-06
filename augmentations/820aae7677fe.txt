@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (22, 32) -> 54
+2. (70, 1) -> 71
+3. (67, 6) -> 69
+4. (38, 36) -> 2
+5. (54, 44) -> 26
+6. (15, 47) -> 47
+
+Query:
+(68, 20) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then xor; otherwise or.
+2. if a and b have the same digit length then xor; otherwise or.
+3. if x is odd then xor; otherwise or.
+
+Testing:
+- Candidate 1 checks:
+  - (22, 32): (22, 32): a is greater than b is False; use or; 22 or 32 = 54; output 54.
+  - (70, 1): (70, 1): a is greater than b is True; use xor; 70 xor 1 = 71; output 71.
+  - (67, 6): (67, 6): a is greater than b is True; use xor; 67 xor 6 = 69; output 69.
+  - Matches every demonstration.
+- Candidate 2 fails: (67, 6) would map to 71, but the demonstration output is 69.
+- Candidate 3 fails: (22, 32) would map to <invalid>, but the demonstration output is 54.
+
+Apply:
+- (68, 20): a is greater than b is True; use xor.
+- 68 xor 20 = 80.
+- Therefore (68, 20) maps to 80.
+
+Verify:
+- Independent stage check: (68, 20): a is greater than b is True; use xor; 68 xor 20 = 80.
+- The boxed answer is 80.
+
+\boxed{80}

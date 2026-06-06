@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4540, 384) -> 2078
+2. (5905, 613) -> 2746
+3. (1187, 391) -> 658
+4. (7459, 4538) -> 1612
+5. (4496, 533) -> 2498
+6. (9096, 17) -> 4556
+7. (2336, 66) -> 1201
+
+Query:
+(6292, 1420) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit sum.
+2. xor -> digit product.
+3. xor -> right shift shift=1.
+
+Testing:
+- Candidate 1 fails: (4540, 384) would map to 16, but the demonstration output is 2078.
+- Candidate 2 fails: (4540, 384) would map to 120, but the demonstration output is 2078.
+- Candidate 3 checks:
+  - (4540, 384): 4540 xor 384 = 4156; 4156 >> 1 = 2078; output 2078.
+  - (5905, 613): 5905 xor 613 = 5492; 5492 >> 1 = 2746; output 2746.
+  - (1187, 391): 1187 xor 391 = 1316; 1316 >> 1 = 658; output 658.
+  - Matches every demonstration.
+
+Apply:
+- 6292 xor 1420 = 7448.
+- 7448 >> 1 = 3724.
+- Therefore (6292, 1420) maps to 3724.
+
+Verify:
+- Independent stage check: 6292 xor 1420 = 7448; 7448 >> 1 = 3724.
+- The boxed answer is 3724.
+
+\boxed{3724}

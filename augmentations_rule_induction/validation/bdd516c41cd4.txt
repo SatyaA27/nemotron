@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 23347 -> 4
+2. 19163 -> 9
+3. 13465 -> 1
+4. 51560 -> 13
+5. 15730 -> 12
+6. 35900 -> 5
+
+Query:
+53121 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> mask bits mask=13.
+2. reverse digits -> mask bits mask=13.
+3. right shift shift=3 -> mask bits mask=13.
+4. right shift shift=3 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 23347 would map to 12, but the demonstration output is 4.
+- Candidate 2 fails: 23347 would map to 12, but the demonstration output is 4.
+- Candidate 3 checks:
+  - 23347: 23347 >> 3 = 2918; 2918 & 13 = 4; output 4.
+  - 19163: 19163 >> 3 = 2395; 2395 & 13 = 9; output 9.
+  - 13465: 13465 >> 3 = 1683; 1683 & 13 = 1; output 1.
+  - Matches every demonstration.
+- Candidate 4 fails: 23347 would map to 8192, but the demonstration output is 4.
+
+Apply:
+- 53121 >> 3 = 6640.
+- 6640 & 13 = 0.
+- Therefore 53121 maps to 0.
+
+Verify:
+- Independent stage check: 53121 >> 3 = 6640; 6640 & 13 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

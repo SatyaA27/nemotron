@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4075, 3463) -> 374547
+2. (6550, 3367) -> 10131492
+3. (3093, 1420) -> 2798932
+4. (7269, 2990) -> 18309844
+
+Query:
+(2543, 1235) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=3.
+2. abs diff -> digit product.
+3. abs diff -> square offset b=3.
+4. abs diff -> swap digits.
+
+Testing:
+- Candidate 1 fails: (4075, 3463) would map to 199140782475628, but the demonstration output is 374547.
+- Candidate 2 fails: (4075, 3463) would map to 12, but the demonstration output is 374547.
+- Candidate 3 checks:
+  - (4075, 3463): |4075 - 3463| = 612; 612^2 + 3 = 374547; output 374547.
+  - (6550, 3367): |6550 - 3367| = 3183; 3183^2 + 3 = 10131492; output 10131492.
+  - (3093, 1420): |3093 - 1420| = 1673; 1673^2 + 3 = 2798932; output 2798932.
+  - Matches every demonstration.
+- Candidate 4 fails: (4075, 3463) would map to 216, but the demonstration output is 374547.
+
+Apply:
+- |2543 - 1235| = 1308.
+- 1308^2 + 3 = 1710867.
+- Therefore (2543, 1235) maps to 1710867.
+
+Verify:
+- Independent stage check: |2543 - 1235| = 1308; 1308^2 + 3 = 1710867.
+- The boxed answer is 1710867.
+
+\boxed{1710867}

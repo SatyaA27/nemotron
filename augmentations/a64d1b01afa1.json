@@ -1,0 +1,160 @@
+{
+  "ambiguity_reason": "",
+  "answer": "11",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "abs diff -> square offset b=7 -> digit sum",
+    "abs diff -> square offset b=7 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      77,
+      13
+    ],
+    [
+      56,
+      33
+    ],
+    [
+      92,
+      4
+    ],
+    [
+      26,
+      32
+    ],
+    [
+      56,
+      32
+    ],
+    [
+      6,
+      10
+    ]
+  ],
+  "demonstration_outputs": [
+    "8",
+    "14",
+    "20",
+    "7",
+    "16",
+    "5"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "abs diff -> square offset b=7 -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "9dad256a20d5",
+  "prompt_style": "plain",
+  "query_input": [
+    77,
+    25
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(77, 25)",
+      "output": "52",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "52",
+      "output": "2711",
+      "stage": "square offset b=7",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "2711",
+      "output": "11",
+      "stage": "digit sum",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> square offset b=7 -> digit sum",
+  "rule_primitives": [
+    "abs_diff",
+    "digit_sum",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_square_offset_then_digit_sum"
+}

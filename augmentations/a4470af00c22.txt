@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (51, 8) -> 579
+2. (14, 36) -> 489
+3. (93, 13) -> 1049
+4. (98, 37) -> 1339
+5. (52, 1) -> 519
+
+Query:
+(4, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=-3 -> add -> affine a=5, b=4.
+2. add -> affine a=2, b=-3 -> affine a=5, b=4.
+
+Testing:
+- Candidate 1 fails: (51, 8) would map to <invalid>, but the demonstration output is 579.
+- Candidate 2 checks:
+  - (51, 8): 2*59 + -3 = 115; 5*115 + 4 = 579; output 579.
+  - (14, 36): 2*50 + -3 = 97; 5*97 + 4 = 489; output 489.
+  - (93, 13): 2*106 + -3 = 209; 5*209 + 4 = 1049; output 1049.
+  - Matches every demonstration.
+
+Apply:
+- 4 + 17 = 21.
+- 2*21 + -3 = 39.
+- 5*39 + 4 = 199.
+- Therefore (4, 17) maps to 199.
+
+Verify:
+- Independent stage check: 2*21 + -3 = 39; 5*39 + 4 = 199.
+- The boxed answer is 199.
+
+\boxed{199}

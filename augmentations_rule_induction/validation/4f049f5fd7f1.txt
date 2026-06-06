@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (40, 50) -> 10
+2. (91, 9) -> 82
+3. (77, 62) -> 115
+4. (35, 69) -> 34
+
+Query:
+(91, 15) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then xor; otherwise abs diff.
+2. if x is nonnegative then xor; otherwise abs diff.
+3. if a is greater than b then xor; otherwise abs diff.
+4. if x has at least 2 digits then xor; otherwise abs diff.
+
+Testing:
+- Candidate 1 fails: (40, 50) would map to <invalid>, but the demonstration output is 10.
+- Candidate 2 fails: (40, 50) would map to <invalid>, but the demonstration output is 10.
+- Candidate 3 checks:
+  - (40, 50): (40, 50): a is greater than b is False; use abs diff; |40 - 50| = 10; output 10.
+  - (91, 9): (91, 9): a is greater than b is True; use xor; 91 xor 9 = 82; output 82.
+  - (77, 62): (77, 62): a is greater than b is True; use xor; 77 xor 62 = 115; output 115.
+  - Matches every demonstration.
+- Candidate 4 fails: (40, 50) would map to <invalid>, but the demonstration output is 10.
+
+Apply:
+- (91, 15): a is greater than b is True; use xor.
+- 91 xor 15 = 84.
+- Therefore (91, 15) maps to 84.
+
+Verify:
+- Independent stage check: (91, 15): a is greater than b is True; use xor; 91 xor 15 = 84.
+- The boxed answer is 84.
+
+\boxed{84}

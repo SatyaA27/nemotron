@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3646, 4554) -> 1
+2. (6629, 4508) -> 4844
+3. (8690, 928) -> 614
+4. (9426, 1375) -> 6011
+5. (4402, 2520) -> 272
+
+Query:
+(7113, 4719) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> reverse digits.
+2. and -> count set bits width=8.
+3. mod -> reverse digits.
+4. and -> digit product.
+5. and -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (3646, 4554): 3646 and 4554 = 10; reverse digits(10) = 1; output 1.
+  - (6629, 4508): 6629 and 4508 = 4484; reverse digits(4484) = 4844; output 4844.
+  - (8690, 928): 8690 and 928 = 416; reverse digits(416) = 614; output 614.
+  - Matches every demonstration.
+- Candidate 2 fails: (3646, 4554) would map to 2, but the demonstration output is 1.
+- Candidate 3 fails: (3646, 4554) would map to 6463, but the demonstration output is 1.
+- Candidate 4 fails: (3646, 4554) would map to 0, but the demonstration output is 1.
+- Candidate 5 fails: (3646, 4554) would map to 21, but the demonstration output is 1.
+
+Apply:
+- 7113 and 4719 = 4681.
+- reverse digits(4681) = 1864.
+- Therefore (7113, 4719) maps to 1864.
+
+Verify:
+- Independent stage check: 7113 and 4719 = 4681; reverse digits(4681) = 1864.
+- The boxed answer is 1864.
+
+\boxed{1864}

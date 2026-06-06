@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (136, 36) -> 64
+2. (76, 38) -> 80
+3. (150, 61) -> 88
+4. (114, 17) -> 24
+5. (121, 12) -> 72
+6. (64, 86) -> 16
+
+Query:
+(158, 65) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> mask bits mask=11 -> left shift shift=3.
+2. mod -> mask bits mask=11 -> left shift shift=3.
+3. or -> count set bits width=8 -> left shift shift=3.
+4. and -> mask bits mask=11 -> left shift shift=3.
+5. or -> mask bits mask=11 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (136, 36): 172 & 11 = 8; 8 << 3 = 64; output 64.
+  - (76, 38): 110 & 11 = 10; 10 << 3 = 80; output 80.
+  - (150, 61): 191 & 11 = 11; 11 << 3 = 88; output 88.
+  - Matches every demonstration.
+- Candidate 2 fails: (76, 38) would map to 0, but the demonstration output is 80.
+- Candidate 3 fails: (136, 36) would map to 32, but the demonstration output is 64.
+- Candidate 4 fails: (136, 36) would map to 0, but the demonstration output is 64.
+- Candidate 5 fails: (136, 36) would map to 0, but the demonstration output is 64.
+
+Apply:
+- 158 or 65 = 223.
+- 223 & 11 = 11.
+- 11 << 3 = 88.
+- Therefore (158, 65) maps to 88.
+
+Verify:
+- Independent stage check: 223 & 11 = 11; 11 << 3 = 88.
+- The boxed answer is 88.
+
+\boxed{88}

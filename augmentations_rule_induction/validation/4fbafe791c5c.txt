@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (258, 50) -> 624
+2. (115, 128) -> 135914
+3. (143, 61) -> 6545
+4. (165, 23) -> 25971
+
+Query:
+(260, 6) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. apply reverse digits to each input -> multiply -> reverse digits.
+2. multiply -> apply reverse digits to each input -> reverse digits.
+3. apply digit sum to each input -> multiply -> reverse digits.
+4. apply reverse digits to each input -> multiply -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (258, 50): 852 * 5 = 4260; reverse digits(4260) = 624; output 624.
+  - (115, 128): 511 * 821 = 419531; reverse digits(419531) = 135914; output 135914.
+  - (143, 61): 341 * 16 = 5456; reverse digits(5456) = 6545; output 6545.
+  - Matches every demonstration.
+- Candidate 2 fails: (258, 50) would map to <invalid>, but the demonstration output is 624.
+- Candidate 3 fails: (258, 50) would map to 57, but the demonstration output is 624.
+- Candidate 4 fails: (258, 50) would map to 3, but the demonstration output is 624.
+
+Apply:
+- reverse digits each input: (260, 6) -> (62, 6).
+- 62 * 6 = 372.
+- reverse digits(372) = 273.
+- Therefore (260, 6) maps to 273.
+
+Verify:
+- Independent stage check: 62 * 6 = 372; reverse digits(372) = 273.
+- The boxed answer is 273.
+
+\boxed{273}

@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1 -> 1
+2. 6 -> 2
+3. 114 -> 5
+4. 70 -> 3
+5. 116 -> 4
+
+Query:
+105 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> count set bits width=8.
+2. affine a=2, b=1 -> count set bits width=8.
+3. reverse digits -> digit sum.
+4. reverse digits -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 114 would map to 1, but the demonstration output is 5.
+- Candidate 2 fails: 1 would map to 2, but the demonstration output is 1.
+- Candidate 3 fails: 6 would map to 6, but the demonstration output is 2.
+- Candidate 4 checks:
+  - 1: reverse digits(1) = 1; count set bits(1) = 1; output 1.
+  - 6: reverse digits(6) = 6; count set bits(6) = 2; output 2.
+  - 114: reverse digits(114) = 411; count set bits(411) = 5; output 5.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(105) = 501.
+- count set bits(501) = 6.
+- Therefore 105 maps to 6.
+
+Verify:
+- Independent stage check: reverse digits(105) = 501; count set bits(501) = 6.
+- The boxed answer is 6.
+
+\boxed{6}

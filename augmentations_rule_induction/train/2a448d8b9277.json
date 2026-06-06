@@ -1,0 +1,183 @@
+{
+  "ambiguity_reason": "",
+  "answer": "7",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if a is greater than b then or; otherwise xor -> digit sum",
+    "if a is greater than b then xor; otherwise or -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      24,
+      48
+    ],
+    [
+      23,
+      37
+    ],
+    [
+      63,
+      19
+    ],
+    [
+      73,
+      14
+    ],
+    [
+      88,
+      49
+    ],
+    [
+      42,
+      21
+    ],
+    [
+      73,
+      16
+    ]
+  ],
+  "demonstration_outputs": [
+    "11",
+    "10",
+    "8",
+    "8",
+    "6",
+    "9",
+    "17"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a is greater than b then xor; otherwise or -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "170e06580a71",
+  "prompt_style": "plain",
+  "query_input": [
+    59,
+    34
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(59, 34)",
+      "output": "25",
+      "stage": "if a is greater than b then xor; otherwise or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "25",
+      "output": "7",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then xor; otherwise or -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "or",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_a_gt_b_xor_or_then_digit_sum"
+}

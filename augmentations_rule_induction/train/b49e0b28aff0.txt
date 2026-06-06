@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 69 -> 67
+2. 25 -> 35
+3. 57 -> 55
+4. 31 -> 23
+5. 6 -> 31
+
+Query:
+85 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> affine a=4, b=1 -> affine a=1, b=6.
+2. digit product -> affine a=4, b=1 -> affine a=1, b=6.
+3. digit sum -> digit product -> affine a=1, b=6.
+4. digit sum -> affine a=4, b=1 -> reverse digits.
+5. digit sum -> affine a=4, b=1 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 69 would map to 391, but the demonstration output is 67.
+- Candidate 2 fails: 69 would map to 223, but the demonstration output is 67.
+- Candidate 3 fails: 69 would map to 11, but the demonstration output is 67.
+- Candidate 4 fails: 69 would map to 16, but the demonstration output is 67.
+- Candidate 5 checks:
+  - 69: 4*15 + 1 = 61; 1*61 + 6 = 67; output 67.
+  - 25: 4*7 + 1 = 29; 1*29 + 6 = 35; output 35.
+  - 57: 4*12 + 1 = 49; 1*49 + 6 = 55; output 55.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(85) = 13.
+- 4*13 + 1 = 53.
+- 1*53 + 6 = 59.
+- Therefore 85 maps to 59.
+
+Verify:
+- Independent stage check: 4*13 + 1 = 53; 1*53 + 6 = 59.
+- The boxed answer is 59.
+
+\boxed{59}

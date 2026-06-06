@@ -1,0 +1,122 @@
+{
+  "ambiguity_reason": "",
+  "answer": "8",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "swap digits -> digit sum",
+    "swap digits -> count set bits width=8",
+    "swap digits -> digit product",
+    "digit sum -> mask bits mask=11",
+    "swap digits -> mask bits mask=11"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    226,
+    140,
+    111,
+    150,
+    161,
+    205
+  ],
+  "demonstration_outputs": [
+    "10",
+    "9",
+    "11",
+    "3",
+    "1",
+    "2"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "swap digits -> mask bits mask=11"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "prompt_hash": "f069525ead90",
+  "prompt_style": "symbol_sequence",
+  "query_input": 256,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "256",
+      "output": "652",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "652",
+      "output": "8",
+      "stage": "mask bits mask=11",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> mask bits mask=11",
+  "rule_primitives": [
+    "mask_bits",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [
+    "?",
+    "&"
+  ],
+  "template": "symbol_sequence_swap_digits_mask_bits"
+}

@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (94, 32) -> 674
+2. (78, 41) -> 359
+3. (68, 20) -> 7742
+4. (50, 3) -> 2807
+5. (52, 35) -> 7567
+6. (85, 1) -> 7394
+7. (15, 35) -> 1598
+
+Query:
+(48, 26) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> square offset b=-2.
+2. digit sum pair -> swap digits.
+3. square offset b=-2 -> digit sum pair.
+
+Testing:
+- Candidate 1 checks:
+  - (94, 32): 94 digit_sum_pair 32 = 26; 26^2 + -2 = 674; output 674.
+  - (78, 41): 78 digit_sum_pair 41 = 19; 19^2 + -2 = 359; output 359.
+  - (68, 20): 68 digit_sum_pair 20 = 88; 88^2 + -2 = 7742; output 7742.
+  - Matches every demonstration.
+- Candidate 2 fails: (94, 32) would map to 62, but the demonstration output is 674.
+- Candidate 3 fails: (94, 32) would map to <invalid>, but the demonstration output is 674.
+
+Apply:
+- 48 digit_sum_pair 26 = 64.
+- 64^2 + -2 = 4094.
+- Therefore (48, 26) maps to 4094.
+
+Verify:
+- Independent stage check: 48 digit_sum_pair 26 = 64; 64^2 + -2 = 4094.
+- The boxed answer is 4094.
+
+\boxed{4094}

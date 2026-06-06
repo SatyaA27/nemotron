@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 233 -> 110236
+2. 142 -> 58093
+3. 212 -> 44956
+4. 192 -> 84693
+5. 165 -> 314733
+
+Query:
+264 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> square offset b=12.
+2. digit product -> square offset b=12.
+3. mask bits mask=7 -> square offset b=12.
+4. reverse digits -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 233: reverse digits(233) = 332; 332^2 + 12 = 110236; output 110236.
+  - 142: reverse digits(142) = 241; 241^2 + 12 = 58093; output 58093.
+  - 212: reverse digits(212) = 212; 212^2 + 12 = 44956; output 44956.
+  - Matches every demonstration.
+- Candidate 2 fails: 233 would map to 336, but the demonstration output is 110236.
+- Candidate 3 fails: 233 would map to 13, but the demonstration output is 110236.
+- Candidate 4 fails: 233 would map to 8, but the demonstration output is 110236.
+
+Apply:
+- reverse digits(264) = 462.
+- 462^2 + 12 = 213456.
+- Therefore 264 maps to 213456.
+
+Verify:
+- Independent stage check: reverse digits(264) = 462; 462^2 + 12 = 213456.
+- The boxed answer is 213456.
+
+\boxed{213456}

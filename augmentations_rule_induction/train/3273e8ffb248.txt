@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 15 $ # -> 10
+2. 70 $ # -> 14
+3. 20 $ # -> 12
+4. 74 $ # -> 3
+5. 31 $ # -> 11
+
+Query:
+63 $ # -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=4, b=4 -> swap digits.
+2. swap digits -> digit sum.
+3. affine a=4, b=4 -> digit sum.
+4. affine a=4, b=4 -> count set bits width=8.
+5. affine a=4, b=4 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: 15 would map to 46, but the demonstration output is 10.
+- Candidate 2 fails: 15 would map to 6, but the demonstration output is 10.
+- Candidate 3 checks:
+  - 15: 4*15 + 4 = 64; digit sum(64) = 10; output 10.
+  - 70: 4*70 + 4 = 284; digit sum(284) = 14; output 14.
+  - 20: 4*20 + 4 = 84; digit sum(84) = 12; output 12.
+  - Matches every demonstration.
+- Candidate 4 fails: 15 would map to 1, but the demonstration output is 10.
+- Candidate 5 fails: 15 would map to 0, but the demonstration output is 10.
+
+Apply:
+- 4*63 + 4 = 256.
+- digit sum(256) = 13.
+- Therefore 63 $ # maps to 13.
+
+Verify:
+- Independent stage check: 4*63 + 4 = 256; digit sum(256) = 13.
+- The boxed answer is 13.
+
+\boxed{13}

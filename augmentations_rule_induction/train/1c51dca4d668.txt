@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4039, 1686) -> 4579086
+2. (2811, 2670) -> 735057
+3. (7791, 1894) -> 45165741
+4. (2258, 1073) -> 4382242
+5. (5352, 1922) -> 44568201
+
+Query:
+(9789, 1747) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> reverse digits.
+2. multiply -> digit sum.
+3. or -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (4039, 1686): 4039 * 1686 = 6809754; reverse digits(6809754) = 4579086; output 4579086.
+  - (2811, 2670): 2811 * 2670 = 7505370; reverse digits(7505370) = 735057; output 735057.
+  - (7791, 1894): 7791 * 1894 = 14756154; reverse digits(14756154) = 45165741; output 45165741.
+  - Matches every demonstration.
+- Candidate 2 fails: (4039, 1686) would map to 39, but the demonstration output is 4579086.
+- Candidate 3 fails: (4039, 1686) would map to 5504, but the demonstration output is 4579086.
+
+Apply:
+- 9789 * 1747 = 17101383.
+- reverse digits(17101383) = 38310171.
+- Therefore (9789, 1747) maps to 38310171.
+
+Verify:
+- Independent stage check: 9789 * 1747 = 17101383; reverse digits(17101383) = 38310171.
+- The boxed answer is 38310171.
+
+\boxed{38310171}

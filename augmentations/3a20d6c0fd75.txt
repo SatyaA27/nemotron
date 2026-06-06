@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 5 # -> 32
+2. 20 # -> 407
+3. 76 # -> 5783
+4. 74 # -> 5483
+
+Query:
+94 # -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=7.
+2. digit product.
+3. swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 5: 5^2 + 7 = 32; output 32.
+  - 20: 20^2 + 7 = 407; output 407.
+  - 76: 76^2 + 7 = 5783; output 5783.
+  - Matches every demonstration.
+- Candidate 2 fails: 5 would map to 5, but the demonstration output is 32.
+- Candidate 3 fails: 5 would map to 5, but the demonstration output is 32.
+
+Apply:
+- 94^2 + 7 = 8843.
+- Therefore 94 # maps to 8843.
+
+Verify:
+- Independent stage check: 94^2 + 7 = 8843.
+- The boxed answer is 8843.
+
+\boxed{8843}

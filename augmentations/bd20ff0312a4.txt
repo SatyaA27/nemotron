@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (88, 49) -> 0
+2. (113, 55) -> 1
+3. (47, 52) -> 1
+4. (15, 15) -> 3
+5. (91, 15) -> 2
+
+Query:
+(84, 63) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=7 -> count set bits.
+2. add -> mask bits mask=7 -> count set bits.
+3. abs diff -> mask bits mask=7 -> count set bits.
+
+Testing:
+- Candidate 1 checks:
+  - (88, 49): 16 & 7 = 0; count set bits(0) = 0; output 0.
+  - (113, 55): 49 & 7 = 1; count set bits(1) = 1; output 1.
+  - (47, 52): 36 & 7 = 4; count set bits(4) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 2 fails: (88, 49) would map to 1, but the demonstration output is 0.
+- Candidate 3 fails: (88, 49) would map to 3, but the demonstration output is 0.
+
+Apply:
+- 84 and 63 = 20.
+- 20 & 7 = 4.
+- count set bits(4) = 1.
+- Therefore (84, 63) maps to 1.
+
+Verify:
+- Independent stage check: 20 & 7 = 4; count set bits(4) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

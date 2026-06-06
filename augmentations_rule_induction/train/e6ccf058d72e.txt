@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (70, 21) -> 29437
+2. (73, 46) -> 67197
+3. (36, 33) -> 23797
+4. (88, 12) -> 21157
+5. (79, 48) -> 75877
+
+Query:
+(83, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=5, b=9 -> multiply -> affine a=4, b=1.
+2. multiply -> affine a=5, b=9 -> reverse digits.
+3. multiply -> affine a=5, b=9 -> digit product.
+4. abs diff -> affine a=5, b=9 -> affine a=4, b=1.
+5. multiply -> affine a=5, b=9 -> affine a=4, b=1.
+
+Testing:
+- Candidate 1 fails: (70, 21) would map to <invalid>, but the demonstration output is 29437.
+- Candidate 2 fails: (70, 21) would map to 9537, but the demonstration output is 29437.
+- Candidate 3 fails: (70, 21) would map to 945, but the demonstration output is 29437.
+- Candidate 4 fails: (70, 21) would map to 1017, but the demonstration output is 29437.
+- Candidate 5 checks:
+  - (70, 21): 5*1470 + 9 = 7359; 4*7359 + 1 = 29437; output 29437.
+  - (73, 46): 5*3358 + 9 = 16799; 4*16799 + 1 = 67197; output 67197.
+  - (36, 33): 5*1188 + 9 = 5949; 4*5949 + 1 = 23797; output 23797.
+  - Matches every demonstration.
+
+Apply:
+- 83 * 25 = 2075.
+- 5*2075 + 9 = 10384.
+- 4*10384 + 1 = 41537.
+- Therefore (83, 25) maps to 41537.
+
+Verify:
+- Independent stage check: 5*2075 + 9 = 10384; 4*10384 + 1 = 41537.
+- The boxed answer is 41537.
+
+\boxed{41537}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (50, 25) -> 8
+2. (93, 2) -> 23
+3. (19, 28) -> 13
+4. (90, 16) -> 17
+5. (45, 32) -> 11
+
+Query:
+(7, 13) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=-5 -> digit sum.
+2. xor -> square offset b=-5 -> digit sum.
+3. abs diff -> square offset b=-5 -> digit sum.
+4. abs diff -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (50, 25) would map to 20, but the demonstration output is 8.
+- Candidate 2 fails: (50, 25) would map to 17, but the demonstration output is 8.
+- Candidate 3 checks:
+  - (50, 25): 25^2 + -5 = 620; digit sum(620) = 8; output 8.
+  - (93, 2): 91^2 + -5 = 8276; digit sum(8276) = 23; output 23.
+  - (19, 28): 9^2 + -5 = 76; digit sum(76) = 13; output 13.
+  - Matches every demonstration.
+- Candidate 4 fails: (50, 25) would map to 3, but the demonstration output is 8.
+
+Apply:
+- |7 - 13| = 6.
+- 6^2 + -5 = 31.
+- digit sum(31) = 4.
+- Therefore (7, 13) maps to 4.
+
+Verify:
+- Independent stage check: 6^2 + -5 = 31; digit sum(31) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

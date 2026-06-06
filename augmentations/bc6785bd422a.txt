@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (112, 5) -> 65
+2. (89, 28) -> 2942
+3. (6, 12) -> 27
+4. (37, 7) -> 952
+5. (57, 37) -> 9012
+
+Query:
+(4, 3) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=2, b=1.
+2. multiply -> reverse digits.
+3. xor -> reverse digits.
+4. multiply -> swap digits.
+
+Testing:
+- Candidate 1 fails: (112, 5) would map to 1121, but the demonstration output is 65.
+- Candidate 2 checks:
+  - (112, 5): 112 * 5 = 560; reverse digits(560) = 65; output 65.
+  - (89, 28): 89 * 28 = 2492; reverse digits(2492) = 2942; output 2942.
+  - (6, 12): 6 * 12 = 72; reverse digits(72) = 27; output 27.
+  - Matches every demonstration.
+- Candidate 3 fails: (112, 5) would map to 711, but the demonstration output is 65.
+- Candidate 4 fails: (89, 28) would map to 2492, but the demonstration output is 2942.
+
+Apply:
+- 4 * 3 = 12.
+- reverse digits(12) = 21.
+- Therefore (4, 3) maps to 21.
+
+Verify:
+- Independent stage check: 4 * 3 = 12; reverse digits(12) = 21.
+- The boxed answer is 21.
+
+\boxed{21}

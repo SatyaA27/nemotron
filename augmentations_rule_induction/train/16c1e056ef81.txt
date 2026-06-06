@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5369 -> 1624
+2. 1218 -> 36
+3. 3129 -> 112
+4. 2311 -> 16
+5. 5012 -> 4
+6. 8572 -> 1124
+
+Query:
+8435 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=2, b=4.
+2. mask bits mask=7 -> affine a=2, b=4.
+3. count set bits width=8 -> affine a=2, b=4.
+4. swap digits -> affine a=2, b=4.
+5. affine a=2, b=4 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 5369: digit product(5369) = 810; 2*810 + 4 = 1624; output 1624.
+  - 1218: digit product(1218) = 16; 2*16 + 4 = 36; output 36.
+  - 3129: digit product(3129) = 54; 2*54 + 4 = 112; output 112.
+  - Matches every demonstration.
+- Candidate 2 fails: 5369 would map to 6, but the demonstration output is 1624.
+- Candidate 3 fails: 5369 would map to 16, but the demonstration output is 1624.
+- Candidate 4 fails: 5369 would map to 18734, but the demonstration output is 1624.
+- Candidate 5 fails: 5369 would map to 0, but the demonstration output is 1624.
+
+Apply:
+- digit product(8435) = 480.
+- 2*480 + 4 = 964.
+- Therefore 8435 maps to 964.
+
+Verify:
+- Independent stage check: digit product(8435) = 480; 2*480 + 4 = 964.
+- The boxed answer is 964.
+
+\boxed{964}

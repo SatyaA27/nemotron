@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4688 -> 6
+2. 8946 -> 4
+3. 7630 -> 23
+4. 7267 -> 24
+5. 1797 -> 30
+6. 4685 -> 5
+
+Query:
+6762 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8 -> reverse bits width=5.
+2. digit product -> reverse bits width=5.
+3. digit sum -> reverse bits width=5.
+4. swap digits -> mask bits mask=7.
+5. swap digits -> reverse bits width=5.
+
+Testing:
+- Candidate 1 fails: 4688 would map to 8, but the demonstration output is 6.
+- Candidate 2 fails: 4688 would map to 0, but the demonstration output is 6.
+- Candidate 3 fails: 4688 would map to 11, but the demonstration output is 6.
+- Candidate 4 fails: 4688 would map to 4, but the demonstration output is 6.
+- Candidate 5 checks:
+  - 4688: swap digits(4688) = 8684; reverse bits(8684) = 6; output 6.
+  - 8946: swap digits(8946) = 6948; reverse bits(6948) = 4; output 4.
+  - 7630: swap digits(7630) = 637; reverse bits(637) = 23; output 23.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(6762) = 2766.
+- reverse bits(2766) = 14.
+- Therefore 6762 maps to 14.
+
+Verify:
+- Independent stage check: swap digits(6762) = 2766; reverse bits(2766) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

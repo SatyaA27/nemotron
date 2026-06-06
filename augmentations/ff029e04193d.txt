@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7768, 3805) -> 18
+2. (3170, 3393) -> 13
+3. (8208, 3882) -> 0
+4. (7956, 378) -> 11
+
+Query:
+(5811, 62) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit sum.
+2. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (7768, 3805): 7768 and 3805 = 3672; digit sum(3672) = 18; output 18.
+  - (3170, 3393): 3170 and 3393 = 3136; digit sum(3136) = 13; output 13.
+  - (8208, 3882): 8208 and 3882 = 0; digit sum(0) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: (7768, 3805) would map to 21, but the demonstration output is 18.
+
+Apply:
+- 5811 and 62 = 50.
+- digit sum(50) = 5.
+- Therefore (5811, 62) maps to 5.
+
+Verify:
+- Independent stage check: 5811 and 62 = 50; digit sum(50) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

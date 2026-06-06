@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (88, 60) -> 192
+2. (109, 24) -> 492
+3. (91, 48) -> 156
+4. (86, 52) -> 152
+
+Query:
+(67, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> left shift shift=2.
+2. digit sum pair -> digit product.
+3. xor -> left shift shift=2.
+4. digit sum pair -> swap digits.
+5. mod -> left shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (88, 60): 88 digit_sum_pair 60 = 48; 48 << 2 = 192; output 192.
+  - (109, 24): 109 digit_sum_pair 24 = 123; 123 << 2 = 492; output 492.
+  - (91, 48): 91 digit_sum_pair 48 = 39; 39 << 2 = 156; output 156.
+  - Matches every demonstration.
+- Candidate 2 fails: (88, 60) would map to 32, but the demonstration output is 192.
+- Candidate 3 fails: (88, 60) would map to 400, but the demonstration output is 192.
+- Candidate 4 fails: (88, 60) would map to 84, but the demonstration output is 192.
+- Candidate 5 fails: (88, 60) would map to 112, but the demonstration output is 192.
+
+Apply:
+- 67 digit_sum_pair 39 = 96.
+- 96 << 2 = 384.
+- Therefore (67, 39) maps to 384.
+
+Verify:
+- Independent stage check: 67 digit_sum_pair 39 = 96; 96 << 2 = 384.
+- The boxed answer is 384.
+
+\boxed{384}

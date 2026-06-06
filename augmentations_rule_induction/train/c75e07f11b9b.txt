@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (37, 13) -> -1138
+2. (61, 38) -> -1044
+3. (38, 35) -> -4
+4. (51, 33) -> -634
+5. (92, 3) -> -15828
+6. (42, 6) -> -2578
+
+Query:
+(5, 22) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse digits -> affine a=-2, b=4.
+2. abs diff -> count set bits width=8 -> affine a=-2, b=4.
+3. multiply -> square offset b=-5 -> affine a=-2, b=4.
+4. abs diff -> square offset b=-5 -> affine a=-2, b=4.
+5. abs diff -> swap digits -> affine a=-2, b=4.
+
+Testing:
+- Candidate 1 fails: (37, 13) would map to -80, but the demonstration output is -1138.
+- Candidate 2 fails: (37, 13) would map to 0, but the demonstration output is -1138.
+- Candidate 3 fails: (37, 13) would map to -462708, but the demonstration output is -1138.
+- Candidate 4 checks:
+  - (37, 13): 24^2 + -5 = 571; -2*571 + 4 = -1138; output -1138.
+  - (61, 38): 23^2 + -5 = 524; -2*524 + 4 = -1044; output -1044.
+  - (38, 35): 3^2 + -5 = 4; -2*4 + 4 = -4; output -4.
+  - Matches every demonstration.
+- Candidate 5 fails: (37, 13) would map to -80, but the demonstration output is -1138.
+
+Apply:
+- |5 - 22| = 17.
+- 17^2 + -5 = 284.
+- -2*284 + 4 = -564.
+- Therefore (5, 22) maps to -564.
+
+Verify:
+- Independent stage check: 17^2 + -5 = 284; -2*284 + 4 = -564.
+- The boxed answer is -564.
+
+\boxed{-564}

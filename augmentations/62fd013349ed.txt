@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (101, 34) -> 28
+2. (56, 40) -> 0
+3. (81, 4) -> 20
+4. (26, 30) -> 24
+5. (58, 8) -> 8
+
+Query:
+(41, 56) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> mask bits mask=7 -> left shift shift=2.
+2. abs diff -> mask bits mask=7 -> left shift shift=2.
+3. or -> digit sum -> left shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (101, 34): 103 & 7 = 7; 7 << 2 = 28; output 28.
+  - (56, 40): 56 & 7 = 0; 0 << 2 = 0; output 0.
+  - (81, 4): 85 & 7 = 5; 5 << 2 = 20; output 20.
+  - Matches every demonstration.
+- Candidate 2 fails: (101, 34) would map to 12, but the demonstration output is 28.
+- Candidate 3 fails: (101, 34) would map to 16, but the demonstration output is 28.
+
+Apply:
+- 41 or 56 = 57.
+- 57 & 7 = 1.
+- 1 << 2 = 4.
+- Therefore (41, 56) maps to 4.
+
+Verify:
+- Independent stage check: 57 & 7 = 1; 1 << 2 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

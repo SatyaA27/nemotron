@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 66 -> 12
+2. -76 -> 5768
+3. 32 -> 5
+4. -25 -> 617
+5. -8 -> 56
+
+Query:
+-69 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then square offset b=-8; otherwise digit sum.
+2. if x is nonnegative then digit sum; otherwise square offset b=-8.
+3. if a is greater than b then digit sum; otherwise square offset b=-8.
+
+Testing:
+- Candidate 1 fails: 66 would map to 4348, but the demonstration output is 12.
+- Candidate 2 checks:
+  - 66: 66: x is nonnegative is True; use digit sum; digit sum(66) = 12; output 12.
+  - -76: -76: x is nonnegative is False; use square offset b=-8; -76^2 + -8 = 5768; output 5768.
+  - 32: 32: x is nonnegative is True; use digit sum; digit sum(32) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 3 fails: 66 would map to <invalid>, but the demonstration output is 12.
+
+Apply:
+- -69: x is nonnegative is False; use square offset b=-8.
+- -69^2 + -8 = 4753.
+- Therefore -69 maps to 4753.
+
+Verify:
+- Independent stage check: -69: x is nonnegative is False; use square offset b=-8; -69^2 + -8 = 4753.
+- The boxed answer is 4753.
+
+\boxed{4753}

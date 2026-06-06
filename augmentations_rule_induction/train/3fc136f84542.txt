@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -43 -> -179
+2. -24 -> 8
+3. -27 -> -115
+4. -4 -> 4
+
+Query:
+76 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then affine a=4, b=-7; otherwise digit product.
+2. if a is greater than b then affine a=4, b=-7; otherwise digit product.
+3. if x is odd then affine a=4, b=-7; otherwise digit product.
+4. if x is nonnegative then affine a=4, b=-7; otherwise digit product.
+5. if x is odd then digit product; otherwise affine a=4, b=-7.
+
+Testing:
+- Candidate 1 fails: -24 would map to -103, but the demonstration output is 8.
+- Candidate 2 fails: -43 would map to <invalid>, but the demonstration output is -179.
+- Candidate 3 checks:
+  - -43: -43: x is odd is True; use affine a=4, b=-7; 4*-43 + -7 = -179; output -179.
+  - -24: -24: x is odd is False; use digit product; digit product(-24) = 8; output 8.
+  - -27: -27: x is odd is True; use affine a=4, b=-7; 4*-27 + -7 = -115; output -115.
+  - Matches every demonstration.
+- Candidate 4 fails: -43 would map to 12, but the demonstration output is -179.
+- Candidate 5 fails: -43 would map to 12, but the demonstration output is -179.
+
+Apply:
+- 76: x is odd is False; use digit product.
+- digit product(76) = 42.
+- Therefore 76 maps to 42.
+
+Verify:
+- Independent stage check: 76: x is odd is False; use digit product; digit product(76) = 42.
+- The boxed answer is 42.
+
+\boxed{42}

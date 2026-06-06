@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 53 & 30 -> 23
+2. 83 & 19 -> 7
+3. 32 & 6 -> 2
+4. 74 & 20 -> 14
+5. 75 & 23 -> 6
+6. 15 & 39 -> 15
+7. 60 & 47 -> 13
+
+Query:
+86 & 2 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff.
+2. or.
+3. mod.
+4. and.
+5. multiply.
+
+Testing:
+- Candidate 1 fails: (83, 19) would map to 64, but the demonstration output is 7.
+- Candidate 2 fails: (53, 30) would map to 63, but the demonstration output is 23.
+- Candidate 3 checks:
+  - (53, 30): 53 mod 30 = 23; output 23.
+  - (83, 19): 83 mod 19 = 7; output 7.
+  - (32, 6): 32 mod 6 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 4 fails: (53, 30) would map to 20, but the demonstration output is 23.
+- Candidate 5 fails: (53, 30) would map to 1590, but the demonstration output is 23.
+
+Apply:
+- 86 mod 2 = 0.
+- Therefore 86 & 2 maps to 0.
+
+Verify:
+- Independent stage check: 86 mod 2 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

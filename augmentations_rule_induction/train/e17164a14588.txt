@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (93, 6) -> 87
+2. (2, 19) -> 17
+3. (20, 36) -> 56
+4. (19, 35) -> 54
+
+Query:
+(70, 8) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then add; otherwise abs diff.
+2. if a is greater than b then add; otherwise abs diff.
+3. if x is nonnegative then add; otherwise abs diff.
+4. if a and b have the same digit length then add; otherwise abs diff.
+5. if x has at least 2 digits then add; otherwise abs diff.
+
+Testing:
+- Candidate 1 fails: (93, 6) would map to <invalid>, but the demonstration output is 87.
+- Candidate 2 fails: (93, 6) would map to 99, but the demonstration output is 87.
+- Candidate 3 fails: (93, 6) would map to <invalid>, but the demonstration output is 87.
+- Candidate 4 checks:
+  - (93, 6): (93, 6): a and b have the same digit length is False; use abs diff; |93 - 6| = 87; output 87.
+  - (2, 19): (2, 19): a and b have the same digit length is False; use abs diff; |2 - 19| = 17; output 17.
+  - (20, 36): (20, 36): a and b have the same digit length is True; use add; 20 + 36 = 56; output 56.
+  - Matches every demonstration.
+- Candidate 5 fails: (93, 6) would map to <invalid>, but the demonstration output is 87.
+
+Apply:
+- (70, 8): a and b have the same digit length is False; use abs diff.
+- |70 - 8| = 62.
+- Therefore (70, 8) maps to 62.
+
+Verify:
+- Independent stage check: (70, 8): a and b have the same digit length is False; use abs diff; |70 - 8| = 62.
+- The boxed answer is 62.
+
+\boxed{62}

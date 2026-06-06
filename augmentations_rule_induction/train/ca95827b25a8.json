@@ -1,0 +1,112 @@
+{
+  "ambiguity_reason": "",
+  "answer": "46",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "digit product -> reverse digits",
+    "reverse digits -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    4567,
+    1422,
+    8306,
+    6561,
+    3171,
+    9749,
+    1787
+  ],
+  "demonstration_outputs": [
+    "48",
+    "61",
+    "0",
+    "81",
+    "12",
+    "8622",
+    "293"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "ac7e0c7b964d",
+  "prompt_style": "plain",
+  "query_input": 4854,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "4854",
+      "output": "640",
+      "stage": "digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "640",
+      "output": "46",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit product -> reverse digits",
+  "rule_primitives": [
+    "digit_product",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_then_reverse_digits"
+}

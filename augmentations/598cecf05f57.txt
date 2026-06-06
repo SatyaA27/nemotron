@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6, 8) -> 4
+2. (15, 48) -> 16
+3. (46, 19) -> 18
+4. (83, 48) -> 28
+
+Query:
+(44, 5) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=-2, b=-7 -> digit sum.
+2. multiply -> reverse digits -> digit sum.
+3. multiply -> affine a=-2, b=-7 -> mask bits mask=7.
+4. multiply -> swap digits -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (6, 8): -2*48 + -7 = -103; digit sum(-103) = 4; output 4.
+  - (15, 48): -2*720 + -7 = -1447; digit sum(-1447) = 16; output 16.
+  - (46, 19): -2*874 + -7 = -1755; digit sum(-1755) = 18; output 18.
+  - Matches every demonstration.
+- Candidate 2 fails: (6, 8) would map to 12, but the demonstration output is 4.
+- Candidate 3 fails: (6, 8) would map to 1, but the demonstration output is 4.
+- Candidate 4 fails: (6, 8) would map to 12, but the demonstration output is 4.
+
+Apply:
+- 44 * 5 = 220.
+- -2*220 + -7 = -447.
+- digit sum(-447) = 15.
+- Therefore (44, 5) maps to 15.
+
+Verify:
+- Independent stage check: -2*220 + -7 = -447; digit sum(-447) = 15.
+- The boxed answer is 15.
+
+\boxed{15}

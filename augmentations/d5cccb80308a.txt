@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (40, 17) -> 2636
+2. (18, 13) -> 116
+3. (68, 7) -> 18596
+4. (47, 2) -> 10116
+5. (2, 27) -> 3116
+6. (91, 48) -> 9236
+
+Query:
+(13, 29) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-2 -> affine a=5, b=1.
+2. abs diff -> digit product -> affine a=5, b=1.
+3. abs diff -> square offset b=-2 -> affine a=5, b=2.
+4. abs diff -> digit sum -> affine a=5, b=1.
+5. abs diff -> reverse digits -> affine a=5, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (40, 17): 23^2 + -2 = 527; 5*527 + 1 = 2636; output 2636.
+  - (18, 13): 5^2 + -2 = 23; 5*23 + 1 = 116; output 116.
+  - (68, 7): 61^2 + -2 = 3719; 5*3719 + 1 = 18596; output 18596.
+  - Matches every demonstration.
+- Candidate 2 fails: (40, 17) would map to 31, but the demonstration output is 2636.
+- Candidate 3 fails: (40, 17) would map to 2637, but the demonstration output is 2636.
+- Candidate 4 fails: (40, 17) would map to 26, but the demonstration output is 2636.
+- Candidate 5 fails: (40, 17) would map to 161, but the demonstration output is 2636.
+
+Apply:
+- |13 - 29| = 16.
+- 16^2 + -2 = 254.
+- 5*254 + 1 = 1271.
+- Therefore (13, 29) maps to 1271.
+
+Verify:
+- Independent stage check: 16^2 + -2 = 254; 5*254 + 1 = 1271.
+- The boxed answer is 1271.
+
+\boxed{1271}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 89 -> 17
+2. 44 -> 16
+3. 70 -> 0
+4. 31 -> 4
+5. -14 -> 4
+
+Query:
+-8 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit sum; otherwise digit product.
+2. if a is greater than b then digit sum; otherwise digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 89: 89: x is odd is True; use digit sum; digit sum(89) = 17; output 17.
+  - 44: 44: x is odd is False; use digit product; digit product(44) = 16; output 16.
+  - 70: 70: x is odd is False; use digit product; digit product(70) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: 89 would map to <invalid>, but the demonstration output is 17.
+
+Apply:
+- -8: x is odd is False; use digit product.
+- digit product(-8) = 8.
+- Therefore -8 maps to 8.
+
+Verify:
+- Independent stage check: -8: x is odd is False; use digit product; digit product(-8) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

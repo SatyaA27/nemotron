@@ -1,0 +1,114 @@
+{
+  "ambiguity_reason": "",
+  "answer": "0",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "left shift shift=2 -> digit sum",
+    "left shift shift=2 -> digit product",
+    "swap digits -> digit product",
+    "mask bits mask=7 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    3871,
+    6221,
+    3354,
+    4341
+  ],
+  "demonstration_outputs": [
+    "640",
+    "2048",
+    "72",
+    "504"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "left shift shift=2 -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "05c75cf7feb9",
+  "prompt_style": "plain",
+  "query_input": 2691,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "2691",
+      "output": "10764",
+      "stage": "left shift shift=2",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "10764",
+      "output": "0",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "left shift shift=2 -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "left_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "left_shift_then_digit_product"
+}

@@ -1,0 +1,130 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "or -> affine a=2, b=1",
+    "abs diff -> mask bits mask=3",
+    "and -> mask bits mask=3",
+    "or -> mask bits mask=3",
+    "mask bits mask=3 -> or"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      7161,
+      1972
+    ],
+    [
+      1966,
+      208
+    ],
+    [
+      7163,
+      2269
+    ],
+    [
+      5940,
+      1956
+    ]
+  ],
+  "demonstration_outputs": [
+    "1",
+    "2",
+    "3",
+    "0"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> mask bits mask=3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "ed271d73d7c0",
+  "prompt_style": "plain",
+  "query_input": [
+    1818,
+    1989
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(1818, 1989)",
+      "output": "2015",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2015",
+      "output": "3",
+      "stage": "mask bits mask=3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> mask bits mask=3",
+  "rule_primitives": [
+    "mask_bits",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_mask_bits"
+}

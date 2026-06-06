@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 13151 -> 41
+2. 30991 -> 11
+3. 34812 -> 395
+4. 13875 -> 1691
+5. 28930 -> 875
+
+Query:
+25840 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit product -> count set bits width=8.
+2. reverse digits -> digit product -> affine a=2, b=11.
+3. reverse digits -> digit product -> reverse digits.
+4. affine a=2, b=1 -> digit product -> affine a=2, b=11.
+
+Testing:
+- Candidate 1 fails: 13151 would map to 4, but the demonstration output is 41.
+- Candidate 2 checks:
+  - 13151: digit product(15131) = 15; 2*15 + 11 = 41; output 41.
+  - 30991: digit product(19903) = 0; 2*0 + 11 = 11; output 11.
+  - 34812: digit product(21843) = 192; 2*192 + 11 = 395; output 395.
+  - Matches every demonstration.
+- Candidate 3 fails: 13151 would map to 51, but the demonstration output is 41.
+- Candidate 4 fails: 13151 would map to 11, but the demonstration output is 41.
+
+Apply:
+- reverse digits(25840) = 4852.
+- digit product(4852) = 320.
+- 2*320 + 11 = 651.
+- Therefore 25840 maps to 651.
+
+Verify:
+- Independent stage check: digit product(4852) = 320; 2*320 + 11 = 651.
+- The boxed answer is 651.
+
+\boxed{651}

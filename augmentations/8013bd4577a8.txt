@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (88, 49) -> 39
+2. (20, 22) -> 20
+3. (90, 20) -> 10
+4. (88, 10) -> 8
+5. (81, 19) -> 5
+6. (95, 47) -> 1
+
+Query:
+(25, 49) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and.
+2. abs diff.
+3. xor.
+4. mod.
+5. multiply.
+
+Testing:
+- Candidate 1 fails: (88, 49) would map to 16, but the demonstration output is 39.
+- Candidate 2 fails: (20, 22) would map to 2, but the demonstration output is 20.
+- Candidate 3 fails: (88, 49) would map to 105, but the demonstration output is 39.
+- Candidate 4 checks:
+  - (88, 49): 88 mod 49 = 39; output 39.
+  - (20, 22): 20 mod 22 = 20; output 20.
+  - (90, 20): 90 mod 20 = 10; output 10.
+  - Matches every demonstration.
+- Candidate 5 fails: (88, 49) would map to 4312, but the demonstration output is 39.
+
+Apply:
+- 25 mod 49 = 25.
+- Therefore (25, 49) maps to 25.
+
+Verify:
+- Independent stage check: 25 mod 49 = 25.
+- The boxed answer is 25.
+
+\boxed{25}

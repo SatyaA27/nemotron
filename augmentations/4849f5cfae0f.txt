@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6625, 1341) -> 1
+2. (3094, 4221) -> 4
+3. (5538, 111) -> 2
+4. (3432, 2879) -> 8
+5. (3618, 2097) -> 0
+
+Query:
+(5519, 3157) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> count set bits width=8.
+2. and -> mask bits mask=15.
+3. mask bits mask=15 -> and.
+4. abs diff -> mask bits mask=15.
+
+Testing:
+- Candidate 1 fails: (6625, 1341) would map to 2, but the demonstration output is 1.
+- Candidate 2 checks:
+  - (6625, 1341): 6625 and 1341 = 289; 289 & 15 = 1; output 1.
+  - (3094, 4221): 3094 and 4221 = 20; 20 & 15 = 4; output 4.
+  - (5538, 111): 5538 and 111 = 34; 34 & 15 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 3 fails: (6625, 1341) would map to <invalid>, but the demonstration output is 1.
+- Candidate 4 fails: (6625, 1341) would map to 4, but the demonstration output is 1.
+
+Apply:
+- 5519 and 3157 = 1029.
+- 1029 & 15 = 5.
+- Therefore (5519, 3157) maps to 5.
+
+Verify:
+- Independent stage check: 5519 and 3157 = 1029; 1029 & 15 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

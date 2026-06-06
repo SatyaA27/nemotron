@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 197 -> 791|63
+2. 250 -> 7|7
+3. 269 -> 962|108
+4. 248 -> 14|4
+
+Query:
+204 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then reverse digits; otherwise digit sum -> concatenate intermediate values.
+2. if x has at least 2 digits then reverse digits; otherwise digit sum -> concatenate intermediate values.
+3. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+
+Testing:
+- Candidate 1 fails: 197 would map to <invalid>, but the demonstration output is 791|63.
+- Candidate 2 fails: 250 would map to 52|10, but the demonstration output is 7|7.
+- Candidate 3 checks:
+  - 197: reverse digits(197) = 791; concatenate intermediate values gives 791|63; output 791|63.
+  - 250: digit sum(250) = 7; concatenate intermediate values gives 7|7; output 7|7.
+  - 269: reverse digits(269) = 962; concatenate intermediate values gives 962|108; output 962|108.
+  - Matches every demonstration.
+
+Apply:
+- 204: x is odd is False; use digit sum.
+- digit sum(204) = 6.
+- concatenate intermediate values gives 6|6.
+- Therefore 204 maps to 6|6.
+
+Verify:
+- Independent stage check: digit sum(204) = 6; concatenate intermediate values gives 6|6.
+- The boxed answer is 6|6.
+
+\boxed{6|6}

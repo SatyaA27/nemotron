@@ -1,0 +1,180 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-36",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 3
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then affine a=-2, b=1; otherwise right shift shift=2 -> affine a=3, b=-3",
+    "if x is nonnegative then affine a=-2, b=1; otherwise right shift shift=2 -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    20,
+    89,
+    25,
+    -33,
+    -8,
+    -18
+  ],
+  "demonstration_outputs": [
+    "-120",
+    "-534",
+    "-150",
+    "-30",
+    "-9",
+    "-18"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then affine a=-2, b=1; otherwise right shift shift=2 -> affine a=3, b=-3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": 1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "710b6fb86c4c",
+  "prompt_style": "plain",
+  "query_input": 6,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "6",
+      "output": "-11",
+      "stage": "if x is nonnegative then affine a=-2, b=1; otherwise right shift shift=2",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-11",
+      "output": "-36",
+      "stage": "affine a=3, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": 1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then affine a=-2, b=1; otherwise right shift shift=2 -> affine a=3, b=-3",
+  "rule_primitives": [
+    "affine",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": 1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_nonnegative_affine_right_shift_then_affine"
+}

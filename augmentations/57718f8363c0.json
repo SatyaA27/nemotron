@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "13",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "digit product -> digit sum",
+    "affine a=2, b=1 -> digit sum",
+    "digit sum -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    74,
+    25,
+    75,
+    31,
+    63,
+    5,
+    32
+  ],
+  "demonstration_outputs": [
+    "10",
+    "1",
+    "8",
+    "3",
+    "9",
+    "5",
+    "6"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "digit product -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "27bf52a5d55f",
+  "prompt_style": "symbol_sequence",
+  "query_input": 77,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "77",
+      "output": "49",
+      "stage": "digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "49",
+      "output": "13",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit product -> digit sum",
+  "rule_primitives": [
+    "digit_product",
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "#",
+    "?"
+  ],
+  "template": "symbol_sequence_digit_product_digit_sum"
+}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (66, 61) -> 16132
+2. (34, 15) -> 2404
+3. (20, 56) -> 5779
+4. (73, 16) -> 7924
+5. (49, 30) -> 6244
+6. (116, 59) -> 30628
+
+Query:
+(62, 41) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=3.
+2. abs diff -> square offset b=3.
+3. add -> square offset b=3.
+
+Testing:
+- Candidate 1 fails: (66, 61) would map to 16208679, but the demonstration output is 16132.
+- Candidate 2 fails: (66, 61) would map to 28, but the demonstration output is 16132.
+- Candidate 3 checks:
+  - (66, 61): 66 + 61 = 127; 127^2 + 3 = 16132; output 16132.
+  - (34, 15): 34 + 15 = 49; 49^2 + 3 = 2404; output 2404.
+  - (20, 56): 20 + 56 = 76; 76^2 + 3 = 5779; output 5779.
+  - Matches every demonstration.
+
+Apply:
+- 62 + 41 = 103.
+- 103^2 + 3 = 10612.
+- Therefore (62, 41) maps to 10612.
+
+Verify:
+- Independent stage check: 62 + 41 = 103; 103^2 + 3 = 10612.
+- The boxed answer is 10612.
+
+\boxed{10612}

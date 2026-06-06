@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2799, 4222) -> 5
+2. (9678, 808) -> 4
+3. (4085, 3347) -> 0
+4. (2227, 1295) -> 4
+5. (5864, 1129) -> 1
+6. (5634, 4859) -> 5
+7. (2961, 4199) -> 1
+
+Query:
+(7447, 3864) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> mask bits mask=5.
+2. mod -> swap digits.
+3. add -> mask bits mask=5.
+4. mod -> reverse digits.
+5. or -> mask bits mask=5.
+
+Testing:
+- Candidate 1 checks:
+  - (2799, 4222): 2799 mod 4222 = 2799; 2799 & 5 = 5; output 5.
+  - (9678, 808): 9678 mod 808 = 790; 790 & 5 = 4; output 4.
+  - (4085, 3347): 4085 mod 3347 = 738; 738 & 5 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: (2799, 4222) would map to 9792, but the demonstration output is 5.
+- Candidate 3 fails: (2227, 1295) would map to 0, but the demonstration output is 4.
+- Candidate 4 fails: (2799, 4222) would map to 9972, but the demonstration output is 5.
+- Candidate 5 fails: (4085, 3347) would map to 5, but the demonstration output is 0.
+
+Apply:
+- 7447 mod 3864 = 3583.
+- 3583 & 5 = 5.
+- Therefore (7447, 3864) maps to 5.
+
+Verify:
+- Independent stage check: 7447 mod 3864 = 3583; 3583 & 5 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

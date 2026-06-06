@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (38, 38) -> 4441
+2. (72, 41) -> 2592
+3. (60, 12) -> 27
+4. (6, 8) -> 84
+5. (46, 44) -> 4202
+
+Query:
+(77, 5) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> count set bits width=8.
+2. multiply -> reverse digits.
+3. add -> reverse digits.
+4. reverse digits -> multiply.
+
+Testing:
+- Candidate 1 fails: (38, 38) would map to 3, but the demonstration output is 4441.
+- Candidate 2 checks:
+  - (38, 38): 38 * 38 = 1444; reverse digits(1444) = 4441; output 4441.
+  - (72, 41): 72 * 41 = 2952; reverse digits(2952) = 2592; output 2592.
+  - (60, 12): 60 * 12 = 720; reverse digits(720) = 27; output 27.
+  - Matches every demonstration.
+- Candidate 3 fails: (38, 38) would map to 67, but the demonstration output is 4441.
+- Candidate 4 fails: (38, 38) would map to <invalid>, but the demonstration output is 4441.
+
+Apply:
+- 77 * 5 = 385.
+- reverse digits(385) = 583.
+- Therefore (77, 5) maps to 583.
+
+Verify:
+- Independent stage check: 77 * 5 = 385; reverse digits(385) = 583.
+- The boxed answer is 583.
+
+\boxed{583}

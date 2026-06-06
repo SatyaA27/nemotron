@@ -1,0 +1,111 @@
+{
+  "ambiguity_reason": "",
+  "answer": "37",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "mod",
+    "xor",
+    "add"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      6,
+      12
+    ],
+    [
+      62,
+      16
+    ],
+    [
+      80,
+      47
+    ],
+    [
+      45,
+      31
+    ],
+    [
+      36,
+      45
+    ],
+    [
+      74,
+      30
+    ]
+  ],
+  "demonstration_outputs": [
+    "18",
+    "78",
+    "127",
+    "76",
+    "81",
+    "104"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "add"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "c49a7bb22c6f",
+  "prompt_style": "symbol_binary",
+  "query_input": [
+    28,
+    9
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(28, 9)",
+      "output": "37",
+      "stage": "add",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "add",
+  "rule_primitives": [
+    "add"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "#"
+  ],
+  "template": "symbol_binary_add"
+}

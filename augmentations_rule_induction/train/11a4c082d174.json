@@ -1,0 +1,137 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-245",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "or -> digit product",
+    "or -> count set bits width=8",
+    "xor -> affine a=-2, b=-7",
+    "or -> affine a=-2, b=-7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      77,
+      38
+    ],
+    [
+      33,
+      11
+    ],
+    [
+      28,
+      26
+    ],
+    [
+      38,
+      49
+    ],
+    [
+      2,
+      6
+    ]
+  ],
+  "demonstration_outputs": [
+    "-229",
+    "-93",
+    "-67",
+    "-117",
+    "-19"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> affine a=-2, b=-7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "e2aff8a14ee9",
+  "prompt_style": "plain",
+  "query_input": [
+    85,
+    35
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(85, 35)",
+      "output": "119",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "119",
+      "output": "-245",
+      "stage": "affine a=-2, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> affine a=-2, b=-7",
+  "rule_primitives": [
+    "affine",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_affine"
+}

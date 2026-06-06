@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6166 -> -12339
+2. 3195 -> -10393
+3. 7171 -> -2361
+4. 8065 -> -10143
+5. 8041 -> -2103
+6. 6676 -> -13359
+7. 5244 -> -8497
+
+Query:
+6008 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=-2, b=-7.
+2. digit sum -> affine a=-2, b=-7.
+3. affine a=2, b=1 -> affine a=-2, b=-7.
+4. swap digits -> affine a=-2, b=-7.
+
+Testing:
+- Candidate 1 fails: 6166 would map to -439, but the demonstration output is -12339.
+- Candidate 2 fails: 6166 would map to -45, but the demonstration output is -12339.
+- Candidate 3 fails: 6166 would map to -24673, but the demonstration output is -12339.
+- Candidate 4 checks:
+  - 6166: swap digits(6166) = 6166; -2*6166 + -7 = -12339; output -12339.
+  - 3195: swap digits(3195) = 5193; -2*5193 + -7 = -10393; output -10393.
+  - 7171: swap digits(7171) = 1177; -2*1177 + -7 = -2361; output -2361.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(6008) = 8006.
+- -2*8006 + -7 = -16019.
+- Therefore 6008 maps to -16019.
+
+Verify:
+- Independent stage check: swap digits(6008) = 8006; -2*8006 + -7 = -16019.
+- The boxed answer is -16019.
+
+\boxed{-16019}

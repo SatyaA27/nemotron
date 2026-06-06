@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4361 -> 1364
+2. 4060 -> 64
+3. 9823 -> 3829
+4. 2375 -> 5372
+5. 9088 -> 8089
+
+Query:
+8988 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1.
+2. swap digits.
+3. digit sum.
+4. mask bits mask=7.
+5. count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 4361 would map to 8723, but the demonstration output is 1364.
+- Candidate 2 checks:
+  - 4361: swap digits(4361) = 1364; output 1364.
+  - 4060: swap digits(4060) = 64; output 64.
+  - 9823: swap digits(9823) = 3829; output 3829.
+  - Matches every demonstration.
+- Candidate 3 fails: 4361 would map to 14, but the demonstration output is 1364.
+- Candidate 4 fails: 4361 would map to 1, but the demonstration output is 1364.
+- Candidate 5 fails: 4361 would map to 2, but the demonstration output is 1364.
+
+Apply:
+- swap digits(8988) = 8988.
+- Therefore 8988 maps to 8988.
+
+Verify:
+- Independent stage check: swap digits(8988) = 8988.
+- The boxed answer is 8988.
+
+\boxed{8988}

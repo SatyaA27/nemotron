@@ -1,0 +1,169 @@
+{
+  "ambiguity_reason": "",
+  "answer": "88",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "or -> mask bits mask=11 -> left shift shift=3",
+    "mod -> mask bits mask=11 -> left shift shift=3",
+    "or -> count set bits width=8 -> left shift shift=3",
+    "and -> mask bits mask=11 -> left shift shift=3",
+    "or -> mask bits mask=11 -> mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      136,
+      36
+    ],
+    [
+      76,
+      38
+    ],
+    [
+      150,
+      61
+    ],
+    [
+      114,
+      17
+    ],
+    [
+      121,
+      12
+    ],
+    [
+      64,
+      86
+    ]
+  ],
+  "demonstration_outputs": [
+    "64",
+    "80",
+    "88",
+    "24",
+    "72",
+    "16"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "or -> mask bits mask=11 -> left shift shift=3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "a7a094d7c36b",
+  "prompt_style": "plain",
+  "query_input": [
+    158,
+    65
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(158, 65)",
+      "output": "223",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "223",
+      "output": "11",
+      "stage": "mask bits mask=11",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "11",
+      "output": "88",
+      "stage": "left shift shift=3",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> mask bits mask=11 -> left shift shift=3",
+  "rule_primitives": [
+    "left_shift",
+    "mask_bits",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 11
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "or_then_mask_bits_then_left_shift"
+}

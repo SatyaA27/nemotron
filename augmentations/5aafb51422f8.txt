@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -37 -> -759
+2. 99 -> 1961
+3. -20 -> -15
+4. 46 -> 249
+5. -31 -> -639
+6. 20 -> 1
+
+Query:
+-14 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=5, b=-3; otherwise swap digits -> affine a=4, b=-7.
+2. if x is odd then affine a=5, b=-3; otherwise swap digits -> affine a=4, b=-6.
+3. if x is odd then affine a=5, b=-3; otherwise swap digits -> digit sum.
+4. if x is odd then affine a=5, b=-3; otherwise swap digits -> reverse digits.
+5. if a and b have the same digit length then affine a=5, b=-3; otherwise swap digits -> affine a=4, b=-7.
+
+Testing:
+- Candidate 1 checks:
+  - -37: 5*-37 + -3 = -188; 4*-188 + -7 = -759; output -759.
+  - 99: 5*99 + -3 = 492; 4*492 + -7 = 1961; output 1961.
+  - -20: swap digits(-20) = -2; 4*-2 + -7 = -15; output -15.
+  - Matches every demonstration.
+- Candidate 2 fails: -37 would map to -758, but the demonstration output is -759.
+- Candidate 3 fails: -37 would map to 17, but the demonstration output is -759.
+- Candidate 4 fails: -37 would map to -881, but the demonstration output is -759.
+- Candidate 5 fails: -37 would map to <invalid>, but the demonstration output is -759.
+
+Apply:
+- -14: x is odd is False; use swap digits.
+- swap digits(-14) = -41.
+- 4*-41 + -7 = -171.
+- Therefore -14 maps to -171.
+
+Verify:
+- Independent stage check: swap digits(-14) = -41; 4*-41 + -7 = -171.
+- The boxed answer is -171.
+
+\boxed{-171}

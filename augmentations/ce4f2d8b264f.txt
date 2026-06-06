@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (75, 12) -> 16
+2. (87, 11) -> 34
+3. (5, 16) -> 17
+4. (89, 15) -> 25
+5. (3, 15) -> 7
+
+Query:
+(50, 26) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=7 -> multiply -> digit sum.
+2. multiply -> square offset b=7 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (75, 12) would map to <invalid>, but the demonstration output is 16.
+- Candidate 2 checks:
+  - (75, 12): 900^2 + 7 = 810007; digit sum(810007) = 16; output 16.
+  - (87, 11): 957^2 + 7 = 915856; digit sum(915856) = 34; output 34.
+  - (5, 16): 80^2 + 7 = 6407; digit sum(6407) = 17; output 17.
+  - Matches every demonstration.
+
+Apply:
+- 50 * 26 = 1300.
+- 1300^2 + 7 = 1690007.
+- digit sum(1690007) = 23.
+- Therefore (50, 26) maps to 23.
+
+Verify:
+- Independent stage check: 1300^2 + 7 = 1690007; digit sum(1690007) = 23.
+- The boxed answer is 23.
+
+\boxed{23}

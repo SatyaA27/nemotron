@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (48, 5) -> 2
+2. (61, 12) -> 212
+3. (78, 48) -> 371
+4. (20, 12) -> 89
+5. (7, 34) -> 14
+6. (38, 29) -> 194
+
+Query:
+(44, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then add; otherwise mod -> affine a=3, b=-7.
+2. if a and b have the same digit length then add; otherwise mod -> mask bits mask=7.
+3. if a and b have the same digit length then add; otherwise mod -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (48, 5): 48 mod 5 = 3; 3*3 + -7 = 2; output 2.
+  - (61, 12): 61 + 12 = 73; 3*73 + -7 = 212; output 212.
+  - (78, 48): 78 + 48 = 126; 3*126 + -7 = 371; output 371.
+  - Matches every demonstration.
+- Candidate 2 fails: (48, 5) would map to 3, but the demonstration output is 2.
+- Candidate 3 fails: (48, 5) would map to 3, but the demonstration output is 2.
+
+Apply:
+- (44, 32): a and b have the same digit length is True; use add.
+- 44 + 32 = 76.
+- 3*76 + -7 = 221.
+- Therefore (44, 32) maps to 221.
+
+Verify:
+- Independent stage check: 44 + 32 = 76; 3*76 + -7 = 221.
+- The boxed answer is 221.
+
+\boxed{221}

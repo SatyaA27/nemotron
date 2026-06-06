@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -30 -> 117
+2. 0 -> -3
+3. 70 -> -283
+4. 3 -> -5
+5. 69 -> -279
+
+Query:
+-42 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> affine a=-2, b=-3.
+2. if a is greater than b then left shift shift=1; otherwise right shift shift=1 -> affine a=-2, b=-3.
+3. if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> reverse digits.
+4. if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - -30: -30 << 1 = -60; -2*-60 + -3 = 117; output 117.
+  - 0: 0 >> 1 = 0; -2*0 + -3 = -3; output -3.
+  - 70: 70 << 1 = 140; -2*140 + -3 = -283; output -283.
+  - Matches every demonstration.
+- Candidate 2 fails: -30 would map to <invalid>, but the demonstration output is 117.
+- Candidate 3 fails: -30 would map to -6, but the demonstration output is 117.
+- Candidate 4 fails: -30 would map to 0, but the demonstration output is 117.
+
+Apply:
+- -42: x has at least 2 digits is True; use left shift shift=1.
+- -42 << 1 = -84.
+- -2*-84 + -3 = 165.
+- Therefore -42 maps to 165.
+
+Verify:
+- Independent stage check: -42 << 1 = -84; -2*-84 + -3 = 165.
+- The boxed answer is 165.
+
+\boxed{165}

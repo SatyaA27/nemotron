@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (19, 24) -> -368
+2. (85, 15) -> -824
+3. (23, 17) -> -344
+4. (6, 43) -> -416
+5. (85, 2) -> -720
+6. (85, 28) -> -928
+
+Query:
+(71, 43) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=-2, b=-7 -> swap digits.
+2. add -> affine a=-2, b=-7 -> affine a=4, b=4.
+3. add -> affine a=-2, b=-7 -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (19, 24) would map to -39, but the demonstration output is -368.
+- Candidate 2 checks:
+  - (19, 24): -2*43 + -7 = -93; 4*-93 + 4 = -368; output -368.
+  - (85, 15): -2*100 + -7 = -207; 4*-207 + 4 = -824; output -824.
+  - (23, 17): -2*40 + -7 = -87; 4*-87 + 4 = -344; output -344.
+  - Matches every demonstration.
+- Candidate 3 fails: (19, 24) would map to 4, but the demonstration output is -368.
+
+Apply:
+- 71 + 43 = 114.
+- -2*114 + -7 = -235.
+- 4*-235 + 4 = -936.
+- Therefore (71, 43) maps to -936.
+
+Verify:
+- Independent stage check: -2*114 + -7 = -235; 4*-235 + 4 = -936.
+- The boxed answer is -936.
+
+\boxed{-936}

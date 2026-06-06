@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (159, 133) -> 62
+2. (145, 91) -> 45
+3. (239, 20) -> 912
+4. (273, 72) -> 102
+5. (263, 123) -> 41
+6. (222, 75) -> 741
+
+Query:
+(217, 65) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse digits.
+2. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (159, 133): |159 - 133| = 26; reverse digits(26) = 62; output 62.
+  - (145, 91): |145 - 91| = 54; reverse digits(54) = 45; output 45.
+  - (239, 20): |239 - 20| = 219; reverse digits(219) = 912; output 912.
+  - Matches every demonstration.
+- Candidate 2 fails: (159, 133) would map to 8, but the demonstration output is 62.
+
+Apply:
+- |217 - 65| = 152.
+- reverse digits(152) = 251.
+- Therefore (217, 65) maps to 251.
+
+Verify:
+- Independent stage check: |217 - 65| = 152; reverse digits(152) = 251.
+- The boxed answer is 251.
+
+\boxed{251}

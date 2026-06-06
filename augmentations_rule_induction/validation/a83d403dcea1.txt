@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 86 -> 12
+2. 149 -> 13
+3. 94 -> 9
+4. -37 -> 17
+5. -58 -> 4
+6. 3 -> 6
+7. 70 -> 0
+
+Query:
+-81 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=3; otherwise digit product -> digit sum.
+2. if x is nonnegative then left shift shift=3; otherwise digit product -> digit sum.
+3. if a and b have the same digit length then left shift shift=3; otherwise digit product -> digit sum.
+4. if x is odd then left shift shift=3; otherwise digit product -> mask bits mask=7.
+5. digit sum -> if x is odd then left shift shift=3; otherwise digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 86: digit product(86) = 48; digit sum(48) = 12; output 12.
+  - 149: 149 << 3 = 1192; digit sum(1192) = 13; output 13.
+  - 94: digit product(94) = 36; digit sum(36) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 2 fails: 86 would map to 22, but the demonstration output is 12.
+- Candidate 3 fails: 86 would map to <invalid>, but the demonstration output is 12.
+- Candidate 4 fails: 86 would map to 0, but the demonstration output is 12.
+- Candidate 5 fails: 86 would map to 4, but the demonstration output is 12.
+
+Apply:
+- -81: x is odd is True; use left shift shift=3.
+- -81 << 3 = -648.
+- digit sum(-648) = 18.
+- Therefore -81 maps to 18.
+
+Verify:
+- Independent stage check: -81 << 3 = -648; digit sum(-648) = 18.
+- The boxed answer is 18.
+
+\boxed{18}

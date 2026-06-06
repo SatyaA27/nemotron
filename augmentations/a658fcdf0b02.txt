@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (73, 1) -> 228
+2. (58, 37) -> 6447
+3. (39, 14) -> 1647
+4. (1, 43) -> 138
+5. (91, 25) -> 6834
+6. (71, 47) -> 10020
+
+Query:
+(26, 15) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then multiply; otherwise or -> digit sum.
+2. if a and b have the same digit length then multiply; otherwise or -> affine a=3, b=9.
+3. if a and b have the same digit length then or; otherwise multiply -> affine a=3, b=9.
+4. if a and b have the same digit length then multiply; otherwise or -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (73, 1) would map to 10, but the demonstration output is 228.
+- Candidate 2 checks:
+  - (73, 1): 73 or 1 = 73; 3*73 + 9 = 228; output 228.
+  - (58, 37): 58 * 37 = 2146; 3*2146 + 9 = 6447; output 6447.
+  - (39, 14): 39 * 14 = 546; 3*546 + 9 = 1647; output 1647.
+  - Matches every demonstration.
+- Candidate 3 fails: (58, 37) would map to 198, but the demonstration output is 6447.
+- Candidate 4 fails: (73, 1) would map to 3, but the demonstration output is 228.
+
+Apply:
+- (26, 15): a and b have the same digit length is True; use multiply.
+- 26 * 15 = 390.
+- 3*390 + 9 = 1179.
+- Therefore (26, 15) maps to 1179.
+
+Verify:
+- Independent stage check: 26 * 15 = 390; 3*390 + 9 = 1179.
+- The boxed answer is 1179.
+
+\boxed{1179}

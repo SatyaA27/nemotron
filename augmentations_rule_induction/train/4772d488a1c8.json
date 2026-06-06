@@ -1,0 +1,135 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3558",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mod -> reverse digits",
+    "mod -> left shift shift=1",
+    "or -> left shift shift=1",
+    "mod -> count set bits width=8",
+    "and -> left shift shift=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      8201,
+      2554
+    ],
+    [
+      9605,
+      3984
+    ],
+    [
+      5040,
+      3690
+    ],
+    [
+      3033,
+      443
+    ],
+    [
+      6224,
+      3240
+    ]
+  ],
+  "demonstration_outputs": [
+    "1078",
+    "3274",
+    "2700",
+    "750",
+    "5968"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> left shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "79659c81e003",
+  "prompt_style": "plain",
+  "query_input": [
+    1779,
+    4284
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(1779, 4284)",
+      "output": "1779",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1779",
+      "output": "3558",
+      "stage": "left shift shift=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> left shift shift=1",
+  "rule_primitives": [
+    "left_shift",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_left_shift"
+}

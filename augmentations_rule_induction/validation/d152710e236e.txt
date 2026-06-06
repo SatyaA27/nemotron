@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 140 -> 1673
+2. 145 -> 292673
+3. 182 -> 78953
+4. 176 -> 450233
+5. 269 -> 925436
+
+Query:
+165 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit product.
+2. square offset b=-8 -> reverse digits.
+3. reverse digits -> square offset b=-8.
+4. reverse digits -> affine a=2, b=1.
+5. mask bits mask=7 -> square offset b=-8.
+
+Testing:
+- Candidate 1 fails: 140 would map to 4, but the demonstration output is 1673.
+- Candidate 2 fails: 140 would map to 29591, but the demonstration output is 1673.
+- Candidate 3 checks:
+  - 140: reverse digits(140) = 41; 41^2 + -8 = 1673; output 1673.
+  - 145: reverse digits(145) = 541; 541^2 + -8 = 292673; output 292673.
+  - 182: reverse digits(182) = 281; 281^2 + -8 = 78953; output 78953.
+  - Matches every demonstration.
+- Candidate 4 fails: 140 would map to 83, but the demonstration output is 1673.
+- Candidate 5 fails: 140 would map to 8, but the demonstration output is 1673.
+
+Apply:
+- reverse digits(165) = 561.
+- 561^2 + -8 = 314713.
+- Therefore 165 maps to 314713.
+
+Verify:
+- Independent stage check: reverse digits(165) = 561; 561^2 + -8 = 314713.
+- The boxed answer is 314713.
+
+\boxed{314713}

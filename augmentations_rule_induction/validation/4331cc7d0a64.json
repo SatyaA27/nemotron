@@ -1,0 +1,121 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4071",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "affine a=2, b=1 -> reverse digits",
+    "left shift shift=3 -> reverse digits",
+    "mask bits mask=7 -> reverse digits",
+    "left shift shift=3 -> digit product",
+    "digit product -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    279,
+    278,
+    227,
+    116,
+    166,
+    140,
+    215
+  ],
+  "demonstration_outputs": [
+    "2322",
+    "4222",
+    "6181",
+    "829",
+    "8231",
+    "211",
+    "271"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "left shift shift=3 -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "cd44b4cacd4a",
+  "prompt_style": "plain",
+  "query_input": 213,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "213",
+      "output": "1704",
+      "stage": "left shift shift=3",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1704",
+      "output": "4071",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "left shift shift=3 -> reverse digits",
+  "rule_primitives": [
+    "left_shift",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "left_shift_then_reverse_digits"
+}

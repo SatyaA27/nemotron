@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (68, 7) -> 17
+2. (83, 26) -> 13
+3. (12, 17) -> 2
+4. (89, 9) -> 23
+5. (48, 16) -> 11
+6. (34, 27) -> 8
+7. (5, 49) -> 14
+
+Query:
+(81, 46) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> square offset b=-5 -> digit sum.
+2. abs diff -> square offset b=-5 -> digit sum.
+3. multiply -> square offset b=-5 -> digit sum.
+4. square offset b=-5 -> abs diff -> digit sum.
+5. abs diff -> square offset b=-5 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: (68, 7) would map to 20, but the demonstration output is 17.
+- Candidate 2 checks:
+  - (68, 7): 61^2 + -5 = 3716; digit sum(3716) = 17; output 17.
+  - (83, 26): 57^2 + -5 = 3244; digit sum(3244) = 13; output 13.
+  - (12, 17): 5^2 + -5 = 20; digit sum(20) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 3 fails: (68, 7) would map to 23, but the demonstration output is 17.
+- Candidate 4 fails: (68, 7) would map to <invalid>, but the demonstration output is 17.
+- Candidate 5 fails: (68, 7) would map to 7433, but the demonstration output is 17.
+
+Apply:
+- |81 - 46| = 35.
+- 35^2 + -5 = 1220.
+- digit sum(1220) = 5.
+- Therefore (81, 46) maps to 5.
+
+Verify:
+- Independent stage check: 35^2 + -5 = 1220; digit sum(1220) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

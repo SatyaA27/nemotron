@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3786, 1415) -> 15
+2. (5739, 4375) -> 12
+3. (5691, 4313) -> 24
+4. (9660, 1244) -> 22
+5. (6147, 1265) -> 13
+6. (5449, 3005) -> 26
+
+Query:
+(9613, 3184) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit sum.
+2. or -> digit sum.
+3. or -> swap digits.
+
+Testing:
+- Candidate 1 fails: (3786, 1415) would map to 11, but the demonstration output is 15.
+- Candidate 2 checks:
+  - (3786, 1415): 3786 or 1415 = 4047; digit sum(4047) = 15; output 15.
+  - (5739, 4375): 5739 or 4375 = 6015; digit sum(6015) = 12; output 12.
+  - (5691, 4313): 5691 or 4313 = 5883; digit sum(5883) = 24; output 24.
+  - Matches every demonstration.
+- Candidate 3 fails: (3786, 1415) would map to 7044, but the demonstration output is 15.
+
+Apply:
+- 9613 or 3184 = 11773.
+- digit sum(11773) = 19.
+- Therefore (9613, 3184) maps to 19.
+
+Verify:
+- Independent stage check: 9613 or 3184 = 11773; digit sum(11773) = 19.
+- The boxed answer is 19.
+
+\boxed{19}

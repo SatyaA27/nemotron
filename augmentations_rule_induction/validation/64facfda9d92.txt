@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (97, 69) -> 9
+2. (74, 20) -> 13
+3. (24, 65) -> 5
+4. (92, 73) -> 3
+5. (34, 39) -> 5
+6. (120, 64) -> 11
+7. (11, 9) -> 2
+
+Query:
+(69, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then xor; otherwise abs diff -> digit sum.
+2. if a is greater than b then xor; otherwise abs diff -> swap digits.
+3. if x is nonnegative then xor; otherwise abs diff -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (97, 69): 97 xor 69 = 36; digit sum(36) = 9; output 9.
+  - (74, 20): 74 xor 20 = 94; digit sum(94) = 13; output 13.
+  - (24, 65): |24 - 65| = 41; digit sum(41) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: (97, 69) would map to 63, but the demonstration output is 9.
+- Candidate 3 fails: (97, 69) would map to <invalid>, but the demonstration output is 9.
+
+Apply:
+- (69, 11): a is greater than b is True; use xor.
+- 69 xor 11 = 78.
+- digit sum(78) = 15.
+- Therefore (69, 11) maps to 15.
+
+Verify:
+- Independent stage check: 69 xor 11 = 78; digit sum(78) = 15.
+- The boxed answer is 15.
+
+\boxed{15}

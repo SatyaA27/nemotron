@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2318 -> 48
+2. 5179 -> 315
+3. 6337 -> 378
+4. 9184 -> 288
+5. 1324 -> 24
+6. 5711 -> 35
+
+Query:
+3605 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product.
+2. mask bits mask=7.
+3. swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 2318: digit product(2318) = 48; output 48.
+  - 5179: digit product(5179) = 315; output 315.
+  - 6337: digit product(6337) = 378; output 378.
+  - Matches every demonstration.
+- Candidate 2 fails: 2318 would map to 6, but the demonstration output is 48.
+- Candidate 3 fails: 2318 would map to 8312, but the demonstration output is 48.
+
+Apply:
+- digit product(3605) = 0.
+- Therefore 3605 maps to 0.
+
+Verify:
+- Independent stage check: digit product(3605) = 0.
+- The boxed answer is 0.
+
+\boxed{0}

@@ -1,0 +1,115 @@
+{
+  "ambiguity_reason": "",
+  "answer": "14412",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "affine a=2, b=1 -> square offset b=12",
+    "digit product -> square offset b=12",
+    "digit product -> reverse digits",
+    "reverse digits -> square offset b=12",
+    "square offset b=12 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    42066,
+    18121,
+    13898,
+    16355
+  ],
+  "demonstration_outputs": [
+    "12",
+    "268",
+    "2985996",
+    "202512"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product -> square offset b=12"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 12
+        }
+      }
+    ]
+  },
+  "prompt_hash": "ef2ea00ee1e4",
+  "prompt_style": "plain",
+  "query_input": 21652,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "21652",
+      "output": "120",
+      "stage": "digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "120",
+      "output": "14412",
+      "stage": "square offset b=12",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 12
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product -> square offset b=12",
+  "rule_primitives": [
+    "digit_product",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 12
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "digit_product_then_square_offset"
+}

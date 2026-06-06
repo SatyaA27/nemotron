@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 97 -> 8
+2. 61 -> 10
+3. 94 -> 6
+4. 76 -> 2
+5. 83 -> 12
+6. 24 -> 0
+
+Query:
+95 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8 -> reverse bits width=4.
+2. mask bits mask=4 -> reverse bits width=4.
+3. affine a=2, b=1 -> reverse bits width=4.
+4. mask bits mask=7 -> reverse bits width=4.
+
+Testing:
+- Candidate 1 fails: 97 would map to 12, but the demonstration output is 8.
+- Candidate 2 fails: 97 would map to 0, but the demonstration output is 8.
+- Candidate 3 fails: 97 would map to 12, but the demonstration output is 8.
+- Candidate 4 checks:
+  - 97: 97 & 7 = 1; reverse bits(1) = 8; output 8.
+  - 61: 61 & 7 = 5; reverse bits(5) = 10; output 10.
+  - 94: 94 & 7 = 6; reverse bits(6) = 6; output 6.
+  - Matches every demonstration.
+
+Apply:
+- 95 & 7 = 7.
+- reverse bits(7) = 14.
+- Therefore 95 maps to 14.
+
+Verify:
+- Independent stage check: 95 & 7 = 7; reverse bits(7) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

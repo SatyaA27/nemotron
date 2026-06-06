@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (159, 4) -> 88
+2. (89, 15) -> 16
+3. (148, 68) -> 0
+4. (163, 27) -> 64
+5. (135, 13) -> 80
+
+Query:
+(72, 61) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=11 -> left shift shift=3.
+2. xor -> mask bits mask=8 -> left shift shift=3.
+3. xor -> mask bits mask=11 -> reverse digits.
+4. xor -> left shift shift=3 -> mask bits mask=11.
+5. xor -> affine a=2, b=1 -> left shift shift=3.
+
+Testing:
+- Candidate 1 checks:
+  - (159, 4): 155 & 11 = 11; 11 << 3 = 88; output 88.
+  - (89, 15): 86 & 11 = 2; 2 << 3 = 16; output 16.
+  - (148, 68): 208 & 11 = 0; 0 << 3 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: (159, 4) would map to 64, but the demonstration output is 88.
+- Candidate 3 fails: (159, 4) would map to 11, but the demonstration output is 88.
+- Candidate 4 fails: (159, 4) would map to 8, but the demonstration output is 88.
+- Candidate 5 fails: (159, 4) would map to 2488, but the demonstration output is 88.
+
+Apply:
+- 72 xor 61 = 117.
+- 117 & 11 = 1.
+- 1 << 3 = 8.
+- Therefore (72, 61) maps to 8.
+
+Verify:
+- Independent stage check: 117 & 11 = 1; 1 << 3 = 8.
+- The boxed answer is 8.
+
+\boxed{8}

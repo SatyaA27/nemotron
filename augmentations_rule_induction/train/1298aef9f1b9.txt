@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (59, 10) -> 32
+2. (25, 1) -> 11
+3. (29, 2) -> 14
+4. (98, 37) -> 35
+5. (32, 18) -> 25
+6. (53, 30) -> 34
+7. (50, 8) -> 41
+
+Query:
+(17, 16) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-2 -> digit sum.
+2. multiply -> square offset b=-2 -> digit sum.
+3. multiply -> affine a=2, b=1 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (59, 10) would map to 23, but the demonstration output is 32.
+- Candidate 2 checks:
+  - (59, 10): 590^2 + -2 = 348098; digit sum(348098) = 32; output 32.
+  - (25, 1): 25^2 + -2 = 623; digit sum(623) = 11; output 11.
+  - (29, 2): 58^2 + -2 = 3362; digit sum(3362) = 14; output 14.
+  - Matches every demonstration.
+- Candidate 3 fails: (59, 10) would map to 11, but the demonstration output is 32.
+
+Apply:
+- 17 * 16 = 272.
+- 272^2 + -2 = 73982.
+- digit sum(73982) = 29.
+- Therefore (17, 16) maps to 29.
+
+Verify:
+- Independent stage check: 272^2 + -2 = 73982; digit sum(73982) = 29.
+- The boxed answer is 29.
+
+\boxed{29}

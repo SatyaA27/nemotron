@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5 -> 104
+2. 111 -> 154
+3. 32 -> 4
+4. 24 -> 19
+5. 76 -> 34
+6. 31 -> 159
+
+Query:
+38 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> affine a=5, b=4.
+2. reverse bits width=5 -> reverse digits.
+3. mask bits mask=7 -> affine a=5, b=4.
+4. reverse bits width=5 -> affine a=5, b=4.
+5. reverse bits width=5 -> affine a=5, b=5.
+
+Testing:
+- Candidate 1 fails: 5 would map to 59, but the demonstration output is 104.
+- Candidate 2 fails: 5 would map to 2, but the demonstration output is 104.
+- Candidate 3 fails: 5 would map to 29, but the demonstration output is 104.
+- Candidate 4 checks:
+  - 5: reverse bits(5) = 20; 5*20 + 4 = 104; output 104.
+  - 111: reverse bits(111) = 30; 5*30 + 4 = 154; output 154.
+  - 32: reverse bits(32) = 0; 5*0 + 4 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 5 fails: 5 would map to 105, but the demonstration output is 104.
+
+Apply:
+- reverse bits(38) = 12.
+- 5*12 + 4 = 64.
+- Therefore 38 maps to 64.
+
+Verify:
+- Independent stage check: reverse bits(38) = 12; 5*12 + 4 = 64.
+- The boxed answer is 64.
+
+\boxed{64}

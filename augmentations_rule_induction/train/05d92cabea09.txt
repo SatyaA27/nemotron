@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (64, 40) -> 2
+2. (23, 24) -> 10
+3. (61, 37) -> 29
+4. (19, 6) -> 4
+5. (9, 40) -> 0
+
+Query:
+(81, 18) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> swap digits.
+2. digit product pair -> digit sum.
+3. digit product pair -> count set bits width=8.
+4. digit product pair -> reverse bits width=5.
+
+Testing:
+- Candidate 1 fails: (64, 40) would map to 4, but the demonstration output is 2.
+- Candidate 2 fails: (64, 40) would map to 4, but the demonstration output is 2.
+- Candidate 3 fails: (23, 24) would map to 3, but the demonstration output is 10.
+- Candidate 4 checks:
+  - (64, 40): 64 digit_product_pair 40 = 40; reverse bits(40) = 2; output 2.
+  - (23, 24): 23 digit_product_pair 24 = 42; reverse bits(42) = 10; output 10.
+  - (61, 37): 61 digit_product_pair 37 = 87; reverse bits(87) = 29; output 29.
+  - Matches every demonstration.
+
+Apply:
+- 81 digit_product_pair 18 = 88.
+- reverse bits(88) = 3.
+- Therefore (81, 18) maps to 3.
+
+Verify:
+- Independent stage check: 81 digit_product_pair 18 = 88; reverse bits(88) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

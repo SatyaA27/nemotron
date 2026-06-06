@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (29, 39) -> 63
+2. (16, 44) -> 60
+3. (26, 7) -> 29
+4. (9, 33) -> 41
+5. (25, 26) -> 27
+6. (55, 44) -> 27
+
+Query:
+(89, 15) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then xor; otherwise or.
+2. if a is greater than b then xor; otherwise or.
+3. if x is nonnegative then xor; otherwise or.
+
+Testing:
+- Candidate 1 fails: (29, 39) would map to <invalid>, but the demonstration output is 63.
+- Candidate 2 checks:
+  - (29, 39): (29, 39): a is greater than b is False; use or; 29 or 39 = 63; output 63.
+  - (16, 44): (16, 44): a is greater than b is False; use or; 16 or 44 = 60; output 60.
+  - (26, 7): (26, 7): a is greater than b is True; use xor; 26 xor 7 = 29; output 29.
+  - Matches every demonstration.
+- Candidate 3 fails: (29, 39) would map to <invalid>, but the demonstration output is 63.
+
+Apply:
+- (89, 15): a is greater than b is True; use xor.
+- 89 xor 15 = 86.
+- Therefore (89, 15) maps to 86.
+
+Verify:
+- Independent stage check: (89, 15): a is greater than b is True; use xor; 89 xor 15 = 86.
+- The boxed answer is 86.
+
+\boxed{86}

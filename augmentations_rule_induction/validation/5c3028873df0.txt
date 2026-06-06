@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (41738, 15909) -> 0
+2. (31870, 10998) -> 2
+3. (15185, 12587) -> 3
+4. (12975, 3356) -> 4
+5. (15374, 913) -> 5
+6. (20048, 10672) -> 1
+7. (37585, 9787) -> 1
+
+Query:
+(24892, 14160) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> digit product.
+2. mod -> count set bits width=6.
+3. multiply -> count set bits width=6.
+4. mod -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (31870, 10998) would map to 2016, but the demonstration output is 2.
+- Candidate 2 checks:
+  - (41738, 15909): 41738 mod 15909 = 9920; count set bits(9920) = 0; output 0.
+  - (31870, 10998): 31870 mod 10998 = 9874; count set bits(9874) = 2; output 2.
+  - (15185, 12587): 15185 mod 12587 = 2598; count set bits(2598) = 3; output 3.
+  - Matches every demonstration.
+- Candidate 3 fails: (41738, 15909) would map to 3, but the demonstration output is 0.
+- Candidate 4 fails: (15185, 12587) would map to 6, but the demonstration output is 3.
+
+Apply:
+- 24892 mod 14160 = 10732.
+- count set bits(10732) = 3.
+- Therefore (24892, 14160) maps to 3.
+
+Verify:
+- Independent stage check: 24892 mod 14160 = 10732; count set bits(10732) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

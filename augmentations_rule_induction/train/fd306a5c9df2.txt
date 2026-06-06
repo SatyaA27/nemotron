@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 31 -> 19
+2. 57 -> 43
+3. 16 -> 28
+4. 97 -> 55
+5. 20 -> 13
+6. 6 -> 25
+7. 74 -> 40
+
+Query:
+77 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=3, b=4 -> affine a=1, b=3.
+2. digit sum -> affine a=3, b=4 -> reverse digits.
+3. affine a=3, b=4 -> digit sum -> affine a=1, b=3.
+4. digit sum -> affine a=3, b=5 -> affine a=1, b=3.
+5. reverse digits -> affine a=3, b=4 -> affine a=1, b=3.
+
+Testing:
+- Candidate 1 checks:
+  - 31: 3*4 + 4 = 16; 1*16 + 3 = 19; output 19.
+  - 57: 3*12 + 4 = 40; 1*40 + 3 = 43; output 43.
+  - 16: 3*7 + 4 = 25; 1*25 + 3 = 28; output 28.
+  - Matches every demonstration.
+- Candidate 2 fails: 31 would map to 61, but the demonstration output is 19.
+- Candidate 3 fails: 57 would map to 16, but the demonstration output is 43.
+- Candidate 4 fails: 31 would map to 20, but the demonstration output is 19.
+- Candidate 5 fails: 31 would map to 46, but the demonstration output is 19.
+
+Apply:
+- digit sum(77) = 14.
+- 3*14 + 4 = 46.
+- 1*46 + 3 = 49.
+- Therefore 77 maps to 49.
+
+Verify:
+- Independent stage check: 3*14 + 4 = 46; 1*46 + 3 = 49.
+- The boxed answer is 49.
+
+\boxed{49}

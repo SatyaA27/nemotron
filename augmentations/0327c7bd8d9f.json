@@ -1,0 +1,192 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-137",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then xor; otherwise mod -> affine a=-2, b=-7",
+    "if a and b have the same digit length then xor; otherwise mod -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      9,
+      10
+    ],
+    [
+      13,
+      45
+    ],
+    [
+      1,
+      31
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      70,
+      33
+    ],
+    [
+      18,
+      29
+    ],
+    [
+      88,
+      2
+    ]
+  ],
+  "demonstration_outputs": [
+    "-25",
+    "-71",
+    "-9",
+    "-11",
+    "-213",
+    "-37",
+    "-7"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then xor; otherwise mod -> affine a=-2, b=-7"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "9b1fdfbe844d",
+  "prompt_style": "plain",
+  "query_input": [
+    85,
+    20
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(85, 20)",
+      "output": "65",
+      "stage": "if a and b have the same digit length then xor; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "65",
+      "output": "-137",
+      "stage": "affine a=-2, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then xor; otherwise mod -> affine a=-2, b=-7",
+  "rule_primitives": [
+    "affine",
+    "mod",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_xor_mod_then_affine"
+}

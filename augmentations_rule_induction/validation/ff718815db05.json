@@ -1,0 +1,122 @@
+{
+  "ambiguity_reason": "",
+  "answer": "9",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "reverse digits -> mask bits mask=14",
+    "reverse digits -> mask bits mask=13"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    159,
+    183,
+    228,
+    222,
+    278,
+    188,
+    269
+  ],
+  "demonstration_outputs": [
+    "5",
+    "13",
+    "4",
+    "12",
+    "8",
+    "1",
+    "0"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "reverse digits -> mask bits mask=13",
+    "swap digits -> mask bits mask=13"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 2,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "prompt_hash": "5bc6b4937ba6",
+  "prompt_style": "symbol_sequence",
+  "query_input": 118,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "118",
+      "output": "811",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "811",
+      "output": "9",
+      "stage": "mask bits mask=13",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> mask bits mask=13",
+  "rule_primitives": [
+    "mask_bits",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [
+    "%",
+    "~"
+  ],
+  "template": "symbol_sequence_reverse_digits_mask_bits"
+}

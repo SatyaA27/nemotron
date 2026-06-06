@@ -1,0 +1,154 @@
+{
+  "ambiguity_reason": "",
+  "answer": "18",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "multiply -> affine a=3, b=9 -> digit sum",
+    "multiply -> affine a=3, b=9 -> mask bits mask=7",
+    "multiply -> mask bits mask=7 -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      58,
+      38
+    ],
+    [
+      2,
+      22
+    ],
+    [
+      60,
+      31
+    ],
+    [
+      20,
+      16
+    ]
+  ],
+  "demonstration_outputs": [
+    "15",
+    "6",
+    "27",
+    "24"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "multiply -> affine a=3, b=9 -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "f7a0cbae17c1",
+  "prompt_style": "plain",
+  "query_input": [
+    44,
+    42
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(44, 42)",
+      "output": "1848",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1848",
+      "output": "5553",
+      "stage": "affine a=3, b=9",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "5553",
+      "output": "18",
+      "stage": "digit sum",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> affine a=3, b=9 -> digit sum",
+  "rule_primitives": [
+    "affine",
+    "digit_sum",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_affine_then_digit_sum"
+}

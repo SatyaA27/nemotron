@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -9 -> 9
+2. -14 -> 5
+3. 88 -> 10
+4. 71 -> 14
+
+Query:
+20 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then left shift shift=2; otherwise swap digits -> digit sum.
+2. if a and b have the same digit length then left shift shift=2; otherwise swap digits -> digit sum.
+3. if x is nonnegative then left shift shift=2; otherwise swap digits -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - -9: swap digits(-9) = -9; digit sum(-9) = 9; output 9.
+  - -14: swap digits(-14) = -41; digit sum(-41) = 5; output 5.
+  - 88: 88 << 2 = 352; digit sum(352) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 2 fails: -9 would map to <invalid>, but the demonstration output is 9.
+- Candidate 3 fails: -14 would map to 4, but the demonstration output is 5.
+
+Apply:
+- 20: x is nonnegative is True; use left shift shift=2.
+- 20 << 2 = 80.
+- digit sum(80) = 8.
+- Therefore 20 maps to 8.
+
+Verify:
+- Independent stage check: 20 << 2 = 80; digit sum(80) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

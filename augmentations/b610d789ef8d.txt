@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (82, 19) -> 1558
+2. (4, 47) -> 4
+3. (1, 5) -> 1
+4. (92, 23) -> 2116
+
+Query:
+(58, 8) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise mod.
+2. if x is nonnegative then multiply; otherwise mod.
+3. if a and b have the same digit length then multiply; otherwise mod.
+
+Testing:
+- Candidate 1 checks:
+  - (82, 19): (82, 19): a is greater than b is True; use multiply; 82 * 19 = 1558; output 1558.
+  - (4, 47): (4, 47): a is greater than b is False; use mod; 4 mod 47 = 4; output 4.
+  - (1, 5): (1, 5): a is greater than b is False; use mod; 1 mod 5 = 1; output 1.
+  - Matches every demonstration.
+- Candidate 2 fails: (82, 19) would map to <invalid>, but the demonstration output is 1558.
+- Candidate 3 fails: (1, 5) would map to 5, but the demonstration output is 1.
+
+Apply:
+- (58, 8): a is greater than b is True; use multiply.
+- 58 * 8 = 464.
+- Therefore (58, 8) maps to 464.
+
+Verify:
+- Independent stage check: (58, 8): a is greater than b is True; use multiply; 58 * 8 = 464.
+- The boxed answer is 464.
+
+\boxed{464}

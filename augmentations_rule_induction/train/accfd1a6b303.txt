@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (34, 41) -> 75
+2. (67, 39) -> 106
+3. (70, 34) -> 104
+4. (81, 15) -> 96
+5. (44, 9) -> 53
+
+Query:
+(41, 8) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and.
+2. add.
+3. multiply.
+
+Testing:
+- Candidate 1 fails: (34, 41) would map to 32, but the demonstration output is 75.
+- Candidate 2 checks:
+  - (34, 41): 34 + 41 = 75; output 75.
+  - (67, 39): 67 + 39 = 106; output 106.
+  - (70, 34): 70 + 34 = 104; output 104.
+  - Matches every demonstration.
+- Candidate 3 fails: (34, 41) would map to 1394, but the demonstration output is 75.
+
+Apply:
+- 41 + 8 = 49.
+- Therefore (41, 8) maps to 49.
+
+Verify:
+- Independent stage check: 41 + 8 = 49.
+- The boxed answer is 49.
+
+\boxed{49}

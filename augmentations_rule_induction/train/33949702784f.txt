@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (40, 8) -> 0
+2. (35, 27) -> 8
+3. (65, 39) -> 26
+4. (87, 26) -> 9
+5. (38, 11) -> 5
+6. (71, 39) -> 32
+
+Query:
+(88, 36) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. xor.
+3. mod.
+4. add.
+
+Testing:
+- Candidate 1 fails: (40, 8) would map to 40, but the demonstration output is 0.
+- Candidate 2 fails: (40, 8) would map to 32, but the demonstration output is 0.
+- Candidate 3 checks:
+  - (40, 8): 40 mod 8 = 0; output 0.
+  - (35, 27): 35 mod 27 = 8; output 8.
+  - (65, 39): 65 mod 39 = 26; output 26.
+  - Matches every demonstration.
+- Candidate 4 fails: (40, 8) would map to 48, but the demonstration output is 0.
+
+Apply:
+- 88 mod 36 = 16.
+- Therefore (88, 36) maps to 16.
+
+Verify:
+- Independent stage check: 88 mod 36 = 16.
+- The boxed answer is 16.
+
+\boxed{16}

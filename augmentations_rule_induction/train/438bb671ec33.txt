@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (81, 29) -> 10817
+2. (46, 1) -> 8101
+3. (34, 41) -> 197
+4. (50, 25) -> 2501
+5. (51, 8) -> 7397
+6. (44, 12) -> 4097
+7. (7, 17) -> 401
+
+Query:
+(14, 38) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-2 -> affine a=4, b=9.
+2. xor -> square offset b=-2 -> affine a=4, b=9.
+3. abs diff -> square offset b=-2 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (81, 29): 52^2 + -2 = 2702; 4*2702 + 9 = 10817; output 10817.
+  - (46, 1): 45^2 + -2 = 2023; 4*2023 + 9 = 8101; output 8101.
+  - (34, 41): 7^2 + -2 = 47; 4*47 + 9 = 197; output 197.
+  - Matches every demonstration.
+- Candidate 2 fails: (81, 29) would map to 23105, but the demonstration output is 10817.
+- Candidate 3 fails: (81, 29) would map to 11, but the demonstration output is 10817.
+
+Apply:
+- |14 - 38| = 24.
+- 24^2 + -2 = 574.
+- 4*574 + 9 = 2305.
+- Therefore (14, 38) maps to 2305.
+
+Verify:
+- Independent stage check: 24^2 + -2 = 574; 4*574 + 9 = 2305.
+- The boxed answer is 2305.
+
+\boxed{2305}

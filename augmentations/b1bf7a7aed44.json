@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "19",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "digit sum pair -> right shift shift=2",
+    "xor -> right shift shift=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      17,
+      44
+    ],
+    [
+      15,
+      11
+    ],
+    [
+      47,
+      24
+    ],
+    [
+      76,
+      37
+    ],
+    [
+      47,
+      44
+    ],
+    [
+      68,
+      20
+    ],
+    [
+      117,
+      3
+    ]
+  ],
+  "demonstration_outputs": [
+    "12",
+    "6",
+    "15",
+    "0",
+    "20",
+    "22",
+    "27"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> right shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "442b66f026aa",
+  "prompt_style": "plain",
+  "query_input": [
+    29,
+    50
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(29, 50)",
+      "output": "79",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "79",
+      "output": "19",
+      "stage": "right shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> right shift shift=2",
+  "rule_primitives": [
+    "digit_sum_pair",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_right_shift"
+}

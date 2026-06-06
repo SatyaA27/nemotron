@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 5 @ $ -> 62
+2. 97 @ $ -> 684
+3. 63 @ $ -> 613
+4. 70 @ $ -> 153
+
+Query:
+61 @ $ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> reverse digits.
+2. affine a=5, b=1 -> affine a=2, b=1.
+3. affine a=5, b=1 -> mask bits mask=7.
+4. affine a=5, b=1 -> reverse digits.
+5. digit product -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 5 would map to 5, but the demonstration output is 62.
+- Candidate 2 fails: 5 would map to 53, but the demonstration output is 62.
+- Candidate 3 fails: 5 would map to 2, but the demonstration output is 62.
+- Candidate 4 checks:
+  - 5: 5*5 + 1 = 26; reverse digits(26) = 62; output 62.
+  - 97: 5*97 + 1 = 486; reverse digits(486) = 684; output 684.
+  - 63: 5*63 + 1 = 316; reverse digits(316) = 613; output 613.
+  - Matches every demonstration.
+- Candidate 5 fails: 5 would map to 5, but the demonstration output is 62.
+
+Apply:
+- 5*61 + 1 = 306.
+- reverse digits(306) = 603.
+- Therefore 61 @ $ maps to 603.
+
+Verify:
+- Independent stage check: 5*61 + 1 = 306; reverse digits(306) = 603.
+- The boxed answer is 603.
+
+\boxed{603}

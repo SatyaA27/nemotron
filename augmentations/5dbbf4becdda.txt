@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6250 -> 12
+2. 1112 -> 6
+3. 6217 -> 63
+4. 8214 -> 62
+5. 3871 -> 26
+
+Query:
+5629 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse bits width=6 -> affine a=2, b=1.
+2. affine a=2, b=1 -> reverse digits.
+3. reverse bits width=6 -> reverse digits.
+4. count set bits width=8 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 6250 would map to 43, but the demonstration output is 12.
+- Candidate 2 fails: 6250 would map to 10521, but the demonstration output is 12.
+- Candidate 3 checks:
+  - 6250: reverse bits(6250) = 21; reverse digits(21) = 12; output 12.
+  - 1112: reverse bits(1112) = 6; reverse digits(6) = 6; output 6.
+  - 6217: reverse bits(6217) = 36; reverse digits(36) = 63; output 63.
+  - Matches every demonstration.
+- Candidate 4 fails: 6250 would map to 4, but the demonstration output is 12.
+
+Apply:
+- reverse bits(5629) = 47.
+- reverse digits(47) = 74.
+- Therefore 5629 maps to 74.
+
+Verify:
+- Independent stage check: reverse bits(5629) = 47; reverse digits(47) = 74.
+- The boxed answer is 74.
+
+\boxed{74}

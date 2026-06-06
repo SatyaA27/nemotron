@@ -1,0 +1,171 @@
+{
+  "ambiguity_reason": "",
+  "answer": "8",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then multiply; otherwise abs diff -> count set bits width=8",
+    "if a and b have the same digit length then multiply; otherwise abs diff -> digit sum",
+    "if x is odd then multiply; otherwise abs diff -> digit sum",
+    "if a and b have the same digit length then abs diff; otherwise multiply -> digit sum",
+    "if a and b have the same digit length then multiply; otherwise abs diff -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      43,
+      39
+    ],
+    [
+      78,
+      17
+    ],
+    [
+      50,
+      4
+    ],
+    [
+      5,
+      29
+    ]
+  ],
+  "demonstration_outputs": [
+    "21",
+    "12",
+    "10",
+    "6"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then multiply; otherwise abs diff -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "a04268d9d881",
+  "prompt_style": "plain",
+  "query_input": [
+    46,
+    44
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(46, 44)",
+      "output": "2024",
+      "stage": "if a and b have the same digit length then multiply; otherwise abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2024",
+      "output": "8",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then multiply; otherwise abs diff -> digit sum",
+  "rule_primitives": [
+    "abs_diff",
+    "digit_sum",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_multiply_abs_diff_then_digit_sum"
+}

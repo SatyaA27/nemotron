@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (94, 25) -> 7
+2. (62, 29) -> 3
+3. (89, 4) -> 5
+4. (64, 28) -> 4
+5. (22, 4) -> 2
+6. (51, 42) -> 1
+7. (78, 48) -> 6
+
+Query:
+(31, 7) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=7.
+2. xor -> mask bits mask=4.
+3. xor -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (94, 25): 94 xor 25 = 71; 71 & 7 = 7; output 7.
+  - (62, 29): 62 xor 29 = 35; 35 & 7 = 3; output 3.
+  - (89, 4): 89 xor 4 = 93; 93 & 7 = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: (94, 25) would map to 4, but the demonstration output is 7.
+- Candidate 3 fails: (62, 29) would map to 15, but the demonstration output is 3.
+
+Apply:
+- 31 xor 7 = 24.
+- 24 & 7 = 0.
+- Therefore (31, 7) maps to 0.
+
+Verify:
+- Independent stage check: 31 xor 7 = 24; 24 & 7 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

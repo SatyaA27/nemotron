@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4107 -> 7
+2. 9377 -> 1750336
+3. 6287 -> 451591
+4. 1274 -> 3143
+5. 8892 -> 1327111
+
+Query:
+6173 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=2, b=1.
+2. digit product -> reverse digits.
+3. digit product -> square offset b=7.
+4. digit product -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: 4107 would map to 1, but the demonstration output is 7.
+- Candidate 2 fails: 4107 would map to 0, but the demonstration output is 7.
+- Candidate 3 checks:
+  - 4107: digit product(4107) = 0; 0^2 + 7 = 7; output 7.
+  - 9377: digit product(9377) = 1323; 1323^2 + 7 = 1750336; output 1750336.
+  - 6287: digit product(6287) = 672; 672^2 + 7 = 451591; output 451591.
+  - Matches every demonstration.
+- Candidate 4 fails: 4107 would map to 0, but the demonstration output is 7.
+
+Apply:
+- digit product(6173) = 126.
+- 126^2 + 7 = 15883.
+- Therefore 6173 maps to 15883.
+
+Verify:
+- Independent stage check: digit product(6173) = 126; 126^2 + 7 = 15883.
+- The boxed answer is 15883.
+
+\boxed{15883}

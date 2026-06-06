@@ -1,0 +1,114 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1439",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "reverse digits -> affine a=2, b=1",
+    "reverse digits -> square offset b=-5"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    32,
+    33,
+    75,
+    20,
+    70
+  ],
+  "demonstration_outputs": [
+    "524",
+    "1084",
+    "3244",
+    "-1",
+    "44"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse digits -> square offset b=-5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "935d16131a32",
+  "prompt_style": "plain",
+  "query_input": 83,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "83",
+      "output": "38",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "38",
+      "output": "1439",
+      "stage": "square offset b=-5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> square offset b=-5",
+  "rule_primitives": [
+    "reverse_digits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_then_square"
+}

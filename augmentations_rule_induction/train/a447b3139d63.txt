@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (19, 60) -> 3
+2. (46, 10) -> 2
+3. (52, 50) -> 1
+4. (72, 11) -> 5
+5. (124, 6) -> 4
+
+Query:
+(112, 9) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> count set bits width=6.
+2. abs diff -> digit sum.
+3. abs diff -> count set bits width=6.
+4. abs diff -> digit product.
+5. and -> count set bits width=6.
+
+Testing:
+- Candidate 1 fails: (52, 50) would map to 2, but the demonstration output is 1.
+- Candidate 2 fails: (19, 60) would map to 5, but the demonstration output is 3.
+- Candidate 3 checks:
+  - (19, 60): |19 - 60| = 41; count set bits(41) = 3; output 3.
+  - (46, 10): |46 - 10| = 36; count set bits(36) = 2; output 2.
+  - (52, 50): |52 - 50| = 2; count set bits(2) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 4 fails: (19, 60) would map to 4, but the demonstration output is 3.
+- Candidate 5 fails: (19, 60) would map to 1, but the demonstration output is 3.
+
+Apply:
+- |112 - 9| = 103.
+- count set bits(103) = 4.
+- Therefore (112, 9) maps to 4.
+
+Verify:
+- Independent stage check: |112 - 9| = 103; count set bits(103) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

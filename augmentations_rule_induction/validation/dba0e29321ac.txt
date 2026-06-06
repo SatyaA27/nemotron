@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (186, 82) -> 232
+2. (186, 84) -> 238
+3. (69, 70) -> 3
+4. (100, 17) -> 117
+5. (182, 50) -> 132
+6. (157, 86) -> 203
+7. (93, 19) -> 78
+
+Query:
+(124, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. xor.
+3. and.
+
+Testing:
+- Candidate 1 fails: (186, 82) would map to 250, but the demonstration output is 232.
+- Candidate 2 checks:
+  - (186, 82): 186 xor 82 = 232; output 232.
+  - (186, 84): 186 xor 84 = 238; output 238.
+  - (69, 70): 69 xor 70 = 3; output 3.
+  - Matches every demonstration.
+- Candidate 3 fails: (186, 82) would map to 18, but the demonstration output is 232.
+
+Apply:
+- 124 xor 40 = 84.
+- Therefore (124, 40) maps to 84.
+
+Verify:
+- Independent stage check: 124 xor 40 = 84.
+- The boxed answer is 84.
+
+\boxed{84}

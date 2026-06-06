@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6284, 2295) -> 3
+2. (9803, 3689) -> 1
+3. (5900, 1894) -> 2
+4. (9482, 1466) -> 1
+5. (8164, 4006) -> 4
+6. (5771, 2571) -> 0
+
+Query:
+(2567, 4030) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=5 -> abs diff.
+2. or -> count set bits width=5.
+3. abs diff -> count set bits width=5.
+4. abs diff -> reverse digits.
+5. and -> count set bits width=5.
+
+Testing:
+- Candidate 1 fails: (6284, 2295) would map to <invalid>, but the demonstration output is 3.
+- Candidate 2 fails: (6284, 2295) would map to 5, but the demonstration output is 3.
+- Candidate 3 checks:
+  - (6284, 2295): |6284 - 2295| = 3989; count set bits(3989) = 3; output 3.
+  - (9803, 3689): |9803 - 3689| = 6114; count set bits(6114) = 1; output 1.
+  - (5900, 1894): |5900 - 1894| = 4006; count set bits(4006) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 4 fails: (6284, 2295) would map to 9893, but the demonstration output is 3.
+- Candidate 5 fails: (6284, 2295) would map to 1, but the demonstration output is 3.
+
+Apply:
+- |2567 - 4030| = 1463.
+- count set bits(1463) = 4.
+- Therefore (2567, 4030) maps to 4.
+
+Verify:
+- Independent stage check: |2567 - 4030| = 1463; count set bits(1463) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

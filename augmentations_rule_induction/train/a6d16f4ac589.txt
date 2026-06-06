@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4828 -> 8284
+2. 2731 -> 1372
+3. 1998 -> 8991
+4. 9059 -> 9509
+5. 7074 -> 4707
+6. 6980 -> 896
+7. 3145 -> 5413
+
+Query:
+8092 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 4828: reverse digits(4828) = 8284; output 8284.
+  - 2731: reverse digits(2731) = 1372; output 1372.
+  - 1998: reverse digits(1998) = 8991; output 8991.
+  - Matches every demonstration.
+- Candidate 2 fails: 4828 would map to 8824, but the demonstration output is 8284.
+
+Apply:
+- reverse digits(8092) = 2908.
+- Therefore 8092 maps to 2908.
+
+Verify:
+- Independent stage check: reverse digits(8092) = 2908.
+- The boxed answer is 2908.
+
+\boxed{2908}

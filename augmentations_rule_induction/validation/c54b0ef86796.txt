@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -31 -> -71
+2. -14 -> -2
+3. 32 -> 4
+4. -76 -> -10
+5. 109 -> 209
+
+Query:
+-36 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=2, b=-9; otherwise right shift shift=3.
+2. if x is nonnegative then affine a=2, b=-9; otherwise right shift shift=3.
+3. if x is odd then right shift shift=3; otherwise affine a=2, b=-9.
+4. if a is greater than b then affine a=2, b=-9; otherwise right shift shift=3.
+
+Testing:
+- Candidate 1 checks:
+  - -31: -31: x is odd is True; use affine a=2, b=-9; 2*-31 + -9 = -71; output -71.
+  - -14: -14: x is odd is False; use right shift shift=3; -14 >> 3 = -2; output -2.
+  - 32: 32: x is odd is False; use right shift shift=3; 32 >> 3 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: -31 would map to -4, but the demonstration output is -71.
+- Candidate 3 fails: -31 would map to -4, but the demonstration output is -71.
+- Candidate 4 fails: -31 would map to <invalid>, but the demonstration output is -71.
+
+Apply:
+- -36: x is odd is False; use right shift shift=3.
+- -36 >> 3 = -5.
+- Therefore -36 maps to -5.
+
+Verify:
+- Independent stage check: -36: x is odd is False; use right shift shift=3; -36 >> 3 = -5.
+- The boxed answer is -5.
+
+\boxed{-5}

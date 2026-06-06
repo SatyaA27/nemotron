@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (12, 22) -> 0
+2. (45, 49) -> 4
+3. (46, 18) -> 8
+4. (127, 59) -> 12
+
+Query:
+(121, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> mask bits mask=3 -> left shift shift=2.
+2. xor -> mask bits mask=3 -> left shift shift=2.
+3. mask bits mask=3 -> and -> left shift shift=2.
+4. and -> mask bits mask=3 -> left shift shift=2.
+5. and -> count set bits width=8 -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (12, 22) would map to 8, but the demonstration output is 0.
+- Candidate 2 fails: (12, 22) would map to 8, but the demonstration output is 0.
+- Candidate 3 fails: (12, 22) would map to <invalid>, but the demonstration output is 0.
+- Candidate 4 checks:
+  - (12, 22): 4 & 3 = 0; 0 << 2 = 0; output 0.
+  - (45, 49): 33 & 3 = 1; 1 << 2 = 4; output 4.
+  - (46, 18): 2 & 3 = 2; 2 << 2 = 8; output 8.
+  - Matches every demonstration.
+- Candidate 5 fails: (12, 22) would map to 4, but the demonstration output is 0.
+
+Apply:
+- 121 and 21 = 17.
+- 17 & 3 = 1.
+- 1 << 2 = 4.
+- Therefore (121, 21) maps to 4.
+
+Verify:
+- Independent stage check: 17 & 3 = 1; 1 << 2 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

@@ -1,0 +1,118 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "reverse digits -> mask bits mask=7",
+    "mask bits mask=7 -> reverse digits",
+    "count set bits width=8 -> mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    74,
+    85,
+    63,
+    15,
+    5
+  ],
+  "demonstration_outputs": [
+    "7",
+    "2",
+    "4",
+    "3",
+    "5"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "reverse digits -> mask bits mask=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "320760d8f37a",
+  "prompt_style": "symbol_sequence",
+  "query_input": 68,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "68",
+      "output": "86",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "86",
+      "output": "6",
+      "stage": "mask bits mask=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> mask bits mask=7",
+  "rule_primitives": [
+    "mask_bits",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "$",
+    "&"
+  ],
+  "template": "symbol_sequence_reverse_digits_mask_bits"
+}

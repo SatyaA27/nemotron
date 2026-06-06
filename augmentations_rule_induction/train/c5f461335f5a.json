@@ -1,0 +1,117 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "digit product -> mask bits mask=15",
+    "digit product -> swap digits",
+    "count set bits width=8 -> mask bits mask=15",
+    "mask bits mask=15 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    5,
+    94,
+    70,
+    75
+  ],
+  "demonstration_outputs": [
+    "5",
+    "4",
+    "0",
+    "3"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "digit product -> mask bits mask=15"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "prompt_hash": "98b4631726fb",
+  "prompt_style": "symbol_sequence",
+  "query_input": 69,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "69",
+      "output": "54",
+      "stage": "digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "54",
+      "output": "6",
+      "stage": "mask bits mask=15",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product -> mask bits mask=15",
+  "rule_primitives": [
+    "digit_product",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "^",
+    "$"
+  ],
+  "template": "symbol_sequence_digit_product_mask_bits"
+}

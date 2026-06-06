@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5365 -> 2682
+2. 9574 -> 2289
+3. 8409 -> 4704
+4. 8630 -> 319
+
+Query:
+7444 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> right shift shift=1.
+2. affine a=2, b=1 -> right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - 5365: swap digits(5365) = 5365; 5365 >> 1 = 2682; output 2682.
+  - 9574: swap digits(9574) = 4579; 4579 >> 1 = 2289; output 2289.
+  - 8409: swap digits(8409) = 9408; 9408 >> 1 = 4704; output 4704.
+  - Matches every demonstration.
+- Candidate 2 fails: 5365 would map to 5365, but the demonstration output is 2682.
+
+Apply:
+- swap digits(7444) = 4447.
+- 4447 >> 1 = 2223.
+- Therefore 7444 maps to 2223.
+
+Verify:
+- Independent stage check: swap digits(7444) = 4447; 4447 >> 1 = 2223.
+- The boxed answer is 2223.
+
+\boxed{2223}

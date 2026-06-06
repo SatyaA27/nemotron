@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5365 -> 19
+2. 1519 -> 16
+3. 1803 -> 12
+4. 5394 -> 21
+5. 8011 -> 10
+6. 9876 -> 30
+7. 1961 -> 17
+
+Query:
+2131 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum.
+2. reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 5365: digit sum(5365) = 19; output 19.
+  - 1519: digit sum(1519) = 16; output 16.
+  - 1803: digit sum(1803) = 12; output 12.
+  - Matches every demonstration.
+- Candidate 2 fails: 5365 would map to 5635, but the demonstration output is 19.
+
+Apply:
+- digit sum(2131) = 7.
+- Therefore 2131 maps to 7.
+
+Verify:
+- Independent stage check: digit sum(2131) = 7.
+- The boxed answer is 7.
+
+\boxed{7}

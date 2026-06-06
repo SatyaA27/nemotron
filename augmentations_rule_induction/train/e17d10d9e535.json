@@ -1,0 +1,124 @@
+{
+  "ambiguity_reason": "",
+  "answer": "67",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "swap digits -> digit sum pair",
+    "xor -> swap digits",
+    "digit sum pair -> count set bits width=8",
+    "abs diff -> swap digits",
+    "digit sum pair -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      90,
+      7
+    ],
+    [
+      70,
+      60
+    ],
+    [
+      78,
+      34
+    ],
+    [
+      71,
+      50
+    ]
+  ],
+  "demonstration_outputs": [
+    "79",
+    "3",
+    "2",
+    "12"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "846aed1972ac",
+  "prompt_style": "plain",
+  "query_input": [
+    72,
+    4
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(72, 4)",
+      "output": "76",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "76",
+      "output": "67",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> swap digits",
+  "rule_primitives": [
+    "digit_sum_pair",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_swap_digits"
+}

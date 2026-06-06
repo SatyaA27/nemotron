@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 111 -> -9
+2. 137 -> -25
+3. 143 -> -19
+4. 252 -> -21
+
+Query:
+276 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=-2, b=-9 -> affine a=1, b=6.
+2. digit sum -> affine a=-2, b=-9 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 111 would map to -5, but the demonstration output is -9.
+- Candidate 2 checks:
+  - 111: -2*3 + -9 = -15; 1*-15 + 6 = -9; output -9.
+  - 137: -2*11 + -9 = -31; 1*-31 + 6 = -25; output -25.
+  - 143: -2*8 + -9 = -25; 1*-25 + 6 = -19; output -19.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(276) = 15.
+- -2*15 + -9 = -39.
+- 1*-39 + 6 = -33.
+- Therefore 276 maps to -33.
+
+Verify:
+- Independent stage check: -2*15 + -9 = -39; 1*-39 + 6 = -33.
+- The boxed answer is -33.
+
+\boxed{-33}

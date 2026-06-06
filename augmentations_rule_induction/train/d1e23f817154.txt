@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (87, 40) -> 15
+2. (65, 15) -> 21
+3. (22, 41) -> 4
+4. (23, 40) -> 5
+5. (10, 21) -> 1
+
+Query:
+(68, 7) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise mod -> digit sum.
+2. if a is greater than b then multiply; otherwise mod -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (87, 40): 87 * 40 = 3480; digit sum(3480) = 15; output 15.
+  - (65, 15): 65 * 15 = 975; digit sum(975) = 21; output 21.
+  - (22, 41): 22 mod 41 = 22; digit sum(22) = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: (87, 40) would map to 0, but the demonstration output is 15.
+
+Apply:
+- (68, 7): a is greater than b is True; use multiply.
+- 68 * 7 = 476.
+- digit sum(476) = 17.
+- Therefore (68, 7) maps to 17.
+
+Verify:
+- Independent stage check: 68 * 7 = 476; digit sum(476) = 17.
+- The boxed answer is 17.
+
+\boxed{17}

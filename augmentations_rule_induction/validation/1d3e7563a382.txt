@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 161 % -> 161
+2. 192 % -> 291
+3. 279 % -> 972
+4. 215 % -> 512
+5. 269 % -> 962
+6. 159 % -> 951
+7. 227 % -> 722
+
+Query:
+183 % -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. mask bits mask=7.
+3. affine a=2, b=1.
+4. reverse digits.
+
+Testing:
+- Candidate 1 fails: 161 would map to 3, but the demonstration output is 161.
+- Candidate 2 fails: 161 would map to 1, but the demonstration output is 161.
+- Candidate 3 fails: 161 would map to 323, but the demonstration output is 161.
+- Candidate 4 checks:
+  - 161: reverse digits(161) = 161; output 161.
+  - 192: reverse digits(192) = 291; output 291.
+  - 279: reverse digits(279) = 972; output 972.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(183) = 381.
+- Therefore 183 % maps to 381.
+
+Verify:
+- Independent stage check: reverse digits(183) = 381.
+- The boxed answer is 381.
+
+\boxed{381}

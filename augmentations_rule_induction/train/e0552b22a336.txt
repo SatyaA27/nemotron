@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3422, 1811) -> 13
+2. (5917, 4263) -> 6
+3. (9799, 4583) -> 0
+4. (3779, 2478) -> 10
+5. (8177, 1520) -> 8
+
+Query:
+(4433, 4936) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse bits width=4 -> abs diff.
+2. abs diff -> reverse digits.
+3. abs diff -> swap digits.
+4. abs diff -> reverse bits width=4.
+5. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (3422, 1811) would map to <invalid>, but the demonstration output is 13.
+- Candidate 2 fails: (3422, 1811) would map to 1161, but the demonstration output is 13.
+- Candidate 3 fails: (3422, 1811) would map to 1611, but the demonstration output is 13.
+- Candidate 4 checks:
+  - (3422, 1811): |3422 - 1811| = 1611; reverse bits(1611) = 13; output 13.
+  - (5917, 4263): |5917 - 4263| = 1654; reverse bits(1654) = 6; output 6.
+  - (9799, 4583): |9799 - 4583| = 5216; reverse bits(5216) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 5 fails: (3422, 1811) would map to 9, but the demonstration output is 13.
+
+Apply:
+- |4433 - 4936| = 503.
+- reverse bits(503) = 14.
+- Therefore (4433, 4936) maps to 14.
+
+Verify:
+- Independent stage check: |4433 - 4936| = 503; reverse bits(503) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

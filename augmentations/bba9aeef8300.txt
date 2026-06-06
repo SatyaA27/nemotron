@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (77, 30) -> 7
+2. (86, 9) -> 5
+3. (89, 11) -> 6
+4. (13, 29) -> 0
+
+Query:
+(82, 30) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> mask bits mask=7.
+2. abs diff -> mask bits mask=4.
+3. or -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (77, 30): |77 - 30| = 47; 47 & 7 = 7; output 7.
+  - (86, 9): |86 - 9| = 77; 77 & 7 = 5; output 5.
+  - (89, 11): |89 - 11| = 78; 78 & 7 = 6; output 6.
+  - Matches every demonstration.
+- Candidate 2 fails: (77, 30) would map to 4, but the demonstration output is 7.
+- Candidate 3 fails: (86, 9) would map to 7, but the demonstration output is 5.
+
+Apply:
+- |82 - 30| = 52.
+- 52 & 7 = 4.
+- Therefore (82, 30) maps to 4.
+
+Verify:
+- Independent stage check: |82 - 30| = 52; 52 & 7 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

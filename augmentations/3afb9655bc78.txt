@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5 -> -17
+2. 70 -> -21
+3. 6 -> -19
+4. 74 -> -29
+5. 76 -> -33
+
+Query:
+97 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> mask bits mask=7 -> affine a=1, b=-4.
+2. digit sum -> affine a=-2, b=-3 -> affine a=1, b=-4.
+
+Testing:
+- Candidate 1 fails: 5 would map to 1, but the demonstration output is -17.
+- Candidate 2 checks:
+  - 5: -2*5 + -3 = -13; 1*-13 + -4 = -17; output -17.
+  - 70: -2*7 + -3 = -17; 1*-17 + -4 = -21; output -21.
+  - 6: -2*6 + -3 = -15; 1*-15 + -4 = -19; output -19.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(97) = 16.
+- -2*16 + -3 = -35.
+- 1*-35 + -4 = -39.
+- Therefore 97 maps to -39.
+
+Verify:
+- Independent stage check: -2*16 + -3 = -35; 1*-35 + -4 = -39.
+- The boxed answer is -39.
+
+\boxed{-39}

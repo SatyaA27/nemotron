@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (17277, 4276) -> 11443
+2. (51220, 2666) -> 53886
+3. (35590, 2276) -> 37766
+4. (19020, 12120) -> 21140
+
+Query:
+(51622, 14670) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. multiply.
+3. xor.
+4. add.
+5. digit sum pair.
+
+Testing:
+- Candidate 1 fails: (17277, 4276) would map to 21501, but the demonstration output is 11443.
+- Candidate 2 fails: (17277, 4276) would map to 73876452, but the demonstration output is 11443.
+- Candidate 3 fails: (17277, 4276) would map to 21449, but the demonstration output is 11443.
+- Candidate 4 fails: (17277, 4276) would map to 21553, but the demonstration output is 11443.
+- Candidate 5 checks:
+  - (17277, 4276): 17277 digit_sum_pair 4276 = 11443; output 11443.
+  - (51220, 2666): 51220 digit_sum_pair 2666 = 53886; output 53886.
+  - (35590, 2276): 35590 digit_sum_pair 2276 = 37766; output 37766.
+  - Matches every demonstration.
+
+Apply:
+- 51622 digit_sum_pair 14670 = 65292.
+- Therefore (51622, 14670) maps to 65292.
+
+Verify:
+- Independent stage check: 51622 digit_sum_pair 14670 = 65292.
+- The boxed answer is 65292.
+
+\boxed{65292}

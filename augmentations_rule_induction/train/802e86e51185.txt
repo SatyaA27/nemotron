@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -15 -> -60
+2. 75 -> 300
+3. -11 -> -44
+4. 72 -> 14
+5. 16 -> 6
+
+Query:
+-26 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=2; otherwise digit product.
+2. if a is greater than b then left shift shift=2; otherwise digit product.
+3. if x is nonnegative then left shift shift=2; otherwise digit product.
+
+Testing:
+- Candidate 1 checks:
+  - -15: -15: x is odd is True; use left shift shift=2; -15 << 2 = -60; output -60.
+  - 75: 75: x is odd is True; use left shift shift=2; 75 << 2 = 300; output 300.
+  - -11: -11: x is odd is True; use left shift shift=2; -11 << 2 = -44; output -44.
+  - Matches every demonstration.
+- Candidate 2 fails: -15 would map to <invalid>, but the demonstration output is -60.
+- Candidate 3 fails: -15 would map to 5, but the demonstration output is -60.
+
+Apply:
+- -26: x is odd is False; use digit product.
+- digit product(-26) = 12.
+- Therefore -26 maps to 12.
+
+Verify:
+- Independent stage check: -26: x is odd is False; use digit product; digit product(-26) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

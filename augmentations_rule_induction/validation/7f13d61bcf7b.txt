@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (28685, 18846) -> 78712
+2. (33834, 11407) -> 179416
+3. (26340, 5566) -> 166192
+4. (31838, 21421) -> 83336
+5. (16031, 25029) -> 71984
+6. (35807, 3751) -> 256448
+7. (40328, 11521) -> 230456
+
+Query:
+(32169, 19561) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> left shift shift=3.
+2. abs diff -> reverse digits.
+3. add -> left shift shift=3.
+4. abs diff -> left shift shift=3.
+
+Testing:
+- Candidate 1 fails: (33834, 11407) would map to 88160, but the demonstration output is 179416.
+- Candidate 2 fails: (28685, 18846) would map to 9389, but the demonstration output is 78712.
+- Candidate 3 fails: (28685, 18846) would map to 380248, but the demonstration output is 78712.
+- Candidate 4 checks:
+  - (28685, 18846): |28685 - 18846| = 9839; 9839 << 3 = 78712; output 78712.
+  - (33834, 11407): |33834 - 11407| = 22427; 22427 << 3 = 179416; output 179416.
+  - (26340, 5566): |26340 - 5566| = 20774; 20774 << 3 = 166192; output 166192.
+  - Matches every demonstration.
+
+Apply:
+- |32169 - 19561| = 12608.
+- 12608 << 3 = 100864.
+- Therefore (32169, 19561) maps to 100864.
+
+Verify:
+- Independent stage check: |32169 - 19561| = 12608; 12608 << 3 = 100864.
+- The boxed answer is 100864.
+
+\boxed{100864}

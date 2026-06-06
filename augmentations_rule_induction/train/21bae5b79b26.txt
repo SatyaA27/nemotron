@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4232, 1140) -> 10744
+2. (3983, 685) -> 9336
+3. (7921, 1538) -> 18918
+4. (3978, 675) -> 9306
+5. (3518, 986) -> 9008
+6. (6050, 4915) -> 21930
+7. (8612, 2097) -> 21418
+
+Query:
+(8444, 1437) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> left shift shift=1.
+2. add -> count set bits width=8.
+3. mod -> left shift shift=1.
+4. left shift shift=1 -> add.
+5. multiply -> left shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (4232, 1140): 4232 + 1140 = 5372; 5372 << 1 = 10744; output 10744.
+  - (3983, 685): 3983 + 685 = 4668; 4668 << 1 = 9336; output 9336.
+  - (7921, 1538): 7921 + 1538 = 9459; 9459 << 1 = 18918; output 18918.
+  - Matches every demonstration.
+- Candidate 2 fails: (4232, 1140) would map to 6, but the demonstration output is 10744.
+- Candidate 3 fails: (4232, 1140) would map to 1624, but the demonstration output is 10744.
+- Candidate 4 fails: (4232, 1140) would map to <invalid>, but the demonstration output is 10744.
+- Candidate 5 fails: (4232, 1140) would map to 9648960, but the demonstration output is 10744.
+
+Apply:
+- 8444 + 1437 = 9881.
+- 9881 << 1 = 19762.
+- Therefore (8444, 1437) maps to 19762.
+
+Verify:
+- Independent stage check: 8444 + 1437 = 9881; 9881 << 1 = 19762.
+- The boxed answer is 19762.
+
+\boxed{19762}

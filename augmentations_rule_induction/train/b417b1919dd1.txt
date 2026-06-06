@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 20 -> 0
+2. 6 -> 2
+3. 69 -> 24
+4. 31 -> 12
+
+Query:
+77 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> digit product.
+2. left shift shift=1 -> digit product.
+3. affine a=2, b=1 -> digit product.
+4. digit product -> left shift shift=1.
+
+Testing:
+- Candidate 1 fails: 20 would map to 2, but the demonstration output is 0.
+- Candidate 2 checks:
+  - 20: 20 << 1 = 40; digit product(40) = 0; output 0.
+  - 6: 6 << 1 = 12; digit product(12) = 2; output 2.
+  - 69: 69 << 1 = 138; digit product(138) = 24; output 24.
+  - Matches every demonstration.
+- Candidate 3 fails: 20 would map to 4, but the demonstration output is 0.
+- Candidate 4 fails: 6 would map to 12, but the demonstration output is 2.
+
+Apply:
+- 77 << 1 = 154.
+- digit product(154) = 20.
+- Therefore 77 maps to 20.
+
+Verify:
+- Independent stage check: 77 << 1 = 154; digit product(154) = 20.
+- The boxed answer is 20.
+
+\boxed{20}

@@ -1,0 +1,138 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1125",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "multiply -> swap digits",
+    "or -> swap digits",
+    "add -> swap digits",
+    "abs diff -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      2703,
+      3859
+    ],
+    [
+      9690,
+      49
+    ],
+    [
+      4652,
+      4616
+    ],
+    [
+      8324,
+      1826
+    ],
+    [
+      2860,
+      697
+    ],
+    [
+      3470,
+      4397
+    ],
+    [
+      8268,
+      4292
+    ]
+  ],
+  "demonstration_outputs": [
+    "2566",
+    "9739",
+    "8269",
+    "151",
+    "7553",
+    "7867",
+    "2561"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "add -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "1715c45fcd23",
+  "prompt_style": "plain",
+  "query_input": [
+    2441,
+    2680
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(2441, 2680)",
+      "output": "5121",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5121",
+      "output": "1125",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "add -> swap digits",
+  "rule_primitives": [
+    "add",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_swap_digits"
+}

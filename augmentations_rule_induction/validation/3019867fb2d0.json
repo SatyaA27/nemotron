@@ -1,0 +1,140 @@
+{
+  "ambiguity_reason": "",
+  "answer": "22",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "digit product pair -> swap digits",
+    "digit product pair -> digit sum",
+    "xor -> reverse bits width=7",
+    "digit product pair -> reverse bits width=7",
+    "abs diff -> reverse bits width=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      221,
+      83
+    ],
+    [
+      265,
+      111
+    ],
+    [
+      265,
+      31
+    ],
+    [
+      156,
+      44
+    ],
+    [
+      158,
+      92
+    ],
+    [
+      240,
+      62
+    ]
+  ],
+  "demonstration_outputs": [
+    "126",
+    "72",
+    "85",
+    "16",
+    "14",
+    "10"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> reverse bits width=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "4d583d7440ce",
+  "prompt_style": "plain",
+  "query_input": [
+    166,
+    130
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(166, 130)",
+      "output": "180",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "180",
+      "output": "22",
+      "stage": "reverse bits width=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> reverse bits width=7",
+  "rule_primitives": [
+    "digit_product_pair",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "digit_product_pair_then_reverse_bits"
+}

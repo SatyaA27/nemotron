@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "953",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mod -> swap digits",
+    "mod -> mask bits mask=7",
+    "multiply -> swap digits",
+    "or -> swap digits",
+    "add -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      7457,
+      1475
+    ],
+    [
+      6987,
+      2776
+    ],
+    [
+      4618,
+      4928
+    ],
+    [
+      6414,
+      3110
+    ],
+    [
+      1109,
+      1487
+    ],
+    [
+      5598,
+      1494
+    ],
+    [
+      7385,
+      973
+    ]
+  ],
+  "demonstration_outputs": [
+    "28",
+    "5431",
+    "8614",
+    "491",
+    "9101",
+    "6111",
+    "475"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "893353614c29",
+  "prompt_style": "plain",
+  "query_input": [
+    3214,
+    571
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(3214, 571)",
+      "output": "359",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "359",
+      "output": "953",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> swap digits",
+  "rule_primitives": [
+    "mod",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_swap_digits"
+}

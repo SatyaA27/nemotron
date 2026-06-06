@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 236 % 39 -> 2
+2. 274 % 101 -> 72
+3. 139 % 118 -> 21
+4. 214 % 55 -> 49
+
+Query:
+244 % 6 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. mod.
+3. multiply.
+
+Testing:
+- Candidate 1 fails: (236, 39) would map to 239, but the demonstration output is 2.
+- Candidate 2 checks:
+  - (236, 39): 236 mod 39 = 2; output 2.
+  - (274, 101): 274 mod 101 = 72; output 72.
+  - (139, 118): 139 mod 118 = 21; output 21.
+  - Matches every demonstration.
+- Candidate 3 fails: (236, 39) would map to 9204, but the demonstration output is 2.
+
+Apply:
+- 244 mod 6 = 4.
+- Therefore 244 % 6 maps to 4.
+
+Verify:
+- Independent stage check: 244 mod 6 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

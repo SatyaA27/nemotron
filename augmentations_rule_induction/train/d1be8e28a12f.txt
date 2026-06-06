@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (115, 20) -> 20
+2. (20, 12) -> 16
+3. (11, 59) -> 4
+4. (74, 50) -> 0
+
+Query:
+(112, 5) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> mask bits mask=5 -> left shift shift=2.
+2. and -> mask bits mask=5 -> left shift shift=2.
+3. or -> reverse digits -> left shift shift=2.
+4. or -> mask bits mask=5 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (115, 20): 119 & 5 = 5; 5 << 2 = 20; output 20.
+  - (20, 12): 28 & 5 = 4; 4 << 2 = 16; output 16.
+  - (11, 59): 59 & 5 = 1; 1 << 2 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: (115, 20) would map to 0, but the demonstration output is 20.
+- Candidate 3 fails: (115, 20) would map to 3644, but the demonstration output is 20.
+- Candidate 4 fails: (115, 20) would map to 5, but the demonstration output is 20.
+
+Apply:
+- 112 or 5 = 117.
+- 117 & 5 = 5.
+- 5 << 2 = 20.
+- Therefore (112, 5) maps to 20.
+
+Verify:
+- Independent stage check: 117 & 5 = 5; 5 << 2 = 20.
+- The boxed answer is 20.
+
+\boxed{20}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (24, 48) -> 11
+2. (23, 37) -> 10
+3. (63, 19) -> 8
+4. (73, 14) -> 8
+5. (88, 49) -> 6
+6. (42, 21) -> 9
+7. (73, 16) -> 17
+
+Query:
+(59, 34) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then or; otherwise xor -> digit sum.
+2. if a is greater than b then xor; otherwise or -> digit sum.
+
+Testing:
+- Candidate 1 fails: (24, 48) would map to 4, but the demonstration output is 11.
+- Candidate 2 checks:
+  - (24, 48): 24 or 48 = 56; digit sum(56) = 11; output 11.
+  - (23, 37): 23 or 37 = 55; digit sum(55) = 10; output 10.
+  - (63, 19): 63 xor 19 = 44; digit sum(44) = 8; output 8.
+  - Matches every demonstration.
+
+Apply:
+- (59, 34): a is greater than b is True; use xor.
+- 59 xor 34 = 25.
+- digit sum(25) = 7.
+- Therefore (59, 34) maps to 7.
+
+Verify:
+- Independent stage check: 59 xor 34 = 25; digit sum(25) = 7.
+- The boxed answer is 7.
+
+\boxed{7}

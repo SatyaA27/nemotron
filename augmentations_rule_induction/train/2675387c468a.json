@@ -1,0 +1,173 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-33",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 3
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then reverse digits; otherwise square offset b=7 -> affine a=-2, b=-7",
+    "if x is nonnegative then reverse digits; otherwise square offset b=7 -> count set bits width=8",
+    "if a is greater than b then reverse digits; otherwise square offset b=7 -> affine a=-2, b=-7",
+    "if x is nonnegative then square offset b=7; otherwise reverse digits -> affine a=-2, b=-7",
+    "if x is nonnegative then reverse digits; otherwise square offset b=7 -> mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    20,
+    33,
+    -25,
+    89,
+    -20
+  ],
+  "demonstration_outputs": [
+    "-11",
+    "-73",
+    "-1271",
+    "-203",
+    "-821"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then reverse digits; otherwise square offset b=7 -> affine a=-2, b=-7"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "a64840b04e68",
+  "prompt_style": "plain",
+  "query_input": 31,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "31",
+      "output": "13",
+      "stage": "if x is nonnegative then reverse digits; otherwise square offset b=7",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "13",
+      "output": "-33",
+      "stage": "affine a=-2, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then reverse digits; otherwise square offset b=7 -> affine a=-2, b=-7",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 7
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_nonnegative_reverse_digits_square_offset_then_affine"
+}

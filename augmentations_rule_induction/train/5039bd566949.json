@@ -1,0 +1,141 @@
+{
+  "ambiguity_reason": "",
+  "answer": "105",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "digit product -> swap digits -> affine a=2, b=9",
+    "swap digits -> affine a=2, b=1 -> affine a=2, b=9",
+    "swap digits -> digit product -> affine a=2, b=9",
+    "swap digits -> digit product -> mask bits mask=7",
+    "digit sum -> digit product -> affine a=2, b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    8852,
+    1654,
+    8776,
+    7908
+  ],
+  "demonstration_outputs": [
+    "1289",
+    "249",
+    "4713",
+    "9"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "swap digits -> digit product -> affine a=2, b=9"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "690b54731a20",
+  "prompt_style": "plain",
+  "query_input": 4260,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "4260",
+      "output": "264",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "264",
+      "output": "48",
+      "stage": "digit product",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "48",
+      "output": "105",
+      "stage": "affine a=2, b=9",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> digit product -> affine a=2, b=9",
+  "rule_primitives": [
+    "affine",
+    "digit_product",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "swap_digits_then_digit_product_then_affine"
+}

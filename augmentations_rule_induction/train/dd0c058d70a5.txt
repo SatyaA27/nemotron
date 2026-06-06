@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 ^ # -> 132
+2. 32 ^ # -> 501
+3. 70 ^ # -> 912
+4. 40 ^ # -> 921
+5. 5 ^ # -> 42
+
+Query:
+89 ^ # -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=9 -> count set bits width=8.
+2. affine a=3, b=9 -> reverse digits.
+3. digit sum -> reverse digits.
+4. affine a=3, b=9 -> mask bits mask=7.
+5. affine a=3, b=10 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 74 would map to 6, but the demonstration output is 132.
+- Candidate 2 checks:
+  - 74: 3*74 + 9 = 231; reverse digits(231) = 132; output 132.
+  - 32: 3*32 + 9 = 105; reverse digits(105) = 501; output 501.
+  - 70: 3*70 + 9 = 219; reverse digits(219) = 912; output 912.
+  - Matches every demonstration.
+- Candidate 3 fails: 74 would map to 11, but the demonstration output is 132.
+- Candidate 4 fails: 74 would map to 7, but the demonstration output is 132.
+- Candidate 5 fails: 74 would map to 232, but the demonstration output is 132.
+
+Apply:
+- 3*89 + 9 = 276.
+- reverse digits(276) = 672.
+- Therefore 89 ^ # maps to 672.
+
+Verify:
+- Independent stage check: 3*89 + 9 = 276; reverse digits(276) = 672.
+- The boxed answer is 672.
+
+\boxed{672}

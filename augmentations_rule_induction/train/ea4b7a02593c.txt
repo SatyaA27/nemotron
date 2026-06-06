@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (85, 21) -> 3186220
+2. (95, 59) -> 31416020
+3. (62, 51) -> 9998239
+4. (34, 15) -> 260095
+5. (20, 56) -> 1254395
+
+Query:
+(39, 5) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-5.
+2. or -> square offset b=-5.
+
+Testing:
+- Candidate 1 checks:
+  - (85, 21): 85 * 21 = 1785; 1785^2 + -5 = 3186220; output 3186220.
+  - (95, 59): 95 * 59 = 5605; 5605^2 + -5 = 31416020; output 31416020.
+  - (62, 51): 62 * 51 = 3162; 3162^2 + -5 = 9998239; output 9998239.
+  - Matches every demonstration.
+- Candidate 2 fails: (85, 21) would map to 7220, but the demonstration output is 3186220.
+
+Apply:
+- 39 * 5 = 195.
+- 195^2 + -5 = 38020.
+- Therefore (39, 5) maps to 38020.
+
+Verify:
+- Independent stage check: 39 * 5 = 195; 195^2 + -5 = 38020.
+- The boxed answer is 38020.
+
+\boxed{38020}

@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 162 ^ 13 -> 175
+2. 277 ^ 72 -> 349
+3. 198 ^ 44 -> 242
+4. 202 ^ 73 -> 275
+
+Query:
+231 ^ 40 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add.
+2. and.
+
+Testing:
+- Candidate 1 checks:
+  - (162, 13): 162 + 13 = 175; output 175.
+  - (277, 72): 277 + 72 = 349; output 349.
+  - (198, 44): 198 + 44 = 242; output 242.
+  - Matches every demonstration.
+- Candidate 2 fails: (162, 13) would map to 0, but the demonstration output is 175.
+
+Apply:
+- 231 + 40 = 271.
+- Therefore 231 ^ 40 maps to 271.
+
+Verify:
+- Independent stage check: 231 + 40 = 271.
+- The boxed answer is 271.
+
+\boxed{271}

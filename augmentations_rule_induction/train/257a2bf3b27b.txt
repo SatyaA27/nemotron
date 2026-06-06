@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -31 -> -100
+2. 69 -> 200
+3. 22 -> 491
+4. -37 -> -118
+5. 90 -> 8107
+
+Query:
+-4 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then affine a=3, b=-7; otherwise square offset b=7.
+2. if x is odd then square offset b=7; otherwise affine a=3, b=-7.
+3. if x is odd then affine a=3, b=-7; otherwise square offset b=7.
+
+Testing:
+- Candidate 1 fails: 22 would map to 59, but the demonstration output is 491.
+- Candidate 2 fails: -31 would map to 968, but the demonstration output is -100.
+- Candidate 3 checks:
+  - -31: -31: x is odd is True; use affine a=3, b=-7; 3*-31 + -7 = -100; output -100.
+  - 69: 69: x is odd is True; use affine a=3, b=-7; 3*69 + -7 = 200; output 200.
+  - 22: 22: x is odd is False; use square offset b=7; 22^2 + 7 = 491; output 491.
+  - Matches every demonstration.
+
+Apply:
+- -4: x is odd is False; use square offset b=7.
+- -4^2 + 7 = 23.
+- Therefore -4 maps to 23.
+
+Verify:
+- Independent stage check: -4: x is odd is False; use square offset b=7; -4^2 + 7 = 23.
+- The boxed answer is 23.
+
+\boxed{23}

@@ -1,0 +1,175 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1777",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if x is odd then left shift shift=2; otherwise digit product -> affine a=5, b=-3",
+    "if x is odd then left shift shift=2; otherwise digit product -> count set bits width=8",
+    "if x is odd then left shift shift=2; otherwise digit product -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    94,
+    12,
+    -8,
+    77,
+    32,
+    53,
+    63
+  ],
+  "demonstration_outputs": [
+    "177",
+    "7",
+    "37",
+    "1537",
+    "27",
+    "1057",
+    "1257"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is odd then left shift shift=2; otherwise digit product -> affine a=5, b=-3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "655daddbf9e3",
+  "prompt_style": "plain",
+  "query_input": 89,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "89",
+      "output": "356",
+      "stage": "if x is odd then left shift shift=2; otherwise digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "356",
+      "output": "1777",
+      "stage": "affine a=5, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then left shift shift=2; otherwise digit product -> affine a=5, b=-3",
+  "rule_primitives": [
+    "affine",
+    "digit_product",
+    "left_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_left_shift_digit_product_then_affine"
+}

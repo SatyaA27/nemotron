@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 5 @ # -> 1
+2. 20 @ # -> 0
+3. 63 @ # -> 2
+4. 31 @ # -> 3
+
+Query:
+15 @ # -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> mask bits mask=3.
+2. reverse digits -> mask bits mask=3.
+
+Testing:
+- Candidate 1 checks:
+  - 5: digit product(5) = 5; 5 & 3 = 1; output 1.
+  - 20: digit product(20) = 0; 0 & 3 = 0; output 0.
+  - 63: digit product(63) = 18; 18 & 3 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: 20 would map to 2, but the demonstration output is 0.
+
+Apply:
+- digit product(15) = 5.
+- 5 & 3 = 1.
+- Therefore 15 @ # maps to 1.
+
+Verify:
+- Independent stage check: digit product(15) = 5; 5 & 3 = 1.
+- The boxed answer is 1.
+
+\boxed{1}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 227 ~ % -> 15
+2. 140 ~ % -> 12
+3. 261 ~ % -> 11
+4. 269 ~ % -> 18
+5. 253 ~ % -> 13
+
+Query:
+276 ~ % -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=11 -> reverse digits.
+2. affine a=2, b=11 -> digit sum.
+3. digit product -> digit sum.
+
+Testing:
+- Candidate 1 fails: 227 would map to 564, but the demonstration output is 15.
+- Candidate 2 checks:
+  - 227: 2*227 + 11 = 465; digit sum(465) = 15; output 15.
+  - 140: 2*140 + 11 = 291; digit sum(291) = 12; output 12.
+  - 261: 2*261 + 11 = 533; digit sum(533) = 11; output 11.
+  - Matches every demonstration.
+- Candidate 3 fails: 227 would map to 10, but the demonstration output is 15.
+
+Apply:
+- 2*276 + 11 = 563.
+- digit sum(563) = 14.
+- Therefore 276 ~ % maps to 14.
+
+Verify:
+- Independent stage check: 2*276 + 11 = 563; digit sum(563) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

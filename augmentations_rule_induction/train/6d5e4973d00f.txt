@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2703, 3859) -> 2566
+2. (9690, 49) -> 9739
+3. (4652, 4616) -> 8269
+4. (8324, 1826) -> 151
+5. (2860, 697) -> 7553
+6. (3470, 4397) -> 7867
+7. (8268, 4292) -> 2561
+
+Query:
+(2441, 2680) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> swap digits.
+2. or -> swap digits.
+3. add -> swap digits.
+4. abs diff -> swap digits.
+
+Testing:
+- Candidate 1 fails: (2703, 3859) would map to 70430871, but the demonstration output is 2566.
+- Candidate 2 fails: (2703, 3859) would map to 9993, but the demonstration output is 2566.
+- Candidate 3 checks:
+  - (2703, 3859): 2703 + 3859 = 6562; swap digits(6562) = 2566; output 2566.
+  - (9690, 49): 9690 + 49 = 9739; swap digits(9739) = 9739; output 9739.
+  - (4652, 4616): 4652 + 4616 = 9268; swap digits(9268) = 8269; output 8269.
+  - Matches every demonstration.
+- Candidate 4 fails: (2703, 3859) would map to 6151, but the demonstration output is 2566.
+
+Apply:
+- 2441 + 2680 = 5121.
+- swap digits(5121) = 1125.
+- Therefore (2441, 2680) maps to 1125.
+
+Verify:
+- Independent stage check: 2441 + 2680 = 5121; swap digits(5121) = 1125.
+- The boxed answer is 1125.
+
+\boxed{1125}

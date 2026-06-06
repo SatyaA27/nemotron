@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6493 -> 419902
+2. 4822 -> 16382
+3. 9567 -> 3572098
+4. 2725 -> 19598
+5. 4691 -> 46654
+6. 7959 -> 8037223
+
+Query:
+4608 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> count set bits width=8.
+2. digit product -> swap digits.
+3. swap digits -> square offset b=-2.
+4. digit product -> square offset b=-2.
+5. digit product -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 6493 would map to 2, but the demonstration output is 419902.
+- Candidate 2 fails: 6493 would map to 846, but the demonstration output is 419902.
+- Candidate 3 fails: 6493 would map to 12222014, but the demonstration output is 419902.
+- Candidate 4 checks:
+  - 6493: digit product(6493) = 648; 648^2 + -2 = 419902; output 419902.
+  - 4822: digit product(4822) = 128; 128^2 + -2 = 16382; output 16382.
+  - 9567: digit product(9567) = 1890; 1890^2 + -2 = 3572098; output 3572098.
+  - Matches every demonstration.
+- Candidate 5 fails: 6493 would map to 846, but the demonstration output is 419902.
+
+Apply:
+- digit product(4608) = 0.
+- 0^2 + -2 = -2.
+- Therefore 4608 maps to -2.
+
+Verify:
+- Independent stage check: digit product(4608) = 0; 0^2 + -2 = -2.
+- The boxed answer is -2.
+
+\boxed{-2}

@@ -1,0 +1,130 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-9",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mask bits mask=5 -> affine a=-2, b=-6",
+    "mask bits mask=5 -> swap digits",
+    "swap digits -> affine a=-2, b=-7",
+    "mask bits mask=5 -> digit product",
+    "mask bits mask=5 -> affine a=-2, b=-7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    9450,
+    4371,
+    5009,
+    6197,
+    8071,
+    2482,
+    4238
+  ],
+  "demonstration_outputs": [
+    "-7",
+    "-9",
+    "-9",
+    "-17",
+    "-17",
+    "-7",
+    "-15"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mask bits mask=5 -> affine a=-2, b=-7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 5
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "3c1132414bc3",
+  "prompt_style": "plain",
+  "query_input": 3539,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "3539",
+      "output": "1",
+      "stage": "mask bits mask=5",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1",
+      "output": "-9",
+      "stage": "affine a=-2, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 5
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mask bits mask=5 -> affine a=-2, b=-7",
+  "rule_primitives": [
+    "affine",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 5
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mask_bits_then_affine"
+}

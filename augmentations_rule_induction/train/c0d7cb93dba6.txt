@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2376 -> 4
+2. 2592 -> 0
+3. 3533 -> 6
+4. 6666 -> 5
+5. 1654 -> 3
+6. 2062 -> 7
+7. 1522 -> 1
+
+Query:
+2100 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=1 -> mask bits mask=7.
+2. affine a=2, b=1 -> mask bits mask=7.
+3. mask bits mask=7 -> right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - 2376: 2376 >> 1 = 1188; 1188 & 7 = 4; output 4.
+  - 2592: 2592 >> 1 = 1296; 1296 & 7 = 0; output 0.
+  - 3533: 3533 >> 1 = 1766; 1766 & 7 = 6; output 6.
+  - Matches every demonstration.
+- Candidate 2 fails: 2376 would map to 1, but the demonstration output is 4.
+- Candidate 3 fails: 2376 would map to 0, but the demonstration output is 4.
+
+Apply:
+- 2100 >> 1 = 1050.
+- 1050 & 7 = 2.
+- Therefore 2100 maps to 2.
+
+Verify:
+- Independent stage check: 2100 >> 1 = 1050; 1050 & 7 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

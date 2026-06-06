@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1240, 1) -> 1421
+2. (8954, 3801) -> 99211
+3. (1317, 3812) -> 9003
+4. (2479, 1058) -> 9643
+5. (3600, 3069) -> 7151
+
+Query:
+(8474, 3283) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit product.
+2. or -> reverse digits.
+3. xor -> digit sum.
+4. xor -> reverse digits.
+5. and -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (1240, 1) would map to 8, but the demonstration output is 1421.
+- Candidate 2 fails: (8954, 3801) would map to 72021, but the demonstration output is 99211.
+- Candidate 3 fails: (1240, 1) would map to 8, but the demonstration output is 1421.
+- Candidate 4 checks:
+  - (1240, 1): 1240 xor 1 = 1241; reverse digits(1241) = 1421; output 1421.
+  - (8954, 3801): 8954 xor 3801 = 11299; reverse digits(11299) = 99211; output 99211.
+  - (1317, 3812): 1317 xor 3812 = 3009; reverse digits(3009) = 9003; output 9003.
+  - Matches every demonstration.
+- Candidate 5 fails: (1240, 1) would map to 0, but the demonstration output is 1421.
+
+Apply:
+- 8474 xor 3283 = 11721.
+- reverse digits(11721) = 12711.
+- Therefore (8474, 3283) maps to 12711.
+
+Verify:
+- Independent stage check: 8474 xor 3283 = 11721; reverse digits(11721) = 12711.
+- The boxed answer is 12711.
+
+\boxed{12711}

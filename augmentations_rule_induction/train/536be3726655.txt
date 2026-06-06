@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5 -> -3
+2. 70 -> -7
+3. 74 -> -15
+4. 97 -> -25
+5. 89 -> -27
+6. 57 -> -17
+7. 20 -> 3
+
+Query:
+69 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=-2, b=1 -> digit sum.
+2. digit sum -> affine a=-2, b=1 -> affine a=1, b=6.
+3. digit sum -> affine a=-2, b=1 -> digit product.
+4. digit sum -> swap digits -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 5 would map to 9, but the demonstration output is -3.
+- Candidate 2 checks:
+  - 5: -2*5 + 1 = -9; 1*-9 + 6 = -3; output -3.
+  - 70: -2*7 + 1 = -13; 1*-13 + 6 = -7; output -7.
+  - 74: -2*11 + 1 = -21; 1*-21 + 6 = -15; output -15.
+  - Matches every demonstration.
+- Candidate 3 fails: 5 would map to 9, but the demonstration output is -3.
+- Candidate 4 fails: 5 would map to 11, but the demonstration output is -3.
+
+Apply:
+- digit sum(69) = 15.
+- -2*15 + 1 = -29.
+- 1*-29 + 6 = -23.
+- Therefore 69 maps to -23.
+
+Verify:
+- Independent stage check: -2*15 + 1 = -29; 1*-29 + 6 = -23.
+- The boxed answer is -23.
+
+\boxed{-23}

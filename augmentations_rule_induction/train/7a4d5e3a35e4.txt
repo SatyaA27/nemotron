@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4748 -> 33896
+2. 8267 -> 30512
+3. 7778 -> 35108
+4. 8021 -> 4832
+5. 5972 -> 11180
+6. 6551 -> 6224
+7. 1423 -> 12964
+
+Query:
+2779 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> left shift shift=2.
+2. reverse digits -> affine a=2, b=1.
+3. reverse digits -> left shift shift=2.
+4. reverse digits -> digit product.
+
+Testing:
+- Candidate 1 fails: 4748 would map to 34976, but the demonstration output is 33896.
+- Candidate 2 fails: 4748 would map to 16949, but the demonstration output is 33896.
+- Candidate 3 checks:
+  - 4748: reverse digits(4748) = 8474; 8474 << 2 = 33896; output 33896.
+  - 8267: reverse digits(8267) = 7628; 7628 << 2 = 30512; output 30512.
+  - 7778: reverse digits(7778) = 8777; 8777 << 2 = 35108; output 35108.
+  - Matches every demonstration.
+- Candidate 4 fails: 4748 would map to 896, but the demonstration output is 33896.
+
+Apply:
+- reverse digits(2779) = 9772.
+- 9772 << 2 = 39088.
+- Therefore 2779 maps to 39088.
+
+Verify:
+- Independent stage check: reverse digits(2779) = 9772; 9772 << 2 = 39088.
+- The boxed answer is 39088.
+
+\boxed{39088}

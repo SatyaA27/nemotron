@@ -1,0 +1,137 @@
+{
+  "ambiguity_reason": "",
+  "answer": "23",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if a is greater than b then digit sum; otherwise swap digits",
+    "if x is nonnegative then digit sum; otherwise swap digits",
+    "if x is odd then digit sum; otherwise swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    94,
+    -38,
+    74,
+    -21,
+    1,
+    88,
+    85
+  ],
+  "demonstration_outputs": [
+    "49",
+    "-83",
+    "47",
+    "3",
+    "1",
+    "88",
+    "13"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is odd then digit sum; otherwise swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "93c46fd3f092",
+  "prompt_style": "plain",
+  "query_input": 32,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "32",
+      "output": "23",
+      "stage": "if x is odd then digit sum; otherwise swap digits",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then digit sum; otherwise swap digits",
+  "rule_primitives": [
+    "digit_sum",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_digit_sum_swap_digits"
+}

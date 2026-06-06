@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1607, 4534) -> 5
+2. (1450, 1753) -> 3
+3. (6712, 2310) -> 2
+4. (7101, 3684) -> 4
+
+Query:
+(7115, 3063) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> count set bits width=8.
+2. and -> count set bits width=8.
+3. xor -> count set bits width=8.
+4. multiply -> digit sum.
+5. count set bits width=8 -> multiply.
+
+Testing:
+- Candidate 1 checks:
+  - (1607, 4534): 1607 * 4534 = 7286138; count set bits(7286138) = 5; output 5.
+  - (1450, 1753): 1450 * 1753 = 2541850; count set bits(2541850) = 3; output 3.
+  - (6712, 2310): 6712 * 2310 = 15504720; count set bits(15504720) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (1607, 4534) would map to 2, but the demonstration output is 5.
+- Candidate 3 fails: (1450, 1753) would map to 5, but the demonstration output is 3.
+- Candidate 4 fails: (1607, 4534) would map to 35, but the demonstration output is 5.
+- Candidate 5 fails: (1607, 4534) would map to <invalid>, but the demonstration output is 5.
+
+Apply:
+- 7115 * 3063 = 21793245.
+- count set bits(21793245) = 6.
+- Therefore (7115, 3063) maps to 6.
+
+Verify:
+- Independent stage check: 7115 * 3063 = 21793245; count set bits(21793245) = 6.
+- The boxed answer is 6.
+
+\boxed{6}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (19, 34) -> 2
+2. (87, 23) -> 11
+3. (53, 49) -> 14
+4. (6, 43) -> 1
+5. (108, 49) -> 4
+6. (33, 39) -> 8
+7. (89, 15) -> 10
+
+Query:
+(43, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> reverse bits width=4.
+2. reverse bits width=4 -> digit product pair.
+3. abs diff -> reverse bits width=4.
+4. digit product pair -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (19, 34): 19 digit_product_pair 34 = 36; reverse bits(36) = 2; output 2.
+  - (87, 23): 87 digit_product_pair 23 = 61; reverse bits(61) = 11; output 11.
+  - (53, 49): 53 digit_product_pair 49 = 7; reverse bits(7) = 14; output 14.
+  - Matches every demonstration.
+- Candidate 2 fails: (19, 34) would map to <invalid>, but the demonstration output is 2.
+- Candidate 3 fails: (19, 34) would map to 15, but the demonstration output is 2.
+- Candidate 4 fails: (19, 34) would map to 63, but the demonstration output is 2.
+
+Apply:
+- 43 digit_product_pair 21 = 83.
+- reverse bits(83) = 12.
+- Therefore (43, 21) maps to 12.
+
+Verify:
+- Independent stage check: 43 digit_product_pair 21 = 83; reverse bits(83) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

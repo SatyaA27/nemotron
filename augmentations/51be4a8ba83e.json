@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "19412843",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "square offset b=7 -> digit product pair",
+    "digit product pair -> square offset b=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      4058,
+      664
+    ],
+    [
+      9871,
+      1607
+    ],
+    [
+      2182,
+      3139
+    ],
+    [
+      7139,
+      412
+    ],
+    [
+      9122,
+      1878
+    ],
+    [
+      8983,
+      3170
+    ],
+    [
+      4153,
+      4494
+    ]
+  ],
+  "demonstration_outputs": [
+    "11",
+    "96177256",
+    "37797911",
+    "191851",
+    "96943723",
+    "24601607",
+    "41628311"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> square offset b=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "04c8a037436b",
+  "prompt_style": "plain",
+  "query_input": [
+    6202,
+    4798
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(6202, 4798)",
+      "output": "4406",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "4406",
+      "output": "19412843",
+      "stage": "square offset b=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> square offset b=7",
+  "rule_primitives": [
+    "digit_product_pair",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair_then_square_offset"
+}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2728, 4128) -> 76457539
+2. (1668, 423) -> 179779
+3. (3399, 2731) -> 38180044
+4. (8059, 4661) -> 4036084
+5. (8256, 446) -> 649639
+6. (4047, 3066) -> 4169767
+
+Query:
+(2423, 3143) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> square offset b=3.
+2. mod -> square offset b=3.
+
+Testing:
+- Candidate 1 checks:
+  - (2728, 4128): 2728 digit_product_pair 4128 = 8744; 8744^2 + 3 = 76457539; output 76457539.
+  - (1668, 423): 1668 digit_product_pair 423 = 424; 424^2 + 3 = 179779; output 179779.
+  - (3399, 2731): 3399 digit_product_pair 2731 = 6179; 6179^2 + 3 = 38180044; output 38180044.
+  - Matches every demonstration.
+- Candidate 2 fails: (2728, 4128) would map to 7441987, but the demonstration output is 76457539.
+
+Apply:
+- 2423 digit_product_pair 3143 = 6489.
+- 6489^2 + 3 = 42107124.
+- Therefore (2423, 3143) maps to 42107124.
+
+Verify:
+- Independent stage check: 2423 digit_product_pair 3143 = 6489; 6489^2 + 3 = 42107124.
+- The boxed answer is 42107124.
+
+\boxed{42107124}

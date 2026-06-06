@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (120, 47) -> 56
+2. (97, 32) -> 30
+3. (127, 50) -> 49
+4. (89, 38) -> 14
+
+Query:
+(112, 5) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit product.
+2. multiply -> digit product.
+3. mod -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (120, 47): 120 xor 47 = 87; digit product(87) = 56; output 56.
+  - (97, 32): 97 xor 32 = 65; digit product(65) = 30; output 30.
+  - (127, 50): 127 xor 50 = 77; digit product(77) = 49; output 49.
+  - Matches every demonstration.
+- Candidate 2 fails: (120, 47) would map to 0, but the demonstration output is 56.
+- Candidate 3 fails: (120, 47) would map to 12, but the demonstration output is 56.
+
+Apply:
+- 112 xor 5 = 117.
+- digit product(117) = 7.
+- Therefore (112, 5) maps to 7.
+
+Verify:
+- Independent stage check: 112 xor 5 = 117; digit product(117) = 7.
+- The boxed answer is 7.
+
+\boxed{7}

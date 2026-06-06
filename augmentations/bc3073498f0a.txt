@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6540 -> 249
+2. 1670 -> 93
+3. 5367 -> 1269
+4. 7908 -> 9
+5. 3412 -> 57
+6. 8875 -> 4489
+
+Query:
+7630 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit product -> affine a=2, b=9.
+2. digit product -> swap digits -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - 6540: digit product(546) = 120; 2*120 + 9 = 249; output 249.
+  - 1670: digit product(671) = 42; 2*42 + 9 = 93; output 93.
+  - 5367: digit product(7365) = 630; 2*630 + 9 = 1269; output 1269.
+  - Matches every demonstration.
+- Candidate 2 fails: 6540 would map to 9, but the demonstration output is 249.
+
+Apply:
+- swap digits(7630) = 637.
+- digit product(637) = 126.
+- 2*126 + 9 = 261.
+- Therefore 7630 maps to 261.
+
+Verify:
+- Independent stage check: digit product(637) = 126; 2*126 + 9 = 261.
+- The boxed answer is 261.
+
+\boxed{261}

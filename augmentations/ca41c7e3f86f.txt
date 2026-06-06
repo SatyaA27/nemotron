@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 7221 -> 8
+2. 6907 -> 16
+3. 3650 -> 11
+4. 4430 -> 11
+5. 2053 -> 8
+6. 4044 -> 7
+7. 5103 -> 16
+
+Query:
+1725 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> square offset b=7.
+2. mask bits mask=3 -> square offset b=7.
+
+Testing:
+- Candidate 1 fails: 7221 would map to 151, but the demonstration output is 8.
+- Candidate 2 checks:
+  - 7221: 7221 & 3 = 1; 1^2 + 7 = 8; output 8.
+  - 6907: 6907 & 3 = 3; 3^2 + 7 = 16; output 16.
+  - 3650: 3650 & 3 = 2; 2^2 + 7 = 11; output 11.
+  - Matches every demonstration.
+
+Apply:
+- 1725 & 3 = 1.
+- 1^2 + 7 = 8.
+- Therefore 1725 maps to 8.
+
+Verify:
+- Independent stage check: 1725 & 3 = 1; 1^2 + 7 = 8.
+- The boxed answer is 8.
+
+\boxed{8}

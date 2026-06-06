@@ -1,0 +1,132 @@
+{
+  "ambiguity_reason": "",
+  "answer": "67",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x is odd then reverse digits; otherwise digit product",
+    "if a is greater than b then reverse digits; otherwise digit product",
+    "if x is nonnegative then digit product; otherwise reverse digits",
+    "if x is nonnegative then reverse digits; otherwise digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    -34,
+    -37,
+    14,
+    80
+  ],
+  "demonstration_outputs": [
+    "12",
+    "21",
+    "41",
+    "8"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then reverse digits; otherwise digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "f4b1e3d998b2",
+  "prompt_style": "plain",
+  "query_input": 76,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "76",
+      "output": "67",
+      "stage": "if x is nonnegative then reverse digits; otherwise digit product",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then reverse digits; otherwise digit product",
+  "rule_primitives": [
+    "digit_product",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_nonnegative_reverse_digits_digit_product"
+}

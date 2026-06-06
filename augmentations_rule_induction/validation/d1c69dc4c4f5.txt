@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (155, 114) -> 164622
+2. (114, 22) -> 2409
+3. (158, 132) -> 185691
+4. (194, 102) -> 19689
+5. (228, 104) -> 226923
+6. (231, 129) -> 275121
+
+Query:
+(184, 37) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. apply reverse digits to each input -> multiply -> mask bits mask=7.
+2. apply reverse digits to each input -> multiply -> reverse digits.
+3. apply reverse digits to each input -> multiply -> swap digits.
+
+Testing:
+- Candidate 1 fails: (155, 114) would map to 5, but the demonstration output is 164622.
+- Candidate 2 checks:
+  - (155, 114): 551 * 411 = 226461; reverse digits(226461) = 164622; output 164622.
+  - (114, 22): 411 * 22 = 9042; reverse digits(9042) = 2409; output 2409.
+  - (158, 132): 851 * 231 = 196581; reverse digits(196581) = 185691; output 185691.
+  - Matches every demonstration.
+- Candidate 3 fails: (155, 114) would map to 126462, but the demonstration output is 164622.
+
+Apply:
+- reverse digits each input: (184, 37) -> (481, 73).
+- 481 * 73 = 35113.
+- reverse digits(35113) = 31153.
+- Therefore (184, 37) maps to 31153.
+
+Verify:
+- Independent stage check: 481 * 73 = 35113; reverse digits(35113) = 31153.
+- The boxed answer is 31153.
+
+\boxed{31153}

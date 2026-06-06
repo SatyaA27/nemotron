@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4703 -> 4
+2. 1103 -> 3
+3. 9875 -> 7
+4. 1969 -> 8
+5. 4090 -> 2
+
+Query:
+6346 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> digit sum.
+2. reverse bits width=5 -> digit product.
+3. reverse bits width=5 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 4703 would map to 7, but the demonstration output is 4.
+- Candidate 2 fails: 4703 would map to 3, but the demonstration output is 4.
+- Candidate 3 checks:
+  - 4703: reverse bits(4703) = 31; digit sum(31) = 4; output 4.
+  - 1103: reverse bits(1103) = 30; digit sum(30) = 3; output 3.
+  - 9875: reverse bits(9875) = 25; digit sum(25) = 7; output 7.
+  - Matches every demonstration.
+
+Apply:
+- reverse bits(6346) = 10.
+- digit sum(10) = 1.
+- Therefore 6346 maps to 1.
+
+Verify:
+- Independent stage check: reverse bits(6346) = 10; digit sum(10) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

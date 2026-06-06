@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (91, 13) -> 0
+2. (156, 86) -> 2
+3. (111, 32) -> 4
+4. (94, 72) -> 3
+5. (74, 73) -> 1
+
+Query:
+(133, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=6 -> mod.
+2. mod -> count set bits width=6.
+3. and -> count set bits width=6.
+4. mod -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (91, 13) would map to <invalid>, but the demonstration output is 0.
+- Candidate 2 checks:
+  - (91, 13): 91 mod 13 = 0; count set bits(0) = 0; output 0.
+  - (156, 86): 156 mod 86 = 70; count set bits(70) = 2; output 2.
+  - (111, 32): 111 mod 32 = 15; count set bits(15) = 4; output 4.
+  - Matches every demonstration.
+- Candidate 3 fails: (91, 13) would map to 2, but the demonstration output is 0.
+- Candidate 4 fails: (156, 86) would map to 7, but the demonstration output is 2.
+
+Apply:
+- 133 mod 35 = 28.
+- count set bits(28) = 3.
+- Therefore (133, 35) maps to 3.
+
+Verify:
+- Independent stage check: 133 mod 35 = 28; count set bits(28) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 111 -> 24
+2. 149 -> 13
+3. 20 -> 7
+4. 112 -> 23
+5. 65 -> 16
+6. 15 -> 12
+7. -58 -> 19
+
+Query:
+133 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 3 digits then left shift shift=3; otherwise square offset b=12 -> reverse digits.
+2. if x has at least 3 digits then left shift shift=3; otherwise square offset b=12 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 111 would map to 888, but the demonstration output is 24.
+- Candidate 2 checks:
+  - 111: 111 << 3 = 888; digit sum(888) = 24; output 24.
+  - 149: 149 << 3 = 1192; digit sum(1192) = 13; output 13.
+  - 20: 20^2 + 12 = 412; digit sum(412) = 7; output 7.
+  - Matches every demonstration.
+
+Apply:
+- 133: x has at least 3 digits is True; use left shift shift=3.
+- 133 << 3 = 1064.
+- digit sum(1064) = 11.
+- Therefore 133 maps to 11.
+
+Verify:
+- Independent stage check: 133 << 3 = 1064; digit sum(1064) = 11.
+- The boxed answer is 11.
+
+\boxed{11}

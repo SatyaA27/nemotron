@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (80, 43) -> 123
+2. (66, 24) -> 90
+3. (15, 10) -> 25
+4. (4, 38) -> 4
+5. (51, 6) -> 3
+
+Query:
+(19, 31) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then mod; otherwise add.
+2. if x is nonnegative then add; otherwise mod.
+3. if a and b have the same digit length then add; otherwise mod.
+4. if x has at least 2 digits then add; otherwise mod.
+
+Testing:
+- Candidate 1 fails: (80, 43) would map to 37, but the demonstration output is 123.
+- Candidate 2 fails: (80, 43) would map to <invalid>, but the demonstration output is 123.
+- Candidate 3 checks:
+  - (80, 43): (80, 43): a and b have the same digit length is True; use add; 80 + 43 = 123; output 123.
+  - (66, 24): (66, 24): a and b have the same digit length is True; use add; 66 + 24 = 90; output 90.
+  - (15, 10): (15, 10): a and b have the same digit length is True; use add; 15 + 10 = 25; output 25.
+  - Matches every demonstration.
+- Candidate 4 fails: (80, 43) would map to <invalid>, but the demonstration output is 123.
+
+Apply:
+- (19, 31): a and b have the same digit length is True; use add.
+- 19 + 31 = 50.
+- Therefore (19, 31) maps to 50.
+
+Verify:
+- Independent stage check: (19, 31): a and b have the same digit length is True; use add; 19 + 31 = 50.
+- The boxed answer is 50.
+
+\boxed{50}

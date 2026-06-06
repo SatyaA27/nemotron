@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 24 @ -> 579
+2. 74 @ -> 5479
+3. 75 @ -> 5628
+4. 97 @ -> 9412
+5. 2 @ -> 7
+6. 20 @ -> 403
+7. 15 @ -> 228
+
+Query:
+85 @ -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=3.
+2. mask bits mask=7.
+3. swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 24: 24^2 + 3 = 579; output 579.
+  - 74: 74^2 + 3 = 5479; output 5479.
+  - 75: 75^2 + 3 = 5628; output 5628.
+  - Matches every demonstration.
+- Candidate 2 fails: 24 would map to 0, but the demonstration output is 579.
+- Candidate 3 fails: 24 would map to 42, but the demonstration output is 579.
+
+Apply:
+- 85^2 + 3 = 7228.
+- Therefore 85 @ maps to 7228.
+
+Verify:
+- Independent stage check: 85^2 + 3 = 7228.
+- The boxed answer is 7228.
+
+\boxed{7228}

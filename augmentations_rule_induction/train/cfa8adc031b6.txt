@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (14, 35) -> 2
+2. (40, 15) -> 2
+3. (1, 63) -> 1
+4. (1, 39) -> 1
+5. (27, 23) -> 1
+6. (57, 17) -> 0
+7. (81, 41) -> 0
+
+Query:
+(29, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 3 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=5 -> swap digits.
+2. mask bits mask=5 -> xor -> count set bits.
+3. xor -> mask bits mask=5 -> count set bits.
+4. and -> mask bits mask=5 -> count set bits.
+5. or -> mask bits mask=5 -> count set bits.
+
+Testing:
+- Candidate 1 fails: (14, 35) would map to 5, but the demonstration output is 2.
+- Candidate 2 fails: (14, 35) would map to <invalid>, but the demonstration output is 2.
+- Candidate 3 checks:
+  - (14, 35): 45 & 5 = 5; count set bits(5) = 2; output 2.
+  - (40, 15): 39 & 5 = 5; count set bits(5) = 2; output 2.
+  - (1, 63): 62 & 5 = 4; count set bits(4) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 4 fails: (14, 35) would map to 0, but the demonstration output is 2.
+- Candidate 5 fails: (1, 63) would map to 2, but the demonstration output is 1.
+
+Apply:
+- 29 xor 17 = 12.
+- 12 & 5 = 4.
+- count set bits(4) = 1.
+- Therefore (29, 17) maps to 1.
+
+Verify:
+- Independent stage check: 12 & 5 = 4; count set bits(4) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

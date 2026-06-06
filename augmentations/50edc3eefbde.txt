@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5552, 2690) -> 14
+2. (4446, 4117) -> 21
+3. (3359, 1528) -> 26
+4. (6306, 4857) -> 9
+5. (3672, 4841) -> 15
+
+Query:
+(2019, 1343) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> digit sum.
+2. digit sum pair -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (5552, 2690): 5552 digit_sum_pair 2690 = 7142; digit sum(7142) = 14; output 14.
+  - (4446, 4117): 4446 digit_sum_pair 4117 = 8553; digit sum(8553) = 21; output 21.
+  - (3359, 1528): 3359 digit_sum_pair 1528 = 4877; digit sum(4877) = 26; output 26.
+  - Matches every demonstration.
+- Candidate 2 fails: (5552, 2690) would map to 2147, but the demonstration output is 14.
+
+Apply:
+- 2019 digit_sum_pair 1343 = 3352.
+- digit sum(3352) = 13.
+- Therefore (2019, 1343) maps to 13.
+
+Verify:
+- Independent stage check: 2019 digit_sum_pair 1343 = 3352; digit sum(3352) = 13.
+- The boxed answer is 13.
+
+\boxed{13}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 15 ^ @ -> 5
+2. 89 ^ @ -> 13
+3. 14 ^ @ -> 1
+4. 32 ^ @ -> 9
+5. 20 ^ @ -> 9
+6. 94 ^ @ -> 1
+7. 5 ^ @ -> 13
+
+Query:
+57 ^ @ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=4, b=-7 -> mask bits mask=15.
+2. affine a=4, b=-7 -> reverse digits.
+3. mask bits mask=7 -> mask bits mask=15.
+
+Testing:
+- Candidate 1 checks:
+  - 15: 4*15 + -7 = 53; 53 & 15 = 5; output 5.
+  - 89: 4*89 + -7 = 349; 349 & 15 = 13; output 13.
+  - 14: 4*14 + -7 = 49; 49 & 15 = 1; output 1.
+  - Matches every demonstration.
+- Candidate 2 fails: 15 would map to 35, but the demonstration output is 5.
+- Candidate 3 fails: 15 would map to 7, but the demonstration output is 5.
+
+Apply:
+- 4*57 + -7 = 221.
+- 221 & 15 = 13.
+- Therefore 57 ^ @ maps to 13.
+
+Verify:
+- Independent stage check: 4*57 + -7 = 221; 221 & 15 = 13.
+- The boxed answer is 13.
+
+\boxed{13}

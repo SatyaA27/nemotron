@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (19, 54) -> 20
+2. (47, 2) -> 52
+3. (34, 2) -> 0
+4. (10, 14) -> 16
+5. (53, 4) -> 4
+
+Query:
+(18, 5) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=12 -> left shift shift=2.
+2. xor -> left shift shift=2 -> mask bits mask=15.
+3. xor -> mask bits mask=15 -> left shift shift=2.
+4. or -> mask bits mask=15 -> left shift shift=2.
+5. mask bits mask=15 -> xor -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (19, 54) would map to 16, but the demonstration output is 20.
+- Candidate 2 fails: (19, 54) would map to 4, but the demonstration output is 20.
+- Candidate 3 checks:
+  - (19, 54): 37 & 15 = 5; 5 << 2 = 20; output 20.
+  - (47, 2): 45 & 15 = 13; 13 << 2 = 52; output 52.
+  - (34, 2): 32 & 15 = 0; 0 << 2 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 4 fails: (19, 54) would map to 28, but the demonstration output is 20.
+- Candidate 5 fails: (19, 54) would map to <invalid>, but the demonstration output is 20.
+
+Apply:
+- 18 xor 5 = 23.
+- 23 & 15 = 7.
+- 7 << 2 = 28.
+- Therefore (18, 5) maps to 28.
+
+Verify:
+- Independent stage check: 23 & 15 = 7; 7 << 2 = 28.
+- The boxed answer is 28.
+
+\boxed{28}

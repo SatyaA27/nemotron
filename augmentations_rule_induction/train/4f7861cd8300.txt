@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 8988 -> 33
+2. 8511 -> 15
+3. 3634 -> 16
+4. 9482 -> 23
+5. 3667 -> 22
+6. 9031 -> 13
+
+Query:
+9144 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits.
+2. reverse digits.
+3. digit sum.
+
+Testing:
+- Candidate 1 fails: 8988 would map to 8988, but the demonstration output is 33.
+- Candidate 2 fails: 8988 would map to 8898, but the demonstration output is 33.
+- Candidate 3 checks:
+  - 8988: digit sum(8988) = 33; output 33.
+  - 8511: digit sum(8511) = 15; output 15.
+  - 3634: digit sum(3634) = 16; output 16.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(9144) = 18.
+- Therefore 9144 maps to 18.
+
+Verify:
+- Independent stage check: digit sum(9144) = 18.
+- The boxed answer is 18.
+
+\boxed{18}

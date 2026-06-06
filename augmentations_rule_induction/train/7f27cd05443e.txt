@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 75 -> 148
+2. 20 -> 40
+3. 6 -> 12
+4. 31 -> 60
+5. 15 -> 28
+
+Query:
+94 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> left shift shift=2.
+2. right shift shift=1 -> left shift shift=2.
+3. right shift shift=1 -> digit product.
+4. reverse digits -> left shift shift=2.
+5. digit sum -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: 75 would map to 140, but the demonstration output is 148.
+- Candidate 2 checks:
+  - 75: 75 >> 1 = 37; 37 << 2 = 148; output 148.
+  - 20: 20 >> 1 = 10; 10 << 2 = 40; output 40.
+  - 6: 6 >> 1 = 3; 3 << 2 = 12; output 12.
+  - Matches every demonstration.
+- Candidate 3 fails: 75 would map to 21, but the demonstration output is 148.
+- Candidate 4 fails: 75 would map to 228, but the demonstration output is 148.
+- Candidate 5 fails: 75 would map to 48, but the demonstration output is 148.
+
+Apply:
+- 94 >> 1 = 47.
+- 47 << 2 = 188.
+- Therefore 94 maps to 188.
+
+Verify:
+- Independent stage check: 94 >> 1 = 47; 47 << 2 = 188.
+- The boxed answer is 188.
+
+\boxed{188}

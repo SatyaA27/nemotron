@@ -1,0 +1,128 @@
+{
+  "ambiguity_reason": "",
+  "answer": "40",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "reverse bits width=7 -> and",
+    "and -> swap digits",
+    "and -> reverse bits width=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      187,
+      56
+    ],
+    [
+      75,
+      20
+    ],
+    [
+      190,
+      83
+    ],
+    [
+      80,
+      58
+    ]
+  ],
+  "demonstration_outputs": [
+    "14",
+    "0",
+    "36",
+    "4"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "and -> reverse bits width=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "cea7313878fe",
+  "prompt_style": "plain",
+  "query_input": [
+    170,
+    90
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(170, 90)",
+      "output": "10",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "10",
+      "output": "40",
+      "stage": "reverse bits width=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "and -> reverse bits width=7",
+  "rule_primitives": [
+    "and",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 7
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "and_then_reverse_bits"
+}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (24, 24) -> 0
+2. (5, 15) -> 5
+3. (31, 30) -> 7
+4. (43, 18) -> 7
+
+Query:
+(56, 26) -> ?
+[completion]
+Observations:
+- Outputs vary across 3 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then add; otherwise mod -> digit sum.
+2. if a is greater than b then add; otherwise mod -> reverse digits.
+3. if a is greater than b then add; otherwise mod -> affine a=2, b=1.
+4. if a is greater than b then add; otherwise mod -> digit product.
+5. if a is greater than b then add; otherwise mod -> digit sum.
+
+Testing:
+- Candidate 1 fails: (24, 24) would map to <invalid>, but the demonstration output is 0.
+- Candidate 2 fails: (31, 30) would map to 16, but the demonstration output is 7.
+- Candidate 3 fails: (24, 24) would map to 1, but the demonstration output is 0.
+- Candidate 4 fails: (31, 30) would map to 6, but the demonstration output is 7.
+- Candidate 5 checks:
+  - (24, 24): 24 mod 24 = 0; digit sum(0) = 0; output 0.
+  - (5, 15): 5 mod 15 = 5; digit sum(5) = 5; output 5.
+  - (31, 30): 31 + 30 = 61; digit sum(61) = 7; output 7.
+  - Matches every demonstration.
+
+Apply:
+- (56, 26): a is greater than b is True; use add.
+- 56 + 26 = 82.
+- digit sum(82) = 10.
+- Therefore (56, 26) maps to 10.
+
+Verify:
+- Independent stage check: 56 + 26 = 82; digit sum(82) = 10.
+- The boxed answer is 10.
+
+\boxed{10}

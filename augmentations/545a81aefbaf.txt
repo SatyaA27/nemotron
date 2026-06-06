@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (83, 6) -> 258
+2. (23, 1) -> 66
+3. (16, 44) -> 2109
+4. (40, 34) -> 4077
+
+Query:
+(92, 43) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then multiply; otherwise or -> affine a=3, b=-3.
+2. if a and b have the same digit length then multiply; otherwise or -> affine a=3, b=-3.
+3. if a and b have the same digit length then multiply; otherwise or -> count set bits width=8.
+4. if a and b have the same digit length then multiply; otherwise or -> digit sum.
+5. if a and b have the same digit length then multiply; otherwise or -> swap digits.
+
+Testing:
+- Candidate 1 fails: (83, 6) would map to <invalid>, but the demonstration output is 258.
+- Candidate 2 checks:
+  - (83, 6): 83 or 6 = 87; 3*87 + -3 = 258; output 258.
+  - (23, 1): 23 or 1 = 23; 3*23 + -3 = 66; output 66.
+  - (16, 44): 16 * 44 = 704; 3*704 + -3 = 2109; output 2109.
+  - Matches every demonstration.
+- Candidate 3 fails: (83, 6) would map to 5, but the demonstration output is 258.
+- Candidate 4 fails: (83, 6) would map to 15, but the demonstration output is 258.
+- Candidate 5 fails: (83, 6) would map to 78, but the demonstration output is 258.
+
+Apply:
+- (92, 43): a and b have the same digit length is True; use multiply.
+- 92 * 43 = 3956.
+- 3*3956 + -3 = 11865.
+- Therefore (92, 43) maps to 11865.
+
+Verify:
+- Independent stage check: 92 * 43 = 3956; 3*3956 + -3 = 11865.
+- The boxed answer is 11865.
+
+\boxed{11865}

@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 27217 -> 601
+2. 30179 -> 13
+3. 41786 -> 4045
+4. 43412 -> 301
+5. 52737 -> 4423
+
+Query:
+32960 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> digit product -> affine a=3, b=13.
+2. reverse digits -> digit product -> affine a=3, b=13.
+3. reverse digits -> digit product -> count set bits width=8.
+4. reverse digits -> digit product -> digit sum.
+5. reverse digits -> count set bits width=8 -> affine a=3, b=13.
+
+Testing:
+- Candidate 1 fails: 27217 would map to 16, but the demonstration output is 601.
+- Candidate 2 checks:
+  - 27217: digit product(71272) = 196; 3*196 + 13 = 601; output 601.
+  - 30179: digit product(97103) = 0; 3*0 + 13 = 13; output 13.
+  - 41786: digit product(68714) = 1344; 3*1344 + 13 = 4045; output 4045.
+  - Matches every demonstration.
+- Candidate 3 fails: 27217 would map to 3, but the demonstration output is 601.
+- Candidate 4 fails: 27217 would map to 16, but the demonstration output is 601.
+- Candidate 5 fails: 27217 would map to 22, but the demonstration output is 601.
+
+Apply:
+- reverse digits(32960) = 6923.
+- digit product(6923) = 324.
+- 3*324 + 13 = 985.
+- Therefore 32960 maps to 985.
+
+Verify:
+- Independent stage check: digit product(6923) = 324; 3*324 + 13 = 985.
+- The boxed answer is 985.
+
+\boxed{985}

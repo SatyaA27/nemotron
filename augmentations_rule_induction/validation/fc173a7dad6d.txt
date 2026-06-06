@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 120 : 119 -> 239
+2. 201 : 133 -> 334
+3. 175 : 54 -> 229
+4. 233 : 129 -> 362
+5. 218 : 94 -> 312
+
+Query:
+189 : 115 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and.
+2. add.
+3. mod.
+4. multiply.
+
+Testing:
+- Candidate 1 fails: (120, 119) would map to 112, but the demonstration output is 239.
+- Candidate 2 checks:
+  - (120, 119): 120 + 119 = 239; output 239.
+  - (201, 133): 201 + 133 = 334; output 334.
+  - (175, 54): 175 + 54 = 229; output 229.
+  - Matches every demonstration.
+- Candidate 3 fails: (120, 119) would map to 1, but the demonstration output is 239.
+- Candidate 4 fails: (120, 119) would map to 14280, but the demonstration output is 239.
+
+Apply:
+- 189 + 115 = 304.
+- Therefore 189 : 115 maps to 304.
+
+Verify:
+- Independent stage check: 189 + 115 = 304.
+- The boxed answer is 304.
+
+\boxed{304}

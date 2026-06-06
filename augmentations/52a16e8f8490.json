@@ -1,0 +1,145 @@
+{
+  "ambiguity_reason": "",
+  "answer": "707",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "add -> right shift shift=2",
+    "multiply -> right shift shift=2",
+    "add -> affine a=2, b=1",
+    "add -> reverse digits",
+    "and -> right shift shift=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      6083,
+      1600
+    ],
+    [
+      4423,
+      4638
+    ],
+    [
+      1606,
+      674
+    ],
+    [
+      4577,
+      3659
+    ],
+    [
+      6611,
+      1193
+    ],
+    [
+      1966,
+      4095
+    ],
+    [
+      8513,
+      274
+    ]
+  ],
+  "demonstration_outputs": [
+    "1920",
+    "2265",
+    "570",
+    "2059",
+    "1951",
+    "1515",
+    "2196"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "add -> right shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "ad82d03c7556",
+  "prompt_style": "plain",
+  "query_input": [
+    2814,
+    15
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(2814, 15)",
+      "output": "2829",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2829",
+      "output": "707",
+      "stage": "right shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "add -> right shift shift=2",
+  "rule_primitives": [
+    "add",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_right_shift"
+}

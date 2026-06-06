@@ -1,0 +1,184 @@
+{
+  "ambiguity_reason": "",
+  "answer": "165",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 3
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> affine a=-2, b=-3",
+    "if a is greater than b then left shift shift=1; otherwise right shift shift=1 -> affine a=-2, b=-3",
+    "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> reverse digits",
+    "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    -30,
+    0,
+    70,
+    3,
+    69
+  ],
+  "demonstration_outputs": [
+    "117",
+    "-3",
+    "-283",
+    "-5",
+    "-279"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> affine a=-2, b=-3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "dcd8e9c1a0bf",
+  "prompt_style": "plain",
+  "query_input": -42,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "-42",
+      "output": "-84",
+      "stage": "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-84",
+      "output": "165",
+      "stage": "affine a=-2, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then left shift shift=1; otherwise right shift shift=1 -> affine a=-2, b=-3",
+  "rule_primitives": [
+    "affine",
+    "left_shift",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_left_shift_right_shift_then_affine"
+}

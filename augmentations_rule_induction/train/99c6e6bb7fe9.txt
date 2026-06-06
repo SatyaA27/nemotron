@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (63, 6) -> -2244
+2. (93, 34) -> -18948
+3. (15, 35) -> -3126
+4. (14, 9) -> -732
+
+Query:
+(54, 19) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=-2, b=9 -> affine a=3, b=-3.
+2. multiply -> affine a=-2, b=9 -> reverse digits.
+3. multiply -> count set bits width=8 -> affine a=3, b=-3.
+4. multiply -> affine a=-2, b=9 -> affine a=3, b=-2.
+5. multiply -> reverse digits -> affine a=3, b=-3.
+
+Testing:
+- Candidate 1 checks:
+  - (63, 6): -2*378 + 9 = -747; 3*-747 + -3 = -2244; output -2244.
+  - (93, 34): -2*3162 + 9 = -6315; 3*-6315 + -3 = -18948; output -18948.
+  - (15, 35): -2*525 + 9 = -1041; 3*-1041 + -3 = -3126; output -3126.
+  - Matches every demonstration.
+- Candidate 2 fails: (63, 6) would map to -747, but the demonstration output is -2244.
+- Candidate 3 fails: (63, 6) would map to 12, but the demonstration output is -2244.
+- Candidate 4 fails: (63, 6) would map to -2243, but the demonstration output is -2244.
+- Candidate 5 fails: (63, 6) would map to 2616, but the demonstration output is -2244.
+
+Apply:
+- 54 * 19 = 1026.
+- -2*1026 + 9 = -2043.
+- 3*-2043 + -3 = -6132.
+- Therefore (54, 19) maps to -6132.
+
+Verify:
+- Independent stage check: -2*1026 + 9 = -2043; 3*-2043 + -3 = -6132.
+- The boxed answer is -6132.
+
+\boxed{-6132}

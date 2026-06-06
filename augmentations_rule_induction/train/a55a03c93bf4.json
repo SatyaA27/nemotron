@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6643",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "and -> reverse digits",
+    "and -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      6490,
+      3097
+    ],
+    [
+      2521,
+      3381
+    ],
+    [
+      1283,
+      2786
+    ],
+    [
+      1739,
+      3945
+    ],
+    [
+      5013,
+      1160
+    ],
+    [
+      5936,
+      3739
+    ]
+  ],
+  "demonstration_outputs": [
+    "2702",
+    "1232",
+    "2",
+    "9061",
+    "821",
+    "2551"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "and -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "8df254475e69",
+  "prompt_style": "plain",
+  "query_input": [
+    3535,
+    4026
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(3535, 4026)",
+      "output": "3466",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "3466",
+      "output": "6643",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "and -> reverse digits",
+  "rule_primitives": [
+    "and",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "and_then_reverse_digits"
+}

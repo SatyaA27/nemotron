@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2443, 2994) -> 4
+2. (8705, 2032) -> 2
+3. (3429, 1507) -> 1
+4. (4448, 3810) -> 5
+5. (7265, 3673) -> 1
+6. (5092, 1836) -> 3
+
+Query:
+(3812, 2952) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> swap digits.
+2. abs diff -> digit product.
+3. multiply -> count set bits width=6.
+4. and -> count set bits width=6.
+5. abs diff -> count set bits width=6.
+
+Testing:
+- Candidate 1 fails: (2443, 2994) would map to 155, but the demonstration output is 4.
+- Candidate 2 fails: (2443, 2994) would map to 25, but the demonstration output is 4.
+- Candidate 3 fails: (2443, 2994) would map to 3, but the demonstration output is 4.
+- Candidate 4 fails: (2443, 2994) would map to 1, but the demonstration output is 4.
+- Candidate 5 checks:
+  - (2443, 2994): |2443 - 2994| = 551; count set bits(551) = 4; output 4.
+  - (8705, 2032): |8705 - 2032| = 6673; count set bits(6673) = 2; output 2.
+  - (3429, 1507): |3429 - 1507| = 1922; count set bits(1922) = 1; output 1.
+  - Matches every demonstration.
+
+Apply:
+- |3812 - 2952| = 860.
+- count set bits(860) = 3.
+- Therefore (3812, 2952) maps to 3.
+
+Verify:
+- Independent stage check: |3812 - 2952| = 860; count set bits(860) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

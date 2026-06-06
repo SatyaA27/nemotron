@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 19 @ ^ -> 0
+2. 82 @ ^ -> 3
+3. 20 @ ^ -> 5
+4. 89 @ ^ -> 6
+5. 40 @ ^ -> 1
+6. 77 @ ^ -> 2
+7. 31 @ ^ -> 4
+
+Query:
+62 @ ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=5, b=-7 -> swap digits.
+2. affine a=5, b=-7 -> mask bits mask=7.
+3. affine a=5, b=-6 -> mask bits mask=7.
+4. affine a=5, b=-7 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 19 would map to 88, but the demonstration output is 0.
+- Candidate 2 checks:
+  - 19: 5*19 + -7 = 88; 88 & 7 = 0; output 0.
+  - 82: 5*82 + -7 = 403; 403 & 7 = 3; output 3.
+  - 20: 5*20 + -7 = 93; 93 & 7 = 5; output 5.
+  - Matches every demonstration.
+- Candidate 3 fails: 19 would map to 1, but the demonstration output is 0.
+- Candidate 4 fails: 19 would map to 177, but the demonstration output is 0.
+
+Apply:
+- 5*62 + -7 = 303.
+- 303 & 7 = 7.
+- Therefore 62 @ ^ maps to 7.
+
+Verify:
+- Independent stage check: 5*62 + -7 = 303; 303 & 7 = 7.
+- The boxed answer is 7.
+
+\boxed{7}

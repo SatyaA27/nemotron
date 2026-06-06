@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (45, 31) -> 6976
+2. (70, 47) -> 16451
+3. (1, 22) -> 116
+4. (11, 12) -> 76
+5. (64, 33) -> 10561
+6. (59, 23) -> 6786
+7. (15, 44) -> 236
+
+Query:
+(75, 12) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise or -> affine a=5, b=2.
+2. if a is greater than b then multiply; otherwise or -> swap digits.
+3. if a is greater than b then multiply; otherwise or -> affine a=5, b=1.
+4. if a and b have the same digit length then multiply; otherwise or -> affine a=5, b=1.
+5. if a is greater than b then multiply; otherwise or -> digit product.
+
+Testing:
+- Candidate 1 fails: (45, 31) would map to 6977, but the demonstration output is 6976.
+- Candidate 2 fails: (45, 31) would map to 5391, but the demonstration output is 6976.
+- Candidate 3 checks:
+  - (45, 31): 45 * 31 = 1395; 5*1395 + 1 = 6976; output 6976.
+  - (70, 47): 70 * 47 = 3290; 5*3290 + 1 = 16451; output 16451.
+  - (1, 22): 1 or 22 = 23; 5*23 + 1 = 116; output 116.
+  - Matches every demonstration.
+- Candidate 4 fails: (11, 12) would map to 661, but the demonstration output is 76.
+- Candidate 5 fails: (45, 31) would map to 135, but the demonstration output is 6976.
+
+Apply:
+- (75, 12): a is greater than b is True; use multiply.
+- 75 * 12 = 900.
+- 5*900 + 1 = 4501.
+- Therefore (75, 12) maps to 4501.
+
+Verify:
+- Independent stage check: 75 * 12 = 900; 5*900 + 1 = 4501.
+- The boxed answer is 4501.
+
+\boxed{4501}

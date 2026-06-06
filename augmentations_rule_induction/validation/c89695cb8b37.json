@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "52016",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "swap digits -> digit sum",
+    "affine a=2, b=1 -> left shift shift=3",
+    "digit product -> left shift shift=3",
+    "swap digits -> left shift shift=3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    39483,
+    14377,
+    21755,
+    27806,
+    12910
+  ],
+  "demonstration_outputs": [
+    "315864",
+    "594968",
+    "414016",
+    "542416",
+    "23288"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "swap digits -> left shift shift=3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "b5aa993ef796",
+  "prompt_style": "plain",
+  "query_input": 26500,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "26500",
+      "output": "6502",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "6502",
+      "output": "52016",
+      "stage": "left shift shift=3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> left shift shift=3",
+  "rule_primitives": [
+    "left_shift",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "swap_digits_then_left_shift"
+}

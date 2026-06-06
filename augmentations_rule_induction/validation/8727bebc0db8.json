@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "127916092",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> mask bits mask=7",
+    "mod -> square offset b=-8",
+    "xor -> square offset b=-8",
+    "xor -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      41054,
+      23906
+    ],
+    [
+      20032,
+      8760
+    ],
+    [
+      45170,
+      7325
+    ],
+    [
+      51145,
+      10981
+    ],
+    [
+      28770,
+      21532
+    ],
+    [
+      41334,
+      23014
+    ]
+  ],
+  "demonstration_outputs": [
+    "4202669576",
+    "771061816",
+    "1959921433",
+    "3686432648",
+    "87272956",
+    "4049031416"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> square offset b=-8"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -8
+        }
+      }
+    ]
+  },
+  "prompt_hash": "ca5c90213cfd",
+  "prompt_style": "plain",
+  "query_input": [
+    31844,
+    20554
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(31844, 20554)",
+      "output": "11310",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "11310",
+      "output": "127916092",
+      "stage": "square offset b=-8",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -8
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> square offset b=-8",
+  "rule_primitives": [
+    "square_offset",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -8
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "xor_then_square_offset"
+}

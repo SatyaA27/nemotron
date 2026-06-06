@@ -1,0 +1,161 @@
+{
+  "ambiguity_reason": "",
+  "answer": "17",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "multiply -> square offset b=7 -> digit sum",
+    "multiply -> mask bits mask=7 -> digit sum",
+    "multiply -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      5,
+      36
+    ],
+    [
+      10,
+      25
+    ],
+    [
+      89,
+      11
+    ],
+    [
+      66,
+      26
+    ],
+    [
+      66,
+      29
+    ],
+    [
+      89,
+      25
+    ]
+  ],
+  "demonstration_outputs": [
+    "16",
+    "20",
+    "38",
+    "34",
+    "25",
+    "29"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "multiply -> square offset b=7 -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "8da882ea592c",
+  "prompt_style": "plain",
+  "query_input": [
+    11,
+    14
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(11, 14)",
+      "output": "154",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "154",
+      "output": "23723",
+      "stage": "square offset b=7",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "23723",
+      "output": "17",
+      "stage": "digit sum",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> square offset b=7 -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "multiply",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_square_offset_then_digit_sum"
+}

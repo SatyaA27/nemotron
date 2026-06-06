@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (52, 38) -> 23
+2. (31, 3) -> 4
+3. (36, 33) -> 18
+4. (31, 20) -> 8
+5. (6, 18) -> 4
+6. (6, 43) -> 11
+
+Query:
+(42, 29) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> if a and b have the same digit length then multiply; otherwise or.
+2. if a and b have the same digit length then multiply; otherwise or -> digit sum.
+
+Testing:
+- Candidate 1 fails: (52, 38) would map to <invalid>, but the demonstration output is 23.
+- Candidate 2 checks:
+  - (52, 38): 52 * 38 = 1976; digit sum(1976) = 23; output 23.
+  - (31, 3): 31 or 3 = 31; digit sum(31) = 4; output 4.
+  - (36, 33): 36 * 33 = 1188; digit sum(1188) = 18; output 18.
+  - Matches every demonstration.
+
+Apply:
+- (42, 29): a and b have the same digit length is True; use multiply.
+- 42 * 29 = 1218.
+- digit sum(1218) = 12.
+- Therefore (42, 29) maps to 12.
+
+Verify:
+- Independent stage check: 42 * 29 = 1218; digit sum(1218) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

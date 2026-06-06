@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (204, 52) -> 73
+2. (139, 132) -> 39213
+3. (180, 3) -> 9
+4. (172, 46) -> 6733
+5. (168, 32) -> 7405
+6. (195, 74) -> 909
+7. (267, 48) -> 2125
+
+Query:
+(154, 6) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=9.
+2. digit product pair -> square offset b=9.
+3. and -> square offset b=9.
+4. square offset b=9 -> digit product pair.
+5. mod -> square offset b=9.
+
+Testing:
+- Candidate 1 fails: (204, 52) would map to 63513, but the demonstration output is 73.
+- Candidate 2 checks:
+  - (204, 52): 204 digit_product_pair 52 = 8; 8^2 + 9 = 73; output 73.
+  - (139, 132): 139 digit_product_pair 132 = 198; 198^2 + 9 = 39213; output 39213.
+  - (180, 3): 180 digit_product_pair 3 = 0; 0^2 + 9 = 9; output 9.
+  - Matches every demonstration.
+- Candidate 3 fails: (204, 52) would map to 25, but the demonstration output is 73.
+- Candidate 4 fails: (204, 52) would map to <invalid>, but the demonstration output is 73.
+- Candidate 5 fails: (204, 52) would map to 2313, but the demonstration output is 73.
+
+Apply:
+- 154 digit_product_pair 6 = 4.
+- 4^2 + 9 = 25.
+- Therefore (154, 6) maps to 25.
+
+Verify:
+- Independent stage check: 154 digit_product_pair 6 = 4; 4^2 + 9 = 25.
+- The boxed answer is 25.
+
+\boxed{25}

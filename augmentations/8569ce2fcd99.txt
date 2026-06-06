@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 7072 -> 28285
+2. 7360 -> 29437
+3. 4853 -> 19409
+4. 6337 -> 25345
+5. 2657 -> 10625
+6. 1704 -> 6813
+7. 3120 -> 12477
+
+Query:
+3088 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> affine a=2, b=-3.
+2. left shift shift=1 -> count set bits width=8.
+3. left shift shift=1 -> affine a=2, b=-3.
+4. reverse digits -> affine a=2, b=-3.
+
+Testing:
+- Candidate 1 fails: 7072 would map to 4151, but the demonstration output is 28285.
+- Candidate 2 fails: 7072 would map to 1, but the demonstration output is 28285.
+- Candidate 3 checks:
+  - 7072: 7072 << 1 = 14144; 2*14144 + -3 = 28285; output 28285.
+  - 7360: 7360 << 1 = 14720; 2*14720 + -3 = 29437; output 29437.
+  - 4853: 4853 << 1 = 9706; 2*9706 + -3 = 19409; output 19409.
+  - Matches every demonstration.
+- Candidate 4 fails: 7072 would map to 5411, but the demonstration output is 28285.
+
+Apply:
+- 3088 << 1 = 6176.
+- 2*6176 + -3 = 12349.
+- Therefore 3088 maps to 12349.
+
+Verify:
+- Independent stage check: 3088 << 1 = 6176; 2*6176 + -3 = 12349.
+- The boxed answer is 12349.
+
+\boxed{12349}

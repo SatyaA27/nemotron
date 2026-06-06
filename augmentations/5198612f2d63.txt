@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7112, 2623) -> 27
+2. (6578, 1634) -> 17
+3. (6589, 2307) -> 20
+4. (7029, 2230) -> 19
+5. (3765, 230) -> 22
+6. (9316, 4087) -> 13
+
+Query:
+(7198, 1615) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> swap digits.
+2. xor -> reverse digits.
+3. multiply -> digit sum.
+4. xor -> digit sum.
+
+Testing:
+- Candidate 1 fails: (7112, 2623) would map to 9594, but the demonstration output is 27.
+- Candidate 2 fails: (7112, 2623) would map to 9954, but the demonstration output is 27.
+- Candidate 3 fails: (7112, 2623) would map to 44, but the demonstration output is 27.
+- Candidate 4 checks:
+  - (7112, 2623): 7112 xor 2623 = 4599; digit sum(4599) = 27; output 27.
+  - (6578, 1634): 6578 xor 1634 = 8144; digit sum(8144) = 17; output 17.
+  - (6589, 2307): 6589 xor 2307 = 4286; digit sum(4286) = 20; output 20.
+  - Matches every demonstration.
+
+Apply:
+- 7198 xor 1615 = 6737.
+- digit sum(6737) = 23.
+- Therefore (7198, 1615) maps to 23.
+
+Verify:
+- Independent stage check: 7198 xor 1615 = 6737; digit sum(6737) = 23.
+- The boxed answer is 23.
+
+\boxed{23}

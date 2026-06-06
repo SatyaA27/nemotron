@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 92 -> 11
+2. 6 -> 6
+3. -45 -> 4
+4. -25 -> 8
+
+Query:
+-31 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then reverse digits; otherwise square offset b=-5 -> digit sum.
+2. if x is nonnegative then square offset b=-5; otherwise reverse digits -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 92: reverse digits(92) = 29; digit sum(29) = 11; output 11.
+  - 6: reverse digits(6) = 6; digit sum(6) = 6; output 6.
+  - -45: -45^2 + -5 = 2020; digit sum(2020) = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: 92 would map to 26, but the demonstration output is 11.
+
+Apply:
+- -31: x is nonnegative is False; use square offset b=-5.
+- -31^2 + -5 = 956.
+- digit sum(956) = 20.
+- Therefore -31 maps to 20.
+
+Verify:
+- Independent stage check: -31^2 + -5 = 956; digit sum(956) = 20.
+- The boxed answer is 20.
+
+\boxed{20}

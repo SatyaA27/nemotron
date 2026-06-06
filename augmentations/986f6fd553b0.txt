@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (47, 48) -> 23
+2. (121, 61) -> 45
+3. (14, 36) -> 12
+4. (15, 48) -> 15
+
+Query:
+(125, 18) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> right shift shift=2.
+2. add -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (47, 48): 47 + 48 = 95; 95 >> 2 = 23; output 23.
+  - (121, 61): 121 + 61 = 182; 182 >> 2 = 45; output 45.
+  - (14, 36): 14 + 36 = 50; 50 >> 2 = 12; output 12.
+  - Matches every demonstration.
+- Candidate 2 fails: (47, 48) would map to 59, but the demonstration output is 23.
+
+Apply:
+- 125 + 18 = 143.
+- 143 >> 2 = 35.
+- Therefore (125, 18) maps to 35.
+
+Verify:
+- Independent stage check: 125 + 18 = 143; 143 >> 2 = 35.
+- The boxed answer is 35.
+
+\boxed{35}

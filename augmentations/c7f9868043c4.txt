@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (39, 29) -> 40
+2. (83, 12) -> 284
+3. (66, 48) -> 72
+4. (33, 39) -> 24
+5. (18, 11) -> 28
+6. (77, 12) -> 260
+
+Query:
+(71, 28) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> left shift shift=2.
+2. and -> left shift shift=2.
+3. abs diff -> digit product.
+4. multiply -> left shift shift=2.
+5. abs diff -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (39, 29) would map to 272, but the demonstration output is 40.
+- Candidate 2 fails: (39, 29) would map to 20, but the demonstration output is 40.
+- Candidate 3 fails: (39, 29) would map to 0, but the demonstration output is 40.
+- Candidate 4 fails: (39, 29) would map to 4524, but the demonstration output is 40.
+- Candidate 5 checks:
+  - (39, 29): |39 - 29| = 10; 10 << 2 = 40; output 40.
+  - (83, 12): |83 - 12| = 71; 71 << 2 = 284; output 284.
+  - (66, 48): |66 - 48| = 18; 18 << 2 = 72; output 72.
+  - Matches every demonstration.
+
+Apply:
+- |71 - 28| = 43.
+- 43 << 2 = 172.
+- Therefore (71, 28) maps to 172.
+
+Verify:
+- Independent stage check: |71 - 28| = 43; 43 << 2 = 172.
+- The boxed answer is 172.
+
+\boxed{172}

@@ -1,0 +1,160 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "xor -> mask bits mask=7 -> count set bits",
+    "multiply -> mask bits mask=7 -> count set bits",
+    "or -> count set bits width=8 -> count set bits",
+    "or -> affine a=2, b=1 -> count set bits",
+    "or -> mask bits mask=7 -> count set bits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      1,
+      33
+    ],
+    [
+      83,
+      38
+    ],
+    [
+      59,
+      48
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      69,
+      23
+    ]
+  ],
+  "demonstration_outputs": [
+    "1",
+    "3",
+    "2",
+    "2",
+    "3"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "or -> mask bits mask=7 -> count set bits"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "prompt_hash": "2da7079e28e5",
+  "prompt_style": "plain",
+  "query_input": [
+    79,
+    50
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(79, 50)",
+      "output": "127",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "127",
+      "output": "7",
+      "stage": "mask bits mask=7",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "7",
+      "output": "3",
+      "stage": "count set bits",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "or -> mask bits mask=7 -> count set bits",
+  "rule_primitives": [
+    "count_set_bits",
+    "mask_bits",
+    "or"
+  ],
+  "simplification_reason": "canonicalized_count_width_after_mask",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_mask_bits_then_count_set_bits"
+}

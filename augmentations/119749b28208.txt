@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 56 -> 8
+2. 99 -> 18
+3. -6 -> 12
+4. 74 -> 17
+5. -36 -> 21
+6. -13 -> 10
+
+Query:
+-17 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then left shift shift=2; otherwise square offset b=3 -> swap digits.
+2. if x is nonnegative then square offset b=3; otherwise left shift shift=2 -> digit sum.
+3. if x is nonnegative then left shift shift=2; otherwise square offset b=3 -> affine a=2, b=1.
+4. if x has at least 2 digits then left shift shift=2; otherwise square offset b=3 -> digit sum.
+5. if x is nonnegative then left shift shift=2; otherwise square offset b=3 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 56 would map to 422, but the demonstration output is 8.
+- Candidate 2 fails: 56 would map to 16, but the demonstration output is 8.
+- Candidate 3 fails: 56 would map to 449, but the demonstration output is 8.
+- Candidate 4 fails: -36 would map to 9, but the demonstration output is 21.
+- Candidate 5 checks:
+  - 56: 56 << 2 = 224; digit sum(224) = 8; output 8.
+  - 99: 99 << 2 = 396; digit sum(396) = 18; output 18.
+  - -6: -6^2 + 3 = 39; digit sum(39) = 12; output 12.
+  - Matches every demonstration.
+
+Apply:
+- -17: x is nonnegative is False; use square offset b=3.
+- -17^2 + 3 = 292.
+- digit sum(292) = 13.
+- Therefore -17 maps to 13.
+
+Verify:
+- Independent stage check: -17^2 + 3 = 292; digit sum(292) = 13.
+- The boxed answer is 13.
+
+\boxed{13}

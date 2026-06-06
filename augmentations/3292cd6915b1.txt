@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5385, 4370) -> 19314
+2. (8541, 3742) -> 2570
+3. (8062, 148) -> 16204
+4. (2558, 1182) -> 7264
+
+Query:
+(1962, 2081) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> affine a=2, b=4.
+2. digit sum pair -> reverse digits.
+3. and -> affine a=2, b=4.
+
+Testing:
+- Candidate 1 checks:
+  - (5385, 4370): 5385 digit_sum_pair 4370 = 9655; 2*9655 + 4 = 19314; output 19314.
+  - (8541, 3742): 8541 digit_sum_pair 3742 = 1283; 2*1283 + 4 = 2570; output 2570.
+  - (8062, 148): 8062 digit_sum_pair 148 = 8100; 2*8100 + 4 = 16204; output 16204.
+  - Matches every demonstration.
+- Candidate 2 fails: (5385, 4370) would map to 5569, but the demonstration output is 19314.
+- Candidate 3 fails: (5385, 4370) would map to 8708, but the demonstration output is 19314.
+
+Apply:
+- 1962 digit_sum_pair 2081 = 3943.
+- 2*3943 + 4 = 7890.
+- Therefore (1962, 2081) maps to 7890.
+
+Verify:
+- Independent stage check: 1962 digit_sum_pair 2081 = 3943; 2*3943 + 4 = 7890.
+- The boxed answer is 7890.
+
+\boxed{7890}

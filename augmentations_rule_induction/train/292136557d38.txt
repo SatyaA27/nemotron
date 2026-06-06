@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 70 ^ # -> 3
+2. 76 ^ # -> 1
+3. 74 ^ # -> 3
+4. 15 ^ # -> 2
+5. 5 ^ # -> 0
+6. 75 ^ # -> 2
+7. 97 ^ # -> 0
+
+Query:
+63 ^ # -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=-3 -> reverse digits.
+2. digit sum -> mask bits mask=3.
+3. swap digits -> mask bits mask=3.
+4. affine a=3, b=-3 -> mask bits mask=3.
+5. mask bits mask=7 -> mask bits mask=3.
+
+Testing:
+- Candidate 1 fails: 70 would map to 702, but the demonstration output is 3.
+- Candidate 2 fails: 5 would map to 1, but the demonstration output is 0.
+- Candidate 3 fails: 76 would map to 3, but the demonstration output is 1.
+- Candidate 4 checks:
+  - 70: 3*70 + -3 = 207; 207 & 3 = 3; output 3.
+  - 76: 3*76 + -3 = 225; 225 & 3 = 1; output 1.
+  - 74: 3*74 + -3 = 219; 219 & 3 = 3; output 3.
+  - Matches every demonstration.
+- Candidate 5 fails: 70 would map to 2, but the demonstration output is 3.
+
+Apply:
+- 3*63 + -3 = 186.
+- 186 & 3 = 2.
+- Therefore 63 ^ # maps to 2.
+
+Verify:
+- Independent stage check: 3*63 + -3 = 186; 186 & 3 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

@@ -1,0 +1,121 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "affine a=3, b=9 -> reverse digits",
+    "affine a=3, b=9 -> digit sum",
+    "affine a=3, b=10 -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    15,
+    63,
+    20,
+    6,
+    5
+  ],
+  "demonstration_outputs": [
+    "45",
+    "891",
+    "96",
+    "72",
+    "42"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "affine a=3, b=9 -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "e9c552c53622",
+  "prompt_style": "symbol_sequence",
+  "query_input": 97,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "97",
+      "output": "300",
+      "stage": "affine a=3, b=9",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "300",
+      "output": "3",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "affine a=3, b=9 -> reverse digits",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "@",
+    "^"
+  ],
+  "template": "symbol_sequence_affine_reverse_digits"
+}

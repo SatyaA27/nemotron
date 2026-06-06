@@ -1,0 +1,193 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-2229",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then multiply; otherwise mod -> affine a=-2, b=-3",
+    "if a and b have the same digit length then multiply; otherwise mod -> affine a=-2, b=-3",
+    "if a and b have the same digit length then mod; otherwise multiply -> affine a=-2, b=-3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      11,
+      9
+    ],
+    [
+      10,
+      44
+    ],
+    [
+      57,
+      14
+    ],
+    [
+      97,
+      40
+    ],
+    [
+      42,
+      5
+    ],
+    [
+      91,
+      31
+    ],
+    [
+      75,
+      27
+    ]
+  ],
+  "demonstration_outputs": [
+    "-7",
+    "-883",
+    "-1599",
+    "-7763",
+    "-7",
+    "-5645",
+    "-4053"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then multiply; otherwise mod -> affine a=-2, b=-3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "ab5c15178d85",
+  "prompt_style": "plain",
+  "query_input": [
+    53,
+    21
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(53, 21)",
+      "output": "1113",
+      "stage": "if a and b have the same digit length then multiply; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1113",
+      "output": "-2229",
+      "stage": "affine a=-2, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then multiply; otherwise mod -> affine a=-2, b=-3",
+  "rule_primitives": [
+    "affine",
+    "mod",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_multiply_mod_then_affine"
+}

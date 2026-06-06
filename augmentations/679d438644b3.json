@@ -1,0 +1,146 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-62",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 4
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=-2",
+    "if x is nonnegative then reverse digits; otherwise square offset b=-2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    -4,
+    6,
+    -31,
+    96,
+    99,
+    75
+  ],
+  "demonstration_outputs": [
+    "14",
+    "34",
+    "-13",
+    "69",
+    "99",
+    "57"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise square offset b=-2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "73ab45a56bfd",
+  "prompt_style": "plain",
+  "query_input": -26,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "-26",
+      "output": "-62",
+      "stage": "if x has at least 2 digits then reverse digits; otherwise square offset b=-2",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then reverse digits; otherwise square offset b=-2",
+  "rule_primitives": [
+    "reverse_digits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_reverse_digits_square_offset"
+}

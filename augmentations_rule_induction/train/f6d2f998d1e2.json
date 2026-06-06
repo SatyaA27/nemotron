@@ -1,0 +1,144 @@
+{
+  "ambiguity_reason": "",
+  "answer": "18",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "abs diff -> mask bits mask=7",
+    "abs diff -> right shift shift=2",
+    "add -> right shift shift=2",
+    "abs diff -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      33,
+      1
+    ],
+    [
+      52,
+      3
+    ],
+    [
+      99,
+      6
+    ],
+    [
+      28,
+      16
+    ],
+    [
+      54,
+      7
+    ],
+    [
+      48,
+      26
+    ],
+    [
+      28,
+      17
+    ]
+  ],
+  "demonstration_outputs": [
+    "8",
+    "12",
+    "23",
+    "3",
+    "11",
+    "5",
+    "2"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> right shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "4d63add64dd5",
+  "prompt_style": "plain",
+  "query_input": [
+    111,
+    37
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(111, 37)",
+      "output": "74",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "74",
+      "output": "18",
+      "stage": "right shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> right shift shift=2",
+  "rule_primitives": [
+    "abs_diff",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_right_shift"
+}

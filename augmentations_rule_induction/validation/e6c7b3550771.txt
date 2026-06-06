@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (274, 21) -> 2104
+2. (148, 139) -> 248
+3. (213, 87) -> 1040
+4. (210, 111) -> 1512
+
+Query:
+(231, 122) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> reverse digits.
+2. xor -> left shift shift=3.
+
+Testing:
+- Candidate 1 fails: (274, 21) would map to 362, but the demonstration output is 2104.
+- Candidate 2 checks:
+  - (274, 21): 274 xor 21 = 263; 263 << 3 = 2104; output 2104.
+  - (148, 139): 148 xor 139 = 31; 31 << 3 = 248; output 248.
+  - (213, 87): 213 xor 87 = 130; 130 << 3 = 1040; output 1040.
+  - Matches every demonstration.
+
+Apply:
+- 231 xor 122 = 157.
+- 157 << 3 = 1256.
+- Therefore (231, 122) maps to 1256.
+
+Verify:
+- Independent stage check: 231 xor 122 = 157; 157 << 3 = 1256.
+- The boxed answer is 1256.
+
+\boxed{1256}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6888, 916) -> 35664782
+2. (8179, 852) -> 53684927
+3. (6515, 2148) -> 19070687
+4. (2926, 938) -> 3952142
+5. (7436, 1338) -> 37185602
+6. (7395, 2784) -> 21261319
+7. (1856, 2453) -> 356407
+
+Query:
+(5470, 532) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> square offset b=-2.
+2. abs diff -> square offset b=-2.
+
+Testing:
+- Candidate 1 fails: (6888, 916) would map to 226574, but the demonstration output is 35664782.
+- Candidate 2 checks:
+  - (6888, 916): |6888 - 916| = 5972; 5972^2 + -2 = 35664782; output 35664782.
+  - (8179, 852): |8179 - 852| = 7327; 7327^2 + -2 = 53684927; output 53684927.
+  - (6515, 2148): |6515 - 2148| = 4367; 4367^2 + -2 = 19070687; output 19070687.
+  - Matches every demonstration.
+
+Apply:
+- |5470 - 532| = 4938.
+- 4938^2 + -2 = 24383842.
+- Therefore (5470, 532) maps to 24383842.
+
+Verify:
+- Independent stage check: |5470 - 532| = 4938; 4938^2 + -2 = 24383842.
+- The boxed answer is 24383842.
+
+\boxed{24383842}

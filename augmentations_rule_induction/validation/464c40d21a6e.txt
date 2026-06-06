@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6 -> 38
+2. 123 -> 1091
+3. -67 -> 13454
+4. 70 -> 614
+5. -85 -> 21662
+6. 58 -> 506
+7. -38 -> 4319
+
+Query:
+2 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> mask bits mask=7.
+2. if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> affine a=3, b=11.
+3. if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> digit sum.
+4. if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> digit product.
+5. if x is nonnegative then affine a=3, b=-9; otherwise square offset b=-8 -> affine a=3, b=12.
+
+Testing:
+- Candidate 1 fails: 6 would map to 1, but the demonstration output is 38.
+- Candidate 2 checks:
+  - 6: 3*6 + -9 = 9; 3*9 + 11 = 38; output 38.
+  - 123: 3*123 + -9 = 360; 3*360 + 11 = 1091; output 1091.
+  - -67: -67^2 + -8 = 4481; 3*4481 + 11 = 13454; output 13454.
+  - Matches every demonstration.
+- Candidate 3 fails: 6 would map to 9, but the demonstration output is 38.
+- Candidate 4 fails: 6 would map to 9, but the demonstration output is 38.
+- Candidate 5 fails: 6 would map to 39, but the demonstration output is 38.
+
+Apply:
+- 2: x is nonnegative is True; use affine a=3, b=-9.
+- 3*2 + -9 = -3.
+- 3*-3 + 11 = 2.
+- Therefore 2 maps to 2.
+
+Verify:
+- Independent stage check: 3*2 + -9 = -3; 3*-3 + 11 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

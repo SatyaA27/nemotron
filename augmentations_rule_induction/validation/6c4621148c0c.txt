@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 237 -> 732|42
+2. 212 -> 5|5
+3. 279 -> 972|126
+4. 224 -> 8|8
+5. 107 -> 701|0
+6. 227 -> 722|28
+7. 194 -> 14|4
+
+Query:
+175 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then reverse digits; otherwise digit sum -> concatenate intermediate values.
+2. if x is odd then digit sum; otherwise reverse digits -> concatenate intermediate values.
+3. concatenate intermediate values -> if x is odd then reverse digits; otherwise digit sum.
+4. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+5. if x has at least 2 digits then reverse digits; otherwise digit sum -> concatenate intermediate values.
+
+Testing:
+- Candidate 1 fails: 212 would map to 212|4, but the demonstration output is 5|5.
+- Candidate 2 fails: 237 would map to 12|2, but the demonstration output is 732|42.
+- Candidate 3 fails: 237 would map to <invalid>, but the demonstration output is 732|42.
+- Candidate 4 checks:
+  - 237: reverse digits(237) = 732; concatenate intermediate values gives 732|42; output 732|42.
+  - 212: digit sum(212) = 5; concatenate intermediate values gives 5|5; output 5|5.
+  - 279: reverse digits(279) = 972; concatenate intermediate values gives 972|126; output 972|126.
+  - Matches every demonstration.
+- Candidate 5 fails: 212 would map to 212|4, but the demonstration output is 5|5.
+
+Apply:
+- 175: x is odd is True; use reverse digits.
+- reverse digits(175) = 571.
+- concatenate intermediate values gives 571|35.
+- Therefore 175 maps to 571|35.
+
+Verify:
+- Independent stage check: reverse digits(175) = 571; concatenate intermediate values gives 571|35.
+- The boxed answer is 571|35.
+
+\boxed{571|35}

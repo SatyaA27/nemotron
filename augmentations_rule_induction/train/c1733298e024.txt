@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (30, 26) -> 26
+2. (108, 49) -> 32
+3. (102, 59) -> 34
+4. (26, 2) -> 2
+5. (57, 16) -> 16
+6. (27, 1) -> 1
+
+Query:
+(107, 24) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and.
+2. add.
+
+Testing:
+- Candidate 1 checks:
+  - (30, 26): 30 and 26 = 26; output 26.
+  - (108, 49): 108 and 49 = 32; output 32.
+  - (102, 59): 102 and 59 = 34; output 34.
+  - Matches every demonstration.
+- Candidate 2 fails: (30, 26) would map to 56, but the demonstration output is 26.
+
+Apply:
+- 107 and 24 = 8.
+- Therefore (107, 24) maps to 8.
+
+Verify:
+- Independent stage check: 107 and 24 = 8.
+- The boxed answer is 8.
+
+\boxed{8}

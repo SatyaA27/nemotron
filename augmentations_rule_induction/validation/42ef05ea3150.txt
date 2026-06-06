@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (28, 54) -> 1512
+2. (21, 22) -> 462
+3. (25, 64) -> 1600
+4. (143, 6) -> 143
+5. (139, 5) -> 143
+6. (38, 42) -> 1596
+7. (63, 10) -> 630
+
+Query:
+(113, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then multiply; otherwise or.
+2. if a and b have the same digit length then or; otherwise multiply.
+3. if a and b have the same digit length then multiply; otherwise or.
+4. if a is greater than b then multiply; otherwise or.
+
+Testing:
+- Candidate 1 fails: (28, 54) would map to <invalid>, but the demonstration output is 1512.
+- Candidate 2 fails: (28, 54) would map to 62, but the demonstration output is 1512.
+- Candidate 3 checks:
+  - (28, 54): (28, 54): a and b have the same digit length is True; use multiply; 28 * 54 = 1512; output 1512.
+  - (21, 22): (21, 22): a and b have the same digit length is True; use multiply; 21 * 22 = 462; output 462.
+  - (25, 64): (25, 64): a and b have the same digit length is True; use multiply; 25 * 64 = 1600; output 1600.
+  - Matches every demonstration.
+- Candidate 4 fails: (28, 54) would map to 62, but the demonstration output is 1512.
+
+Apply:
+- (113, 21): a and b have the same digit length is False; use or.
+- 113 or 21 = 117.
+- Therefore (113, 21) maps to 117.
+
+Verify:
+- Independent stage check: (113, 21): a and b have the same digit length is False; use or; 113 or 21 = 117.
+- The boxed answer is 117.
+
+\boxed{117}

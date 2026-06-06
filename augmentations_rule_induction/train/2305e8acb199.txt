@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6152, 1555) -> 3
+2. (9717, 2663) -> 0
+3. (4105, 1142) -> 3
+4. (2819, 2355) -> 2
+5. (8988, 2569) -> 1
+
+Query:
+(8613, 3494) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> mask bits mask=3.
+2. add -> digit product.
+3. add -> reverse digits.
+4. add -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (6152, 1555): 6152 + 1555 = 7707; 7707 & 3 = 3; output 3.
+  - (9717, 2663): 9717 + 2663 = 12380; 12380 & 3 = 0; output 0.
+  - (4105, 1142): 4105 + 1142 = 5247; 5247 & 3 = 3; output 3.
+  - Matches every demonstration.
+- Candidate 2 fails: (6152, 1555) would map to 0, but the demonstration output is 3.
+- Candidate 3 fails: (6152, 1555) would map to 7077, but the demonstration output is 3.
+- Candidate 4 fails: (6152, 1555) would map to 4, but the demonstration output is 3.
+
+Apply:
+- 8613 + 3494 = 12107.
+- 12107 & 3 = 3.
+- Therefore (8613, 3494) maps to 3.
+
+Verify:
+- Independent stage check: 8613 + 3494 = 12107; 12107 & 3 = 3.
+- The boxed answer is 3.
+
+\boxed{3}

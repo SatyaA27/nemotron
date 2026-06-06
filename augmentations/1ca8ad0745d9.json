@@ -1,0 +1,151 @@
+{
+  "ambiguity_reason": "",
+  "answer": "140",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then left shift shift=1; otherwise square offset b=-5",
+    "if a is greater than b then left shift shift=1; otherwise square offset b=-5",
+    "if x has at least 2 digits then square offset b=-5; otherwise left shift shift=1",
+    "if x is nonnegative then left shift shift=1; otherwise square offset b=-5",
+    "if a and b have the same digit length then left shift shift=1; otherwise square offset b=-5"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    6,
+    18,
+    -42,
+    4
+  ],
+  "demonstration_outputs": [
+    "31",
+    "36",
+    "-84",
+    "11"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then left shift shift=1; otherwise square offset b=-5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -5
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "11800078ab15",
+  "prompt_style": "plain",
+  "query_input": 70,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "70",
+      "output": "140",
+      "stage": "if x has at least 2 digits then left shift shift=1; otherwise square offset b=-5",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -5
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then left shift shift=1; otherwise square offset b=-5",
+  "rule_primitives": [
+    "left_shift",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -5
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_left_shift_square_offset"
+}

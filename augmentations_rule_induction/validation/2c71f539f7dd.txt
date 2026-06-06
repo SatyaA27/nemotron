@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 45786 -> 45158392
+2. 43193 -> 104968
+3. 31461 -> 5176
+4. 42739 -> 2286136
+5. 19007 -> -8
+6. 21566 -> 129592
+
+Query:
+39387 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> digit sum.
+2. digit product -> square offset b=-8.
+
+Testing:
+- Candidate 1 fails: 45786 would map to 15, but the demonstration output is 45158392.
+- Candidate 2 checks:
+  - 45786: digit product(45786) = 6720; 6720^2 + -8 = 45158392; output 45158392.
+  - 43193: digit product(43193) = 324; 324^2 + -8 = 104968; output 104968.
+  - 31461: digit product(31461) = 72; 72^2 + -8 = 5176; output 5176.
+  - Matches every demonstration.
+
+Apply:
+- digit product(39387) = 4536.
+- 4536^2 + -8 = 20575288.
+- Therefore 39387 maps to 20575288.
+
+Verify:
+- Independent stage check: digit product(39387) = 4536; 4536^2 + -8 = 20575288.
+- The boxed answer is 20575288.
+
+\boxed{20575288}

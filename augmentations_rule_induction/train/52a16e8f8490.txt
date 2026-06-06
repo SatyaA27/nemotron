@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6083, 1600) -> 1920
+2. (4423, 4638) -> 2265
+3. (1606, 674) -> 570
+4. (4577, 3659) -> 2059
+5. (6611, 1193) -> 1951
+6. (1966, 4095) -> 1515
+7. (8513, 274) -> 2196
+
+Query:
+(2814, 15) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> right shift shift=2.
+2. multiply -> right shift shift=2.
+3. add -> affine a=2, b=1.
+4. add -> reverse digits.
+5. and -> right shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (6083, 1600): 6083 + 1600 = 7683; 7683 >> 2 = 1920; output 1920.
+  - (4423, 4638): 4423 + 4638 = 9061; 9061 >> 2 = 2265; output 2265.
+  - (1606, 674): 1606 + 674 = 2280; 2280 >> 2 = 570; output 570.
+  - Matches every demonstration.
+- Candidate 2 fails: (6083, 1600) would map to 2433200, but the demonstration output is 1920.
+- Candidate 3 fails: (6083, 1600) would map to 15367, but the demonstration output is 1920.
+- Candidate 4 fails: (6083, 1600) would map to 3867, but the demonstration output is 1920.
+- Candidate 5 fails: (6083, 1600) would map to 400, but the demonstration output is 1920.
+
+Apply:
+- 2814 + 15 = 2829.
+- 2829 >> 2 = 707.
+- Therefore (2814, 15) maps to 707.
+
+Verify:
+- Independent stage check: 2814 + 15 = 2829; 2829 >> 2 = 707.
+- The boxed answer is 707.
+
+\boxed{707}

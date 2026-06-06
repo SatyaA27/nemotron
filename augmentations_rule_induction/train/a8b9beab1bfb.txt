@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9707, 2401) -> 12
+2. (4624, 3508) -> 14
+3. (9554, 2101) -> 18
+4. (4348, 673) -> 8
+5. (9679, 4675) -> 17
+
+Query:
+(4161, 4859) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> count set bits width=8.
+2. add -> affine a=2, b=1.
+3. digit sum -> add.
+4. add -> digit sum.
+5. and -> digit sum.
+
+Testing:
+- Candidate 1 fails: (9707, 2401) would map to 3, but the demonstration output is 12.
+- Candidate 2 fails: (9707, 2401) would map to 24217, but the demonstration output is 12.
+- Candidate 3 fails: (9707, 2401) would map to <invalid>, but the demonstration output is 12.
+- Candidate 4 checks:
+  - (9707, 2401): 9707 + 2401 = 12108; digit sum(12108) = 12; output 12.
+  - (4624, 3508): 4624 + 3508 = 8132; digit sum(8132) = 14; output 14.
+  - (9554, 2101): 9554 + 2101 = 11655; digit sum(11655) = 18; output 18.
+  - Matches every demonstration.
+- Candidate 5 fails: (9707, 2401) would map to 11, but the demonstration output is 12.
+
+Apply:
+- 4161 + 4859 = 9020.
+- digit sum(9020) = 11.
+- Therefore (4161, 4859) maps to 11.
+
+Verify:
+- Independent stage check: 4161 + 4859 = 9020; digit sum(9020) = 11.
+- The boxed answer is 11.
+
+\boxed{11}

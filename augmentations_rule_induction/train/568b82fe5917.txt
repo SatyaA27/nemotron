@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (16, 21) -> 564474
+2. (97, 46) -> 99547214
+3. (48, 34) -> 13317114
+4. (78, 32) -> 31150074
+5. (61, 21) -> 8204799
+
+Query:
+(5, 28) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-2 -> affine a=5, b=4.
+2. multiply -> square offset b=-2 -> affine a=5, b=5.
+3. multiply -> square offset b=-2 -> digit sum.
+4. multiply -> square offset b=-2 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (16, 21): 336^2 + -2 = 112894; 5*112894 + 4 = 564474; output 564474.
+  - (97, 46): 4462^2 + -2 = 19909442; 5*19909442 + 4 = 99547214; output 99547214.
+  - (48, 34): 1632^2 + -2 = 2663422; 5*2663422 + 4 = 13317114; output 13317114.
+  - Matches every demonstration.
+- Candidate 2 fails: (16, 21) would map to 564475, but the demonstration output is 564474.
+- Candidate 3 fails: (16, 21) would map to 25, but the demonstration output is 564474.
+- Candidate 4 fails: (16, 21) would map to 412891, but the demonstration output is 564474.
+
+Apply:
+- 5 * 28 = 140.
+- 140^2 + -2 = 19598.
+- 5*19598 + 4 = 97994.
+- Therefore (5, 28) maps to 97994.
+
+Verify:
+- Independent stage check: 140^2 + -2 = 19598; 5*19598 + 4 = 97994.
+- The boxed answer is 97994.
+
+\boxed{97994}

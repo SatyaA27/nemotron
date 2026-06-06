@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 5 & @ -> 9
+2. 63 & @ -> 8
+3. 31 & @ -> 7
+4. 97 & @ -> 13
+
+Query:
+40 & @ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=1 -> digit sum.
+2. affine a=-2, b=1 -> swap digits.
+3. affine a=-2, b=1 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 5: -2*5 + 1 = -9; digit sum(-9) = 9; output 9.
+  - 63: -2*63 + 1 = -125; digit sum(-125) = 8; output 8.
+  - 31: -2*31 + 1 = -61; digit sum(-61) = 7; output 7.
+  - Matches every demonstration.
+- Candidate 2 fails: 5 would map to -9, but the demonstration output is 9.
+- Candidate 3 fails: 5 would map to -17, but the demonstration output is 9.
+
+Apply:
+- -2*40 + 1 = -79.
+- digit sum(-79) = 16.
+- Therefore 40 & @ maps to 16.
+
+Verify:
+- Independent stage check: -2*40 + 1 = -79; digit sum(-79) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

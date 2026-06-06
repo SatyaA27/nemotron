@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1483, 1341) -> 2724
+2. (4079, 1549) -> 5518
+3. (5689, 2045) -> 7624
+4. (8197, 3276) -> 1363
+5. (1318, 934) -> 1242
+6. (1561, 2178) -> 3639
+7. (9744, 1261) -> 905
+
+Query:
+(2802, 248) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add.
+2. mod.
+3. multiply.
+4. digit sum pair.
+5. or.
+
+Testing:
+- Candidate 1 fails: (1483, 1341) would map to 2824, but the demonstration output is 2724.
+- Candidate 2 fails: (1483, 1341) would map to 142, but the demonstration output is 2724.
+- Candidate 3 fails: (1483, 1341) would map to 1988703, but the demonstration output is 2724.
+- Candidate 4 checks:
+  - (1483, 1341): 1483 digit_sum_pair 1341 = 2724; output 2724.
+  - (4079, 1549): 4079 digit_sum_pair 1549 = 5518; output 5518.
+  - (5689, 2045): 5689 digit_sum_pair 2045 = 7624; output 7624.
+  - Matches every demonstration.
+- Candidate 5 fails: (1483, 1341) would map to 1535, but the demonstration output is 2724.
+
+Apply:
+- 2802 digit_sum_pair 248 = 2040.
+- Therefore (2802, 248) maps to 2040.
+
+Verify:
+- Independent stage check: 2802 digit_sum_pair 248 = 2040.
+- The boxed answer is 2040.
+
+\boxed{2040}

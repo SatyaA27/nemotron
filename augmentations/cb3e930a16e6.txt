@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5243 -> 3939
+2. 8590 -> 6450
+3. 8163 -> 6129
+4. 4895 -> 3678
+5. 3533 -> 2658
+6. 8041 -> 6039
+7. 7108 -> 5340
+
+Query:
+5427 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> affine a=3, b=9.
+2. right shift shift=2 -> digit sum.
+3. right shift shift=2 -> affine a=3, b=9.
+
+Testing:
+- Candidate 1 fails: 5243 would map to 31470, but the demonstration output is 3939.
+- Candidate 2 fails: 5243 would map to 5, but the demonstration output is 3939.
+- Candidate 3 checks:
+  - 5243: 5243 >> 2 = 1310; 3*1310 + 9 = 3939; output 3939.
+  - 8590: 8590 >> 2 = 2147; 3*2147 + 9 = 6450; output 6450.
+  - 8163: 8163 >> 2 = 2040; 3*2040 + 9 = 6129; output 6129.
+  - Matches every demonstration.
+
+Apply:
+- 5427 >> 2 = 1356.
+- 3*1356 + 9 = 4077.
+- Therefore 5427 maps to 4077.
+
+Verify:
+- Independent stage check: 5427 >> 2 = 1356; 3*1356 + 9 = 4077.
+- The boxed answer is 4077.
+
+\boxed{4077}

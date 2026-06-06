@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9, 33) -> 4
+2. (90, 17) -> 4
+3. (48, 2) -> 0
+4. (5, 55) -> 20
+5. (78, 34) -> 16
+
+Query:
+(83, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> mask bits mask=5 -> left shift shift=2.
+2. or -> mask bits mask=5 -> mask bits mask=7.
+3. multiply -> mask bits mask=5 -> left shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (9, 33): 41 & 5 = 1; 1 << 2 = 4; output 4.
+  - (90, 17): 91 & 5 = 1; 1 << 2 = 4; output 4.
+  - (48, 2): 50 & 5 = 0; 0 << 2 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: (9, 33) would map to 1, but the demonstration output is 4.
+- Candidate 3 fails: (90, 17) would map to 0, but the demonstration output is 4.
+
+Apply:
+- 83 or 25 = 91.
+- 91 & 5 = 1.
+- 1 << 2 = 4.
+- Therefore (83, 25) maps to 4.
+
+Verify:
+- Independent stage check: 91 & 5 = 1; 1 << 2 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

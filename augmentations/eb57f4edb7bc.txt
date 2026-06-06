@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9579, 551) -> 27064
+2. (3316, 4893) -> 21331
+3. (7175, 4023) -> 3598
+4. (8027, 3994) -> 5737
+5. (6722, 2905) -> 25885
+6. (2059, 3268) -> 15655
+
+Query:
+(9465, 372) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> digit product.
+2. digit sum pair -> mask bits mask=7.
+3. digit sum pair -> reverse digits.
+4. digit sum pair -> affine a=3, b=4.
+
+Testing:
+- Candidate 1 fails: (9579, 551) would map to 0, but the demonstration output is 27064.
+- Candidate 2 fails: (9579, 551) would map to 4, but the demonstration output is 27064.
+- Candidate 3 fails: (9579, 551) would map to 209, but the demonstration output is 27064.
+- Candidate 4 checks:
+  - (9579, 551): 9579 digit_sum_pair 551 = 9020; 3*9020 + 4 = 27064; output 27064.
+  - (3316, 4893): 3316 digit_sum_pair 4893 = 7109; 3*7109 + 4 = 21331; output 21331.
+  - (7175, 4023): 7175 digit_sum_pair 4023 = 1198; 3*1198 + 4 = 3598; output 3598.
+  - Matches every demonstration.
+
+Apply:
+- 9465 digit_sum_pair 372 = 9737.
+- 3*9737 + 4 = 29215.
+- Therefore (9465, 372) maps to 29215.
+
+Verify:
+- Independent stage check: 9465 digit_sum_pair 372 = 9737; 3*9737 + 4 = 29215.
+- The boxed answer is 29215.
+
+\boxed{29215}

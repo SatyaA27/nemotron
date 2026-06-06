@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 81 -> -655
+2. 5 -> -47
+3. -41 -> 21
+4. -27 -> 137
+5. 76 -> -615
+
+Query:
+75 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then swap digits; otherwise left shift shift=2 -> affine a=-2, b=-7.
+2. if x is nonnegative then left shift shift=2; otherwise swap digits -> affine a=-2, b=-7.
+3. if x is nonnegative then left shift shift=2; otherwise swap digits -> reverse digits.
+4. if x is odd then left shift shift=2; otherwise swap digits -> affine a=-2, b=-7.
+
+Testing:
+- Candidate 1 fails: 81 would map to -43, but the demonstration output is -655.
+- Candidate 2 checks:
+  - 81: 81 << 2 = 324; -2*324 + -7 = -655; output -655.
+  - 5: 5 << 2 = 20; -2*20 + -7 = -47; output -47.
+  - -41: swap digits(-41) = -14; -2*-14 + -7 = 21; output 21.
+  - Matches every demonstration.
+- Candidate 3 fails: 81 would map to 423, but the demonstration output is -655.
+- Candidate 4 fails: -41 would map to 321, but the demonstration output is 21.
+
+Apply:
+- 75: x is nonnegative is True; use left shift shift=2.
+- 75 << 2 = 300.
+- -2*300 + -7 = -607.
+- Therefore 75 maps to -607.
+
+Verify:
+- Independent stage check: 75 << 2 = 300; -2*300 + -7 = -607.
+- The boxed answer is -607.
+
+\boxed{-607}

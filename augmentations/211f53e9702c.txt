@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (97, 58) -> 12
+2. (110, 43) -> 4
+3. (24, 8) -> 0
+4. (61, 8) -> 4
+5. (77, 5) -> 0
+6. (100, 10) -> 8
+
+Query:
+(69, 3) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> reverse digits -> left shift shift=2.
+2. multiply -> mask bits mask=3 -> left shift shift=2.
+3. xor -> mask bits mask=1 -> left shift shift=2.
+4. xor -> mask bits mask=3 -> left shift shift=2.
+5. or -> mask bits mask=3 -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (97, 58) would map to 76, but the demonstration output is 12.
+- Candidate 2 fails: (97, 58) would map to 8, but the demonstration output is 12.
+- Candidate 3 fails: (97, 58) would map to 4, but the demonstration output is 12.
+- Candidate 4 checks:
+  - (97, 58): 91 & 3 = 3; 3 << 2 = 12; output 12.
+  - (110, 43): 69 & 3 = 1; 1 << 2 = 4; output 4.
+  - (24, 8): 16 & 3 = 0; 0 << 2 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 5 fails: (110, 43) would map to 12, but the demonstration output is 4.
+
+Apply:
+- 69 xor 3 = 70.
+- 70 & 3 = 2.
+- 2 << 2 = 8.
+- Therefore (69, 3) maps to 8.
+
+Verify:
+- Independent stage check: 70 & 3 = 2; 2 << 2 = 8.
+- The boxed answer is 8.
+
+\boxed{8}

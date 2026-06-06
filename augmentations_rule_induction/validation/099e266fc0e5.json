@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "288",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "mod -> digit sum",
+    "mod -> count set bits width=8",
+    "abs diff -> digit product",
+    "mod -> digit product",
+    "mod -> affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      50168,
+      1159
+    ],
+    [
+      18127,
+      20451
+    ],
+    [
+      43692,
+      1317
+    ],
+    [
+      50127,
+      19456
+    ],
+    [
+      47439,
+      4267
+    ],
+    [
+      18346,
+      25818
+    ],
+    [
+      49583,
+      24453
+    ]
+  ],
+  "demonstration_outputs": [
+    "9",
+    "112",
+    "6",
+    "10",
+    "0",
+    "576",
+    "294"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "eedaae1d28cf",
+  "prompt_style": "plain",
+  "query_input": [
+    22660,
+    10383
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(22660, 10383)",
+      "output": "1894",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1894",
+      "output": "288",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "mod_then_digit_product"
+}

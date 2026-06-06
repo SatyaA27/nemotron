@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (64, 28) -> 6464
+2. (49, 21) -> 3904
+3. (5, 49) -> 9664
+4. (52, 1) -> 12989
+5. (59, 37) -> 2404
+6. (52, 28) -> 2864
+7. (87, 23) -> 20464
+
+Query:
+(5, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-5 -> affine a=5, b=9.
+2. abs diff -> count set bits width=8 -> affine a=5, b=9.
+3. abs diff -> digit product -> affine a=5, b=9.
+4. abs diff -> square offset b=-5 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (64, 28): 36^2 + -5 = 1291; 5*1291 + 9 = 6464; output 6464.
+  - (49, 21): 28^2 + -5 = 779; 5*779 + 9 = 3904; output 3904.
+  - (5, 49): 44^2 + -5 = 1931; 5*1931 + 9 = 9664; output 9664.
+  - Matches every demonstration.
+- Candidate 2 fails: (64, 28) would map to 19, but the demonstration output is 6464.
+- Candidate 3 fails: (64, 28) would map to 99, but the demonstration output is 6464.
+- Candidate 4 fails: (64, 28) would map to 18, but the demonstration output is 6464.
+
+Apply:
+- |5 - 4| = 1.
+- 1^2 + -5 = -4.
+- 5*-4 + 9 = -11.
+- Therefore (5, 4) maps to -11.
+
+Verify:
+- Independent stage check: 1^2 + -5 = -4; 5*-4 + 9 = -11.
+- The boxed answer is -11.
+
+\boxed{-11}

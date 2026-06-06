@@ -1,0 +1,171 @@
+{
+  "ambiguity_reason": "",
+  "answer": "10",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x is odd then add; otherwise mod -> digit sum",
+    "if a is greater than b then add; otherwise mod -> reverse digits",
+    "if a is greater than b then add; otherwise mod -> affine a=2, b=1",
+    "if a is greater than b then add; otherwise mod -> digit product",
+    "if a is greater than b then add; otherwise mod -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      24,
+      24
+    ],
+    [
+      5,
+      15
+    ],
+    [
+      31,
+      30
+    ],
+    [
+      43,
+      18
+    ]
+  ],
+  "demonstration_outputs": [
+    "0",
+    "5",
+    "7",
+    "7"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a is greater than b then add; otherwise mod -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "e3fec59b7e2d",
+  "prompt_style": "plain",
+  "query_input": [
+    56,
+    26
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(56, 26)",
+      "output": "82",
+      "stage": "if a is greater than b then add; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "82",
+      "output": "10",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then add; otherwise mod -> digit sum",
+  "rule_primitives": [
+    "add",
+    "digit_sum",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_a_gt_b_add_mod_then_digit_sum"
+}

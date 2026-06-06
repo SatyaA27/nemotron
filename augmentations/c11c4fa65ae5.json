@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2702",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "reverse digits -> count set bits width=8",
+    "affine a=2, b=1 -> square offset b=-2",
+    "reverse digits -> square offset b=-2",
+    "reverse digits -> affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    40,
+    87,
+    76,
+    32,
+    24
+  ],
+  "demonstration_outputs": [
+    "14",
+    "6082",
+    "4487",
+    "527",
+    "1762"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse digits -> square offset b=-2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "85265792a974",
+  "prompt_style": "plain",
+  "query_input": 25,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "25",
+      "output": "52",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "52",
+      "output": "2702",
+      "stage": "square offset b=-2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> square offset b=-2",
+  "rule_primitives": [
+    "reverse_digits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_then_square"
+}

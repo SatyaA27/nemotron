@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2517, 3323) -> 2920
+2. (3011, 1018) -> 2014
+3. (4601, 176) -> 2388
+4. (7694, 1425) -> 4559
+5. (3998, 2248) -> 3123
+6. (2618, 715) -> 1666
+
+Query:
+(5321, 3290) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=1.
+2. add -> right shift shift=1.
+
+Testing:
+- Candidate 1 fails: (2517, 3323) would map to 11681, but the demonstration output is 2920.
+- Candidate 2 checks:
+  - (2517, 3323): 2517 + 3323 = 5840; 5840 >> 1 = 2920; output 2920.
+  - (3011, 1018): 3011 + 1018 = 4029; 4029 >> 1 = 2014; output 2014.
+  - (4601, 176): 4601 + 176 = 4777; 4777 >> 1 = 2388; output 2388.
+  - Matches every demonstration.
+
+Apply:
+- 5321 + 3290 = 8611.
+- 8611 >> 1 = 4305.
+- Therefore (5321, 3290) maps to 4305.
+
+Verify:
+- Independent stage check: 5321 + 3290 = 8611; 8611 >> 1 = 4305.
+- The boxed answer is 4305.
+
+\boxed{4305}

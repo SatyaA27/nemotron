@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 9735 -> 28933636
+2. 3961 -> 2866244
+3. 3163 -> 13053764
+4. 1423 -> 10504076
+5. 1800 -> 6556
+6. 8839 -> 88134539
+7. 6761 -> 2808971
+
+Query:
+4098 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit product.
+2. affine a=2, b=1 -> square offset b=-5.
+3. reverse digits -> square offset b=-5.
+
+Testing:
+- Candidate 1 fails: 9735 would map to 945, but the demonstration output is 28933636.
+- Candidate 2 fails: 9735 would map to 379119836, but the demonstration output is 28933636.
+- Candidate 3 checks:
+  - 9735: reverse digits(9735) = 5379; 5379^2 + -5 = 28933636; output 28933636.
+  - 3961: reverse digits(3961) = 1693; 1693^2 + -5 = 2866244; output 2866244.
+  - 3163: reverse digits(3163) = 3613; 3613^2 + -5 = 13053764; output 13053764.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(4098) = 8904.
+- 8904^2 + -5 = 79281211.
+- Therefore 4098 maps to 79281211.
+
+Verify:
+- Independent stage check: reverse digits(4098) = 8904; 8904^2 + -5 = 79281211.
+- The boxed answer is 79281211.
+
+\boxed{79281211}

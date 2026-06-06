@@ -1,0 +1,191 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-332",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then affine a=-2, b=-3; otherwise square offset b=3 -> affine a=5, b=-7",
+    "if a and b have the same digit length then affine a=-2, b=-3; otherwise square offset b=3 -> affine a=5, b=-7",
+    "if x is nonnegative then affine a=-2, b=-3; otherwise square offset b=3 -> affine a=5, b=-7",
+    "if x has at least 2 digits then affine a=-2, b=-3; otherwise square offset b=3 -> digit sum",
+    "if a is greater than b then affine a=-2, b=-3; otherwise square offset b=3 -> affine a=5, b=-7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    20,
+    -31,
+    45,
+    30,
+    2,
+    70,
+    8
+  ],
+  "demonstration_outputs": [
+    "-222",
+    "288",
+    "-472",
+    "-322",
+    "28",
+    "-722",
+    "328"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then affine a=-2, b=-3; otherwise square offset b=3 -> affine a=5, b=-7"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 3
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": -3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "af10a891a98c",
+  "prompt_style": "plain",
+  "query_input": 31,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "31",
+      "output": "-65",
+      "stage": "if x has at least 2 digits then affine a=-2, b=-3; otherwise square offset b=3",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-65",
+      "output": "-332",
+      "stage": "affine a=5, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 3
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": -3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then affine a=-2, b=-3; otherwise square offset b=3 -> affine a=5, b=-7",
+  "rule_primitives": [
+    "affine",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": 3
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": -3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_affine_square_offset_then_affine"
+}

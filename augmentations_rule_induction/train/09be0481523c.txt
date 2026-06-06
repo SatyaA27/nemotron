@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (47, 43) -> 12
+2. (66, 48) -> 232
+3. (70, 22) -> 164
+4. (16, 3) -> 42
+5. (60, 7) -> 122
+
+Query:
+(94, 30) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> affine a=2, b=4.
+2. affine a=2, b=4 -> xor.
+3. add -> affine a=2, b=4.
+
+Testing:
+- Candidate 1 checks:
+  - (47, 43): 47 xor 43 = 4; 2*4 + 4 = 12; output 12.
+  - (66, 48): 66 xor 48 = 114; 2*114 + 4 = 232; output 232.
+  - (70, 22): 70 xor 22 = 80; 2*80 + 4 = 164; output 164.
+  - Matches every demonstration.
+- Candidate 2 fails: (47, 43) would map to <invalid>, but the demonstration output is 12.
+- Candidate 3 fails: (47, 43) would map to 184, but the demonstration output is 12.
+
+Apply:
+- 94 xor 30 = 64.
+- 2*64 + 4 = 132.
+- Therefore (94, 30) maps to 132.
+
+Verify:
+- Independent stage check: 94 xor 30 = 64; 2*64 + 4 = 132.
+- The boxed answer is 132.
+
+\boxed{132}

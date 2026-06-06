@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (43, 39) -> 21
+2. (78, 17) -> 12
+3. (50, 4) -> 10
+4. (5, 29) -> 6
+
+Query:
+(46, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then multiply; otherwise abs diff -> count set bits width=8.
+2. if a and b have the same digit length then multiply; otherwise abs diff -> digit sum.
+3. if x is odd then multiply; otherwise abs diff -> digit sum.
+4. if a and b have the same digit length then abs diff; otherwise multiply -> digit sum.
+5. if a and b have the same digit length then multiply; otherwise abs diff -> swap digits.
+
+Testing:
+- Candidate 1 fails: (43, 39) would map to 4, but the demonstration output is 21.
+- Candidate 2 checks:
+  - (43, 39): 43 * 39 = 1677; digit sum(1677) = 21; output 21.
+  - (78, 17): 78 * 17 = 1326; digit sum(1326) = 12; output 12.
+  - (50, 4): |50 - 4| = 46; digit sum(46) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 3 fails: (43, 39) would map to <invalid>, but the demonstration output is 21.
+- Candidate 4 fails: (43, 39) would map to 4, but the demonstration output is 21.
+- Candidate 5 fails: (43, 39) would map to 7671, but the demonstration output is 21.
+
+Apply:
+- (46, 44): a and b have the same digit length is True; use multiply.
+- 46 * 44 = 2024.
+- digit sum(2024) = 8.
+- Therefore (46, 44) maps to 8.
+
+Verify:
+- Independent stage check: 46 * 44 = 2024; digit sum(2024) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

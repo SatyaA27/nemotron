@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6394, 184) -> 1384142838011
+2. (4767, 2760) -> 173104543886395
+3. (7921, 4893) -> 1502140163047204
+4. (5106, 4805) -> 601933348548895
+
+Query:
+(5560, 4571) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> square offset b=-5.
+2. mod -> square offset b=-5.
+3. multiply -> square offset b=-5.
+4. multiply -> digit product.
+
+Testing:
+- Candidate 1 fails: (6394, 184) would map to 33851, but the demonstration output is 1384142838011.
+- Candidate 2 fails: (6394, 184) would map to 19039, but the demonstration output is 1384142838011.
+- Candidate 3 checks:
+  - (6394, 184): 6394 * 184 = 1176496; 1176496^2 + -5 = 1384142838011; output 1384142838011.
+  - (4767, 2760): 4767 * 2760 = 13156920; 13156920^2 + -5 = 173104543886395; output 173104543886395.
+  - (7921, 4893): 7921 * 4893 = 38757453; 38757453^2 + -5 = 1502140163047204; output 1502140163047204.
+  - Matches every demonstration.
+- Candidate 4 fails: (6394, 184) would map to 9072, but the demonstration output is 1384142838011.
+
+Apply:
+- 5560 * 4571 = 25414760.
+- 25414760^2 + -5 = 645910025857595.
+- Therefore (5560, 4571) maps to 645910025857595.
+
+Verify:
+- Independent stage check: 5560 * 4571 = 25414760; 25414760^2 + -5 = 645910025857595.
+- The boxed answer is 645910025857595.
+
+\boxed{645910025857595}

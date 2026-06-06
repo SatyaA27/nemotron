@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (80, 24) -> -1041
+2. (19, 28) -> -471
+3. (24, 31) -> -551
+4. (93, 2) -> -951
+5. (13, 46) -> -591
+6. (89, 30) -> -1191
+7. (12, 17) -> -291
+
+Query:
+(37, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=5, b=1 -> affine a=-2, b=1.
+2. multiply -> affine a=5, b=1 -> affine a=-2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (80, 24): 5*104 + 1 = 521; -2*521 + 1 = -1041; output -1041.
+  - (19, 28): 5*47 + 1 = 236; -2*236 + 1 = -471; output -471.
+  - (24, 31): 5*55 + 1 = 276; -2*276 + 1 = -551; output -551.
+  - Matches every demonstration.
+- Candidate 2 fails: (80, 24) would map to -19201, but the demonstration output is -1041.
+
+Apply:
+- 37 + 44 = 81.
+- 5*81 + 1 = 406.
+- -2*406 + 1 = -811.
+- Therefore (37, 44) maps to -811.
+
+Verify:
+- Independent stage check: 5*81 + 1 = 406; -2*406 + 1 = -811.
+- The boxed answer is -811.
+
+\boxed{-811}

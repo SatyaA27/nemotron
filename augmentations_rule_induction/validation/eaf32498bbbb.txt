@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 237 & ? -> 12
+2. 159 & ? -> 5
+3. 169 & ? -> 1
+4. 278 & ? -> 8
+5. 111 & ? -> 13
+
+Query:
+227 & ? -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=13 -> swap digits.
+2. digit product -> mask bits mask=13.
+3. affine a=2, b=1 -> mask bits mask=13.
+4. digit sum -> mask bits mask=13.
+5. swap digits -> mask bits mask=13.
+
+Testing:
+- Candidate 1 fails: 237 would map to 31, but the demonstration output is 12.
+- Candidate 2 fails: 237 would map to 8, but the demonstration output is 12.
+- Candidate 3 fails: 237 would map to 9, but the demonstration output is 12.
+- Candidate 4 fails: 159 would map to 13, but the demonstration output is 5.
+- Candidate 5 checks:
+  - 237: swap digits(237) = 732; 732 & 13 = 12; output 12.
+  - 159: swap digits(159) = 951; 951 & 13 = 5; output 5.
+  - 169: swap digits(169) = 961; 961 & 13 = 1; output 1.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(227) = 722.
+- 722 & 13 = 0.
+- Therefore 227 & ? maps to 0.
+
+Verify:
+- Independent stage check: swap digits(227) = 722; 722 & 13 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

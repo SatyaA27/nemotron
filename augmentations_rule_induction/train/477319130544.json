@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "10",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> mask bits mask=7",
+    "abs diff -> reverse bits width=4",
+    "xor -> affine a=2, b=1",
+    "xor -> reverse bits width=4"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      10,
+      16
+    ],
+    [
+      77,
+      17
+    ],
+    [
+      91,
+      15
+    ],
+    [
+      78,
+      25
+    ],
+    [
+      62,
+      16
+    ],
+    [
+      91,
+      25
+    ]
+  ],
+  "demonstration_outputs": [
+    "5",
+    "3",
+    "2",
+    "14",
+    "7",
+    "4"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> reverse bits width=4"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "1f393720bbd4",
+  "prompt_style": "plain",
+  "query_input": [
+    59,
+    46
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(59, 46)",
+      "output": "21",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "21",
+      "output": "10",
+      "stage": "reverse bits width=4",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> reverse bits width=4",
+  "rule_primitives": [
+    "reverse_bits",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_reverse_bits"
+}

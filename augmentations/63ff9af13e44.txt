@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 22) -> 17257
+2. (73, 30) -> 35049
+3. (14, 9) -> 2025
+4. (37, 47) -> 27833
+
+Query:
+(9, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=4, b=4 -> affine a=4, b=-7.
+2. multiply -> reverse digits -> affine a=4, b=-7.
+
+Testing:
+- Candidate 1 checks:
+  - (49, 22): 4*1078 + 4 = 4316; 4*4316 + -7 = 17257; output 17257.
+  - (73, 30): 4*2190 + 4 = 8764; 4*8764 + -7 = 35049; output 35049.
+  - (14, 9): 4*126 + 4 = 508; 4*508 + -7 = 2025; output 2025.
+  - Matches every demonstration.
+- Candidate 2 fails: (49, 22) would map to 34797, but the demonstration output is 17257.
+
+Apply:
+- 9 * 40 = 360.
+- 4*360 + 4 = 1444.
+- 4*1444 + -7 = 5769.
+- Therefore (9, 40) maps to 5769.
+
+Verify:
+- Independent stage check: 4*360 + 4 = 1444; 4*1444 + -7 = 5769.
+- The boxed answer is 5769.
+
+\boxed{5769}

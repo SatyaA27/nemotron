@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 169 -> 923513
+2. 202 -> 40796
+3. 111 -> 12313
+4. 204 -> 161596
+5. 237 -> 535816
+6. 212 -> 44936
+7. 215 -> 262136
+
+Query:
+264 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> count set bits width=8.
+2. square offset b=-8 -> reverse digits.
+3. affine a=2, b=1 -> square offset b=-8.
+4. reverse digits -> square offset b=-8.
+5. reverse digits -> digit product.
+
+Testing:
+- Candidate 1 fails: 169 would map to 3, but the demonstration output is 923513.
+- Candidate 2 fails: 169 would map to 35582, but the demonstration output is 923513.
+- Candidate 3 fails: 169 would map to 114913, but the demonstration output is 923513.
+- Candidate 4 checks:
+  - 169: reverse digits(169) = 961; 961^2 + -8 = 923513; output 923513.
+  - 202: reverse digits(202) = 202; 202^2 + -8 = 40796; output 40796.
+  - 111: reverse digits(111) = 111; 111^2 + -8 = 12313; output 12313.
+  - Matches every demonstration.
+- Candidate 5 fails: 169 would map to 54, but the demonstration output is 923513.
+
+Apply:
+- reverse digits(264) = 462.
+- 462^2 + -8 = 213436.
+- Therefore 264 maps to 213436.
+
+Verify:
+- Independent stage check: reverse digits(264) = 462; 462^2 + -8 = 213436.
+- The boxed answer is 213436.
+
+\boxed{213436}

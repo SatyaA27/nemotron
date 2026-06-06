@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (43, 27) -> 44
+2. (74, 59) -> 40
+3. (33, 39) -> 4
+4. (85, 61) -> 20
+5. (103, 42) -> 8
+6. (29, 2) -> 0
+
+Query:
+(19, 59) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> left shift shift=2 -> mask bits mask=15.
+2. and -> mask bits mask=15 -> digit product.
+3. and -> mask bits mask=15 -> count set bits.
+4. xor -> mask bits mask=15 -> left shift shift=2.
+5. and -> mask bits mask=15 -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (43, 27) would map to 12, but the demonstration output is 44.
+- Candidate 2 fails: (43, 27) would map to 1, but the demonstration output is 44.
+- Candidate 3 fails: (43, 27) would map to 3, but the demonstration output is 44.
+- Candidate 4 fails: (43, 27) would map to 0, but the demonstration output is 44.
+- Candidate 5 checks:
+  - (43, 27): 11 & 15 = 11; 11 << 2 = 44; output 44.
+  - (74, 59): 10 & 15 = 10; 10 << 2 = 40; output 40.
+  - (33, 39): 33 & 15 = 1; 1 << 2 = 4; output 4.
+  - Matches every demonstration.
+
+Apply:
+- 19 and 59 = 19.
+- 19 & 15 = 3.
+- 3 << 2 = 12.
+- Therefore (19, 59) maps to 12.
+
+Verify:
+- Independent stage check: 19 & 15 = 3; 3 << 2 = 12.
+- The boxed answer is 12.
+
+\boxed{12}

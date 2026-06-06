@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 42) -> 41429
+2. (90, 7) -> 47069
+3. (48, 47) -> 45149
+4. (36, 23) -> 17429
+5. (28, 26) -> 14604
+6. (67, 12) -> 31229
+
+Query:
+(50, 3) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=3 -> affine a=5, b=9.
+2. add -> square offset b=3 -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (49, 42): 91^2 + 3 = 8284; 5*8284 + 9 = 41429; output 41429.
+  - (90, 7): 97^2 + 3 = 9412; 5*9412 + 9 = 47069; output 47069.
+  - (48, 47): 95^2 + 3 = 9028; 5*9028 + 9 = 45149; output 45149.
+  - Matches every demonstration.
+- Candidate 2 fails: (49, 42) would map to 4, but the demonstration output is 41429.
+
+Apply:
+- 50 + 3 = 53.
+- 53^2 + 3 = 2812.
+- 5*2812 + 9 = 14069.
+- Therefore (50, 3) maps to 14069.
+
+Verify:
+- Independent stage check: 53^2 + 3 = 2812; 5*2812 + 9 = 14069.
+- The boxed answer is 14069.
+
+\boxed{14069}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1597 -> 14
+2. 8875 -> 5
+3. 6655 -> 15
+4. 5568 -> 0
+5. 4921 -> 12
+6. 6702 -> 7
+7. 1229 -> 6
+
+Query:
+7995 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=1 -> affine a=2, b=1.
+2. right shift shift=1 -> mask bits mask=15.
+3. right shift shift=1 -> digit sum.
+4. swap digits -> mask bits mask=15.
+
+Testing:
+- Candidate 1 fails: 1597 would map to 1597, but the demonstration output is 14.
+- Candidate 2 checks:
+  - 1597: 1597 >> 1 = 798; 798 & 15 = 14; output 14.
+  - 8875: 8875 >> 1 = 4437; 4437 & 15 = 5; output 5.
+  - 6655: 6655 >> 1 = 3327; 3327 & 15 = 15; output 15.
+  - Matches every demonstration.
+- Candidate 3 fails: 1597 would map to 24, but the demonstration output is 14.
+- Candidate 4 fails: 1597 would map to 7, but the demonstration output is 14.
+
+Apply:
+- 7995 >> 1 = 3997.
+- 3997 & 15 = 13.
+- Therefore 7995 maps to 13.
+
+Verify:
+- Independent stage check: 7995 >> 1 = 3997; 3997 & 15 = 13.
+- The boxed answer is 13.
+
+\boxed{13}

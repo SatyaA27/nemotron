@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (92, 13) -> 54
+2. (85, 15) -> 70
+3. (2, 14) -> 16
+4. (42, 16) -> 84
+5. (66, 17) -> 4
+6. (30, 8) -> 0
+7. (38, 6) -> 32
+
+Query:
+(9, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> swap digits.
+2. multiply -> digit product.
+3. multiply -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (92, 13) would map to 6191, but the demonstration output is 54.
+- Candidate 2 checks:
+  - (92, 13): 92 * 13 = 1196; digit product(1196) = 54; output 54.
+  - (85, 15): 85 * 15 = 1275; digit product(1275) = 70; output 70.
+  - (2, 14): 2 * 14 = 28; digit product(28) = 16; output 16.
+  - Matches every demonstration.
+- Candidate 3 fails: (92, 13) would map to 4, but the demonstration output is 54.
+
+Apply:
+- 9 * 25 = 225.
+- digit product(225) = 20.
+- Therefore (9, 25) maps to 20.
+
+Verify:
+- Independent stage check: 9 * 25 = 225; digit product(225) = 20.
+- The boxed answer is 20.
+
+\boxed{20}

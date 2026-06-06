@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 169 -> 351
+2. 159 -> 331
+3. 213 -> 439
+4. 143 -> 299
+5. 266 -> 545
+6. 131 -> 275
+
+Query:
+157 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=14.
+2. reverse digits.
+3. digit product.
+4. affine a=2, b=13.
+5. mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: 169 would map to 352, but the demonstration output is 351.
+- Candidate 2 fails: 169 would map to 961, but the demonstration output is 351.
+- Candidate 3 fails: 169 would map to 54, but the demonstration output is 351.
+- Candidate 4 checks:
+  - 169: 2*169 + 13 = 351; output 351.
+  - 159: 2*159 + 13 = 331; output 331.
+  - 213: 2*213 + 13 = 439; output 439.
+  - Matches every demonstration.
+- Candidate 5 fails: 169 would map to 1, but the demonstration output is 351.
+
+Apply:
+- 2*157 + 13 = 327.
+- Therefore 157 maps to 327.
+
+Verify:
+- Independent stage check: 2*157 + 13 = 327.
+- The boxed answer is 327.
+
+\boxed{327}

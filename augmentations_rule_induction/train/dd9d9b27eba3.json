@@ -1,0 +1,145 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-2",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 3
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if a is greater than b then left shift shift=2; otherwise right shift shift=1",
+    "if a and b have the same digit length then left shift shift=2; otherwise right shift shift=1",
+    "if x is nonnegative then left shift shift=2; otherwise right shift shift=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    98,
+    -41,
+    15,
+    -14,
+    26
+  ],
+  "demonstration_outputs": [
+    "392",
+    "-21",
+    "60",
+    "-7",
+    "104"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then left shift shift=2; otherwise right shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "bba8ce2f9373",
+  "prompt_style": "plain",
+  "query_input": -4,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "-4",
+      "output": "-2",
+      "stage": "if x is nonnegative then left shift shift=2; otherwise right shift shift=1",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then left shift shift=2; otherwise right shift shift=1",
+  "rule_primitives": [
+    "left_shift",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_nonnegative_left_shift_right_shift"
+}

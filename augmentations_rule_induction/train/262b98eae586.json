@@ -1,0 +1,195 @@
+{
+  "ambiguity_reason": "",
+  "answer": "119",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 4
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x is odd then xor; otherwise or -> affine a=5, b=9",
+    "if a and b have the same digit length then xor; otherwise or -> digit product",
+    "if a and b have the same digit length then xor; otherwise or -> affine a=5, b=9",
+    "if a and b have the same digit length then xor; otherwise or -> swap digits",
+    "if a and b have the same digit length then or; otherwise xor -> affine a=5, b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      57,
+      1
+    ],
+    [
+      80,
+      47
+    ],
+    [
+      44,
+      42
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      32,
+      44
+    ],
+    [
+      55,
+      40
+    ],
+    [
+      68,
+      7
+    ]
+  ],
+  "demonstration_outputs": [
+    "294",
+    "644",
+    "39",
+    "84",
+    "69",
+    "164",
+    "364"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then xor; otherwise or -> affine a=5, b=9"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "4eaa22e41575",
+  "prompt_style": "plain",
+  "query_input": [
+    14,
+    24
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(14, 24)",
+      "output": "22",
+      "stage": "if a and b have the same digit length then xor; otherwise or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "22",
+      "output": "119",
+      "stage": "affine a=5, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then xor; otherwise or -> affine a=5, b=9",
+  "rule_primitives": [
+    "affine",
+    "or",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_xor_or_then_affine"
+}

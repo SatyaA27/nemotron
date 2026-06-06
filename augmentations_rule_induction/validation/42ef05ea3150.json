@@ -1,0 +1,162 @@
+{
+  "ambiguity_reason": "",
+  "answer": "117",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then multiply; otherwise or",
+    "if a and b have the same digit length then or; otherwise multiply",
+    "if a and b have the same digit length then multiply; otherwise or",
+    "if a is greater than b then multiply; otherwise or"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      28,
+      54
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      25,
+      64
+    ],
+    [
+      143,
+      6
+    ],
+    [
+      139,
+      5
+    ],
+    [
+      38,
+      42
+    ],
+    [
+      63,
+      10
+    ]
+  ],
+  "demonstration_outputs": [
+    "1512",
+    "462",
+    "1600",
+    "143",
+    "143",
+    "1596",
+    "630"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then multiply; otherwise or"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "5498cb7579d1",
+  "prompt_style": "plain",
+  "query_input": [
+    113,
+    21
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "(113, 21)",
+      "output": "117",
+      "stage": "if a and b have the same digit length then multiply; otherwise or",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then multiply; otherwise or",
+  "rule_primitives": [
+    "multiply",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_same_digit_length_multiply_or"
+}

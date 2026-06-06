@@ -1,0 +1,168 @@
+{
+  "ambiguity_reason": "",
+  "answer": "722|28",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 2
+  },
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise digit sum -> concatenate intermediate values",
+    "if x is nonnegative then reverse digits; otherwise digit sum -> concatenate intermediate values",
+    "if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    126,
+    278,
+    245,
+    163,
+    256
+  ],
+  "demonstration_outputs": [
+    "9|9",
+    "17|7",
+    "542|40",
+    "361|18",
+    "13|3"
+  ],
+  "difficulty": "transfer",
+  "fitting_graph_summaries": [
+    "if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values"
+  ],
+  "normalized_graph_length": 4,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 4,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "concat",
+        "params": {},
+        "parts": [
+          "current",
+          "|",
+          "op:digit_product"
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "5f77a8ba3500",
+  "prompt_style": "plain",
+  "query_input": 227,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "227",
+      "output": "722",
+      "stage": "if x is odd then reverse digits; otherwise digit sum",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "722",
+      "output": "722|28",
+      "stage": "concatenate intermediate values",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "transfer",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "concat",
+        "params": {},
+        "parts": [
+          "current",
+          "|",
+          "op:digit_product"
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values",
+  "rule_primitives": [
+    "digit_product",
+    "digit_sum",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "concat",
+        "params": {},
+        "parts": [
+          "current",
+          "|",
+          "op:digit_product"
+        ]
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_digit_concat"
+}

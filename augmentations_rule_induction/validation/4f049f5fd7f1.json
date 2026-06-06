@@ -1,0 +1,147 @@
+{
+  "ambiguity_reason": "",
+  "answer": "84",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x is odd then xor; otherwise abs diff",
+    "if x is nonnegative then xor; otherwise abs diff",
+    "if a is greater than b then xor; otherwise abs diff",
+    "if x has at least 2 digits then xor; otherwise abs diff"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      40,
+      50
+    ],
+    [
+      91,
+      9
+    ],
+    [
+      77,
+      62
+    ],
+    [
+      35,
+      69
+    ]
+  ],
+  "demonstration_outputs": [
+    "10",
+    "82",
+    "115",
+    "34"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a is greater than b then xor; otherwise abs diff"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "4d421c32cece",
+  "prompt_style": "plain",
+  "query_input": [
+    91,
+    15
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(91, 15)",
+      "output": "84",
+      "stage": "if a is greater than b then xor; otherwise abs diff",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then xor; otherwise abs diff",
+  "rule_primitives": [
+    "abs_diff",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_a_gt_b_xor_abs_diff"
+}

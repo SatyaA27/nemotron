@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -4 -> 9
+2. -31 -> -25
+3. 65 -> 113
+4. 6 -> 13
+5. 25 -> 105
+
+Query:
+20 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then reverse digits; otherwise digit product -> affine a=2, b=1.
+2. if x has at least 2 digits then reverse digits; otherwise digit product -> affine a=2, b=2.
+3. if x has at least 2 digits then reverse digits; otherwise digit product -> swap digits.
+4. if x has at least 2 digits then reverse digits; otherwise digit product -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - -4: digit product(-4) = 4; 2*4 + 1 = 9; output 9.
+  - -31: reverse digits(-31) = -13; 2*-13 + 1 = -25; output -25.
+  - 65: reverse digits(65) = 56; 2*56 + 1 = 113; output 113.
+  - Matches every demonstration.
+- Candidate 2 fails: -4 would map to 10, but the demonstration output is 9.
+- Candidate 3 fails: -4 would map to 4, but the demonstration output is 9.
+- Candidate 4 fails: -4 would map to 4, but the demonstration output is 9.
+
+Apply:
+- 20: x has at least 2 digits is True; use reverse digits.
+- reverse digits(20) = 2.
+- 2*2 + 1 = 5.
+- Therefore 20 maps to 5.
+
+Verify:
+- Independent stage check: reverse digits(20) = 2; 2*2 + 1 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

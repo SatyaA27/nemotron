@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (93, 11) -> 27
+2. (2, 21) -> 2
+3. (83, 31) -> 12
+4. (18, 3) -> 4
+5. (21, 28) -> 32
+
+Query:
+(53, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> digit product pair.
+2. abs diff -> digit product.
+3. and -> digit product.
+4. digit product pair -> digit product.
+5. digit product pair -> swap digits.
+
+Testing:
+- Candidate 1 fails: (93, 11) would map to <invalid>, but the demonstration output is 27.
+- Candidate 2 fails: (93, 11) would map to 16, but the demonstration output is 27.
+- Candidate 3 fails: (93, 11) would map to 9, but the demonstration output is 27.
+- Candidate 4 checks:
+  - (93, 11): 93 digit_product_pair 11 = 93; digit product(93) = 27; output 27.
+  - (2, 21): 2 digit_product_pair 21 = 2; digit product(2) = 2; output 2.
+  - (83, 31): 83 digit_product_pair 31 = 43; digit product(43) = 12; output 12.
+  - Matches every demonstration.
+- Candidate 5 fails: (93, 11) would map to 39, but the demonstration output is 27.
+
+Apply:
+- 53 digit_product_pair 39 = 57.
+- digit product(57) = 35.
+- Therefore (53, 39) maps to 35.
+
+Verify:
+- Independent stage check: 53 digit_product_pair 39 = 57; digit product(57) = 35.
+- The boxed answer is 35.
+
+\boxed{35}

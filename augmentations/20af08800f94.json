@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "7156",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "xor -> count set bits width=8",
+    "xor -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      2594,
+      433
+    ],
+    [
+      7437,
+      355
+    ],
+    [
+      5990,
+      4483
+    ],
+    [
+      9688,
+      1343
+    ],
+    [
+      4838,
+      1228
+    ],
+    [
+      3918,
+      977
+    ]
+  ],
+  "demonstration_outputs": [
+    "3962",
+    "8277",
+    "5761",
+    "3428",
+    "4675",
+    "1233"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "a595d1fe996c",
+  "prompt_style": "plain",
+  "query_input": [
+    6821,
+    680
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(6821, 680)",
+      "output": "6157",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "6157",
+      "output": "7156",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> swap digits",
+  "rule_primitives": [
+    "swap_digits",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_swap_digits"
+}

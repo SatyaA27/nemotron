@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (69, 49) -> 29
+2. (120, 50) -> 30
+3. (12, 43) -> 11
+4. (5, 53) -> 13
+5. (59, 48) -> 14
+
+Query:
+(70, 31) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> swap digits.
+2. or -> right shift shift=2.
+3. xor -> right shift shift=2.
+4. or -> affine a=2, b=1.
+5. or -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (69, 49) would map to 711, but the demonstration output is 29.
+- Candidate 2 checks:
+  - (69, 49): 69 or 49 = 117; 117 >> 2 = 29; output 29.
+  - (120, 50): 120 or 50 = 122; 122 >> 2 = 30; output 30.
+  - (12, 43): 12 or 43 = 47; 47 >> 2 = 11; output 11.
+  - Matches every demonstration.
+- Candidate 3 fails: (120, 50) would map to 18, but the demonstration output is 30.
+- Candidate 4 fails: (69, 49) would map to 235, but the demonstration output is 29.
+- Candidate 5 fails: (69, 49) would map to 5, but the demonstration output is 29.
+
+Apply:
+- 70 or 31 = 95.
+- 95 >> 2 = 23.
+- Therefore (70, 31) maps to 23.
+
+Verify:
+- Independent stage check: 70 or 31 = 95; 95 >> 2 = 23.
+- The boxed answer is 23.
+
+\boxed{23}

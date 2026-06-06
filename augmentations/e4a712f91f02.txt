@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (36, 16) -> 0
+2. (14, 51) -> 1
+3. (5, 62) -> 2
+4. (44, 42) -> 4
+
+Query:
+(90, 63) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=15 -> right shift shift=1.
+2. xor -> mask bits mask=15 -> right shift shift=1.
+3. and -> mask bits mask=15 -> affine a=2, b=1.
+4. and -> swap digits -> right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (36, 16): 0 & 15 = 0; 0 >> 1 = 0; output 0.
+  - (14, 51): 2 & 15 = 2; 2 >> 1 = 1; output 1.
+  - (5, 62): 4 & 15 = 4; 4 >> 1 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (36, 16) would map to 2, but the demonstration output is 0.
+- Candidate 3 fails: (36, 16) would map to 1, but the demonstration output is 0.
+- Candidate 4 fails: (44, 42) would map to 2, but the demonstration output is 4.
+
+Apply:
+- 90 and 63 = 26.
+- 26 & 15 = 10.
+- 10 >> 1 = 5.
+- Therefore (90, 63) maps to 5.
+
+Verify:
+- Independent stage check: 26 & 15 = 10; 10 >> 1 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

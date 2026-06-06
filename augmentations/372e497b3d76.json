@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "xor -> count set bits width=8",
+    "digit product pair -> count set bits width=8",
+    "add -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      26,
+      37
+    ],
+    [
+      94,
+      32
+    ],
+    [
+      15,
+      24
+    ],
+    [
+      77,
+      22
+    ],
+    [
+      3,
+      16
+    ],
+    [
+      5,
+      22
+    ],
+    [
+      14,
+      36
+    ]
+  ],
+  "demonstration_outputs": [
+    "5",
+    "4",
+    "2",
+    "3",
+    "1",
+    "0",
+    "2"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> count set bits width=8"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "prompt_hash": "feaa608fed83",
+  "prompt_style": "plain",
+  "query_input": [
+    59,
+    25
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(59, 25)",
+      "output": "5",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5",
+      "output": "2",
+      "stage": "count set bits width=8",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> count set bits width=8",
+  "rule_primitives": [
+    "count_set_bits",
+    "digit_product_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair_then_count_set_bits"
+}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 22610 -> 1622
+2. 20683 -> 38602
+3. 13972 -> 27931
+4. 20394 -> 49302
+5. 14853 -> 35841
+6. 49057 -> 75094
+
+Query:
+49799 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7.
+2. reverse digits.
+
+Testing:
+- Candidate 1 fails: 22610 would map to 2, but the demonstration output is 1622.
+- Candidate 2 checks:
+  - 22610: reverse digits(22610) = 1622; output 1622.
+  - 20683: reverse digits(20683) = 38602; output 38602.
+  - 13972: reverse digits(13972) = 27931; output 27931.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(49799) = 99794.
+- Therefore 49799 maps to 99794.
+
+Verify:
+- Independent stage check: reverse digits(49799) = 99794.
+- The boxed answer is 99794.
+
+\boxed{99794}

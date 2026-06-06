@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (88, 72) -> 9
+2. (150, 33) -> 0
+3. (125, 54) -> 6
+4. (136, 42) -> 1
+5. (186, 20) -> 2
+6. (67, 82) -> 8
+
+Query:
+(107, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> right shift shift=3.
+2. and -> digit sum.
+3. multiply -> right shift shift=3.
+4. and -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (88, 72): 88 and 72 = 72; 72 >> 3 = 9; output 9.
+  - (150, 33): 150 and 33 = 0; 0 >> 3 = 0; output 0.
+  - (125, 54): 125 and 54 = 52; 52 >> 3 = 6; output 6.
+  - Matches every demonstration.
+- Candidate 2 fails: (125, 54) would map to 7, but the demonstration output is 6.
+- Candidate 3 fails: (88, 72) would map to 792, but the demonstration output is 9.
+- Candidate 4 fails: (88, 72) would map to 27, but the demonstration output is 9.
+
+Apply:
+- 107 and 32 = 32.
+- 32 >> 3 = 4.
+- Therefore (107, 32) maps to 4.
+
+Verify:
+- Independent stage check: 107 and 32 = 32; 32 >> 3 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

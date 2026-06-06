@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8972, 2959) -> 15
+2. (6231, 4486) -> 16
+3. (3445, 4837) -> 20
+4. (2065, 23) -> 18
+
+Query:
+(2965, 2159) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> count set bits width=8.
+2. add -> swap digits.
+3. add -> digit sum.
+4. add -> mask bits mask=7.
+5. digit sum -> add.
+
+Testing:
+- Candidate 1 fails: (8972, 2959) would map to 5, but the demonstration output is 15.
+- Candidate 2 fails: (8972, 2959) would map to 11931, but the demonstration output is 15.
+- Candidate 3 checks:
+  - (8972, 2959): 8972 + 2959 = 11931; digit sum(11931) = 15; output 15.
+  - (6231, 4486): 6231 + 4486 = 10717; digit sum(10717) = 16; output 16.
+  - (3445, 4837): 3445 + 4837 = 8282; digit sum(8282) = 20; output 20.
+  - Matches every demonstration.
+- Candidate 4 fails: (8972, 2959) would map to 3, but the demonstration output is 15.
+- Candidate 5 fails: (8972, 2959) would map to <invalid>, but the demonstration output is 15.
+
+Apply:
+- 2965 + 2159 = 5124.
+- digit sum(5124) = 12.
+- Therefore (2965, 2159) maps to 12.
+
+Verify:
+- Independent stage check: 2965 + 2159 = 5124; digit sum(5124) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

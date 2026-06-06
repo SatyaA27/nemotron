@@ -1,0 +1,159 @@
+{
+  "ambiguity_reason": "",
+  "answer": "9355",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "apply reverse digits to each input -> abs diff -> reverse digits",
+    "apply digit product to each input -> multiply -> reverse digits",
+    "apply reverse digits to each input -> multiply -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      157,
+      117
+    ],
+    [
+      207,
+      69
+    ],
+    [
+      139,
+      115
+    ],
+    [
+      224,
+      138
+    ],
+    [
+      121,
+      24
+    ],
+    [
+      228,
+      119
+    ],
+    [
+      275,
+      70
+    ]
+  ],
+  "demonstration_outputs": [
+    "169335",
+    "29376",
+    "147574",
+    "286053",
+    "2805",
+    "248847",
+    "4004"
+  ],
+  "difficulty": "transfer",
+  "fitting_graph_summaries": [
+    "apply reverse digits to each input -> multiply -> reverse digits"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "map_pair",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "19deff992b58",
+  "prompt_style": "plain",
+  "query_input": [
+    191,
+    92
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(191, 92)",
+      "output": "(191, 29)",
+      "stage": "apply reverse digits to each input",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "(191, 29)",
+      "output": "5539",
+      "stage": "multiply",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "5539",
+      "output": "9355",
+      "stage": "reverse digits",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "transfer",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "map_pair",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "apply reverse digits to each input -> multiply -> reverse digits",
+  "rule_primitives": [
+    "multiply",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "map_pair",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "reverse_multiply_reverse"
+}

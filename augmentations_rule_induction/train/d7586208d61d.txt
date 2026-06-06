@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (76, 28) -> 8462
+2. (126, 7) -> 16127
+3. (11, 58) -> 3479
+4. (53, 35) -> 3023
+5. (67, 58) -> 15127
+6. (7, 39) -> 1519
+
+Query:
+(53, 24) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> square offset b=-2.
+2. or -> count set bits width=8.
+3. or -> square offset b=-2.
+4. or -> digit sum.
+
+Testing:
+- Candidate 1 fails: (76, 28) would map to 142, but the demonstration output is 8462.
+- Candidate 2 fails: (76, 28) would map to 4, but the demonstration output is 8462.
+- Candidate 3 checks:
+  - (76, 28): 76 or 28 = 92; 92^2 + -2 = 8462; output 8462.
+  - (126, 7): 126 or 7 = 127; 127^2 + -2 = 16127; output 16127.
+  - (11, 58): 11 or 58 = 59; 59^2 + -2 = 3479; output 3479.
+  - Matches every demonstration.
+- Candidate 4 fails: (76, 28) would map to 11, but the demonstration output is 8462.
+
+Apply:
+- 53 or 24 = 61.
+- 61^2 + -2 = 3719.
+- Therefore (53, 24) maps to 3719.
+
+Verify:
+- Independent stage check: 53 or 24 = 61; 61^2 + -2 = 3719.
+- The boxed answer is 3719.
+
+\boxed{3719}

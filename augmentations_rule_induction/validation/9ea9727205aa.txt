@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 124 ? 93 -> 217
+2. 184 ? 53 -> 237
+3. 200 ? 91 -> 291
+4. 158 ? 65 -> 223
+
+Query:
+220 ? 69 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. add.
+3. abs diff.
+4. mod.
+
+Testing:
+- Candidate 1 fails: (124, 93) would map to 125, but the demonstration output is 217.
+- Candidate 2 checks:
+  - (124, 93): 124 + 93 = 217; output 217.
+  - (184, 53): 184 + 53 = 237; output 237.
+  - (200, 91): 200 + 91 = 291; output 291.
+  - Matches every demonstration.
+- Candidate 3 fails: (124, 93) would map to 31, but the demonstration output is 217.
+- Candidate 4 fails: (124, 93) would map to 31, but the demonstration output is 217.
+
+Apply:
+- 220 + 69 = 289.
+- Therefore 220 ? 69 maps to 289.
+
+Verify:
+- Independent stage check: 220 + 69 = 289.
+- The boxed answer is 289.
+
+\boxed{289}

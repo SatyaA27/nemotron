@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4727 -> 89378111
+2. 6822 -> 186158731
+3. 8664 -> 300259579
+4. 7127 -> 203176511
+5. 4166 -> 69422219
+6. 9576 -> 366799099
+
+Query:
+5549 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=1 -> square offset b=-5.
+2. left shift shift=1 -> swap digits.
+3. left shift shift=1 -> digit sum.
+4. digit sum -> square offset b=-5.
+5. affine a=2, b=1 -> square offset b=-5.
+
+Testing:
+- Candidate 1 checks:
+  - 4727: 4727 << 1 = 9454; 9454^2 + -5 = 89378111; output 89378111.
+  - 6822: 6822 << 1 = 13644; 13644^2 + -5 = 186158731; output 186158731.
+  - 8664: 8664 << 1 = 17328; 17328^2 + -5 = 300259579; output 300259579.
+  - Matches every demonstration.
+- Candidate 2 fails: 4727 would map to 4459, but the demonstration output is 89378111.
+- Candidate 3 fails: 4727 would map to 22, but the demonstration output is 89378111.
+- Candidate 4 fails: 4727 would map to 395, but the demonstration output is 89378111.
+- Candidate 5 fails: 4727 would map to 89397020, but the demonstration output is 89378111.
+
+Apply:
+- 5549 << 1 = 11098.
+- 11098^2 + -5 = 123165599.
+- Therefore 5549 maps to 123165599.
+
+Verify:
+- Independent stage check: 5549 << 1 = 11098; 11098^2 + -5 = 123165599.
+- The boxed answer is 123165599.
+
+\boxed{123165599}

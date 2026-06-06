@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6118 -> 2029
+2. 7255 -> 1314
+3. 3853 -> 963
+4. 5877 -> 1968
+
+Query:
+2058 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit sum.
+2. digit product -> right shift shift=2.
+3. swap digits -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: 6118 would map to 16, but the demonstration output is 2029.
+- Candidate 2 fails: 6118 would map to 12, but the demonstration output is 2029.
+- Candidate 3 checks:
+  - 6118: swap digits(6118) = 8116; 8116 >> 2 = 2029; output 2029.
+  - 7255: swap digits(7255) = 5257; 5257 >> 2 = 1314; output 1314.
+  - 3853: swap digits(3853) = 3853; 3853 >> 2 = 963; output 963.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(2058) = 8052.
+- 8052 >> 2 = 2013.
+- Therefore 2058 maps to 2013.
+
+Verify:
+- Independent stage check: swap digits(2058) = 8052; 8052 >> 2 = 2013.
+- The boxed answer is 2013.
+
+\boxed{2013}

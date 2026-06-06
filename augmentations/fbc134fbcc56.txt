@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4651 -> 593
+2. 3977 -> 6608
+3. 5847 -> 5593
+4. 7741 -> 973
+5. 3080 -> -7
+6. 7866 -> 10073
+
+Query:
+3460 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> count set bits width=8 -> affine a=5, b=-7.
+2. reverse digits -> digit sum -> affine a=5, b=-7.
+3. mask bits mask=7 -> digit product -> affine a=5, b=-7.
+4. reverse digits -> affine a=5, b=-7 -> digit product.
+5. reverse digits -> digit product -> affine a=5, b=-7.
+
+Testing:
+- Candidate 1 fails: 4651 would map to 8, but the demonstration output is 593.
+- Candidate 2 fails: 4651 would map to 73, but the demonstration output is 593.
+- Candidate 3 fails: 4651 would map to 8, but the demonstration output is 593.
+- Candidate 4 fails: 4651 would map to 168, but the demonstration output is 593.
+- Candidate 5 checks:
+  - 4651: digit product(1564) = 120; 5*120 + -7 = 593; output 593.
+  - 3977: digit product(7793) = 1323; 5*1323 + -7 = 6608; output 6608.
+  - 5847: digit product(7485) = 1120; 5*1120 + -7 = 5593; output 5593.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(3460) = 643.
+- digit product(643) = 72.
+- 5*72 + -7 = 353.
+- Therefore 3460 maps to 353.
+
+Verify:
+- Independent stage check: digit product(643) = 72; 5*72 + -7 = 353.
+- The boxed answer is 353.
+
+\boxed{353}

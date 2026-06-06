@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 3583 -> 44
+2. 2159 -> 34
+3. 5244 -> 29
+4. 7920 -> 24
+5. 5476 -> 19
+6. 3968 -> 9
+
+Query:
+1313 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> affine a=5, b=4.
+2. count set bits width=8 -> reverse digits.
+3. count set bits width=8 -> affine a=5, b=4.
+
+Testing:
+- Candidate 1 fails: 3583 would map to 35839, but the demonstration output is 44.
+- Candidate 2 fails: 3583 would map to 8, but the demonstration output is 44.
+- Candidate 3 checks:
+  - 3583: count set bits(3583) = 8; 5*8 + 4 = 44; output 44.
+  - 2159: count set bits(2159) = 6; 5*6 + 4 = 34; output 34.
+  - 5244: count set bits(5244) = 5; 5*5 + 4 = 29; output 29.
+  - Matches every demonstration.
+
+Apply:
+- count set bits(1313) = 2.
+- 5*2 + 4 = 14.
+- Therefore 1313 maps to 14.
+
+Verify:
+- Independent stage check: count set bits(1313) = 2; 5*2 + 4 = 14.
+- The boxed answer is 14.
+
+\boxed{14}

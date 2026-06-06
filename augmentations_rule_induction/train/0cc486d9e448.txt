@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 5) -> 17
+2. (90, 20) -> 29
+3. (91, 48) -> 20
+4. (29, 35) -> 7
+5. (8, 22) -> 14
+
+Query:
+(8, 42) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> swap digits -> digit sum.
+2. abs diff -> affine a=2, b=1 -> digit sum.
+3. abs diff -> square offset b=-2 -> digit sum.
+4. abs diff -> square offset b=-2 -> digit product.
+5. abs diff -> square offset b=-2 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (49, 5) would map to 8, but the demonstration output is 17.
+- Candidate 2 fails: (90, 20) would map to 6, but the demonstration output is 29.
+- Candidate 3 checks:
+  - (49, 5): 44^2 + -2 = 1934; digit sum(1934) = 17; output 17.
+  - (90, 20): 70^2 + -2 = 4898; digit sum(4898) = 29; output 29.
+  - (91, 48): 43^2 + -2 = 1847; digit sum(1847) = 20; output 20.
+  - Matches every demonstration.
+- Candidate 4 fails: (49, 5) would map to 108, but the demonstration output is 17.
+- Candidate 5 fails: (49, 5) would map to 6, but the demonstration output is 17.
+
+Apply:
+- |8 - 42| = 34.
+- 34^2 + -2 = 1154.
+- digit sum(1154) = 11.
+- Therefore (8, 42) maps to 11.
+
+Verify:
+- Independent stage check: 34^2 + -2 = 1154; digit sum(1154) = 11.
+- The boxed answer is 11.
+
+\boxed{11}

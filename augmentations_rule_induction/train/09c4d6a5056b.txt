@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1843 -> 201
+2. 9023 -> 249
+3. 2926 -> 113
+4. 4378 -> 85
+5. 7379 -> 197
+
+Query:
+3280 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=4, b=-3.
+2. reverse bits width=6 -> affine a=4, b=-3.
+3. reverse bits width=6 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 1843 would map to 381, but the demonstration output is 201.
+- Candidate 2 checks:
+  - 1843: reverse bits(1843) = 51; 4*51 + -3 = 201; output 201.
+  - 9023: reverse bits(9023) = 63; 4*63 + -3 = 249; output 249.
+  - 2926: reverse bits(2926) = 29; 4*29 + -3 = 113; output 113.
+  - Matches every demonstration.
+- Candidate 3 fails: 1843 would map to 15, but the demonstration output is 201.
+
+Apply:
+- reverse bits(3280) = 2.
+- 4*2 + -3 = 5.
+- Therefore 3280 maps to 5.
+
+Verify:
+- Independent stage check: reverse bits(3280) = 2; 4*2 + -3 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

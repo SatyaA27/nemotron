@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 68 -> 0
+2. 1 -> 0
+3. 15 -> 2
+4. 116 -> 1
+5. 75 -> 1
+6. 63 -> 3
+
+Query:
+69 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=6 -> right shift shift=1.
+2. count set bits width=6 -> count set bits width=8.
+3. count set bits width=6 -> swap digits.
+4. count set bits width=6 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 68: count set bits(68) = 1; 1 >> 1 = 0; output 0.
+  - 1: count set bits(1) = 1; 1 >> 1 = 0; output 0.
+  - 15: count set bits(15) = 4; 4 >> 1 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: 68 would map to 1, but the demonstration output is 0.
+- Candidate 3 fails: 68 would map to 1, but the demonstration output is 0.
+- Candidate 4 fails: 68 would map to 3, but the demonstration output is 0.
+
+Apply:
+- count set bits(69) = 2.
+- 2 >> 1 = 1.
+- Therefore 69 maps to 1.
+
+Verify:
+- Independent stage check: count set bits(69) = 2; 2 >> 1 = 1.
+- The boxed answer is 1.
+
+\boxed{1}

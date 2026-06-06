@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 75 ^ & -> -751
+2. 20 ^ & -> -74
+3. 76 ^ & -> -951
+4. 94 ^ & -> -591
+5. 97 ^ & -> -102
+6. 15 ^ & -> -73
+
+Query:
+40 ^ & -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=-7 -> reverse digits.
+2. count set bits width=8 -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 75: -2*75 + -7 = -157; reverse digits(-157) = -751; output -751.
+  - 20: -2*20 + -7 = -47; reverse digits(-47) = -74; output -74.
+  - 76: -2*76 + -7 = -159; reverse digits(-159) = -951; output -951.
+  - Matches every demonstration.
+- Candidate 2 fails: 75 would map to 4, but the demonstration output is -751.
+
+Apply:
+- -2*40 + -7 = -87.
+- reverse digits(-87) = -78.
+- Therefore 40 ^ & maps to -78.
+
+Verify:
+- Independent stage check: -2*40 + -7 = -87; reverse digits(-87) = -78.
+- The boxed answer is -78.
+
+\boxed{-78}

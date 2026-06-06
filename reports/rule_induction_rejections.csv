@@ -1,0 +1,12 @@
+reason,count
+ambiguous,314
+coverage_query_stage_noop,2
+identity_collapse,135
+input_sampling_failed,32
+low_output_entropy,127
+normalization_redundant,82
+normalization_shorter_equivalent,10
+normalized_difficulty_mismatch,1749
+query_stage_noop,315
+query_stage_removable,460
+shortcut,101

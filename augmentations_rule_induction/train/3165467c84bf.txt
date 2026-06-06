@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (57, 62) -> 14168
+2. (11, 51) -> 3851
+3. (93, 2) -> 9032
+4. (73, 30) -> 10616
+5. (89, 11) -> 10007
+6. (83, 39) -> 14891
+
+Query:
+(102, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> reverse digits.
+2. xor -> square offset b=7.
+3. add -> square offset b=7.
+4. abs diff -> square offset b=7.
+
+Testing:
+- Candidate 1 fails: (57, 62) would map to 911, but the demonstration output is 14168.
+- Candidate 2 fails: (57, 62) would map to 56, but the demonstration output is 14168.
+- Candidate 3 checks:
+  - (57, 62): 57 + 62 = 119; 119^2 + 7 = 14168; output 14168.
+  - (11, 51): 11 + 51 = 62; 62^2 + 7 = 3851; output 3851.
+  - (93, 2): 93 + 2 = 95; 95^2 + 7 = 9032; output 9032.
+  - Matches every demonstration.
+- Candidate 4 fails: (57, 62) would map to 32, but the demonstration output is 14168.
+
+Apply:
+- 102 + 35 = 137.
+- 137^2 + 7 = 18776.
+- Therefore (102, 35) maps to 18776.
+
+Verify:
+- Independent stage check: 102 + 35 = 137; 137^2 + 7 = 18776.
+- The boxed answer is 18776.
+
+\boxed{18776}

@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (29, 41) -> 12
+2. (18, 4) -> 22
+3. (36, 49) -> 13
+4. (16, 3) -> 19
+5. (65, 16) -> 81
+
+Query:
+(30, 41) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then xor; otherwise abs diff.
+2. if x is nonnegative then xor; otherwise abs diff.
+3. if a is greater than b then abs diff; otherwise xor.
+4. if x is odd then xor; otherwise abs diff.
+
+Testing:
+- Candidate 1 checks:
+  - (29, 41): (29, 41): a is greater than b is False; use abs diff; |29 - 41| = 12; output 12.
+  - (18, 4): (18, 4): a is greater than b is True; use xor; 18 xor 4 = 22; output 22.
+  - (36, 49): (36, 49): a is greater than b is False; use abs diff; |36 - 49| = 13; output 13.
+  - Matches every demonstration.
+- Candidate 2 fails: (29, 41) would map to <invalid>, but the demonstration output is 12.
+- Candidate 3 fails: (29, 41) would map to 52, but the demonstration output is 12.
+- Candidate 4 fails: (29, 41) would map to <invalid>, but the demonstration output is 12.
+
+Apply:
+- (30, 41): a is greater than b is False; use abs diff.
+- |30 - 41| = 11.
+- Therefore (30, 41) maps to 11.
+
+Verify:
+- Independent stage check: (30, 41): a is greater than b is False; use abs diff; |30 - 41| = 11.
+- The boxed answer is 11.
+
+\boxed{11}

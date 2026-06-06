@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2181, 2983) -> 4604
+2. (2222, 4554) -> 6776
+3. (4504, 1241) -> 5475
+4. (2814, 4905) -> 9176
+5. (7902, 1177) -> 9708
+6. (2019, 3730) -> 9475
+
+Query:
+(5412, 4938) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> reverse digits.
+2. reverse digits -> digit sum pair.
+3. digit sum pair -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (2181, 2983) would map to 3295056, but the demonstration output is 4604.
+- Candidate 2 fails: (2181, 2983) would map to <invalid>, but the demonstration output is 4604.
+- Candidate 3 checks:
+  - (2181, 2983): 2181 digit_sum_pair 2983 = 4064; reverse digits(4064) = 4604; output 4604.
+  - (2222, 4554): 2222 digit_sum_pair 4554 = 6776; reverse digits(6776) = 6776; output 6776.
+  - (4504, 1241): 4504 digit_sum_pair 1241 = 5745; reverse digits(5745) = 5475; output 5475.
+  - Matches every demonstration.
+
+Apply:
+- 5412 digit_sum_pair 4938 = 9340.
+- reverse digits(9340) = 439.
+- Therefore (5412, 4938) maps to 439.
+
+Verify:
+- Independent stage check: 5412 digit_sum_pair 4938 = 9340; reverse digits(9340) = 439.
+- The boxed answer is 439.
+
+\boxed{439}

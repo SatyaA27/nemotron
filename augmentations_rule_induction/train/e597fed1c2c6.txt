@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 8078 -> -3
+2. 5586 -> 5997
+3. 1752 -> 347
+4. 8852 -> 3197
+5. 7791 -> 2202
+6. 8862 -> 3837
+7. 4594 -> 3597
+
+Query:
+4290 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> mask bits mask=7 -> affine a=5, b=-3.
+2. reverse digits -> digit product -> affine a=5, b=-3.
+3. reverse digits -> affine a=2, b=1 -> affine a=5, b=-3.
+
+Testing:
+- Candidate 1 fails: 8078 would map to 17, but the demonstration output is -3.
+- Candidate 2 checks:
+  - 8078: digit product(8708) = 0; 5*0 + -3 = -3; output -3.
+  - 5586: digit product(6855) = 1200; 5*1200 + -3 = 5997; output 5997.
+  - 1752: digit product(2571) = 70; 5*70 + -3 = 347; output 347.
+  - Matches every demonstration.
+- Candidate 3 fails: 8078 would map to 87082, but the demonstration output is -3.
+
+Apply:
+- reverse digits(4290) = 924.
+- digit product(924) = 72.
+- 5*72 + -3 = 357.
+- Therefore 4290 maps to 357.
+
+Verify:
+- Independent stage check: digit product(924) = 72; 5*72 + -3 = 357.
+- The boxed answer is 357.
+
+\boxed{357}

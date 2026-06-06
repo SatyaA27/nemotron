@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (61, 12) -> 24
+2. (14, 23) -> 17
+3. (37, 10) -> 23
+4. (38, 38) -> 20
+5. (62, 21) -> 21
+6. (86, 7) -> 13
+
+Query:
+(81, 41) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit product -> digit sum.
+2. multiply -> affine a=5, b=9 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (61, 12) would map to 6, but the demonstration output is 24.
+- Candidate 2 checks:
+  - (61, 12): 5*732 + 9 = 3669; digit sum(3669) = 24; output 24.
+  - (14, 23): 5*322 + 9 = 1619; digit sum(1619) = 17; output 17.
+  - (37, 10): 5*370 + 9 = 1859; digit sum(1859) = 23; output 23.
+  - Matches every demonstration.
+
+Apply:
+- 81 * 41 = 3321.
+- 5*3321 + 9 = 16614.
+- digit sum(16614) = 18.
+- Therefore (81, 41) maps to 18.
+
+Verify:
+- Independent stage check: 5*3321 + 9 = 16614; digit sum(16614) = 18.
+- The boxed answer is 18.
+
+\boxed{18}

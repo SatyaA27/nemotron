@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4759, 3909) -> 4
+2. (4069, 2258) -> 1
+3. (2026, 4221) -> 3
+4. (1000, 4185) -> 0
+5. (5229, 4926) -> 2
+
+Query:
+(1446, 1896) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> affine a=2, b=1.
+2. digit product pair -> count set bits width=5.
+
+Testing:
+- Candidate 1 fails: (4759, 3909) would map to 4603, but the demonstration output is 4.
+- Candidate 2 checks:
+  - (4759, 3909): 4759 digit_product_pair 3909 = 2301; count set bits(2301) = 4; output 4.
+  - (4069, 2258): 4069 digit_product_pair 2258 = 8002; count set bits(8002) = 1; output 1.
+  - (2026, 4221): 2026 digit_product_pair 4221 = 8046; count set bits(8046) = 3; output 3.
+  - Matches every demonstration.
+
+Apply:
+- 1446 digit_product_pair 1896 = 1266.
+- count set bits(1266) = 2.
+- Therefore (1446, 1896) maps to 2.
+
+Verify:
+- Independent stage check: 1446 digit_product_pair 1896 = 1266; count set bits(1266) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

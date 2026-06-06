@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1466 -> 729
+2. 8524 -> 1609
+3. 9260 -> 549
+4. 9405 -> 9
+5. 3267 -> 1269
+
+Query:
+8780 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit product -> affine a=5, b=9.
+2. reverse digits -> digit product -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 1466: digit product(6641) = 144; 5*144 + 9 = 729; output 729.
+  - 8524: digit product(4258) = 320; 5*320 + 9 = 1609; output 1609.
+  - 9260: digit product(629) = 108; 5*108 + 9 = 549; output 549.
+  - Matches every demonstration.
+- Candidate 2 fails: 1466 would map to 441, but the demonstration output is 729.
+
+Apply:
+- reverse digits(8780) = 878.
+- digit product(878) = 448.
+- 5*448 + 9 = 2249.
+- Therefore 8780 maps to 2249.
+
+Verify:
+- Independent stage check: digit product(878) = 448; 5*448 + 9 = 2249.
+- The boxed answer is 2249.
+
+\boxed{2249}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (91, 41) -> 11197
+2. (26, 30) -> 16
+3. (62, 17) -> 3166
+4. (19, 20) -> 7
+5. (58, 38) -> 6616
+6. (69, 9) -> 1867
+
+Query:
+(48, 47) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise abs diff -> digit product.
+2. if a is greater than b then multiply; otherwise abs diff -> swap digits.
+3. if a is greater than b then multiply; otherwise abs diff -> reverse digits.
+4. if a is greater than b then multiply; otherwise abs diff -> affine a=3, b=4.
+5. affine a=3, b=4 -> if a is greater than b then multiply; otherwise abs diff.
+
+Testing:
+- Candidate 1 fails: (91, 41) would map to 63, but the demonstration output is 11197.
+- Candidate 2 fails: (91, 41) would map to 1733, but the demonstration output is 11197.
+- Candidate 3 fails: (91, 41) would map to 1373, but the demonstration output is 11197.
+- Candidate 4 checks:
+  - (91, 41): 91 * 41 = 3731; 3*3731 + 4 = 11197; output 11197.
+  - (26, 30): |26 - 30| = 4; 3*4 + 4 = 16; output 16.
+  - (62, 17): 62 * 17 = 1054; 3*1054 + 4 = 3166; output 3166.
+  - Matches every demonstration.
+- Candidate 5 fails: (91, 41) would map to <invalid>, but the demonstration output is 11197.
+
+Apply:
+- (48, 47): a is greater than b is True; use multiply.
+- 48 * 47 = 2256.
+- 3*2256 + 4 = 6772.
+- Therefore (48, 47) maps to 6772.
+
+Verify:
+- Independent stage check: 48 * 47 = 2256; 3*2256 + 4 = 6772.
+- The boxed answer is 6772.
+
+\boxed{6772}

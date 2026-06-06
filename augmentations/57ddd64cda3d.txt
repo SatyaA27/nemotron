@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (115, 24) -> 15
+2. (64, 35) -> 8
+3. (115, 25) -> 22
+4. (107, 9) -> 18
+5. (93, 19) -> 21
+
+Query:
+(76, 7) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit sum.
+2. digit sum -> multiply.
+3. multiply -> digit sum.
+4. mod -> digit sum.
+
+Testing:
+- Candidate 1 fails: (115, 24) would map to 8, but the demonstration output is 15.
+- Candidate 2 fails: (115, 24) would map to <invalid>, but the demonstration output is 15.
+- Candidate 3 checks:
+  - (115, 24): 115 * 24 = 2760; digit sum(2760) = 15; output 15.
+  - (64, 35): 64 * 35 = 2240; digit sum(2240) = 8; output 8.
+  - (115, 25): 115 * 25 = 2875; digit sum(2875) = 22; output 22.
+  - Matches every demonstration.
+- Candidate 4 fails: (115, 24) would map to 10, but the demonstration output is 15.
+
+Apply:
+- 76 * 7 = 532.
+- digit sum(532) = 10.
+- Therefore (76, 7) maps to 10.
+
+Verify:
+- Independent stage check: 76 * 7 = 532; digit sum(532) = 10.
+- The boxed answer is 10.
+
+\boxed{10}

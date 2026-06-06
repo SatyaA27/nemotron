@@ -1,0 +1,151 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then digit sum; otherwise right shift shift=1",
+    "if x is odd then digit sum; otherwise right shift shift=1",
+    "if a and b have the same digit length then digit sum; otherwise right shift shift=1",
+    "if x is nonnegative then digit sum; otherwise right shift shift=1",
+    "if a is greater than b then digit sum; otherwise right shift shift=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    93,
+    -26,
+    -3,
+    46,
+    4,
+    89,
+    61
+  ],
+  "demonstration_outputs": [
+    "12",
+    "8",
+    "-2",
+    "10",
+    "2",
+    "17",
+    "7"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then digit sum; otherwise right shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "b13fbe83b556",
+  "prompt_style": "plain",
+  "query_input": 24,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "24",
+      "output": "6",
+      "stage": "if x has at least 2 digits then digit sum; otherwise right shift shift=1",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then digit sum; otherwise right shift shift=1",
+  "rule_primitives": [
+    "digit_sum",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 1
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_digit_sum_right_shift"
+}

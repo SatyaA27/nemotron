@@ -15,7 +15,16 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from augmenters import concatenation, lstrip, matching, splitting, spelling
+import json
+
+from augmenters import (
+    concatenation,
+    lstrip,
+    matching,
+    rule_induction,
+    splitting,
+    spelling,
+)
 
 OUTPUT_DIR = Path(__file__).parent / "augmentations"
 
@@ -28,6 +37,7 @@ def main() -> None:
     problems.extend(splitting.generate())
     problems.extend(matching.generate())
     problems.extend(lstrip.generate())
+    problems.extend(rule_induction.load_generated("train"))
 
     if OUTPUT_DIR.exists():
         import shutil
@@ -40,6 +50,10 @@ def main() -> None:
         path.write_text(
             f"[category]\n{p['category']}\n[prompt]\n{p['prompt']}\n[completion]\n{p['completion']}\n"
         )
+        if "metadata" in p:
+            path.with_suffix(".json").write_text(
+                json.dumps(p["metadata"], indent=2, sort_keys=True) + "\n"
+            )
 
     # Summary
     cats: dict[str, int] = {}

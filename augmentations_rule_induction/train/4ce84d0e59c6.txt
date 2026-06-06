@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (57, 16) -> 3648
+2. (95, 3) -> 1140
+3. (7, 16) -> 448
+4. (21, 46) -> 3864
+5. (21, 42) -> 3528
+6. (9, 12) -> 432
+7. (78, 23) -> 7176
+
+Query:
+(53, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit product.
+2. multiply -> left shift shift=2.
+3. or -> left shift shift=2.
+4. mod -> left shift shift=2.
+5. left shift shift=2 -> multiply.
+
+Testing:
+- Candidate 1 fails: (57, 16) would map to 18, but the demonstration output is 3648.
+- Candidate 2 checks:
+  - (57, 16): 57 * 16 = 912; 912 << 2 = 3648; output 3648.
+  - (95, 3): 95 * 3 = 285; 285 << 2 = 1140; output 1140.
+  - (7, 16): 7 * 16 = 112; 112 << 2 = 448; output 448.
+  - Matches every demonstration.
+- Candidate 3 fails: (57, 16) would map to 228, but the demonstration output is 3648.
+- Candidate 4 fails: (57, 16) would map to 36, but the demonstration output is 3648.
+- Candidate 5 fails: (57, 16) would map to <invalid>, but the demonstration output is 3648.
+
+Apply:
+- 53 * 39 = 2067.
+- 2067 << 2 = 8268.
+- Therefore (53, 39) maps to 8268.
+
+Verify:
+- Independent stage check: 53 * 39 = 2067; 2067 << 2 = 8268.
+- The boxed answer is 8268.
+
+\boxed{8268}

@@ -1,0 +1,102 @@
+{
+  "ambiguity_reason": "",
+  "answer": "28",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "multiply",
+    "add",
+    "mod",
+    "abs diff"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      42,
+      6
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      95,
+      32
+    ]
+  ],
+  "demonstration_outputs": [
+    "36",
+    "6",
+    "7",
+    "63"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "abs diff"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "ac575c068f75",
+  "prompt_style": "symbol_binary",
+  "query_input": [
+    2,
+    30
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(2, 30)",
+      "output": "28",
+      "stage": "abs diff",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff",
+  "rule_primitives": [
+    "abs_diff"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "@"
+  ],
+  "template": "symbol_binary_abs_diff"
+}

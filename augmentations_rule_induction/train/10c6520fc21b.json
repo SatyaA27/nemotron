@@ -1,0 +1,115 @@
+{
+  "ambiguity_reason": "",
+  "answer": "12459",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "digit sum -> affine a=2, b=9",
+    "reverse digits -> affine a=2, b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    6029,
+    1066,
+    2728,
+    8098
+  ],
+  "demonstration_outputs": [
+    "18421",
+    "13211",
+    "16553",
+    "17825"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse digits -> affine a=2, b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "d03bb065b77c",
+  "prompt_style": "plain",
+  "query_input": 5226,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "5226",
+      "output": "6225",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "6225",
+      "output": "12459",
+      "stage": "affine a=2, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> affine a=2, b=9",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_digits_then_affine"
+}

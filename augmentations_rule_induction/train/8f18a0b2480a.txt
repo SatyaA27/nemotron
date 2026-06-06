@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6 -> 4
+2. 74 -> 5
+3. 89 -> 0
+4. 15 -> 1
+
+Query:
+32 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit sum.
+2. swap digits -> mask bits mask=5.
+
+Testing:
+- Candidate 1 fails: 6 would map to 6, but the demonstration output is 4.
+- Candidate 2 checks:
+  - 6: swap digits(6) = 6; 6 & 5 = 4; output 4.
+  - 74: swap digits(74) = 47; 47 & 5 = 5; output 5.
+  - 89: swap digits(89) = 98; 98 & 5 = 0; output 0.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(32) = 23.
+- 23 & 5 = 5.
+- Therefore 32 maps to 5.
+
+Verify:
+- Independent stage check: swap digits(32) = 23; 23 & 5 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

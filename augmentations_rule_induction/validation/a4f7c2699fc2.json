@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "251",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "abs diff -> reverse digits",
+    "abs diff -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      159,
+      133
+    ],
+    [
+      145,
+      91
+    ],
+    [
+      239,
+      20
+    ],
+    [
+      273,
+      72
+    ],
+    [
+      263,
+      123
+    ],
+    [
+      222,
+      75
+    ]
+  ],
+  "demonstration_outputs": [
+    "62",
+    "45",
+    "912",
+    "102",
+    "41",
+    "741"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "e41ce4ae130b",
+  "prompt_style": "plain",
+  "query_input": [
+    217,
+    65
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(217, 65)",
+      "output": "152",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "152",
+      "output": "251",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> reverse digits",
+  "rule_primitives": [
+    "abs_diff",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "abs_diff_then_reverse_digits"
+}

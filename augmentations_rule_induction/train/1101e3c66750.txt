@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 3853 -> 89
+2. 7866 -> 47
+3. 4786 -> 39
+4. 2887 -> 113
+5. 3737 -> 77
+
+Query:
+6618 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> reverse bits width=6.
+2. reverse bits width=6 -> digit product.
+3. reverse bits width=6 -> swap digits.
+4. digit sum -> affine a=2, b=1.
+5. reverse bits width=6 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 3853 would map to 54, but the demonstration output is 89.
+- Candidate 2 fails: 3853 would map to 16, but the demonstration output is 89.
+- Candidate 3 fails: 3853 would map to 44, but the demonstration output is 89.
+- Candidate 4 fails: 3853 would map to 39, but the demonstration output is 89.
+- Candidate 5 checks:
+  - 3853: reverse bits(3853) = 44; 2*44 + 1 = 89; output 89.
+  - 7866: reverse bits(7866) = 23; 2*23 + 1 = 47; output 47.
+  - 4786: reverse bits(4786) = 19; 2*19 + 1 = 39; output 39.
+  - Matches every demonstration.
+
+Apply:
+- reverse bits(6618) = 22.
+- 2*22 + 1 = 45.
+- Therefore 6618 maps to 45.
+
+Verify:
+- Independent stage check: reverse bits(6618) = 22; 2*22 + 1 = 45.
+- The boxed answer is 45.
+
+\boxed{45}

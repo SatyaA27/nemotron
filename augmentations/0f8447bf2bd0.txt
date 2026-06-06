@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5556, 3277) -> 20
+2. (2570, 2080) -> 13
+3. (1716, 3218) -> 8
+4. (6255, 4341) -> 15
+5. (5558, 1113) -> 17
+6. (6910, 439) -> 18
+7. (6103, 246) -> 25
+
+Query:
+(6716, 4042) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit sum.
+2. and -> digit sum.
+3. abs diff -> affine a=2, b=1.
+4. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (5556, 3277) would map to 14, but the demonstration output is 20.
+- Candidate 2 fails: (5556, 3277) would map to 13, but the demonstration output is 20.
+- Candidate 3 fails: (5556, 3277) would map to 4559, but the demonstration output is 20.
+- Candidate 4 checks:
+  - (5556, 3277): |5556 - 3277| = 2279; digit sum(2279) = 20; output 20.
+  - (2570, 2080): |2570 - 2080| = 490; digit sum(490) = 13; output 13.
+  - (1716, 3218): |1716 - 3218| = 1502; digit sum(1502) = 8; output 8.
+  - Matches every demonstration.
+
+Apply:
+- |6716 - 4042| = 2674.
+- digit sum(2674) = 19.
+- Therefore (6716, 4042) maps to 19.
+
+Verify:
+- Independent stage check: |6716 - 4042| = 2674; digit sum(2674) = 19.
+- The boxed answer is 19.
+
+\boxed{19}

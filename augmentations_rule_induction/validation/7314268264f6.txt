@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 85 -> 680
+2. 21 -> 168
+3. -42 -> 1776
+4. -6 -> 48
+5. 136 -> 18508
+
+Query:
+-36 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then left shift shift=3; otherwise square offset b=12.
+2. if x is odd then left shift shift=3; otherwise square offset b=12.
+
+Testing:
+- Candidate 1 fails: 85 would map to <invalid>, but the demonstration output is 680.
+- Candidate 2 checks:
+  - 85: 85: x is odd is True; use left shift shift=3; 85 << 3 = 680; output 680.
+  - 21: 21: x is odd is True; use left shift shift=3; 21 << 3 = 168; output 168.
+  - -42: -42: x is odd is False; use square offset b=12; -42^2 + 12 = 1776; output 1776.
+  - Matches every demonstration.
+
+Apply:
+- -36: x is odd is False; use square offset b=12.
+- -36^2 + 12 = 1308.
+- Therefore -36 maps to 1308.
+
+Verify:
+- Independent stage check: -36: x is odd is False; use square offset b=12; -36^2 + 12 = 1308.
+- The boxed answer is 1308.
+
+\boxed{1308}

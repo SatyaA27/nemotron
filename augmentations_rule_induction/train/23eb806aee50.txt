@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (77, 27) -> 413
+2. (57, 15) -> 285
+3. (15, 11) -> 101
+4. (39, 36) -> 297
+5. (13, 21) -> 113
+6. (20, 21) -> 81
+7. (72, 4) -> 301
+
+Query:
+(8, 10) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=4, b=-3 -> if a is greater than b then add; otherwise or.
+2. if a is greater than b then add; otherwise or -> affine a=4, b=-3.
+
+Testing:
+- Candidate 1 fails: (77, 27) would map to <invalid>, but the demonstration output is 413.
+- Candidate 2 checks:
+  - (77, 27): 77 + 27 = 104; 4*104 + -3 = 413; output 413.
+  - (57, 15): 57 + 15 = 72; 4*72 + -3 = 285; output 285.
+  - (15, 11): 15 + 11 = 26; 4*26 + -3 = 101; output 101.
+  - Matches every demonstration.
+
+Apply:
+- (8, 10): a is greater than b is False; use or.
+- 8 or 10 = 10.
+- 4*10 + -3 = 37.
+- Therefore (8, 10) maps to 37.
+
+Verify:
+- Independent stage check: 8 or 10 = 10; 4*10 + -3 = 37.
+- The boxed answer is 37.
+
+\boxed{37}

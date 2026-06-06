@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-25",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "affine a=-2, b=-3 -> digit product pair",
+    "digit product pair -> affine a=-2, b=-3",
+    "mod -> affine a=-2, b=-3",
+    "and -> affine a=-2, b=-3",
+    "abs diff -> affine a=-2, b=-3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      80,
+      4
+    ],
+    [
+      111,
+      2
+    ],
+    [
+      43,
+      12
+    ],
+    [
+      14,
+      52
+    ],
+    [
+      47,
+      30
+    ],
+    [
+      15,
+      31
+    ]
+  ],
+  "demonstration_outputs": [
+    "-3",
+    "-7",
+    "-95",
+    "-119",
+    "-43",
+    "-73"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> affine a=-2, b=-3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "9e933d8ed786",
+  "prompt_style": "plain",
+  "query_input": [
+    111,
+    11
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(111, 11)",
+      "output": "11",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "11",
+      "output": "-25",
+      "stage": "affine a=-2, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> affine a=-2, b=-3",
+  "rule_primitives": [
+    "affine",
+    "digit_product_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": -2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair_then_affine"
+}

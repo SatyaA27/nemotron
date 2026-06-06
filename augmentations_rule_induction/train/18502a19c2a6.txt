@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 74 -> 47
+2. 70 -> 31
+3. 82 -> 43
+4. 5 -> 23
+5. 40 -> 19
+6. 76 -> 55
+7. 48 -> 51
+
+Query:
+72 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=4, b=-3 -> affine a=1, b=6.
+2. digit sum -> affine a=4, b=-3 -> swap digits.
+3. digit sum -> reverse digits -> affine a=1, b=6.
+4. digit sum -> swap digits -> affine a=1, b=6.
+5. digit sum -> count set bits width=8 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 checks:
+  - 74: 4*11 + -3 = 41; 1*41 + 6 = 47; output 47.
+  - 70: 4*7 + -3 = 25; 1*25 + 6 = 31; output 31.
+  - 82: 4*10 + -3 = 37; 1*37 + 6 = 43; output 43.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 14, but the demonstration output is 47.
+- Candidate 3 fails: 74 would map to 17, but the demonstration output is 47.
+- Candidate 4 fails: 74 would map to 17, but the demonstration output is 47.
+- Candidate 5 fails: 74 would map to 9, but the demonstration output is 47.
+
+Apply:
+- digit sum(72) = 9.
+- 4*9 + -3 = 33.
+- 1*33 + 6 = 39.
+- Therefore 72 maps to 39.
+
+Verify:
+- Independent stage check: 4*9 + -3 = 33; 1*33 + 6 = 39.
+- The boxed answer is 39.
+
+\boxed{39}

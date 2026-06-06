@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (97, 28) -> 0
+2. (124, 29) -> 16
+3. (11, 15) -> 12
+4. (62, 55) -> 24
+5. (75, 34) -> 8
+6. (73, 17) -> 4
+7. (71, 15) -> 28
+
+Query:
+(61, 23) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=7 -> left shift shift=2.
+2. and -> digit sum -> left shift shift=2.
+3. and -> mask bits mask=7 -> digit sum.
+4. mask bits mask=7 -> and -> left shift shift=2.
+5. and -> left shift shift=2 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (97, 28): 0 & 7 = 0; 0 << 2 = 0; output 0.
+  - (124, 29): 28 & 7 = 4; 4 << 2 = 16; output 16.
+  - (11, 15): 11 & 7 = 3; 3 << 2 = 12; output 12.
+  - Matches every demonstration.
+- Candidate 2 fails: (124, 29) would map to 40, but the demonstration output is 16.
+- Candidate 3 fails: (124, 29) would map to 4, but the demonstration output is 16.
+- Candidate 4 fails: (97, 28) would map to <invalid>, but the demonstration output is 0.
+- Candidate 5 fails: (124, 29) would map to 0, but the demonstration output is 16.
+
+Apply:
+- 61 and 23 = 21.
+- 21 & 7 = 5.
+- 5 << 2 = 20.
+- Therefore (61, 23) maps to 20.
+
+Verify:
+- Independent stage check: 21 & 7 = 5; 5 << 2 = 20.
+- The boxed answer is 20.
+
+\boxed{20}

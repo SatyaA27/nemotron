@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (38755, 4926) -> 270632
+2. (49431, 19913) -> 236144
+3. (14743, 25669) -> 87408
+4. (35088, 579) -> 276072
+5. (35482, 25246) -> 81888
+6. (51438, 25122) -> 210528
+
+Query:
+(12407, 2503) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> left shift shift=3.
+2. and -> left shift shift=3.
+3. abs diff -> count set bits width=8.
+4. mod -> left shift shift=3.
+5. abs diff -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (38755, 4926): |38755 - 4926| = 33829; 33829 << 3 = 270632; output 270632.
+  - (49431, 19913): |49431 - 19913| = 29518; 29518 << 3 = 236144; output 236144.
+  - (14743, 25669): |14743 - 25669| = 10926; 10926 << 3 = 87408; output 87408.
+  - Matches every demonstration.
+- Candidate 2 fails: (38755, 4926) would map to 39184, but the demonstration output is 270632.
+- Candidate 3 fails: (38755, 4926) would map to 3, but the demonstration output is 270632.
+- Candidate 4 fails: (38755, 4926) would map to 34184, but the demonstration output is 270632.
+- Candidate 5 fails: (38755, 4926) would map to 92833, but the demonstration output is 270632.
+
+Apply:
+- |12407 - 2503| = 9904.
+- 9904 << 3 = 79232.
+- Therefore (12407, 2503) maps to 79232.
+
+Verify:
+- Independent stage check: |12407 - 2503| = 9904; 9904 << 3 = 79232.
+- The boxed answer is 79232.
+
+\boxed{79232}

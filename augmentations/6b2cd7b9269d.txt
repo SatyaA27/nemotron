@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (66, 48) -> 6
+2. (55, 4) -> 10
+3. (6, 32) -> 11
+4. (71, 19) -> 15
+5. (7, 25) -> 4
+6. (40, 43) -> 7
+7. (22, 44) -> 8
+
+Query:
+(69, 16) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> digit sum.
+2. or -> mask bits mask=7.
+3. abs diff -> digit sum.
+4. or -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (66, 48): 66 or 48 = 114; digit sum(114) = 6; output 6.
+  - (55, 4): 55 or 4 = 55; digit sum(55) = 10; output 10.
+  - (6, 32): 6 or 32 = 38; digit sum(38) = 11; output 11.
+  - Matches every demonstration.
+- Candidate 2 fails: (66, 48) would map to 2, but the demonstration output is 6.
+- Candidate 3 fails: (66, 48) would map to 9, but the demonstration output is 6.
+- Candidate 4 fails: (66, 48) would map to 4, but the demonstration output is 6.
+
+Apply:
+- 69 or 16 = 85.
+- digit sum(85) = 13.
+- Therefore (69, 16) maps to 13.
+
+Verify:
+- Independent stage check: 69 or 16 = 85; digit sum(85) = 13.
+- The boxed answer is 13.
+
+\boxed{13}

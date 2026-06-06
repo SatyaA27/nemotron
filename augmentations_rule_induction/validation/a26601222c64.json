@@ -1,0 +1,134 @@
+{
+  "ambiguity_reason": "",
+  "answer": "8",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "mod -> mask bits mask=13",
+    "mod -> affine a=2, b=1",
+    "and -> mask bits mask=13",
+    "add -> mask bits mask=13"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      118,
+      67
+    ],
+    [
+      71,
+      81
+    ],
+    [
+      116,
+      14
+    ],
+    [
+      158,
+      82
+    ],
+    [
+      145,
+      38
+    ]
+  ],
+  "demonstration_outputs": [
+    "1",
+    "5",
+    "4",
+    "12",
+    "13"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> mask bits mask=13"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "prompt_hash": "e339c9f19c7d",
+  "prompt_style": "plain",
+  "query_input": [
+    132,
+    54
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(132, 54)",
+      "output": "24",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "24",
+      "output": "8",
+      "stage": "mask bits mask=13",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> mask bits mask=13",
+  "rule_primitives": [
+    "mask_bits",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "mod_then_mask_bits"
+}

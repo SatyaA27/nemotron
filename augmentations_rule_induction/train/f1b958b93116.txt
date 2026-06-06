@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (94, 20) -> 11
+2. (90, 16) -> 11
+3. (59, 9) -> 5
+4. (47, 35) -> 3
+5. (78, 16) -> 13
+6. (8, 39) -> 4
+
+Query:
+(16, 6) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then xor; otherwise abs diff -> digit sum.
+2. if x is nonnegative then xor; otherwise abs diff -> digit sum.
+3. digit sum -> if a and b have the same digit length then xor; otherwise abs diff.
+
+Testing:
+- Candidate 1 checks:
+  - (94, 20): 94 xor 20 = 74; digit sum(74) = 11; output 11.
+  - (90, 16): 90 xor 16 = 74; digit sum(74) = 11; output 11.
+  - (59, 9): |59 - 9| = 50; digit sum(50) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: (94, 20) would map to <invalid>, but the demonstration output is 11.
+- Candidate 3 fails: (94, 20) would map to <invalid>, but the demonstration output is 11.
+
+Apply:
+- (16, 6): a and b have the same digit length is False; use abs diff.
+- |16 - 6| = 10.
+- digit sum(10) = 1.
+- Therefore (16, 6) maps to 1.
+
+Verify:
+- Independent stage check: |16 - 6| = 10; digit sum(10) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

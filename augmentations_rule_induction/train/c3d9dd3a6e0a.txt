@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (85, 6) -> 324
+2. (24, 62) -> 344
+3. (125, 24) -> 596
+4. (12, 62) -> 296
+
+Query:
+(122, 18) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> left shift shift=2.
+2. digit sum pair -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (85, 6) would map to 348, but the demonstration output is 324.
+- Candidate 2 checks:
+  - (85, 6): 85 digit_sum_pair 6 = 81; 81 << 2 = 324; output 324.
+  - (24, 62): 24 digit_sum_pair 62 = 86; 86 << 2 = 344; output 344.
+  - (125, 24): 125 digit_sum_pair 24 = 149; 149 << 2 = 596; output 596.
+  - Matches every demonstration.
+
+Apply:
+- 122 digit_sum_pair 18 = 130.
+- 130 << 2 = 520.
+- Therefore (122, 18) maps to 520.
+
+Verify:
+- Independent stage check: 122 digit_sum_pair 18 = 130; 130 << 2 = 520.
+- The boxed answer is 520.
+
+\boxed{520}

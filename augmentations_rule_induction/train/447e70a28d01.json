@@ -1,0 +1,114 @@
+{
+  "ambiguity_reason": "",
+  "answer": "117",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "or",
+    "xor",
+    "multiply"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      115,
+      18
+    ],
+    [
+      66,
+      29
+    ],
+    [
+      15,
+      40
+    ],
+    [
+      90,
+      16
+    ],
+    [
+      99,
+      55
+    ],
+    [
+      108,
+      42
+    ],
+    [
+      1,
+      11
+    ]
+  ],
+  "demonstration_outputs": [
+    "97",
+    "95",
+    "39",
+    "74",
+    "84",
+    "70",
+    "10"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "xor"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "be555aba93b4",
+  "prompt_style": "plain",
+  "query_input": [
+    94,
+    43
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(94, 43)",
+      "output": "117",
+      "stage": "xor",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor",
+  "rule_primitives": [
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor"
+}

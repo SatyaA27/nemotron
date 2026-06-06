@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (36, 49) -> 53
+2. (93, 49) -> 4557
+3. (14, 9) -> 126
+4. (24, 40) -> 56
+5. (48, 17) -> 816
+
+Query:
+(89, 30) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then or; otherwise multiply.
+2. if x has at least 2 digits then multiply; otherwise or.
+3. if a is greater than b then multiply; otherwise or.
+4. if x is nonnegative then multiply; otherwise or.
+
+Testing:
+- Candidate 1 fails: (36, 49) would map to 1764, but the demonstration output is 53.
+- Candidate 2 fails: (36, 49) would map to <invalid>, but the demonstration output is 53.
+- Candidate 3 checks:
+  - (36, 49): (36, 49): a is greater than b is False; use or; 36 or 49 = 53; output 53.
+  - (93, 49): (93, 49): a is greater than b is True; use multiply; 93 * 49 = 4557; output 4557.
+  - (14, 9): (14, 9): a is greater than b is True; use multiply; 14 * 9 = 126; output 126.
+  - Matches every demonstration.
+- Candidate 4 fails: (36, 49) would map to <invalid>, but the demonstration output is 53.
+
+Apply:
+- (89, 30): a is greater than b is True; use multiply.
+- 89 * 30 = 2670.
+- Therefore (89, 30) maps to 2670.
+
+Verify:
+- Independent stage check: (89, 30): a is greater than b is True; use multiply; 89 * 30 = 2670.
+- The boxed answer is 2670.
+
+\boxed{2670}

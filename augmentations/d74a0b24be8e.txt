@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 20 @ & -> 5
+2. 75 @ & -> 7
+3. 70 @ & -> 1
+4. 32 @ & -> 13
+5. 15 @ & -> 15
+6. 97 @ & -> 11
+
+Query:
+61 @ & -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=-3 -> mask bits mask=15.
+2. affine a=-2, b=-3 -> digit sum.
+3. reverse digits -> mask bits mask=15.
+4. affine a=-2, b=-3 -> affine a=2, b=1.
+5. mask bits mask=7 -> mask bits mask=15.
+
+Testing:
+- Candidate 1 checks:
+  - 20: -2*20 + -3 = -43; -43 & 15 = 5; output 5.
+  - 75: -2*75 + -3 = -153; -153 & 15 = 7; output 7.
+  - 70: -2*70 + -3 = -143; -143 & 15 = 1; output 1.
+  - Matches every demonstration.
+- Candidate 2 fails: 20 would map to 7, but the demonstration output is 5.
+- Candidate 3 fails: 20 would map to 2, but the demonstration output is 5.
+- Candidate 4 fails: 20 would map to -85, but the demonstration output is 5.
+- Candidate 5 fails: 20 would map to 4, but the demonstration output is 5.
+
+Apply:
+- -2*61 + -3 = -125.
+- -125 & 15 = 3.
+- Therefore 61 @ & maps to 3.
+
+Verify:
+- Independent stage check: -2*61 + -3 = -125; -125 & 15 = 3.
+- The boxed answer is 3.
+
+\boxed{3}

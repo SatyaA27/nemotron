@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -30 -> 907
+2. -42 -> 1771
+3. 40 -> 1607
+4. -43 -> 7
+5. 65 -> 11
+6. 63 -> 9
+7. 4 -> 23
+
+Query:
+57 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit sum; otherwise square offset b=7.
+2. if x is odd then square offset b=7; otherwise digit sum.
+3. if a is greater than b then digit sum; otherwise square offset b=7.
+4. if x is nonnegative then digit sum; otherwise square offset b=7.
+
+Testing:
+- Candidate 1 checks:
+  - -30: -30: x is odd is False; use square offset b=7; -30^2 + 7 = 907; output 907.
+  - -42: -42: x is odd is False; use square offset b=7; -42^2 + 7 = 1771; output 1771.
+  - 40: 40: x is odd is False; use square offset b=7; 40^2 + 7 = 1607; output 1607.
+  - Matches every demonstration.
+- Candidate 2 fails: -30 would map to 3, but the demonstration output is 907.
+- Candidate 3 fails: -30 would map to <invalid>, but the demonstration output is 907.
+- Candidate 4 fails: 40 would map to 4, but the demonstration output is 1607.
+
+Apply:
+- 57: x is odd is True; use digit sum.
+- digit sum(57) = 12.
+- Therefore 57 maps to 12.
+
+Verify:
+- Independent stage check: 57: x is odd is True; use digit sum; digit sum(57) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

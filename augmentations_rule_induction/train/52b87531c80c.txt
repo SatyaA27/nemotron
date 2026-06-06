@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 70 -> 39
+2. 31 -> 228
+3. 40 -> 67
+4. 2 -> 7
+
+Query:
+61 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=15 -> square offset b=3.
+2. square offset b=3 -> mask bits mask=15.
+3. mask bits mask=15 -> count set bits.
+
+Testing:
+- Candidate 1 checks:
+  - 70: 70 & 15 = 6; 6^2 + 3 = 39; output 39.
+  - 31: 31 & 15 = 15; 15^2 + 3 = 228; output 228.
+  - 40: 40 & 15 = 8; 8^2 + 3 = 67; output 67.
+  - Matches every demonstration.
+- Candidate 2 fails: 70 would map to 7, but the demonstration output is 39.
+- Candidate 3 fails: 70 would map to 2, but the demonstration output is 39.
+
+Apply:
+- 61 & 15 = 13.
+- 13^2 + 3 = 172.
+- Therefore 61 maps to 172.
+
+Verify:
+- Independent stage check: 61 & 15 = 13; 13^2 + 3 = 172.
+- The boxed answer is 172.
+
+\boxed{172}

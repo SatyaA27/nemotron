@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (280, 114) -> 394
+2. (210, 92) -> 302
+3. (278, 86) -> 364
+4. (117, 70) -> 187
+5. (249, 98) -> 347
+6. (114, 99) -> 213
+7. (162, 72) -> 234
+
+Query:
+(162, 1) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff.
+2. add.
+3. or.
+4. and.
+
+Testing:
+- Candidate 1 fails: (280, 114) would map to 166, but the demonstration output is 394.
+- Candidate 2 checks:
+  - (280, 114): 280 + 114 = 394; output 394.
+  - (210, 92): 210 + 92 = 302; output 302.
+  - (278, 86): 278 + 86 = 364; output 364.
+  - Matches every demonstration.
+- Candidate 3 fails: (280, 114) would map to 378, but the demonstration output is 394.
+- Candidate 4 fails: (280, 114) would map to 16, but the demonstration output is 394.
+
+Apply:
+- 162 + 1 = 163.
+- Therefore (162, 1) maps to 163.
+
+Verify:
+- Independent stage check: 162 + 1 = 163.
+- The boxed answer is 163.
+
+\boxed{163}

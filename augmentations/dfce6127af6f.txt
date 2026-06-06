@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6107, 1835) -> 1
+2. (8316, 2453) -> 0
+3. (2787, 783) -> 1
+4. (8735, 4630) -> 2
+5. (4891, 3909) -> 3
+6. (9826, 1546) -> 0
+7. (8831, 965) -> 3
+
+Query:
+(4298, 4865) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> mask bits mask=3.
+2. multiply -> mask bits mask=3.
+
+Testing:
+- Candidate 1 fails: (6107, 1835) would map to 0, but the demonstration output is 1.
+- Candidate 2 checks:
+  - (6107, 1835): 6107 * 1835 = 11206345; 11206345 & 3 = 1; output 1.
+  - (8316, 2453): 8316 * 2453 = 20399148; 20399148 & 3 = 0; output 0.
+  - (2787, 783): 2787 * 783 = 2182221; 2182221 & 3 = 1; output 1.
+  - Matches every demonstration.
+
+Apply:
+- 4298 * 4865 = 20909770.
+- 20909770 & 3 = 2.
+- Therefore (4298, 4865) maps to 2.
+
+Verify:
+- Independent stage check: 4298 * 4865 = 20909770; 20909770 & 3 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

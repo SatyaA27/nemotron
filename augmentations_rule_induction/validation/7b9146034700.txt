@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (36215, 16294) -> 50
+2. (46472, 12255) -> 8
+3. (47429, 17893) -> 81
+4. (32391, 18666) -> 32
+5. (44280, 21861) -> 3
+
+Query:
+(17882, 24542) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit sum.
+2. add -> reverse bits width=7.
+3. and -> reverse bits width=7.
+4. and -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: (36215, 16294) would map to 18, but the demonstration output is 50.
+- Candidate 2 fails: (36215, 16294) would map to 92, but the demonstration output is 50.
+- Candidate 3 checks:
+  - (36215, 16294): 36215 and 16294 = 3366; reverse bits(3366) = 50; output 50.
+  - (46472, 12255): 46472 and 12255 = 9608; reverse bits(9608) = 8; output 8.
+  - (47429, 17893): 47429 and 17893 = 325; reverse bits(325) = 81; output 81.
+  - Matches every demonstration.
+- Candidate 4 fails: (36215, 16294) would map to 6733, but the demonstration output is 50.
+
+Apply:
+- 17882 and 24542 = 17882.
+- reverse bits(17882) = 45.
+- Therefore (17882, 24542) maps to 45.
+
+Verify:
+- Independent stage check: 17882 and 24542 = 17882; reverse bits(17882) = 45.
+- The boxed answer is 45.
+
+\boxed{45}

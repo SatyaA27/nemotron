@@ -1,0 +1,128 @@
+{
+  "ambiguity_reason": "",
+  "answer": "23",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> swap digits",
+    "swap digits -> abs diff",
+    "abs diff -> swap digits",
+    "abs diff -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      91,
+      41
+    ],
+    [
+      88,
+      27
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      55,
+      63
+    ],
+    [
+      43,
+      25
+    ]
+  ],
+  "demonstration_outputs": [
+    "5",
+    "16",
+    "1",
+    "8",
+    "81"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "1e8b5782401a",
+  "prompt_style": "plain",
+  "query_input": [
+    15,
+    47
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(15, 47)",
+      "output": "32",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "32",
+      "output": "23",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> swap digits",
+  "rule_primitives": [
+    "abs_diff",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_swap_digits"
+}

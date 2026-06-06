@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3692, 2988) -> 0
+2. (4715, 3306) -> 1
+3. (3865, 2182) -> 5
+4. (2559, 2038) -> 2
+5. (4800, 251) -> 4
+6. (4804, 1262) -> 2
+7. (3087, 2329) -> 3
+
+Query:
+(4358, 1807) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> count set bits width=5.
+2. add -> count set bits width=5.
+
+Testing:
+- Candidate 1 checks:
+  - (3692, 2988): 3692 xor 2988 = 1472; count set bits(1472) = 0; output 0.
+  - (4715, 3306): 4715 xor 3306 = 7809; count set bits(7809) = 1; output 1.
+  - (3865, 2182): 3865 xor 2182 = 1951; count set bits(1951) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: (3692, 2988) would map to 2, but the demonstration output is 0.
+
+Apply:
+- 4358 xor 1807 = 5641.
+- count set bits(5641) = 2.
+- Therefore (4358, 1807) maps to 2.
+
+Verify:
+- Independent stage check: 4358 xor 1807 = 5641; count set bits(5641) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

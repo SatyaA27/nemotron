@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8806, 2655) -> 25
+2. (3869, 2543) -> 18
+3. (7429, 4303) -> 17
+4. (1906, 2680) -> 20
+5. (2273, 1052) -> 13
+6. (7046, 1197) -> 11
+7. (5723, 1557) -> 21
+
+Query:
+(7980, 4868) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum.
+2. digit sum -> or.
+3. or -> digit sum.
+4. abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (8806, 2655) would map to 36, but the demonstration output is 25.
+- Candidate 2 fails: (8806, 2655) would map to <invalid>, but the demonstration output is 25.
+- Candidate 3 checks:
+  - (8806, 2655): 8806 or 2655 = 10879; digit sum(10879) = 25; output 25.
+  - (3869, 2543): 3869 or 2543 = 4095; digit sum(4095) = 18; output 18.
+  - (7429, 4303): 7429 or 4303 = 7631; digit sum(7631) = 17; output 17.
+  - Matches every demonstration.
+- Candidate 4 fails: (8806, 2655) would map to 13, but the demonstration output is 25.
+
+Apply:
+- 7980 or 4868 = 7980.
+- digit sum(7980) = 24.
+- Therefore (7980, 4868) maps to 24.
+
+Verify:
+- Independent stage check: 7980 or 4868 = 7980; digit sum(7980) = 24.
+- The boxed answer is 24.
+
+\boxed{24}

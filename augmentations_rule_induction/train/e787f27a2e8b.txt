@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2863, 3999) -> 13724
+2. (2438, 4350) -> 13576
+3. (2210, 2292) -> 9004
+4. (9264, 270) -> 19068
+5. (6090, 3651) -> 19482
+
+Query:
+(1642, 4890) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> left shift shift=1.
+2. add -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (2863, 3999): 2863 + 3999 = 6862; 6862 << 1 = 13724; output 13724.
+  - (2438, 4350): 2438 + 4350 = 6788; 6788 << 1 = 13576; output 13576.
+  - (2210, 2292): 2210 + 2292 = 4502; 4502 << 1 = 9004; output 9004.
+  - Matches every demonstration.
+- Candidate 2 fails: (2863, 3999) would map to 6, but the demonstration output is 13724.
+
+Apply:
+- 1642 + 4890 = 6532.
+- 6532 << 1 = 13064.
+- Therefore (1642, 4890) maps to 13064.
+
+Verify:
+- Independent stage check: 1642 + 4890 = 6532; 6532 << 1 = 13064.
+- The boxed answer is 13064.
+
+\boxed{13064}

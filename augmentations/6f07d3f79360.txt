@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3, 2) -> 1
+2. (89, 28) -> 15
+3. (21, 6) -> 10
+4. (55, 38) -> 8
+5. (66, 14) -> 13
+6. (9, 40) -> 9
+7. (6, 44) -> 6
+
+Query:
+(88, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then xor; otherwise mod -> digit sum.
+2. if a is greater than b then xor; otherwise mod -> count set bits width=8.
+3. if a is greater than b then xor; otherwise mod -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (3, 2): 3 xor 2 = 1; digit sum(1) = 1; output 1.
+  - (89, 28): 89 xor 28 = 69; digit sum(69) = 15; output 15.
+  - (21, 6): 21 xor 6 = 19; digit sum(19) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 2 fails: (89, 28) would map to 3, but the demonstration output is 15.
+- Candidate 3 fails: (89, 28) would map to 5, but the demonstration output is 15.
+
+Apply:
+- (88, 21): a is greater than b is True; use xor.
+- 88 xor 21 = 77.
+- digit sum(77) = 14.
+- Therefore (88, 21) maps to 14.
+
+Verify:
+- Independent stage check: 88 xor 21 = 77; digit sum(77) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (39, 23) -> 314
+2. (93, 30) -> 619
+3. (9, 33) -> 214
+4. (65, 18) -> 419
+5. (64, 33) -> 489
+6. (95, 47) -> 714
+
+Query:
+(78, 6) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=5, b=4.
+2. add -> count set bits width=8.
+3. or -> affine a=5, b=4.
+4. add -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (39, 23): 39 + 23 = 62; 5*62 + 4 = 314; output 314.
+  - (93, 30): 93 + 30 = 123; 5*123 + 4 = 619; output 619.
+  - (9, 33): 9 + 33 = 42; 5*42 + 4 = 214; output 214.
+  - Matches every demonstration.
+- Candidate 2 fails: (39, 23) would map to 5, but the demonstration output is 314.
+- Candidate 3 fails: (39, 23) would map to 279, but the demonstration output is 314.
+- Candidate 4 fails: (39, 23) would map to 12, but the demonstration output is 314.
+
+Apply:
+- 78 + 6 = 84.
+- 5*84 + 4 = 424.
+- Therefore (78, 6) maps to 424.
+
+Verify:
+- Independent stage check: 78 + 6 = 84; 5*84 + 4 = 424.
+- The boxed answer is 424.
+
+\boxed{424}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 57 -> -17
+2. 15 -> -5
+3. 31 -> -1
+4. 76 -> -19
+5. 97 -> -25
+6. 69 -> -23
+
+Query:
+16 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8 -> affine a=-2, b=1 -> affine a=1, b=6.
+2. digit sum -> mask bits mask=7 -> affine a=1, b=6.
+3. digit sum -> affine a=-2, b=1 -> affine a=1, b=6.
+4. digit sum -> affine a=-2, b=1 -> digit product.
+
+Testing:
+- Candidate 1 fails: 57 would map to -1, but the demonstration output is -17.
+- Candidate 2 fails: 57 would map to 10, but the demonstration output is -17.
+- Candidate 3 checks:
+  - 57: -2*12 + 1 = -23; 1*-23 + 6 = -17; output -17.
+  - 15: -2*6 + 1 = -11; 1*-11 + 6 = -5; output -5.
+  - 31: -2*4 + 1 = -7; 1*-7 + 6 = -1; output -1.
+  - Matches every demonstration.
+- Candidate 4 fails: 57 would map to 6, but the demonstration output is -17.
+
+Apply:
+- digit sum(16) = 7.
+- -2*7 + 1 = -13.
+- 1*-13 + 6 = -7.
+- Therefore 16 maps to -7.
+
+Verify:
+- Independent stage check: -2*7 + 1 = -13; 1*-13 + 6 = -7.
+- The boxed answer is -7.
+
+\boxed{-7}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 160 -> 0
+2. 79 -> 6
+3. 159 -> 4
+4. 94 -> 2
+5. 148 -> 1
+6. 76 -> 3
+
+Query:
+175 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> mask bits mask=7.
+2. digit sum -> count set bits width=8.
+3. digit product -> reverse digits.
+4. digit product -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 79 would map to 7, but the demonstration output is 6.
+- Candidate 2 fails: 160 would map to 3, but the demonstration output is 0.
+- Candidate 3 fails: 79 would map to 36, but the demonstration output is 6.
+- Candidate 4 checks:
+  - 160: digit product(160) = 0; count set bits(0) = 0; output 0.
+  - 79: digit product(79) = 63; count set bits(63) = 6; output 6.
+  - 159: digit product(159) = 45; count set bits(45) = 4; output 4.
+  - Matches every demonstration.
+
+Apply:
+- digit product(175) = 35.
+- count set bits(35) = 3.
+- Therefore 175 maps to 3.
+
+Verify:
+- Independent stage check: digit product(175) = 35; count set bits(35) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

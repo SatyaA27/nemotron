@@ -1,0 +1,85 @@
+{
+  "ambiguity_reason": "",
+  "answer": "19",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "count set bits width=8",
+    "digit sum",
+    "mask bits mask=7"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    8167,
+    3589,
+    9225,
+    2199
+  ],
+  "demonstration_outputs": [
+    "22",
+    "25",
+    "18",
+    "21"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "digit sum",
+    "reverse digits -> digit sum"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 2,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "0b686af503f1",
+  "prompt_style": "plain",
+  "query_input": 5158,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "5158",
+      "output": "19",
+      "stage": "digit sum",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum",
+  "rule_primitives": [
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum"
+}

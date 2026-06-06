@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (76, 21) -> 21
+2. (37, 43) -> 11
+3. (94, 30) -> 12
+4. (34, 27) -> 18
+5. (98, 48) -> 15
+6. (25, 9) -> 9
+7. (17, 22) -> 5
+
+Query:
+(55, 24) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise or -> digit sum.
+2. if a is greater than b then multiply; otherwise or -> swap digits.
+3. if a is greater than b then multiply; otherwise or -> digit product.
+4. if x is nonnegative then multiply; otherwise or -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (76, 21): 76 * 21 = 1596; digit sum(1596) = 21; output 21.
+  - (37, 43): 37 or 43 = 47; digit sum(47) = 11; output 11.
+  - (94, 30): 94 * 30 = 2820; digit sum(2820) = 12; output 12.
+  - Matches every demonstration.
+- Candidate 2 fails: (76, 21) would map to 6591, but the demonstration output is 21.
+- Candidate 3 fails: (76, 21) would map to 270, but the demonstration output is 21.
+- Candidate 4 fails: (76, 21) would map to <invalid>, but the demonstration output is 21.
+
+Apply:
+- (55, 24): a is greater than b is True; use multiply.
+- 55 * 24 = 1320.
+- digit sum(1320) = 6.
+- Therefore (55, 24) maps to 6.
+
+Verify:
+- Independent stage check: 55 * 24 = 1320; digit sum(1320) = 6.
+- The boxed answer is 6.
+
+\boxed{6}

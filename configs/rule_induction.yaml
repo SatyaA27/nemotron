@@ -1,0 +1,21 @@
+seed: 20260603
+train_count: 4000
+validation_count: 600
+max_prompt_chars: 4200
+max_completion_chars: 1800
+max_attempt_multiplier: 200
+
+difficulty_blend:
+  easy: 0.20
+  medium: 0.45
+  hard: 0.35
+
+validation_transfer_fraction: 0.10
+
+family_blend:
+  arithmetic: 0.15
+  digit_wise: 0.20
+  bit_style: 0.20
+  symbolic_mapping: 0.15
+  conditional: 0.10
+  composition: 0.20

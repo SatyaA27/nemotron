@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 45) -> 2
+2. (76, 9) -> 33
+3. (54, 44) -> 5
+4. (17, 30) -> 6
+
+Query:
+(55, 8) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> right shift shift=1.
+2. abs diff -> digit product.
+3. mod -> right shift shift=1.
+4. abs diff -> affine a=2, b=1.
+5. abs diff -> right shift shift=1.
+
+Testing:
+- Candidate 1 fails: (49, 45) would map to 16, but the demonstration output is 2.
+- Candidate 2 fails: (49, 45) would map to 4, but the demonstration output is 2.
+- Candidate 3 fails: (76, 9) would map to 2, but the demonstration output is 33.
+- Candidate 4 fails: (49, 45) would map to 9, but the demonstration output is 2.
+- Candidate 5 checks:
+  - (49, 45): |49 - 45| = 4; 4 >> 1 = 2; output 2.
+  - (76, 9): |76 - 9| = 67; 67 >> 1 = 33; output 33.
+  - (54, 44): |54 - 44| = 10; 10 >> 1 = 5; output 5.
+  - Matches every demonstration.
+
+Apply:
+- |55 - 8| = 47.
+- 47 >> 1 = 23.
+- Therefore (55, 8) maps to 23.
+
+Verify:
+- Independent stage check: |55 - 8| = 47; 47 >> 1 = 23.
+- The boxed answer is 23.
+
+\boxed{23}

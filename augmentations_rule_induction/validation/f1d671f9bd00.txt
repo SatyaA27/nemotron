@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (28, 31) -> 4
+2. (79, 65) -> 14
+3. (74, 54) -> 27
+4. (141, 55) -> 24
+5. (18, 32) -> 5
+6. (20, 47) -> 9
+7. (36, 2) -> 9
+
+Query:
+(102, 26) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise or -> affine a=2, b=1.
+2. if a is greater than b then multiply; otherwise or -> count set bits width=8.
+3. if a is greater than b then multiply; otherwise or -> swap digits.
+4. if a is greater than b then multiply; otherwise or -> digit sum.
+
+Testing:
+- Candidate 1 fails: (28, 31) would map to 63, but the demonstration output is 4.
+- Candidate 2 fails: (28, 31) would map to 5, but the demonstration output is 4.
+- Candidate 3 fails: (28, 31) would map to 13, but the demonstration output is 4.
+- Candidate 4 checks:
+  - (28, 31): 28 or 31 = 31; digit sum(31) = 4; output 4.
+  - (79, 65): 79 * 65 = 5135; digit sum(5135) = 14; output 14.
+  - (74, 54): 74 * 54 = 3996; digit sum(3996) = 27; output 27.
+  - Matches every demonstration.
+
+Apply:
+- (102, 26): a is greater than b is True; use multiply.
+- 102 * 26 = 2652.
+- digit sum(2652) = 15.
+- Therefore (102, 26) maps to 15.
+
+Verify:
+- Independent stage check: 102 * 26 = 2652; digit sum(2652) = 15.
+- The boxed answer is 15.
+
+\boxed{15}

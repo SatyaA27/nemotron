@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (100, 48) -> 1
+2. (93, 19) -> 4
+3. (18, 35) -> 2
+4. (60, 18) -> 3
+
+Query:
+(102, 59) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> mask bits mask=15 -> count set bits.
+2. or -> mask bits mask=15 -> swap digits.
+3. or -> mask bits mask=12 -> count set bits.
+4. or -> digit sum -> count set bits.
+5. or -> mask bits mask=15 -> count set bits.
+
+Testing:
+- Candidate 1 fails: (93, 19) would map to 0, but the demonstration output is 4.
+- Candidate 2 fails: (100, 48) would map to 4, but the demonstration output is 1.
+- Candidate 3 fails: (93, 19) would map to 2, but the demonstration output is 4.
+- Candidate 4 fails: (93, 19) would map to 3, but the demonstration output is 4.
+- Candidate 5 checks:
+  - (100, 48): 116 & 15 = 4; count set bits(4) = 1; output 1.
+  - (93, 19): 95 & 15 = 15; count set bits(15) = 4; output 4.
+  - (18, 35): 51 & 15 = 3; count set bits(3) = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- 102 or 59 = 127.
+- 127 & 15 = 15.
+- count set bits(15) = 4.
+- Therefore (102, 59) maps to 4.
+
+Verify:
+- Independent stage check: 127 & 15 = 15; count set bits(15) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

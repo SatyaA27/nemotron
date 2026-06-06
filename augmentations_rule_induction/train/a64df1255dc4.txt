@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 76 -> 23
+2. -13 -> 3
+3. 79 -> 29
+4. 75 -> 21
+5. -38 -> 45
+6. -27 -> 25
+7. 72 -> 15
+
+Query:
+-14 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=-3 -> if x is nonnegative then digit sum; otherwise digit product.
+2. if x is nonnegative then digit sum; otherwise digit product -> affine a=2, b=-2.
+3. if x is nonnegative then digit sum; otherwise digit product -> affine a=2, b=-3.
+4. if a and b have the same digit length then digit sum; otherwise digit product -> affine a=2, b=-3.
+
+Testing:
+- Candidate 1 fails: 76 would map to 14, but the demonstration output is 23.
+- Candidate 2 fails: 76 would map to 24, but the demonstration output is 23.
+- Candidate 3 checks:
+  - 76: digit sum(76) = 13; 2*13 + -3 = 23; output 23.
+  - -13: digit product(-13) = 3; 2*3 + -3 = 3; output 3.
+  - 79: digit sum(79) = 16; 2*16 + -3 = 29; output 29.
+  - Matches every demonstration.
+- Candidate 4 fails: 76 would map to <invalid>, but the demonstration output is 23.
+
+Apply:
+- -14: x is nonnegative is False; use digit product.
+- digit product(-14) = 4.
+- 2*4 + -3 = 5.
+- Therefore -14 maps to 5.
+
+Verify:
+- Independent stage check: digit product(-14) = 4; 2*4 + -3 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

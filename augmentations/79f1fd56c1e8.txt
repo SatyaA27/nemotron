@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (13, 29) -> -2239
+2. (98, 37) -> -21733
+3. (10, 21) -> -1237
+4. (24, 13) -> -1849
+
+Query:
+(68, 14) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> affine a=3, b=-7 -> affine a=-2, b=9.
+2. multiply -> affine a=3, b=-7 -> affine a=-2, b=9.
+3. multiply -> digit product -> affine a=-2, b=9.
+4. and -> affine a=3, b=-7 -> affine a=-2, b=9.
+
+Testing:
+- Candidate 1 fails: (13, 29) would map to -151, but the demonstration output is -2239.
+- Candidate 2 checks:
+  - (13, 29): 3*377 + -7 = 1124; -2*1124 + 9 = -2239; output -2239.
+  - (98, 37): 3*3626 + -7 = 10871; -2*10871 + 9 = -21733; output -21733.
+  - (10, 21): 3*210 + -7 = 623; -2*623 + 9 = -1237; output -1237.
+  - Matches every demonstration.
+- Candidate 3 fails: (13, 29) would map to -285, but the demonstration output is -2239.
+- Candidate 4 fails: (13, 29) would map to -55, but the demonstration output is -2239.
+
+Apply:
+- 68 * 14 = 952.
+- 3*952 + -7 = 2849.
+- -2*2849 + 9 = -5689.
+- Therefore (68, 14) maps to -5689.
+
+Verify:
+- Independent stage check: 3*952 + -7 = 2849; -2*2849 + 9 = -5689.
+- The boxed answer is -5689.
+
+\boxed{-5689}

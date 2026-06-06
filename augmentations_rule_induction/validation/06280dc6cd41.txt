@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (239, 54) -> 16
+2. (123, 114) -> 9
+3. (280, 134) -> 13
+4. (215, 122) -> 27
+5. (185, 5) -> 18
+
+Query:
+(274, 104) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=9 -> digit sum.
+2. add -> square offset b=9 -> digit sum.
+3. abs diff -> square offset b=9 -> count set bits width=8.
+4. abs diff -> square offset b=9 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (239, 54): 185^2 + 9 = 34234; digit sum(34234) = 16; output 16.
+  - (123, 114): 9^2 + 9 = 90; digit sum(90) = 9; output 9.
+  - (280, 134): 146^2 + 9 = 21325; digit sum(21325) = 13; output 13.
+  - Matches every demonstration.
+- Candidate 2 fails: (239, 54) would map to 34, but the demonstration output is 16.
+- Candidate 3 fails: (239, 54) would map to 5, but the demonstration output is 16.
+- Candidate 4 fails: (239, 54) would map to 68469, but the demonstration output is 16.
+
+Apply:
+- |274 - 104| = 170.
+- 170^2 + 9 = 28909.
+- digit sum(28909) = 28.
+- Therefore (274, 104) maps to 28.
+
+Verify:
+- Independent stage check: 170^2 + 9 = 28909; digit sum(28909) = 28.
+- The boxed answer is 28.
+
+\boxed{28}

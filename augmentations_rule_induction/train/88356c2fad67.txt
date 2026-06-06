@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8381, 915) -> 641
+2. (5963, 3905) -> 8502
+3. (1890, 1061) -> 928
+4. (2745, 1754) -> 199
+
+Query:
+(3117, 511) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> reverse digits.
+2. reverse digits -> mod.
+3. and -> reverse digits.
+4. mod -> digit product.
+5. mod -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (8381, 915): 8381 mod 915 = 146; reverse digits(146) = 641; output 641.
+  - (5963, 3905): 5963 mod 3905 = 2058; reverse digits(2058) = 8502; output 8502.
+  - (1890, 1061): 1890 mod 1061 = 829; reverse digits(829) = 928; output 928.
+  - Matches every demonstration.
+- Candidate 2 fails: (8381, 915) would map to <invalid>, but the demonstration output is 641.
+- Candidate 3 fails: (8381, 915) would map to 541, but the demonstration output is 641.
+- Candidate 4 fails: (8381, 915) would map to 24, but the demonstration output is 641.
+- Candidate 5 fails: (8381, 915) would map to 11, but the demonstration output is 641.
+
+Apply:
+- 3117 mod 511 = 51.
+- reverse digits(51) = 15.
+- Therefore (3117, 511) maps to 15.
+
+Verify:
+- Independent stage check: 3117 mod 511 = 51; reverse digits(51) = 15.
+- The boxed answer is 15.
+
+\boxed{15}

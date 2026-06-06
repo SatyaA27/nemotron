@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -14 -> 194
+2. 63 -> 36
+3. 66 -> 66
+4. -8 -> 62
+5. -21 -> 439
+6. -39 -> 1519
+7. 73 -> 37
+
+Query:
+-17 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then reverse digits; otherwise square offset b=-2.
+2. if x is nonnegative then reverse digits; otherwise square offset b=-2.
+3. if x is nonnegative then square offset b=-2; otherwise reverse digits.
+4. if x has at least 2 digits then reverse digits; otherwise square offset b=-2.
+
+Testing:
+- Candidate 1 fails: -14 would map to <invalid>, but the demonstration output is 194.
+- Candidate 2 checks:
+  - -14: -14: x is nonnegative is False; use square offset b=-2; -14^2 + -2 = 194; output 194.
+  - 63: 63: x is nonnegative is True; use reverse digits; reverse digits(63) = 36; output 36.
+  - 66: 66: x is nonnegative is True; use reverse digits; reverse digits(66) = 66; output 66.
+  - Matches every demonstration.
+- Candidate 3 fails: -14 would map to -41, but the demonstration output is 194.
+- Candidate 4 fails: -14 would map to -41, but the demonstration output is 194.
+
+Apply:
+- -17: x is nonnegative is False; use square offset b=-2.
+- -17^2 + -2 = 287.
+- Therefore -17 maps to 287.
+
+Verify:
+- Independent stage check: -17: x is nonnegative is False; use square offset b=-2; -17^2 + -2 = 287.
+- The boxed answer is 287.
+
+\boxed{287}

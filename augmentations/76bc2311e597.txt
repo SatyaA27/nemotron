@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2896, 4419) -> 3046
+2. (6204, 758) -> 10892
+3. (5485, 4869) -> 1232
+4. (3207, 3848) -> 1282
+5. (7849, 4600) -> 6498
+6. (5967, 2668) -> 6598
+
+Query:
+(5755, 4062) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse digits.
+2. abs diff -> affine a=2, b=1.
+3. abs diff -> left shift shift=1.
+4. abs diff -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: (2896, 4419) would map to 3251, but the demonstration output is 3046.
+- Candidate 2 fails: (2896, 4419) would map to 3047, but the demonstration output is 3046.
+- Candidate 3 checks:
+  - (2896, 4419): |2896 - 4419| = 1523; 1523 << 1 = 3046; output 3046.
+  - (6204, 758): |6204 - 758| = 5446; 5446 << 1 = 10892; output 10892.
+  - (5485, 4869): |5485 - 4869| = 616; 616 << 1 = 1232; output 1232.
+  - Matches every demonstration.
+- Candidate 4 fails: (2896, 4419) would map to 3, but the demonstration output is 3046.
+
+Apply:
+- |5755 - 4062| = 1693.
+- 1693 << 1 = 3386.
+- Therefore (5755, 4062) maps to 3386.
+
+Verify:
+- Independent stage check: |5755 - 4062| = 1693; 1693 << 1 = 3386.
+- The boxed answer is 3386.
+
+\boxed{3386}

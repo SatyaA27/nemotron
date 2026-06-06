@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (112, 47) -> 0
+2. (30, 44) -> 6
+3. (53, 51) -> 17
+4. (37, 13) -> 20
+5. (81, 56) -> 1
+6. (21, 60) -> 5
+
+Query:
+(23, 33) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit sum.
+2. multiply -> reverse bits width=5.
+3. and -> swap digits.
+4. and -> mask bits mask=7.
+5. and -> reverse bits width=5.
+
+Testing:
+- Candidate 1 fails: (112, 47) would map to 5, but the demonstration output is 0.
+- Candidate 2 fails: (112, 47) would map to 1, but the demonstration output is 0.
+- Candidate 3 fails: (112, 47) would map to 23, but the demonstration output is 0.
+- Candidate 4 fails: (30, 44) would map to 4, but the demonstration output is 6.
+- Candidate 5 checks:
+  - (112, 47): 112 and 47 = 32; reverse bits(32) = 0; output 0.
+  - (30, 44): 30 and 44 = 12; reverse bits(12) = 6; output 6.
+  - (53, 51): 53 and 51 = 49; reverse bits(49) = 17; output 17.
+  - Matches every demonstration.
+
+Apply:
+- 23 and 33 = 1.
+- reverse bits(1) = 16.
+- Therefore (23, 33) maps to 16.
+
+Verify:
+- Independent stage check: 23 and 33 = 1; reverse bits(1) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

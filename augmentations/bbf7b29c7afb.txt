@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 85 -> 183
+2. 28 -> 255
+3. -24 -> -117
+4. 70 -> 30
+5. 5 -> 24
+6. 75 -> 180
+7. 91 -> 66
+
+Query:
+94 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then reverse digits; otherwise swap digits -> swap digits.
+2. if x is odd then reverse digits; otherwise swap digits -> affine a=3, b=9.
+3. if x is odd then reverse digits; otherwise swap digits -> affine a=3, b=10.
+4. if a and b have the same digit length then reverse digits; otherwise swap digits -> affine a=3, b=9.
+5. if x is odd then reverse digits; otherwise swap digits -> digit sum.
+
+Testing:
+- Candidate 1 fails: 85 would map to 85, but the demonstration output is 183.
+- Candidate 2 checks:
+  - 85: reverse digits(85) = 58; 3*58 + 9 = 183; output 183.
+  - 28: swap digits(28) = 82; 3*82 + 9 = 255; output 255.
+  - -24: swap digits(-24) = -42; 3*-42 + 9 = -117; output -117.
+  - Matches every demonstration.
+- Candidate 3 fails: 85 would map to 184, but the demonstration output is 183.
+- Candidate 4 fails: 85 would map to <invalid>, but the demonstration output is 183.
+- Candidate 5 fails: 85 would map to 13, but the demonstration output is 183.
+
+Apply:
+- 94: x is odd is False; use swap digits.
+- swap digits(94) = 49.
+- 3*49 + 9 = 156.
+- Therefore 94 maps to 156.
+
+Verify:
+- Independent stage check: swap digits(94) = 49; 3*49 + 9 = 156.
+- The boxed answer is 156.
+
+\boxed{156}

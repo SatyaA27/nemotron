@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (91, 14) -> 1059
+2. (96, 41) -> 1379
+3. (93, 19) -> 1129
+4. (83, 18) -> 1019
+
+Query:
+(68, 45) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=1 -> affine a=5, b=4.
+2. add -> count set bits width=8 -> affine a=5, b=4.
+3. multiply -> affine a=2, b=1 -> affine a=5, b=4.
+4. add -> affine a=2, b=1 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (91, 14): 2*105 + 1 = 211; 5*211 + 4 = 1059; output 1059.
+  - (96, 41): 2*137 + 1 = 275; 5*275 + 4 = 1379; output 1379.
+  - (93, 19): 2*112 + 1 = 225; 5*225 + 4 = 1129; output 1129.
+  - Matches every demonstration.
+- Candidate 2 fails: (91, 14) would map to 24, but the demonstration output is 1059.
+- Candidate 3 fails: (91, 14) would map to 12749, but the demonstration output is 1059.
+- Candidate 4 fails: (91, 14) would map to 2, but the demonstration output is 1059.
+
+Apply:
+- 68 + 45 = 113.
+- 2*113 + 1 = 227.
+- 5*227 + 4 = 1139.
+- Therefore (68, 45) maps to 1139.
+
+Verify:
+- Independent stage check: 2*113 + 1 = 227; 5*227 + 4 = 1139.
+- The boxed answer is 1139.
+
+\boxed{1139}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 70 -> -131
+2. 5 -> 5
+3. -42 -> 93
+4. 37 -> -65
+5. -2 -> 2
+6. 97 -> -185
+7. -4 -> 4
+
+Query:
+-38 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then affine a=-2, b=9; otherwise digit product.
+2. if a is greater than b then affine a=-2, b=9; otherwise digit product.
+3. if x has at least 2 digits then affine a=-2, b=9; otherwise digit product.
+4. if x has at least 2 digits then digit product; otherwise affine a=-2, b=9.
+5. if x is odd then affine a=-2, b=9; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: 70 would map to <invalid>, but the demonstration output is -131.
+- Candidate 2 fails: 70 would map to <invalid>, but the demonstration output is -131.
+- Candidate 3 checks:
+  - 70: 70: x has at least 2 digits is True; use affine a=-2, b=9; -2*70 + 9 = -131; output -131.
+  - 5: 5: x has at least 2 digits is False; use digit product; digit product(5) = 5; output 5.
+  - -42: -42: x has at least 2 digits is True; use affine a=-2, b=9; -2*-42 + 9 = 93; output 93.
+  - Matches every demonstration.
+- Candidate 4 fails: 70 would map to 0, but the demonstration output is -131.
+- Candidate 5 fails: 70 would map to 0, but the demonstration output is -131.
+
+Apply:
+- -38: x has at least 2 digits is True; use affine a=-2, b=9.
+- -2*-38 + 9 = 85.
+- Therefore -38 maps to 85.
+
+Verify:
+- Independent stage check: -38: x has at least 2 digits is True; use affine a=-2, b=9; -2*-38 + 9 = 85.
+- The boxed answer is 85.
+
+\boxed{85}

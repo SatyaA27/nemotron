@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6076 -> 6076
+2. 3980 -> 983
+3. 5273 -> 3275
+4. 4373 -> 3374
+5. 9681 -> 1689
+6. 5615 -> 5615
+7. 4866 -> 6864
+
+Query:
+3142 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum.
+2. swap digits.
+3. digit product.
+
+Testing:
+- Candidate 1 fails: 6076 would map to 19, but the demonstration output is 6076.
+- Candidate 2 checks:
+  - 6076: swap digits(6076) = 6076; output 6076.
+  - 3980: swap digits(3980) = 983; output 983.
+  - 5273: swap digits(5273) = 3275; output 3275.
+  - Matches every demonstration.
+- Candidate 3 fails: 6076 would map to 0, but the demonstration output is 6076.
+
+Apply:
+- swap digits(3142) = 2143.
+- Therefore 3142 maps to 2143.
+
+Verify:
+- Independent stage check: swap digits(3142) = 2143.
+- The boxed answer is 2143.
+
+\boxed{2143}

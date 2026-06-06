@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (122, 60) -> 6231
+2. (227, 113) -> 245422
+3. (271, 79) -> 48661
+4. (130, 114) -> 14721
+5. (189, 13) -> 11403
+
+Query:
+(108, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. apply reverse digits to each input -> multiply -> reverse digits.
+2. apply count set bits width=8 to each input -> multiply -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (122, 60): 221 * 6 = 1326; reverse digits(1326) = 6231; output 6231.
+  - (227, 113): 722 * 311 = 224542; reverse digits(224542) = 245422; output 245422.
+  - (271, 79): 172 * 97 = 16684; reverse digits(16684) = 48661; output 48661.
+  - Matches every demonstration.
+- Candidate 2 fails: (122, 60) would map to 2, but the demonstration output is 6231.
+
+Apply:
+- reverse digits each input: (108, 11) -> (801, 11).
+- 801 * 11 = 8811.
+- reverse digits(8811) = 1188.
+- Therefore (108, 11) maps to 1188.
+
+Verify:
+- Independent stage check: 801 * 11 = 8811; reverse digits(8811) = 1188.
+- The boxed answer is 1188.
+
+\boxed{1188}

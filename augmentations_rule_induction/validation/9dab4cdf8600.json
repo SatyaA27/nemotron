@@ -1,0 +1,173 @@
+{
+  "ambiguity_reason": "",
+  "answer": "85",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 3
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise swap digits -> swap digits",
+    "if x has at least 2 digits then reverse digits; otherwise swap digits -> affine a=2, b=-9",
+    "if x has at least 2 digits then reverse digits; otherwise swap digits -> count set bits width=8",
+    "if a and b have the same digit length then reverse digits; otherwise swap digits -> affine a=2, b=-9",
+    "if x has at least 2 digits then reverse digits; otherwise swap digits -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    3,
+    108,
+    -69,
+    6,
+    -14
+  ],
+  "demonstration_outputs": [
+    "-3",
+    "1593",
+    "-201",
+    "3",
+    "-91"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then reverse digits; otherwise swap digits -> affine a=2, b=-9"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "4228fb1449c2",
+  "prompt_style": "plain",
+  "query_input": 74,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "74",
+      "output": "47",
+      "stage": "if x has at least 2 digits then reverse digits; otherwise swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "47",
+      "output": "85",
+      "stage": "affine a=2, b=-9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then reverse digits; otherwise swap digits -> affine a=2, b=-9",
+  "rule_primitives": [
+    "affine",
+    "reverse_digits",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "reverse_digits",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -9
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_digit_length_reverse_digits_swap_digits_then_affine"
+}

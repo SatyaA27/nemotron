@@ -1,0 +1,130 @@
+{
+  "ambiguity_reason": "",
+  "answer": "17",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "count set bits width=6 -> affine a=2, b=9",
+    "count set bits width=6",
+    "count set bits width=6 -> swap digits",
+    "affine a=2, b=9 -> count set bits width=6",
+    "count set bits width=6 -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    114,
+    70,
+    40,
+    57,
+    16,
+    127,
+    31
+  ],
+  "demonstration_outputs": [
+    "15",
+    "13",
+    "13",
+    "17",
+    "11",
+    "21",
+    "19"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "count set bits width=6 -> affine a=2, b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "13441e042c72",
+  "prompt_style": "plain",
+  "query_input": 87,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "87",
+      "output": "4",
+      "stage": "count set bits width=6",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "4",
+      "output": "17",
+      "stage": "affine a=2, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "count set bits width=6 -> affine a=2, b=9",
+  "rule_primitives": [
+    "affine",
+    "count_set_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "count_set_bits_then_affine"
+}

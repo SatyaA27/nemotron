@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (73, 10) -> 730
+2. (1, 24) -> 23
+3. (10, 4) -> 40
+4. (27, 33) -> 6
+5. (45, 31) -> 1395
+
+Query:
+(50, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise abs diff.
+2. if x has at least 2 digits then multiply; otherwise abs diff.
+
+Testing:
+- Candidate 1 checks:
+  - (73, 10): (73, 10): a is greater than b is True; use multiply; 73 * 10 = 730; output 730.
+  - (1, 24): (1, 24): a is greater than b is False; use abs diff; |1 - 24| = 23; output 23.
+  - (10, 4): (10, 4): a is greater than b is True; use multiply; 10 * 4 = 40; output 40.
+  - Matches every demonstration.
+- Candidate 2 fails: (73, 10) would map to <invalid>, but the demonstration output is 730.
+
+Apply:
+- (50, 17): a is greater than b is True; use multiply.
+- 50 * 17 = 850.
+- Therefore (50, 17) maps to 850.
+
+Verify:
+- Independent stage check: (50, 17): a is greater than b is True; use multiply; 50 * 17 = 850.
+- The boxed answer is 850.
+
+\boxed{850}

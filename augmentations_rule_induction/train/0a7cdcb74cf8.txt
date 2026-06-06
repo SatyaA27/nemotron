@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 6) -> 7
+2. (77, 17) -> 13
+3. (47, 48) -> 15
+4. (1, 42) -> 5
+5. (99, 20) -> 18
+6. (79, 6) -> 10
+
+Query:
+(91, 19) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then multiply; otherwise abs diff -> swap digits.
+2. if a is greater than b then multiply; otherwise abs diff -> digit sum.
+3. if a and b have the same digit length then multiply; otherwise abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (49, 6) would map to 34, but the demonstration output is 7.
+- Candidate 2 fails: (49, 6) would map to 15, but the demonstration output is 7.
+- Candidate 3 checks:
+  - (49, 6): |49 - 6| = 43; digit sum(43) = 7; output 7.
+  - (77, 17): 77 * 17 = 1309; digit sum(1309) = 13; output 13.
+  - (47, 48): 47 * 48 = 2256; digit sum(2256) = 15; output 15.
+  - Matches every demonstration.
+
+Apply:
+- (91, 19): a and b have the same digit length is True; use multiply.
+- 91 * 19 = 1729.
+- digit sum(1729) = 19.
+- Therefore (91, 19) maps to 19.
+
+Verify:
+- Independent stage check: 91 * 19 = 1729; digit sum(1729) = 19.
+- The boxed answer is 19.
+
+\boxed{19}

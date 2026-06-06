@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (46, 29) -> 151
+2. (36, 23) -> 119
+3. (25, 18) -> 87
+4. (59, 7) -> 127
+5. (34, 5) -> 79
+6. (69, 10) -> 159
+
+Query:
+(35, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then add; otherwise or -> affine a=2, b=1.
+2. if a and b have the same digit length then add; otherwise or -> affine a=2, b=2.
+3. if a and b have the same digit length then add; otherwise or -> digit sum.
+4. if a and b have the same digit length then add; otherwise or -> mask bits mask=7.
+5. if a is greater than b then add; otherwise or -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (46, 29): 46 + 29 = 75; 2*75 + 1 = 151; output 151.
+  - (36, 23): 36 + 23 = 59; 2*59 + 1 = 119; output 119.
+  - (25, 18): 25 + 18 = 43; 2*43 + 1 = 87; output 87.
+  - Matches every demonstration.
+- Candidate 2 fails: (46, 29) would map to 152, but the demonstration output is 151.
+- Candidate 3 fails: (46, 29) would map to 12, but the demonstration output is 151.
+- Candidate 4 fails: (46, 29) would map to 3, but the demonstration output is 151.
+- Candidate 5 fails: (59, 7) would map to 133, but the demonstration output is 127.
+
+Apply:
+- (35, 35): a and b have the same digit length is True; use add.
+- 35 + 35 = 70.
+- 2*70 + 1 = 141.
+- Therefore (35, 35) maps to 141.
+
+Verify:
+- Independent stage check: 35 + 35 = 70; 2*70 + 1 = 141.
+- The boxed answer is 141.
+
+\boxed{141}

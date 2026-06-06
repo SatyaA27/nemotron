@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 55 ? 4 -> 3
+2. 6 ? 12 -> 6
+3. 80 ? 43 -> 37
+4. 89 ? 4 -> 1
+
+Query:
+10 ? 14 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff.
+2. or.
+3. multiply.
+4. mod.
+
+Testing:
+- Candidate 1 fails: (55, 4) would map to 51, but the demonstration output is 3.
+- Candidate 2 fails: (55, 4) would map to 55, but the demonstration output is 3.
+- Candidate 3 fails: (55, 4) would map to 220, but the demonstration output is 3.
+- Candidate 4 checks:
+  - (55, 4): 55 mod 4 = 3; output 3.
+  - (6, 12): 6 mod 12 = 6; output 6.
+  - (80, 43): 80 mod 43 = 37; output 37.
+  - Matches every demonstration.
+
+Apply:
+- 10 mod 14 = 10.
+- Therefore 10 ? 14 maps to 10.
+
+Verify:
+- Independent stage check: 10 mod 14 = 10.
+- The boxed answer is 10.
+
+\boxed{10}

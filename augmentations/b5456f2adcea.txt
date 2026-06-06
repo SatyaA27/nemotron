@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5375 -> 2634
+2. 2300 -> 9
+3. 1780 -> 289
+4. 6116 -> 189
+5. 6020 -> 69
+6. 9170 -> 324
+
+Query:
+8540 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> digit product -> affine a=5, b=9.
+2. mask bits mask=7 -> digit product -> affine a=5, b=9.
+3. count set bits width=8 -> affine a=5, b=9.
+4. swap digits -> digit product -> digit sum.
+5. swap digits -> digit product -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 fails: 5375 would map to 9, but the demonstration output is 2634.
+- Candidate 2 fails: 5375 would map to 44, but the demonstration output is 2634.
+- Candidate 3 fails: 5375 would map to 49, but the demonstration output is 2634.
+- Candidate 4 fails: 5375 would map to 12, but the demonstration output is 2634.
+- Candidate 5 checks:
+  - 5375: digit product(5375) = 525; 5*525 + 9 = 2634; output 2634.
+  - 2300: digit product(302) = 0; 5*0 + 9 = 9; output 9.
+  - 1780: digit product(781) = 56; 5*56 + 9 = 289; output 289.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(8540) = 548.
+- digit product(548) = 160.
+- 5*160 + 9 = 809.
+- Therefore 8540 maps to 809.
+
+Verify:
+- Independent stage check: digit product(548) = 160; 5*160 + 9 = 809.
+- The boxed answer is 809.
+
+\boxed{809}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (31, 27) -> 7517
+2. (81, 12) -> 8732
+3. (42, 47) -> 17750
+4. (77, 21) -> 14537
+5. (24, 5) -> 1064
+
+Query:
+(63, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> affine a=3, b=-3 -> affine a=3, b=-7.
+2. multiply -> affine a=3, b=-3 -> affine a=3, b=-7.
+3. abs diff -> affine a=3, b=-3 -> affine a=3, b=-7.
+
+Testing:
+- Candidate 1 fails: (31, 27) would map to 20, but the demonstration output is 7517.
+- Candidate 2 checks:
+  - (31, 27): 3*837 + -3 = 2508; 3*2508 + -7 = 7517; output 7517.
+  - (81, 12): 3*972 + -3 = 2913; 3*2913 + -7 = 8732; output 8732.
+  - (42, 47): 3*1974 + -3 = 5919; 3*5919 + -7 = 17750; output 17750.
+  - Matches every demonstration.
+- Candidate 3 fails: (31, 27) would map to 20, but the demonstration output is 7517.
+
+Apply:
+- 63 * 21 = 1323.
+- 3*1323 + -3 = 3966.
+- 3*3966 + -7 = 11891.
+- Therefore (63, 21) maps to 11891.
+
+Verify:
+- Independent stage check: 3*1323 + -3 = 3966; 3*3966 + -7 = 11891.
+- The boxed answer is 11891.
+
+\boxed{11891}

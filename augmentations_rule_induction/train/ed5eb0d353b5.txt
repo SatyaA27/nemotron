@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (41, 5) -> 36
+2. (80, 9) -> 71
+3. (40, 14) -> 38
+4. (15, 46) -> 33
+5. (25, 4) -> 21
+6. (94, 19) -> 77
+
+Query:
+(12, 46) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then xor; otherwise abs diff.
+2. if x is odd then xor; otherwise abs diff.
+3. if x is nonnegative then xor; otherwise abs diff.
+4. if a is greater than b then xor; otherwise abs diff.
+
+Testing:
+- Candidate 1 checks:
+  - (41, 5): (41, 5): a and b have the same digit length is False; use abs diff; |41 - 5| = 36; output 36.
+  - (80, 9): (80, 9): a and b have the same digit length is False; use abs diff; |80 - 9| = 71; output 71.
+  - (40, 14): (40, 14): a and b have the same digit length is True; use xor; 40 xor 14 = 38; output 38.
+  - Matches every demonstration.
+- Candidate 2 fails: (41, 5) would map to <invalid>, but the demonstration output is 36.
+- Candidate 3 fails: (41, 5) would map to <invalid>, but the demonstration output is 36.
+- Candidate 4 fails: (41, 5) would map to 44, but the demonstration output is 36.
+
+Apply:
+- (12, 46): a and b have the same digit length is True; use xor.
+- 12 xor 46 = 34.
+- Therefore (12, 46) maps to 34.
+
+Verify:
+- Independent stage check: (12, 46): a and b have the same digit length is True; use xor; 12 xor 46 = 34.
+- The boxed answer is 34.
+
+\boxed{34}

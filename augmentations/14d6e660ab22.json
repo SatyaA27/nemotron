@@ -1,0 +1,132 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6484",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "multiply -> left shift shift=2",
+    "mod -> left shift shift=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      5178,
+      210
+    ],
+    [
+      2660,
+      2137
+    ],
+    [
+      9147,
+      1783
+    ],
+    [
+      8945,
+      4714
+    ],
+    [
+      6963,
+      1536
+    ]
+  ],
+  "demonstration_outputs": [
+    "552",
+    "2092",
+    "928",
+    "16924",
+    "3276"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> left shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "a7d084aa3662",
+  "prompt_style": "plain",
+  "query_input": [
+    4171,
+    2550
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(4171, 2550)",
+      "output": "1621",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1621",
+      "output": "6484",
+      "stage": "left shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> left shift shift=2",
+  "rule_primitives": [
+    "left_shift",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_left_shift"
+}

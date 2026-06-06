@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 150 -> 6|6
+2. 166 -> 13|3
+3. 131 -> 131|3
+4. 158 -> 14|4
+5. 125 -> 521|10
+6. 145 -> 541|20
+7. 237 -> 732|42
+
+Query:
+215 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then reverse digits; otherwise digit sum -> concatenate intermediate values.
+2. if a is greater than b then reverse digits; otherwise digit sum -> concatenate intermediate values.
+3. concatenate intermediate values -> if x is odd then reverse digits; otherwise digit sum.
+4. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+5. if x is nonnegative then reverse digits; otherwise digit sum -> concatenate intermediate values.
+
+Testing:
+- Candidate 1 fails: 150 would map to <invalid>, but the demonstration output is 6|6.
+- Candidate 2 fails: 150 would map to <invalid>, but the demonstration output is 6|6.
+- Candidate 3 fails: 150 would map to <invalid>, but the demonstration output is 6|6.
+- Candidate 4 checks:
+  - 150: digit sum(150) = 6; concatenate intermediate values gives 6|6; output 6|6.
+  - 166: digit sum(166) = 13; concatenate intermediate values gives 13|3; output 13|3.
+  - 131: reverse digits(131) = 131; concatenate intermediate values gives 131|3; output 131|3.
+  - Matches every demonstration.
+- Candidate 5 fails: 150 would map to 51|5, but the demonstration output is 6|6.
+
+Apply:
+- 215: x is odd is True; use reverse digits.
+- reverse digits(215) = 512.
+- concatenate intermediate values gives 512|10.
+- Therefore 215 maps to 512|10.
+
+Verify:
+- Independent stage check: reverse digits(215) = 512; concatenate intermediate values gives 512|10.
+- The boxed answer is 512|10.
+
+\boxed{512|10}

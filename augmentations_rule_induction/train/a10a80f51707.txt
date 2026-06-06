@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 ? $ -> 973
+2. 5 ? $ -> 43
+3. 31 ? $ -> 461
+4. 70 ? $ -> 953
+
+Query:
+94 ? $ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=5, b=9 -> count set bits width=8.
+2. affine a=5, b=9 -> reverse digits.
+3. digit sum -> reverse digits.
+4. affine a=5, b=9 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 74 would map to 6, but the demonstration output is 973.
+- Candidate 2 checks:
+  - 74: 5*74 + 9 = 379; reverse digits(379) = 973; output 973.
+  - 5: 5*5 + 9 = 34; reverse digits(34) = 43; output 43.
+  - 31: 5*31 + 9 = 164; reverse digits(164) = 461; output 461.
+  - Matches every demonstration.
+- Candidate 3 fails: 74 would map to 11, but the demonstration output is 973.
+- Candidate 4 fails: 74 would map to 19, but the demonstration output is 973.
+
+Apply:
+- 5*94 + 9 = 479.
+- reverse digits(479) = 974.
+- Therefore 94 ? $ maps to 974.
+
+Verify:
+- Independent stage check: 5*94 + 9 = 479; reverse digits(479) = 974.
+- The boxed answer is 974.
+
+\boxed{974}

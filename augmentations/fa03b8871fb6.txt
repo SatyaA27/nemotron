@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 95 -> 19
+2. -36 -> 21
+3. 60 -> 12
+4. -8 -> 13
+5. -2 -> 7
+6. 75 -> 15
+7. 76 -> 8
+
+Query:
+5 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then affine a=2, b=9; otherwise square offset b=3 -> digit sum.
+2. if x is nonnegative then affine a=2, b=9; otherwise square offset b=3 -> swap digits.
+3. if x is nonnegative then affine a=2, b=9; otherwise square offset b=3 -> digit sum.
+4. if x is nonnegative then square offset b=3; otherwise affine a=2, b=9 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 95 would map to <invalid>, but the demonstration output is 19.
+- Candidate 2 fails: 95 would map to 991, but the demonstration output is 19.
+- Candidate 3 checks:
+  - 95: 2*95 + 9 = 199; digit sum(199) = 19; output 19.
+  - -36: -36^2 + 3 = 1299; digit sum(1299) = 21; output 21.
+  - 60: 2*60 + 9 = 129; digit sum(129) = 12; output 12.
+  - Matches every demonstration.
+- Candidate 4 fails: -36 would map to 9, but the demonstration output is 21.
+
+Apply:
+- 5: x is nonnegative is True; use affine a=2, b=9.
+- 2*5 + 9 = 19.
+- digit sum(19) = 10.
+- Therefore 5 maps to 10.
+
+Verify:
+- Independent stage check: 2*5 + 9 = 19; digit sum(19) = 10.
+- The boxed answer is 10.
+
+\boxed{10}

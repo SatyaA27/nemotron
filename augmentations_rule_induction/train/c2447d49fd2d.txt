@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 33 ? 22 -> 726
+2. 65 ? 39 -> 2535
+3. 45 ? 23 -> 1035
+4. 17 ? 39 -> 663
+5. 15 ? 39 -> 585
+6. 30 ? 34 -> 1020
+
+Query:
+96 ? 12 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod.
+2. abs diff.
+3. multiply.
+4. xor.
+5. and.
+
+Testing:
+- Candidate 1 fails: (33, 22) would map to 11, but the demonstration output is 726.
+- Candidate 2 fails: (33, 22) would map to 11, but the demonstration output is 726.
+- Candidate 3 checks:
+  - (33, 22): 33 * 22 = 726; output 726.
+  - (65, 39): 65 * 39 = 2535; output 2535.
+  - (45, 23): 45 * 23 = 1035; output 1035.
+  - Matches every demonstration.
+- Candidate 4 fails: (33, 22) would map to 55, but the demonstration output is 726.
+- Candidate 5 fails: (33, 22) would map to 0, but the demonstration output is 726.
+
+Apply:
+- 96 * 12 = 1152.
+- Therefore 96 ? 12 maps to 1152.
+
+Verify:
+- Independent stage check: 96 * 12 = 1152.
+- The boxed answer is 1152.
+
+\boxed{1152}

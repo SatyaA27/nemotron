@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 181 -> 181|8
+2. 270 -> 9|9
+3. 142 -> 7|7
+4. 267 -> 762|84
+5. 138 -> 12|2
+6. 148 -> 13|3
+7. 278 -> 17|7
+
+Query:
+183 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+2. if x is odd then digit sum; otherwise reverse digits -> concatenate intermediate values.
+3. if a and b have the same digit length then reverse digits; otherwise digit sum -> concatenate intermediate values.
+
+Testing:
+- Candidate 1 checks:
+  - 181: reverse digits(181) = 181; concatenate intermediate values gives 181|8; output 181|8.
+  - 270: digit sum(270) = 9; concatenate intermediate values gives 9|9; output 9|9.
+  - 142: digit sum(142) = 7; concatenate intermediate values gives 7|7; output 7|7.
+  - Matches every demonstration.
+- Candidate 2 fails: 181 would map to 10|0, but the demonstration output is 181|8.
+- Candidate 3 fails: 181 would map to <invalid>, but the demonstration output is 181|8.
+
+Apply:
+- 183: x is odd is True; use reverse digits.
+- reverse digits(183) = 381.
+- concatenate intermediate values gives 381|24.
+- Therefore 183 maps to 381|24.
+
+Verify:
+- Independent stage check: reverse digits(183) = 381; concatenate intermediate values gives 381|24.
+- The boxed answer is 381|24.
+
+\boxed{381|24}

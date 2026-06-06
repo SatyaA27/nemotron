@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 227 % 108 -> 24516
+2. 142 % 41 -> 5822
+3. 245 % 115 -> 28175
+4. 155 % 77 -> 11935
+5. 140 % 13 -> 1820
+6. 108 % 73 -> 7884
+
+Query:
+260 % 6 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod.
+2. multiply.
+3. abs diff.
+4. and.
+5. xor.
+
+Testing:
+- Candidate 1 fails: (227, 108) would map to 11, but the demonstration output is 24516.
+- Candidate 2 checks:
+  - (227, 108): 227 * 108 = 24516; output 24516.
+  - (142, 41): 142 * 41 = 5822; output 5822.
+  - (245, 115): 245 * 115 = 28175; output 28175.
+  - Matches every demonstration.
+- Candidate 3 fails: (227, 108) would map to 119, but the demonstration output is 24516.
+- Candidate 4 fails: (227, 108) would map to 96, but the demonstration output is 24516.
+- Candidate 5 fails: (227, 108) would map to 143, but the demonstration output is 24516.
+
+Apply:
+- 260 * 6 = 1560.
+- Therefore 260 % 6 maps to 1560.
+
+Verify:
+- Independent stage check: 260 * 6 = 1560.
+- The boxed answer is 1560.
+
+\boxed{1560}

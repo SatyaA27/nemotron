@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "62473",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "left shift shift=2 -> digit sum",
+    "left shift shift=2 -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    6337,
+    7974,
+    7289,
+    8294,
+    7981,
+    8313
+  ],
+  "demonstration_outputs": [
+    "85342",
+    "61893",
+    "69152",
+    "63173",
+    "41923",
+    "23253"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "left shift shift=2 -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "dd3e15c0e8f8",
+  "prompt_style": "plain",
+  "query_input": 8119,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "8119",
+      "output": "32476",
+      "stage": "left shift shift=2",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "32476",
+      "output": "62473",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "left shift shift=2 -> swap digits",
+  "rule_primitives": [
+    "left_shift",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "left_shift_then_swap_digits"
+}

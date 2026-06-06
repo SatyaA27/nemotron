@@ -1,0 +1,136 @@
+{
+  "ambiguity_reason": "",
+  "answer": "112",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "digit sum pair -> digit product",
+    "digit sum pair -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      41759,
+      17350
+    ],
+    [
+      45656,
+      19371
+    ],
+    [
+      26750,
+      22227
+    ],
+    [
+      22837,
+      11602
+    ],
+    [
+      24574,
+      8715
+    ],
+    [
+      15654,
+      3945
+    ],
+    [
+      26070,
+      7311
+    ]
+  ],
+  "demonstration_outputs": [
+    "0",
+    "2520",
+    "14112",
+    "972",
+    "576",
+    "3240",
+    "144"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "08e11b397f8b",
+  "prompt_style": "plain",
+  "query_input": [
+    13376,
+    14545
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(13376, 14545)",
+      "output": "27811",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "27811",
+      "output": "112",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "digit_sum_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "digit_sum_pair_then_digit_product"
+}

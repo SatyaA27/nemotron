@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (71, 8) -> 14
+2. (2, 48) -> 10
+3. (80, 24) -> 19
+4. (49, 45) -> 17
+5. (75, 12) -> 12
+
+Query:
+(73, 33) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> affine a=-2, b=9 -> digit sum.
+2. add -> affine a=-2, b=9 -> digit sum.
+3. add -> affine a=-2, b=9 -> mask bits mask=7.
+4. add -> affine a=-2, b=9 -> count set bits width=8.
+5. add -> reverse digits -> digit sum.
+
+Testing:
+- Candidate 1 fails: (80, 24) would map to 14, but the demonstration output is 19.
+- Candidate 2 checks:
+  - (71, 8): -2*79 + 9 = -149; digit sum(-149) = 14; output 14.
+  - (2, 48): -2*50 + 9 = -91; digit sum(-91) = 10; output 10.
+  - (80, 24): -2*104 + 9 = -199; digit sum(-199) = 19; output 19.
+  - Matches every demonstration.
+- Candidate 3 fails: (71, 8) would map to 3, but the demonstration output is 14.
+- Candidate 4 fails: (71, 8) would map to 5, but the demonstration output is 14.
+- Candidate 5 fails: (71, 8) would map to 16, but the demonstration output is 14.
+
+Apply:
+- 73 + 33 = 106.
+- -2*106 + 9 = -203.
+- digit sum(-203) = 5.
+- Therefore (73, 33) maps to 5.
+
+Verify:
+- Independent stage check: -2*106 + 9 = -203; digit sum(-203) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

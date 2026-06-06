@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 94 ^ -> 8843
+2. 70 ^ -> 4907
+3. 2 ^ -> 11
+4. 57 ^ -> 3256
+5. 75 ^ -> 5632
+6. 61 ^ -> 3728
+
+Query:
+33 ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=7.
+2. swap digits.
+3. mask bits mask=7.
+4. affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 94: 94^2 + 7 = 8843; output 8843.
+  - 70: 70^2 + 7 = 4907; output 4907.
+  - 2: 2^2 + 7 = 11; output 11.
+  - Matches every demonstration.
+- Candidate 2 fails: 94 would map to 49, but the demonstration output is 8843.
+- Candidate 3 fails: 94 would map to 6, but the demonstration output is 8843.
+- Candidate 4 fails: 94 would map to 189, but the demonstration output is 8843.
+
+Apply:
+- 33^2 + 7 = 1096.
+- Therefore 33 ^ maps to 1096.
+
+Verify:
+- Independent stage check: 33^2 + 7 = 1096.
+- The boxed answer is 1096.
+
+\boxed{1096}

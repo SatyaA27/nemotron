@@ -1,0 +1,124 @@
+{
+  "ambiguity_reason": "",
+  "answer": "14",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "count set bits width=8 -> reverse bits width=4",
+    "mask bits mask=4 -> reverse bits width=4",
+    "affine a=2, b=1 -> reverse bits width=4",
+    "mask bits mask=7 -> reverse bits width=4"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    97,
+    61,
+    94,
+    76,
+    83,
+    24
+  ],
+  "demonstration_outputs": [
+    "8",
+    "10",
+    "6",
+    "2",
+    "12",
+    "0"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mask bits mask=7 -> reverse bits width=4"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "3b55686eed0a",
+  "prompt_style": "plain",
+  "query_input": 95,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "95",
+      "output": "7",
+      "stage": "mask bits mask=7",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "7",
+      "output": "14",
+      "stage": "reverse bits width=4",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mask bits mask=7 -> reverse bits width=4",
+  "rule_primitives": [
+    "mask_bits",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 7
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mask_bits_then_reverse_bits"
+}

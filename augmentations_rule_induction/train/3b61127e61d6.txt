@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (50, 32) -> 208
+2. (61, 38) -> 268
+3. (9, 12) -> 28
+4. (49, 17) -> 376
+5. (51, 42) -> 100
+
+Query:
+(36, 29) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> count set bits width=8 -> affine a=4, b=4.
+2. abs diff -> affine a=3, b=-3 -> affine a=4, b=4.
+
+Testing:
+- Candidate 1 fails: (50, 32) would map to 12, but the demonstration output is 208.
+- Candidate 2 checks:
+  - (50, 32): 3*18 + -3 = 51; 4*51 + 4 = 208; output 208.
+  - (61, 38): 3*23 + -3 = 66; 4*66 + 4 = 268; output 268.
+  - (9, 12): 3*3 + -3 = 6; 4*6 + 4 = 28; output 28.
+  - Matches every demonstration.
+
+Apply:
+- |36 - 29| = 7.
+- 3*7 + -3 = 18.
+- 4*18 + 4 = 76.
+- Therefore (36, 29) maps to 76.
+
+Verify:
+- Independent stage check: 3*7 + -3 = 18; 4*18 + 4 = 76.
+- The boxed answer is 76.
+
+\boxed{76}

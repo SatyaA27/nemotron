@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (23, 12) -> 35
+2. (9, 29) -> 29
+3. (37, 40) -> 45
+4. (56, 38) -> 94
+5. (16, 34) -> 50
+
+Query:
+(72, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then add; otherwise or.
+2. if x is odd then add; otherwise or.
+3. if x has at least 2 digits then add; otherwise or.
+
+Testing:
+- Candidate 1 checks:
+  - (23, 12): (23, 12): a is greater than b is True; use add; 23 + 12 = 35; output 35.
+  - (9, 29): (9, 29): a is greater than b is False; use or; 9 or 29 = 29; output 29.
+  - (37, 40): (37, 40): a is greater than b is False; use or; 37 or 40 = 45; output 45.
+  - Matches every demonstration.
+- Candidate 2 fails: (23, 12) would map to <invalid>, but the demonstration output is 35.
+- Candidate 3 fails: (23, 12) would map to <invalid>, but the demonstration output is 35.
+
+Apply:
+- (72, 4): a is greater than b is True; use add.
+- 72 + 4 = 76.
+- Therefore (72, 4) maps to 76.
+
+Verify:
+- Independent stage check: (72, 4): a is greater than b is True; use add; 72 + 4 = 76.
+- The boxed answer is 76.
+
+\boxed{76}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4, 26) -> 4
+2. (87, 5) -> 92
+3. (88, 21) -> 109
+4. (72, 16) -> 88
+5. (58, 46) -> 104
+6. (36, 44) -> 36
+7. (25, 17) -> 42
+
+Query:
+(99, 20) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then add; otherwise mod.
+2. if x is odd then add; otherwise mod.
+3. if a and b have the same digit length then add; otherwise mod.
+4. if a is greater than b then mod; otherwise add.
+5. if x has at least 2 digits then add; otherwise mod.
+
+Testing:
+- Candidate 1 checks:
+  - (4, 26): (4, 26): a is greater than b is False; use mod; 4 mod 26 = 4; output 4.
+  - (87, 5): (87, 5): a is greater than b is True; use add; 87 + 5 = 92; output 92.
+  - (88, 21): (88, 21): a is greater than b is True; use add; 88 + 21 = 109; output 109.
+  - Matches every demonstration.
+- Candidate 2 fails: (4, 26) would map to <invalid>, but the demonstration output is 4.
+- Candidate 3 fails: (87, 5) would map to 2, but the demonstration output is 92.
+- Candidate 4 fails: (4, 26) would map to 30, but the demonstration output is 4.
+- Candidate 5 fails: (4, 26) would map to <invalid>, but the demonstration output is 4.
+
+Apply:
+- (99, 20): a is greater than b is True; use add.
+- 99 + 20 = 119.
+- Therefore (99, 20) maps to 119.
+
+Verify:
+- Independent stage check: (99, 20): a is greater than b is True; use add; 99 + 20 = 119.
+- The boxed answer is 119.
+
+\boxed{119}

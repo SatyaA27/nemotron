@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (55, 12) -> 16
+2. (71, 6) -> 24
+3. (114, 58) -> 8
+4. (35, 56) -> 0
+
+Query:
+(53, 53) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=7 -> left shift shift=2.
+2. and -> mask bits mask=7 -> digit product.
+3. and -> digit sum -> left shift shift=2.
+4. abs diff -> mask bits mask=7 -> left shift shift=2.
+5. add -> mask bits mask=7 -> left shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (55, 12): 4 & 7 = 4; 4 << 2 = 16; output 16.
+  - (71, 6): 6 & 7 = 6; 6 << 2 = 24; output 24.
+  - (114, 58): 50 & 7 = 2; 2 << 2 = 8; output 8.
+  - Matches every demonstration.
+- Candidate 2 fails: (55, 12) would map to 4, but the demonstration output is 16.
+- Candidate 3 fails: (114, 58) would map to 20, but the demonstration output is 8.
+- Candidate 4 fails: (55, 12) would map to 12, but the demonstration output is 16.
+- Candidate 5 fails: (55, 12) would map to 12, but the demonstration output is 16.
+
+Apply:
+- 53 and 53 = 53.
+- 53 & 7 = 5.
+- 5 << 2 = 20.
+- Therefore (53, 53) maps to 20.
+
+Verify:
+- Independent stage check: 53 & 7 = 5; 5 << 2 = 20.
+- The boxed answer is 20.
+
+\boxed{20}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 25 -> 139
+2. 63 -> 956
+3. 57 -> 779
+4. 33 -> 251
+5. 94 -> 2204
+
+Query:
+85 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> square offset b=-5.
+2. right shift shift=1 -> square offset b=-5.
+3. right shift shift=1 -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 25 would map to 2596, but the demonstration output is 139.
+- Candidate 2 checks:
+  - 25: 25 >> 1 = 12; 12^2 + -5 = 139; output 139.
+  - 63: 63 >> 1 = 31; 31^2 + -5 = 956; output 956.
+  - 57: 57 >> 1 = 28; 28^2 + -5 = 779; output 779.
+  - Matches every demonstration.
+- Candidate 3 fails: 25 would map to 25, but the demonstration output is 139.
+
+Apply:
+- 85 >> 1 = 42.
+- 42^2 + -5 = 1759.
+- Therefore 85 maps to 1759.
+
+Verify:
+- Independent stage check: 85 >> 1 = 42; 42^2 + -5 = 1759.
+- The boxed answer is 1759.
+
+\boxed{1759}

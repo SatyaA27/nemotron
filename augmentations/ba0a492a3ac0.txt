@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2048 -> 14
+2. 6455 -> 20
+3. 6255 -> 18
+4. 4052 -> 11
+5. 1074 -> 12
+
+Query:
+2452 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits.
+2. mask bits mask=7.
+3. digit sum.
+
+Testing:
+- Candidate 1 fails: 2048 would map to 8042, but the demonstration output is 14.
+- Candidate 2 fails: 2048 would map to 0, but the demonstration output is 14.
+- Candidate 3 checks:
+  - 2048: digit sum(2048) = 14; output 14.
+  - 6455: digit sum(6455) = 20; output 20.
+  - 6255: digit sum(6255) = 18; output 18.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(2452) = 13.
+- Therefore 2452 maps to 13.
+
+Verify:
+- Independent stage check: digit sum(2452) = 13.
+- The boxed answer is 13.
+
+\boxed{13}

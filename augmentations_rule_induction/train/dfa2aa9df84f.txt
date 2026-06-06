@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1969 -> 486
+2. 2031 -> 0
+3. 9537 -> 945
+4. 1634 -> 72
+5. 8446 -> 768
+
+Query:
+2233 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product.
+2. affine a=2, b=1.
+3. reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 1969: digit product(1969) = 486; output 486.
+  - 2031: digit product(2031) = 0; output 0.
+  - 9537: digit product(9537) = 945; output 945.
+  - Matches every demonstration.
+- Candidate 2 fails: 1969 would map to 3939, but the demonstration output is 486.
+- Candidate 3 fails: 1969 would map to 9691, but the demonstration output is 486.
+
+Apply:
+- digit product(2233) = 36.
+- Therefore 2233 maps to 36.
+
+Verify:
+- Independent stage check: digit product(2233) = 36.
+- The boxed answer is 36.
+
+\boxed{36}

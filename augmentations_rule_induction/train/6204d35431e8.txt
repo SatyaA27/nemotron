@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 38 -> 612
+2. 53 -> 852
+3. -35 -> -32
+4. -43 -> -40
+5. -31 -> -28
+6. 75 -> 1204
+
+Query:
+5 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then left shift shift=2; otherwise right shift shift=2 -> affine a=4, b=4.
+2. if x is nonnegative then left shift shift=2; otherwise right shift shift=2 -> affine a=4, b=4.
+3. if x is nonnegative then left shift shift=2; otherwise right shift shift=2 -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 38 would map to <invalid>, but the demonstration output is 612.
+- Candidate 2 checks:
+  - 38: 38 << 2 = 152; 4*152 + 4 = 612; output 612.
+  - 53: 53 << 2 = 212; 4*212 + 4 = 852; output 852.
+  - -35: -35 >> 2 = -9; 4*-9 + 4 = -32; output -32.
+  - Matches every demonstration.
+- Candidate 3 fails: 38 would map to 3, but the demonstration output is 612.
+
+Apply:
+- 5: x is nonnegative is True; use left shift shift=2.
+- 5 << 2 = 20.
+- 4*20 + 4 = 84.
+- Therefore 5 maps to 84.
+
+Verify:
+- Independent stage check: 5 << 2 = 20; 4*20 + 4 = 84.
+- The boxed answer is 84.
+
+\boxed{84}

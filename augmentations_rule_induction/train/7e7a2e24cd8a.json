@@ -1,0 +1,132 @@
+{
+  "ambiguity_reason": "",
+  "answer": "439",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "multiply -> reverse digits",
+    "reverse digits -> digit sum pair",
+    "digit sum pair -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      2181,
+      2983
+    ],
+    [
+      2222,
+      4554
+    ],
+    [
+      4504,
+      1241
+    ],
+    [
+      2814,
+      4905
+    ],
+    [
+      7902,
+      1177
+    ],
+    [
+      2019,
+      3730
+    ]
+  ],
+  "demonstration_outputs": [
+    "4604",
+    "6776",
+    "5475",
+    "9176",
+    "9708",
+    "9475"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "670457094b1c",
+  "prompt_style": "plain",
+  "query_input": [
+    5412,
+    4938
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5412, 4938)",
+      "output": "9340",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "9340",
+      "output": "439",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> reverse digits",
+  "rule_primitives": [
+    "digit_sum_pair",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_reverse_digits"
+}

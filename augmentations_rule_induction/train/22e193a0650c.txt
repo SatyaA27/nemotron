@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5924 -> 32
+2. 7277 -> 72
+3. 1266 -> 18
+4. 1471 -> 126
+
+Query:
+5629 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=2 -> digit sum.
+2. right shift shift=2 -> digit product.
+3. mask bits mask=7 -> digit product.
+4. right shift shift=2 -> affine a=2, b=1.
+5. digit product -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: 5924 would map to 14, but the demonstration output is 32.
+- Candidate 2 checks:
+  - 5924: 5924 >> 2 = 1481; digit product(1481) = 32; output 32.
+  - 7277: 7277 >> 2 = 1819; digit product(1819) = 72; output 72.
+  - 1266: 1266 >> 2 = 316; digit product(316) = 18; output 18.
+  - Matches every demonstration.
+- Candidate 3 fails: 5924 would map to 4, but the demonstration output is 32.
+- Candidate 4 fails: 5924 would map to 2963, but the demonstration output is 32.
+- Candidate 5 fails: 5924 would map to 90, but the demonstration output is 32.
+
+Apply:
+- 5629 >> 2 = 1407.
+- digit product(1407) = 0.
+- Therefore 5629 maps to 0.
+
+Verify:
+- Independent stage check: 5629 >> 2 = 1407; digit product(1407) = 0.
+- The boxed answer is 0.
+
+\boxed{0}

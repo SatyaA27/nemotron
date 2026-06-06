@@ -1,0 +1,145 @@
+{
+  "ambiguity_reason": "",
+  "answer": "43",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "if x is odd then add; otherwise abs diff",
+    "if a and b have the same digit length then add; otherwise abs diff"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      28,
+      7
+    ],
+    [
+      53,
+      22
+    ],
+    [
+      2,
+      35
+    ],
+    [
+      52,
+      17
+    ]
+  ],
+  "demonstration_outputs": [
+    "21",
+    "75",
+    "33",
+    "69"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then add; otherwise abs diff"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "41f2157fa815",
+  "prompt_style": "plain",
+  "query_input": [
+    30,
+    13
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(30, 13)",
+      "output": "43",
+      "stage": "if a and b have the same digit length then add; otherwise abs diff",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then add; otherwise abs diff",
+  "rule_primitives": [
+    "abs_diff",
+    "add"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "add",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_add_abs_diff"
+}

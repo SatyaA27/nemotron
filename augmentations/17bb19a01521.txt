@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 74 -> -151
+2. 20 -> -43
+3. -6 -> 6
+4. 8 -> 8
+5. 56 -> -115
+6. -31 -> 59
+7. 75 -> -153
+
+Query:
+-37 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then affine a=-2, b=-3; otherwise digit product.
+2. if x has at least 2 digits then affine a=-2, b=-3; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: 74 would map to <invalid>, but the demonstration output is -151.
+- Candidate 2 checks:
+  - 74: 74: x has at least 2 digits is True; use affine a=-2, b=-3; -2*74 + -3 = -151; output -151.
+  - 20: 20: x has at least 2 digits is True; use affine a=-2, b=-3; -2*20 + -3 = -43; output -43.
+  - -6: -6: x has at least 2 digits is False; use digit product; digit product(-6) = 6; output 6.
+  - Matches every demonstration.
+
+Apply:
+- -37: x has at least 2 digits is True; use affine a=-2, b=-3.
+- -2*-37 + -3 = 71.
+- Therefore -37 maps to 71.
+
+Verify:
+- Independent stage check: -37: x has at least 2 digits is True; use affine a=-2, b=-3; -2*-37 + -3 = 71.
+- The boxed answer is 71.
+
+\boxed{71}

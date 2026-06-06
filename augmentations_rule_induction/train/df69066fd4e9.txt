@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 33 & 38 -> 71
+2. 14 & 30 -> 44
+3. 17 & 17 -> 34
+4. 43 & 26 -> 69
+5. 17 & 8 -> 25
+6. 81 & 10 -> 91
+7. 67 & 31 -> 98
+
+Query:
+75 & 36 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff.
+2. xor.
+3. add.
+4. multiply.
+5. mod.
+
+Testing:
+- Candidate 1 fails: (33, 38) would map to 5, but the demonstration output is 71.
+- Candidate 2 fails: (33, 38) would map to 7, but the demonstration output is 71.
+- Candidate 3 checks:
+  - (33, 38): 33 + 38 = 71; output 71.
+  - (14, 30): 14 + 30 = 44; output 44.
+  - (17, 17): 17 + 17 = 34; output 34.
+  - Matches every demonstration.
+- Candidate 4 fails: (33, 38) would map to 1254, but the demonstration output is 71.
+- Candidate 5 fails: (33, 38) would map to 33, but the demonstration output is 71.
+
+Apply:
+- 75 + 36 = 111.
+- Therefore 75 & 36 maps to 111.
+
+Verify:
+- Independent stage check: 75 + 36 = 111.
+- The boxed answer is 111.
+
+\boxed{111}

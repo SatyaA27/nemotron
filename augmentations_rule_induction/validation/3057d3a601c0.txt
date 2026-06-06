@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (23706, 8162) -> 26
+2. (52763, 19509) -> 24
+3. (25873, 21518) -> 20
+4. (16124, 22920) -> 16
+5. (37097, 5072) -> 22
+6. (30455, 26407) -> 15
+7. (47063, 406) -> 10
+
+Query:
+(16931, 7550) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> reverse digits.
+2. and -> digit sum.
+
+Testing:
+- Candidate 1 fails: (23706, 8162) would map to 8927, but the demonstration output is 26.
+- Candidate 2 checks:
+  - (23706, 8162): 23706 and 8162 = 7298; digit sum(7298) = 26; output 26.
+  - (52763, 19509): 52763 and 19509 = 19473; digit sum(19473) = 24; output 24.
+  - (25873, 21518): 25873 and 21518 = 17408; digit sum(17408) = 20; output 20.
+  - Matches every demonstration.
+
+Apply:
+- 16931 and 7550 = 34.
+- digit sum(34) = 7.
+- Therefore (16931, 7550) maps to 7.
+
+Verify:
+- Independent stage check: 16931 and 7550 = 34; digit sum(34) = 7.
+- The boxed answer is 7.
+
+\boxed{7}

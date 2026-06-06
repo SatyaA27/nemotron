@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (98, 43) -> 53273375
+2. (39, 39) -> 6940310
+3. (49, 12) -> 1037219
+4. (49, 17) -> 2081654
+5. (94, 15) -> 5964287
+6. (96, 35) -> 33868787
+7. (81, 24) -> 11337395
+
+Query:
+(6, 28) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> square offset b=-2 -> affine a=3, b=-7.
+2. multiply -> square offset b=-2 -> affine a=3, b=-7.
+3. multiply -> mask bits mask=7 -> affine a=3, b=-7.
+4. abs diff -> square offset b=-2 -> affine a=3, b=-7.
+5. multiply -> square offset b=-2 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (98, 43) would map to 15974, but the demonstration output is 53273375.
+- Candidate 2 checks:
+  - (98, 43): 4214^2 + -2 = 17757794; 3*17757794 + -7 = 53273375; output 53273375.
+  - (39, 39): 1521^2 + -2 = 2313439; 3*2313439 + -7 = 6940310; output 6940310.
+  - (49, 12): 588^2 + -2 = 345742; 3*345742 + -7 = 1037219; output 1037219.
+  - Matches every demonstration.
+- Candidate 3 fails: (98, 43) would map to 11, but the demonstration output is 53273375.
+- Candidate 4 fails: (98, 43) would map to 9062, but the demonstration output is 53273375.
+- Candidate 5 fails: (98, 43) would map to 49775771, but the demonstration output is 53273375.
+
+Apply:
+- 6 * 28 = 168.
+- 168^2 + -2 = 28222.
+- 3*28222 + -7 = 84659.
+- Therefore (6, 28) maps to 84659.
+
+Verify:
+- Independent stage check: 168^2 + -2 = 28222; 3*28222 + -7 = 84659.
+- The boxed answer is 84659.
+
+\boxed{84659}

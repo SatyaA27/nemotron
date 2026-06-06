@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (68, 5) -> 1
+2. (52, 10) -> 4
+3. (20, 33) -> 5
+4. (35, 11) -> 0
+
+Query:
+(22, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=5.
+2. abs diff -> mask bits mask=5.
+3. or -> mask bits mask=5.
+4. xor -> count set bits width=8.
+5. and -> mask bits mask=5.
+
+Testing:
+- Candidate 1 checks:
+  - (68, 5): 68 xor 5 = 65; 65 & 5 = 1; output 1.
+  - (52, 10): 52 xor 10 = 62; 62 & 5 = 4; output 4.
+  - (20, 33): 20 xor 33 = 53; 53 & 5 = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: (68, 5) would map to 5, but the demonstration output is 1.
+- Candidate 3 fails: (68, 5) would map to 5, but the demonstration output is 1.
+- Candidate 4 fails: (68, 5) would map to 2, but the demonstration output is 1.
+- Candidate 5 fails: (68, 5) would map to 4, but the demonstration output is 1.
+
+Apply:
+- 22 xor 40 = 62.
+- 62 & 5 = 4.
+- Therefore (22, 40) maps to 4.
+
+Verify:
+- Independent stage check: 22 xor 40 = 62; 62 & 5 = 4.
+- The boxed answer is 4.
+
+\boxed{4}

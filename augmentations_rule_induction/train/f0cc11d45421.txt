@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (46, 23) -> 6
+2. (2, 48) -> 24
+3. (98, 35) -> 18
+4. (113, 62) -> 5
+5. (122, 36) -> 48
+
+Query:
+(125, 46) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> affine a=2, b=1.
+2. abs diff -> digit product.
+3. or -> digit product.
+
+Testing:
+- Candidate 1 fails: (46, 23) would map to 47, but the demonstration output is 6.
+- Candidate 2 checks:
+  - (46, 23): |46 - 23| = 23; digit product(23) = 6; output 6.
+  - (2, 48): |2 - 48| = 46; digit product(46) = 24; output 24.
+  - (98, 35): |98 - 35| = 63; digit product(63) = 18; output 18.
+  - Matches every demonstration.
+- Candidate 3 fails: (46, 23) would map to 18, but the demonstration output is 6.
+
+Apply:
+- |125 - 46| = 79.
+- digit product(79) = 63.
+- Therefore (125, 46) maps to 63.
+
+Verify:
+- Independent stage check: |125 - 46| = 79; digit product(79) = 63.
+- The boxed answer is 63.
+
+\boxed{63}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 8098 -> 66191
+2. 7385 -> 4771
+3. 9674 -> 89341
+4. 9645 -> 9291
+
+Query:
+2491 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> swap digits.
+2. left shift shift=1 -> swap digits.
+3. left shift shift=1 -> reverse digits.
+4. left shift shift=1 -> mask bits mask=7.
+5. swap digits -> left shift shift=1.
+
+Testing:
+- Candidate 1 fails: 8098 would map to 2, but the demonstration output is 66191.
+- Candidate 2 checks:
+  - 8098: 8098 << 1 = 16196; swap digits(16196) = 66191; output 66191.
+  - 7385: 7385 << 1 = 14770; swap digits(14770) = 4771; output 4771.
+  - 9674: 9674 << 1 = 19348; swap digits(19348) = 89341; output 89341.
+  - Matches every demonstration.
+- Candidate 3 fails: 8098 would map to 69161, but the demonstration output is 66191.
+- Candidate 4 fails: 8098 would map to 4, but the demonstration output is 66191.
+- Candidate 5 fails: 8098 would map to 16196, but the demonstration output is 66191.
+
+Apply:
+- 2491 << 1 = 4982.
+- swap digits(4982) = 2984.
+- Therefore 2491 maps to 2984.
+
+Verify:
+- Independent stage check: 2491 << 1 = 4982; swap digits(4982) = 2984.
+- The boxed answer is 2984.
+
+\boxed{2984}

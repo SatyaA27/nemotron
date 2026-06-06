@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (94, 28) -> 15808
+2. (72, 10) -> 4336
+3. (47, 8) -> 2272
+4. (18, 5) -> 556
+5. (90, 38) -> 20536
+6. (84, 34) -> 17152
+7. (21, 28) -> 3544
+
+Query:
+(26, 22) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=2, b=4 -> affine a=3, b=4.
+2. affine a=2, b=4 -> multiply -> affine a=3, b=4.
+3. multiply -> digit product -> affine a=3, b=4.
+4. xor -> affine a=2, b=4 -> affine a=3, b=4.
+5. multiply -> affine a=2, b=4 -> affine a=3, b=5.
+
+Testing:
+- Candidate 1 checks:
+  - (94, 28): 2*2632 + 4 = 5268; 3*5268 + 4 = 15808; output 15808.
+  - (72, 10): 2*720 + 4 = 1444; 3*1444 + 4 = 4336; output 4336.
+  - (47, 8): 2*376 + 4 = 756; 3*756 + 4 = 2272; output 2272.
+  - Matches every demonstration.
+- Candidate 2 fails: (94, 28) would map to <invalid>, but the demonstration output is 15808.
+- Candidate 3 fails: (94, 28) would map to 220, but the demonstration output is 15808.
+- Candidate 4 fails: (94, 28) would map to 412, but the demonstration output is 15808.
+- Candidate 5 fails: (94, 28) would map to 15809, but the demonstration output is 15808.
+
+Apply:
+- 26 * 22 = 572.
+- 2*572 + 4 = 1148.
+- 3*1148 + 4 = 3448.
+- Therefore (26, 22) maps to 3448.
+
+Verify:
+- Independent stage check: 2*572 + 4 = 1148; 3*1148 + 4 = 3448.
+- The boxed answer is 3448.
+
+\boxed{3448}

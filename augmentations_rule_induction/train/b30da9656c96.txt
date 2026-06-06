@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2357 -> 985
+2. 8041 -> 12
+3. 1035 -> 852
+4. 2144 -> 635
+5. 4666 -> 6161
+
+Query:
+4054 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> swap digits.
+2. right shift shift=2 -> swap digits.
+3. swap digits -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: 2357 would map to 5, but the demonstration output is 985.
+- Candidate 2 checks:
+  - 2357: 2357 >> 2 = 589; swap digits(589) = 985; output 985.
+  - 8041: 8041 >> 2 = 2010; swap digits(2010) = 12; output 12.
+  - 1035: 1035 >> 2 = 258; swap digits(258) = 852; output 852.
+  - Matches every demonstration.
+- Candidate 3 fails: 2357 would map to 1838, but the demonstration output is 985.
+
+Apply:
+- 4054 >> 2 = 1013.
+- swap digits(1013) = 3011.
+- Therefore 4054 maps to 3011.
+
+Verify:
+- Independent stage check: 4054 >> 2 = 1013; swap digits(1013) = 3011.
+- The boxed answer is 3011.
+
+\boxed{3011}

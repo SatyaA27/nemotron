@@ -1,0 +1,134 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "count set bits width=6 -> mod",
+    "mod -> count set bits width=6",
+    "and -> count set bits width=6",
+    "mod -> reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      91,
+      13
+    ],
+    [
+      156,
+      86
+    ],
+    [
+      111,
+      32
+    ],
+    [
+      94,
+      72
+    ],
+    [
+      74,
+      73
+    ]
+  ],
+  "demonstration_outputs": [
+    "0",
+    "2",
+    "4",
+    "3",
+    "1"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> count set bits width=6"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "prompt_hash": "4d86407d7f94",
+  "prompt_style": "plain",
+  "query_input": [
+    133,
+    35
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(133, 35)",
+      "output": "28",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "28",
+      "output": "3",
+      "stage": "count set bits width=6",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> count set bits width=6",
+  "rule_primitives": [
+    "count_set_bits",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "mod_then_count_set_bits"
+}

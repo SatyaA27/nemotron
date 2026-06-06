@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2375 -> 90249998
+2. 8047 -> 1036067342
+3. 2300 -> 84639998
+4. 7726 -> 955057214
+
+Query:
+8109 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> square offset b=-2.
+2. digit sum -> square offset b=-2.
+3. left shift shift=2 -> square offset b=-2.
+4. left shift shift=2 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 2375 would map to 47, but the demonstration output is 90249998.
+- Candidate 2 fails: 2375 would map to 287, but the demonstration output is 90249998.
+- Candidate 3 checks:
+  - 2375: 2375 << 2 = 9500; 9500^2 + -2 = 90249998; output 90249998.
+  - 8047: 8047 << 2 = 32188; 32188^2 + -2 = 1036067342; output 1036067342.
+  - 2300: 2300 << 2 = 9200; 9200^2 + -2 = 84639998; output 84639998.
+  - Matches every demonstration.
+- Candidate 4 fails: 2375 would map to 14, but the demonstration output is 90249998.
+
+Apply:
+- 8109 << 2 = 32436.
+- 32436^2 + -2 = 1052094094.
+- Therefore 8109 maps to 1052094094.
+
+Verify:
+- Independent stage check: 8109 << 2 = 32436; 32436^2 + -2 = 1052094094.
+- The boxed answer is 1052094094.
+
+\boxed{1052094094}

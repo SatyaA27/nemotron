@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 139 $ 107 -> 14873
+2. 190 $ 77 -> 14630
+3. 249 $ 10 -> 2490
+4. 110 $ 58 -> 6380
+5. 208 $ 47 -> 9776
+6. 200 $ 36 -> 7200
+
+Query:
+159 $ 20 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply.
+2. mod.
+3. and.
+
+Testing:
+- Candidate 1 checks:
+  - (139, 107): 139 * 107 = 14873; output 14873.
+  - (190, 77): 190 * 77 = 14630; output 14630.
+  - (249, 10): 249 * 10 = 2490; output 2490.
+  - Matches every demonstration.
+- Candidate 2 fails: (139, 107) would map to 32, but the demonstration output is 14873.
+- Candidate 3 fails: (139, 107) would map to 11, but the demonstration output is 14873.
+
+Apply:
+- 159 * 20 = 3180.
+- Therefore 159 $ 20 maps to 3180.
+
+Verify:
+- Independent stage check: 159 * 20 = 3180.
+- The boxed answer is 3180.
+
+\boxed{3180}

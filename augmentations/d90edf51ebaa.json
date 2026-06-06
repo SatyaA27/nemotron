@@ -1,0 +1,140 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "count set bits width=5 -> abs diff",
+    "or -> count set bits width=5",
+    "abs diff -> count set bits width=5",
+    "abs diff -> reverse digits",
+    "and -> count set bits width=5"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      6284,
+      2295
+    ],
+    [
+      9803,
+      3689
+    ],
+    [
+      5900,
+      1894
+    ],
+    [
+      9482,
+      1466
+    ],
+    [
+      8164,
+      4006
+    ],
+    [
+      5771,
+      2571
+    ]
+  ],
+  "demonstration_outputs": [
+    "3",
+    "1",
+    "2",
+    "1",
+    "4",
+    "0"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> count set bits width=5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "9ec648e26a98",
+  "prompt_style": "plain",
+  "query_input": [
+    2567,
+    4030
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(2567, 4030)",
+      "output": "1463",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1463",
+      "output": "4",
+      "stage": "count set bits width=5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> count set bits width=5",
+  "rule_primitives": [
+    "abs_diff",
+    "count_set_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_count_set_bits"
+}

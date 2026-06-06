@@ -1,0 +1,120 @@
+{
+  "ambiguity_reason": "",
+  "answer": "37",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "reverse digits -> affine a=4, b=9",
+    "digit sum -> affine a=4, b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    32,
+    94,
+    97,
+    31,
+    20,
+    6
+  ],
+  "demonstration_outputs": [
+    "29",
+    "61",
+    "73",
+    "25",
+    "17",
+    "33"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum -> affine a=4, b=9",
+    "swap digits -> digit sum -> affine a=4, b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 2,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "327f416e8b74",
+  "prompt_style": "plain",
+  "query_input": 61,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "61",
+      "output": "7",
+      "stage": "digit sum",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "7",
+      "output": "37",
+      "stage": "affine a=4, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum -> affine a=4, b=9",
+  "rule_primitives": [
+    "affine",
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_then_affine"
+}

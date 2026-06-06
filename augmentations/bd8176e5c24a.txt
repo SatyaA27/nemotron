@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4173, 1122) -> 11
+2. (9352, 1868) -> 18
+3. (9193, 3256) -> 14
+4. (1848, 137) -> 24
+5. (5526, 2230) -> 19
+
+Query:
+(9864, 470) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> digit sum.
+2. or -> digit product.
+3. or -> count set bits width=8.
+4. or -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (4173, 1122): 4173 or 1122 = 5231; digit sum(5231) = 11; output 11.
+  - (9352, 1868): 9352 or 1868 = 10188; digit sum(10188) = 18; output 18.
+  - (9193, 3256): 9193 or 3256 = 12281; digit sum(12281) = 14; output 14.
+  - Matches every demonstration.
+- Candidate 2 fails: (4173, 1122) would map to 30, but the demonstration output is 11.
+- Candidate 3 fails: (4173, 1122) would map to 6, but the demonstration output is 11.
+- Candidate 4 fails: (4173, 1122) would map to 1235, but the demonstration output is 11.
+
+Apply:
+- 9864 or 470 = 10206.
+- digit sum(10206) = 9.
+- Therefore (9864, 470) maps to 9.
+
+Verify:
+- Independent stage check: 9864 or 470 = 10206; digit sum(10206) = 9.
+- The boxed answer is 9.
+
+\boxed{9}

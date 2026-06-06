@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (34, 57) -> 23
+2. (36, 33) -> 1188
+3. (90, 42) -> 3780
+4. (3, 31) -> 28
+5. (58, 49) -> 2842
+6. (65, 37) -> 2405
+7. (135, 9) -> 1215
+
+Query:
+(139, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then multiply; otherwise abs diff.
+2. if x has at least 2 digits then multiply; otherwise abs diff.
+3. if a is greater than b then multiply; otherwise abs diff.
+
+Testing:
+- Candidate 1 fails: (34, 57) would map to 1938, but the demonstration output is 23.
+- Candidate 2 fails: (34, 57) would map to <invalid>, but the demonstration output is 23.
+- Candidate 3 checks:
+  - (34, 57): (34, 57): a is greater than b is False; use abs diff; |34 - 57| = 23; output 23.
+  - (36, 33): (36, 33): a is greater than b is True; use multiply; 36 * 33 = 1188; output 1188.
+  - (90, 42): (90, 42): a is greater than b is True; use multiply; 90 * 42 = 3780; output 3780.
+  - Matches every demonstration.
+
+Apply:
+- (139, 35): a is greater than b is True; use multiply.
+- 139 * 35 = 4865.
+- Therefore (139, 35) maps to 4865.
+
+Verify:
+- Independent stage check: (139, 35): a is greater than b is True; use multiply; 139 * 35 = 4865.
+- The boxed answer is 4865.
+
+\boxed{4865}

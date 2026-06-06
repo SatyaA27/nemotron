@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (64, 8) -> 605
+2. (83, 49) -> 1085
+3. (48, 35) -> 693
+4. (90, 16) -> 877
+5. (83, 25) -> 893
+6. (71, 17) -> 733
+7. (32, 8) -> 349
+
+Query:
+(73, 45) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=9 -> affine a=4, b=-7.
+2. add -> reverse digits -> affine a=4, b=-7.
+3. add -> affine a=2, b=9 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (64, 8): 2*72 + 9 = 153; 4*153 + -7 = 605; output 605.
+  - (83, 49): 2*132 + 9 = 273; 4*273 + -7 = 1085; output 1085.
+  - (48, 35): 2*83 + 9 = 175; 4*175 + -7 = 693; output 693.
+  - Matches every demonstration.
+- Candidate 2 fails: (64, 8) would map to 101, but the demonstration output is 605.
+- Candidate 3 fails: (64, 8) would map to 351, but the demonstration output is 605.
+
+Apply:
+- 73 + 45 = 118.
+- 2*118 + 9 = 245.
+- 4*245 + -7 = 973.
+- Therefore (73, 45) maps to 973.
+
+Verify:
+- Independent stage check: 2*118 + 9 = 245; 4*245 + -7 = 973.
+- The boxed answer is 973.
+
+\boxed{973}

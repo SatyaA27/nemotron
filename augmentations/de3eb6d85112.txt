@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (90, 7) -> -793797
+2. (61, 8) -> -476285
+3. (69, 23) -> -5037135
+4. (95, 6) -> -649797
+5. (73, 5) -> -266447
+6. (55, 8) -> -387197
+7. (73, 29) -> -8963375
+
+Query:
+(64, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=3 -> affine a=-2, b=9.
+2. and -> square offset b=3 -> affine a=-2, b=9.
+3. add -> square offset b=3 -> affine a=-2, b=9.
+4. abs diff -> square offset b=3 -> affine a=-2, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (90, 7): 630^2 + 3 = 396903; -2*396903 + 9 = -793797; output -793797.
+  - (61, 8): 488^2 + 3 = 238147; -2*238147 + 9 = -476285; output -476285.
+  - (69, 23): 1587^2 + 3 = 2518572; -2*2518572 + 9 = -5037135; output -5037135.
+  - Matches every demonstration.
+- Candidate 2 fails: (90, 7) would map to -5, but the demonstration output is -793797.
+- Candidate 3 fails: (90, 7) would map to -18815, but the demonstration output is -793797.
+- Candidate 4 fails: (90, 7) would map to -13775, but the demonstration output is -793797.
+
+Apply:
+- 64 * 44 = 2816.
+- 2816^2 + 3 = 7929859.
+- -2*7929859 + 9 = -15859709.
+- Therefore (64, 44) maps to -15859709.
+
+Verify:
+- Independent stage check: 2816^2 + 3 = 7929859; -2*7929859 + 9 = -15859709.
+- The boxed answer is -15859709.
+
+\boxed{-15859709}

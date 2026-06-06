@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 204 -> 634
+2. 237 -> 850
+3. 253 -> 970
+4. 166 -> 409
+5. 266 -> 1098
+
+Query:
+227 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=3 -> digit sum.
+2. right shift shift=3 -> count set bits width=8.
+3. right shift shift=3 -> square offset b=9.
+
+Testing:
+- Candidate 1 fails: 204 would map to 7, but the demonstration output is 634.
+- Candidate 2 fails: 204 would map to 3, but the demonstration output is 634.
+- Candidate 3 checks:
+  - 204: 204 >> 3 = 25; 25^2 + 9 = 634; output 634.
+  - 237: 237 >> 3 = 29; 29^2 + 9 = 850; output 850.
+  - 253: 253 >> 3 = 31; 31^2 + 9 = 970; output 970.
+  - Matches every demonstration.
+
+Apply:
+- 227 >> 3 = 28.
+- 28^2 + 9 = 793.
+- Therefore 227 maps to 793.
+
+Verify:
+- Independent stage check: 227 >> 3 = 28; 28^2 + 9 = 793.
+- The boxed answer is 793.
+
+\boxed{793}

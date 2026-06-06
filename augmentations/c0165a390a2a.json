@@ -1,0 +1,115 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3381",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "swap digits -> affine a=2, b=-3",
+    "reverse digits -> affine a=2, b=-3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    9574,
+    4639,
+    6444,
+    9379
+  ],
+  "demonstration_outputs": [
+    "9155",
+    "19265",
+    "8889",
+    "18755"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "swap digits -> affine a=2, b=-3"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "d31603de9368",
+  "prompt_style": "plain",
+  "query_input": 2691,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "2691",
+      "output": "1692",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1692",
+      "output": "3381",
+      "stage": "affine a=2, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> affine a=2, b=-3",
+  "rule_primitives": [
+    "affine",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "swap_digits_then_affine"
+}

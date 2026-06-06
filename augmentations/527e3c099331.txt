@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7638, 236) -> 55980331
+2. (6247, 3618) -> 32501408
+3. (1551, 2673) -> 10227211
+4. (5785, 64) -> 34210808
+5. (4440, 1105) -> 28998232
+
+Query:
+(5694, 303) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> swap digits.
+2. xor -> square offset b=7.
+3. and -> square offset b=7.
+4. multiply -> square offset b=7.
+5. xor -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (7638, 236) would map to 2487, but the demonstration output is 55980331.
+- Candidate 2 checks:
+  - (7638, 236): 7638 xor 236 = 7482; 7482^2 + 7 = 55980331; output 55980331.
+  - (6247, 3618): 6247 xor 3618 = 5701; 5701^2 + 7 = 32501408; output 32501408.
+  - (1551, 2673): 1551 xor 2673 = 3198; 3198^2 + 7 = 10227211; output 10227211.
+  - Matches every demonstration.
+- Candidate 3 fails: (7638, 236) would map to 38423, but the demonstration output is 55980331.
+- Candidate 4 fails: (7638, 236) would map to 3249251394631, but the demonstration output is 55980331.
+- Candidate 5 fails: (7638, 236) would map to 4, but the demonstration output is 55980331.
+
+Apply:
+- 5694 xor 303 = 5905.
+- 5905^2 + 7 = 34869032.
+- Therefore (5694, 303) maps to 34869032.
+
+Verify:
+- Independent stage check: 5694 xor 303 = 5905; 5905^2 + 7 = 34869032.
+- The boxed answer is 34869032.
+
+\boxed{34869032}

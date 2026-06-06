@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4336 -> 1
+2. 9099 -> 4
+3. 4436 -> 2
+4. 5423 -> 3
+
+Query:
+4044 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> count set bits width=8.
+2. digit sum -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 4336 would map to 4, but the demonstration output is 1.
+- Candidate 2 checks:
+  - 4336: digit sum(4336) = 16; count set bits(16) = 1; output 1.
+  - 9099: digit sum(9099) = 27; count set bits(27) = 4; output 4.
+  - 4436: digit sum(4436) = 17; count set bits(17) = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(4044) = 12.
+- count set bits(12) = 2.
+- Therefore 4044 maps to 2.
+
+Verify:
+- Independent stage check: digit sum(4044) = 12; count set bits(12) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

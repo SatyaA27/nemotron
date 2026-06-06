@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (128, 78) -> 0
+2. (234, 8) -> 8
+3. (246, 29) -> 2
+4. (176, 56) -> 84
+5. (276, 81) -> 61
+6. (172, 58) -> 4
+
+Query:
+(253, 34) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> reverse digits.
+2. reverse digits -> and.
+
+Testing:
+- Candidate 1 checks:
+  - (128, 78): 128 and 78 = 0; reverse digits(0) = 0; output 0.
+  - (234, 8): 234 and 8 = 8; reverse digits(8) = 8; output 8.
+  - (246, 29): 246 and 29 = 20; reverse digits(20) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (128, 78) would map to <invalid>, but the demonstration output is 0.
+
+Apply:
+- 253 and 34 = 32.
+- reverse digits(32) = 23.
+- Therefore (253, 34) maps to 23.
+
+Verify:
+- Independent stage check: 253 and 34 = 32; reverse digits(32) = 23.
+- The boxed answer is 23.
+
+\boxed{23}

@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 94 -> 8831
+2. 3 -> 3
+3. 68 -> 4619
+4. 40 -> 1595
+5. 76 -> 5771
+6. 85 -> 58
+7. 26 -> 671
+
+Query:
+61 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then reverse digits; otherwise square offset b=-5.
+2. if x is odd then reverse digits; otherwise square offset b=-5.
+3. if a and b have the same digit length then reverse digits; otherwise square offset b=-5.
+
+Testing:
+- Candidate 1 fails: 94 would map to 49, but the demonstration output is 8831.
+- Candidate 2 checks:
+  - 94: 94: x is odd is False; use square offset b=-5; 94^2 + -5 = 8831; output 8831.
+  - 3: 3: x is odd is True; use reverse digits; reverse digits(3) = 3; output 3.
+  - 68: 68: x is odd is False; use square offset b=-5; 68^2 + -5 = 4619; output 4619.
+  - Matches every demonstration.
+- Candidate 3 fails: 94 would map to <invalid>, but the demonstration output is 8831.
+
+Apply:
+- 61: x is odd is True; use reverse digits.
+- reverse digits(61) = 16.
+- Therefore 61 maps to 16.
+
+Verify:
+- Independent stage check: 61: x is odd is True; use reverse digits; reverse digits(61) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

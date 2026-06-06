@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -36 -> 9
+2. -16 -> 8
+3. 75 -> 6
+4. 67 -> 8
+5. 76 -> 11
+6. 55 -> 2
+7. 52 -> 8
+
+Query:
+-38 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=1; otherwise right shift shift=1 -> digit sum.
+2. if x is odd then left shift shift=1; otherwise right shift shift=1 -> digit product.
+3. if x is nonnegative then left shift shift=1; otherwise right shift shift=1 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - -36: -36 >> 1 = -18; digit sum(-18) = 9; output 9.
+  - -16: -16 >> 1 = -8; digit sum(-8) = 8; output 8.
+  - 75: 75 << 1 = 150; digit sum(150) = 6; output 6.
+  - Matches every demonstration.
+- Candidate 2 fails: -36 would map to 8, but the demonstration output is 9.
+- Candidate 3 fails: 76 would map to 8, but the demonstration output is 11.
+
+Apply:
+- -38: x is odd is False; use right shift shift=1.
+- -38 >> 1 = -19.
+- digit sum(-19) = 10.
+- Therefore -38 maps to 10.
+
+Verify:
+- Independent stage check: -38 >> 1 = -19; digit sum(-19) = 10.
+- The boxed answer is 10.
+
+\boxed{10}

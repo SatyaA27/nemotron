@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 60 -> 28
+2. 39 -> 52
+3. -19 -> 40
+4. -10 -> 4
+
+Query:
+76 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then digit sum; otherwise digit product -> digit sum.
+2. if a is greater than b then digit sum; otherwise digit product -> affine a=4, b=4.
+3. if x is nonnegative then digit sum; otherwise digit product -> affine a=4, b=4.
+
+Testing:
+- Candidate 1 fails: 60 would map to 6, but the demonstration output is 28.
+- Candidate 2 fails: 60 would map to <invalid>, but the demonstration output is 28.
+- Candidate 3 checks:
+  - 60: digit sum(60) = 6; 4*6 + 4 = 28; output 28.
+  - 39: digit sum(39) = 12; 4*12 + 4 = 52; output 52.
+  - -19: digit product(-19) = 9; 4*9 + 4 = 40; output 40.
+  - Matches every demonstration.
+
+Apply:
+- 76: x is nonnegative is True; use digit sum.
+- digit sum(76) = 13.
+- 4*13 + 4 = 56.
+- Therefore 76 maps to 56.
+
+Verify:
+- Independent stage check: digit sum(76) = 13; 4*13 + 4 = 56.
+- The boxed answer is 56.
+
+\boxed{56}

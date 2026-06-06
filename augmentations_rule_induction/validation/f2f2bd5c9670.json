@@ -1,0 +1,132 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1120",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "multiply -> digit product",
+    "or -> digit product",
+    "digit product -> multiply"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      104,
+      110
+    ],
+    [
+      171,
+      42
+    ],
+    [
+      253,
+      44
+    ],
+    [
+      226,
+      116
+    ],
+    [
+      106,
+      69
+    ],
+    [
+      156,
+      52
+    ]
+  ],
+  "demonstration_outputs": [
+    "0",
+    "112",
+    "6",
+    "144",
+    "84",
+    "16"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "8e80e6d7e7c7",
+  "prompt_style": "plain",
+  "query_input": [
+    166,
+    33
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(166, 33)",
+      "output": "5478",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5478",
+      "output": "1120",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "multiply_then_digit_product"
+}

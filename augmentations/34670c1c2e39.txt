@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 75 @ # -> 973
+2. 20 @ # -> 401
+3. 76 @ # -> 483
+4. 70 @ # -> 453
+
+Query:
+32 @ # -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> reverse digits.
+2. affine a=5, b=4 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 75 would map to 53, but the demonstration output is 973.
+- Candidate 2 checks:
+  - 75: 5*75 + 4 = 379; reverse digits(379) = 973; output 973.
+  - 20: 5*20 + 4 = 104; reverse digits(104) = 401; output 401.
+  - 76: 5*76 + 4 = 384; reverse digits(384) = 483; output 483.
+  - Matches every demonstration.
+
+Apply:
+- 5*32 + 4 = 164.
+- reverse digits(164) = 461.
+- Therefore 32 @ # maps to 461.
+
+Verify:
+- Independent stage check: 5*32 + 4 = 164; reverse digits(164) = 461.
+- The boxed answer is 461.
+
+\boxed{461}

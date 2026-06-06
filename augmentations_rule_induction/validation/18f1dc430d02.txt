@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (141, 87) -> 2
+2. (204, 60) -> 0
+3. (160, 73) -> 2
+4. (194, 77) -> 3
+5. (220, 36) -> 1
+
+Query:
+(260, 86) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=11 -> count set bits.
+2. xor -> mask bits mask=11 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (141, 87): 218 & 11 = 10; count set bits(10) = 2; output 2.
+  - (204, 60): 240 & 11 = 0; count set bits(0) = 0; output 0.
+  - (160, 73): 233 & 11 = 9; count set bits(9) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (141, 87) would map to 1, but the demonstration output is 2.
+
+Apply:
+- 260 xor 86 = 338.
+- 338 & 11 = 2.
+- count set bits(2) = 1.
+- Therefore (260, 86) maps to 1.
+
+Verify:
+- Independent stage check: 338 & 11 = 2; count set bits(2) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

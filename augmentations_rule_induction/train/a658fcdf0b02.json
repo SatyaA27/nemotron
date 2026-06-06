@@ -1,0 +1,189 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1179",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 4
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then multiply; otherwise or -> digit sum",
+    "if a and b have the same digit length then multiply; otherwise or -> affine a=3, b=9",
+    "if a and b have the same digit length then or; otherwise multiply -> affine a=3, b=9",
+    "if a and b have the same digit length then multiply; otherwise or -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      73,
+      1
+    ],
+    [
+      58,
+      37
+    ],
+    [
+      39,
+      14
+    ],
+    [
+      1,
+      43
+    ],
+    [
+      91,
+      25
+    ],
+    [
+      71,
+      47
+    ]
+  ],
+  "demonstration_outputs": [
+    "228",
+    "6447",
+    "1647",
+    "138",
+    "6834",
+    "10020"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then multiply; otherwise or -> affine a=3, b=9"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "e97f08fb6f99",
+  "prompt_style": "plain",
+  "query_input": [
+    26,
+    15
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(26, 15)",
+      "output": "390",
+      "stage": "if a and b have the same digit length then multiply; otherwise or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "390",
+      "output": "1179",
+      "stage": "affine a=3, b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then multiply; otherwise or -> affine a=3, b=9",
+  "rule_primitives": [
+    "affine",
+    "multiply",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "or",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_multiply_or_then_affine"
+}

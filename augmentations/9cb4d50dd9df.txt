@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (32, 29) -> 30
+2. (66, 29) -> 4110
+3. (26, 15) -> 366
+4. (21, 43) -> 1455
+5. (28, 26) -> 15
+6. (2, 22) -> 1203
+
+Query:
+(53, 48) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> digit sum -> affine a=3, b=9.
+2. abs diff -> square offset b=-2 -> swap digits.
+3. abs diff -> affine a=2, b=1 -> affine a=3, b=9.
+4. abs diff -> square offset b=-2 -> affine a=3, b=9.
+
+Testing:
+- Candidate 1 fails: (32, 29) would map to 18, but the demonstration output is 30.
+- Candidate 2 fails: (32, 29) would map to 7, but the demonstration output is 30.
+- Candidate 3 fails: (66, 29) would map to 234, but the demonstration output is 4110.
+- Candidate 4 checks:
+  - (32, 29): 3^2 + -2 = 7; 3*7 + 9 = 30; output 30.
+  - (66, 29): 37^2 + -2 = 1367; 3*1367 + 9 = 4110; output 4110.
+  - (26, 15): 11^2 + -2 = 119; 3*119 + 9 = 366; output 366.
+  - Matches every demonstration.
+
+Apply:
+- |53 - 48| = 5.
+- 5^2 + -2 = 23.
+- 3*23 + 9 = 78.
+- Therefore (53, 48) maps to 78.
+
+Verify:
+- Independent stage check: 5^2 + -2 = 23; 3*23 + 9 = 78.
+- The boxed answer is 78.
+
+\boxed{78}

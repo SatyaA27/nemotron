@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (85, 1) -> 12
+2. (116, 26) -> 9
+3. (14, 30) -> 8
+4. (34, 12) -> 10
+5. (48, 47) -> 14
+6. (99, 58) -> 13
+
+Query:
+(1, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then add; otherwise abs diff -> mask bits mask=7.
+2. if a and b have the same digit length then abs diff; otherwise add -> digit sum.
+3. if a and b have the same digit length then add; otherwise abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (85, 1) would map to 4, but the demonstration output is 12.
+- Candidate 2 fails: (85, 1) would map to 14, but the demonstration output is 12.
+- Candidate 3 checks:
+  - (85, 1): |85 - 1| = 84; digit sum(84) = 12; output 12.
+  - (116, 26): |116 - 26| = 90; digit sum(90) = 9; output 9.
+  - (14, 30): 14 + 30 = 44; digit sum(44) = 8; output 8.
+  - Matches every demonstration.
+
+Apply:
+- (1, 39): a and b have the same digit length is False; use abs diff.
+- |1 - 39| = 38.
+- digit sum(38) = 11.
+- Therefore (1, 39) maps to 11.
+
+Verify:
+- Independent stage check: |1 - 39| = 38; digit sum(38) = 11.
+- The boxed answer is 11.
+
+\boxed{11}

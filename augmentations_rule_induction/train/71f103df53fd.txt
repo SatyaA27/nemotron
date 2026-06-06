@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 8349 -> 2596
+2. 7513 -> 319
+3. 5026 -> 4
+4. 3154 -> 184
+
+Query:
+3440 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit product -> mask bits mask=7.
+2. swap digits -> affine a=2, b=1 -> affine a=3, b=4.
+3. count set bits width=8 -> affine a=3, b=4.
+4. swap digits -> digit product -> affine a=3, b=4.
+5. swap digits -> count set bits width=8 -> affine a=3, b=4.
+
+Testing:
+- Candidate 1 fails: 8349 would map to 0, but the demonstration output is 2596.
+- Candidate 2 fails: 8349 would map to 56095, but the demonstration output is 2596.
+- Candidate 3 fails: 8349 would map to 19, but the demonstration output is 2596.
+- Candidate 4 checks:
+  - 8349: digit product(9348) = 864; 3*864 + 4 = 2596; output 2596.
+  - 7513: digit product(3517) = 105; 3*105 + 4 = 319; output 319.
+  - 5026: digit product(6025) = 0; 3*0 + 4 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 5 fails: 8349 would map to 10, but the demonstration output is 2596.
+
+Apply:
+- swap digits(3440) = 443.
+- digit product(443) = 48.
+- 3*48 + 4 = 148.
+- Therefore 3440 maps to 148.
+
+Verify:
+- Independent stage check: digit product(443) = 48; 3*48 + 4 = 148.
+- The boxed answer is 148.
+
+\boxed{148}

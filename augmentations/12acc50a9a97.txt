@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 75 -> 368
+2. 5 -> 18
+3. 70 -> 343
+4. 76 -> 373
+
+Query:
+6 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=5, b=-7.
+2. swap digits.
+3. reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 75: 5*75 + -7 = 368; output 368.
+  - 5: 5*5 + -7 = 18; output 18.
+  - 70: 5*70 + -7 = 343; output 343.
+  - Matches every demonstration.
+- Candidate 2 fails: 75 would map to 57, but the demonstration output is 368.
+- Candidate 3 fails: 75 would map to 57, but the demonstration output is 368.
+
+Apply:
+- 5*6 + -7 = 23.
+- Therefore 6 maps to 23.
+
+Verify:
+- Independent stage check: 5*6 + -7 = 23.
+- The boxed answer is 23.
+
+\boxed{23}

@@ -1,0 +1,136 @@
+{
+  "ambiguity_reason": "",
+  "answer": "22",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "xor -> digit sum",
+    "xor -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      5328,
+      743
+    ],
+    [
+      1889,
+      429
+    ],
+    [
+      3446,
+      4498
+    ],
+    [
+      9688,
+      288
+    ],
+    [
+      8224,
+      3352
+    ],
+    [
+      4906,
+      2914
+    ],
+    [
+      9285,
+      3931
+    ]
+  ],
+  "demonstration_outputs": [
+    "26",
+    "12",
+    "25",
+    "23",
+    "20",
+    "15",
+    "13"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> digit sum"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "8de4d5801acd",
+  "prompt_style": "plain",
+  "query_input": [
+    4384,
+    3199
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(4384, 3199)",
+      "output": "7519",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "7519",
+      "output": "22",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_digit_sum"
+}

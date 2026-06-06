@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 166 ~ 29 -> 137
+2. 123 ~ 82 -> 41
+3. 223 ~ 116 -> 107
+4. 145 ~ 60 -> 85
+5. 140 ~ 13 -> 127
+6. 160 ~ 98 -> 62
+
+Query:
+214 ~ 84 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff.
+2. xor.
+3. or.
+
+Testing:
+- Candidate 1 checks:
+  - (166, 29): |166 - 29| = 137; output 137.
+  - (123, 82): |123 - 82| = 41; output 41.
+  - (223, 116): |223 - 116| = 107; output 107.
+  - Matches every demonstration.
+- Candidate 2 fails: (166, 29) would map to 187, but the demonstration output is 137.
+- Candidate 3 fails: (166, 29) would map to 191, but the demonstration output is 137.
+
+Apply:
+- |214 - 84| = 130.
+- Therefore 214 ~ 84 maps to 130.
+
+Verify:
+- Independent stage check: |214 - 84| = 130.
+- The boxed answer is 130.
+
+\boxed{130}

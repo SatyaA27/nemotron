@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2256, 2707) -> 2476
+2. (7938, 2146) -> 4537
+3. (9088, 1801) -> 444
+4. (2927, 2445) -> 2181
+5. (5887, 351) -> 2569
+
+Query:
+(4103, 2795) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> right shift shift=1.
+2. or -> right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (2256, 2707): 2256 digit_sum_pair 2707 = 4953; 4953 >> 1 = 2476; output 2476.
+  - (7938, 2146): 7938 digit_sum_pair 2146 = 9074; 9074 >> 1 = 4537; output 4537.
+  - (9088, 1801): 9088 digit_sum_pair 1801 = 889; 889 >> 1 = 444; output 444.
+  - Matches every demonstration.
+- Candidate 2 fails: (2256, 2707) would map to 1385, but the demonstration output is 2476.
+
+Apply:
+- 4103 digit_sum_pair 2795 = 6898.
+- 6898 >> 1 = 3449.
+- Therefore (4103, 2795) maps to 3449.
+
+Verify:
+- Independent stage check: 4103 digit_sum_pair 2795 = 6898; 6898 >> 1 = 3449.
+- The boxed answer is 3449.
+
+\boxed{3449}

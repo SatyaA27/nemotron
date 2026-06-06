@@ -1,0 +1,140 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1246",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "xor -> affine a=5, b=-9",
+    "xor -> affine a=5, b=-8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      137,
+      42
+    ],
+    [
+      257,
+      12
+    ],
+    [
+      121,
+      9
+    ],
+    [
+      212,
+      32
+    ],
+    [
+      239,
+      26
+    ],
+    [
+      133,
+      17
+    ]
+  ],
+  "demonstration_outputs": [
+    "806",
+    "1336",
+    "551",
+    "1211",
+    "1216",
+    "731"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> affine a=5, b=-9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "2340283f2dba",
+  "prompt_style": "plain",
+  "query_input": [
+    247,
+    12
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(247, 12)",
+      "output": "251",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "251",
+      "output": "1246",
+      "stage": "affine a=5, b=-9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> affine a=5, b=-9",
+  "rule_primitives": [
+    "affine",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": -9
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "xor_then_affine"
+}

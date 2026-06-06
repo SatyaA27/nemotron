@@ -1,0 +1,183 @@
+{
+  "ambiguity_reason": "",
+  "answer": "14",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum",
+    "digit sum -> if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2",
+    "if x has at least 2 digits then square offset b=-2; otherwise affine a=2, b=-7 -> digit sum",
+    "if a is greater than b then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum",
+    "if a and b have the same digit length then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    12,
+    70,
+    8,
+    97,
+    76,
+    -21,
+    9
+  ],
+  "demonstration_outputs": [
+    "8",
+    "7",
+    "8",
+    "16",
+    "10",
+    "13",
+    "16"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 2,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "a30f420de9ee",
+  "prompt_style": "plain",
+  "query_input": -26,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "-26",
+      "output": "-59",
+      "stage": "if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-59",
+      "output": "14",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 2,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum",
+  "rule_primitives": [
+    "affine",
+    "digit_sum",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "square_offset",
+            "params": {
+              "b": -2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 2,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_affine_square_offset_then_digit_sum"
+}

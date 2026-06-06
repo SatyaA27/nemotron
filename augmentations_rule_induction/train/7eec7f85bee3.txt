@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (22, 12) -> 298
+2. (51, 36) -> 673
+3. (60, 7) -> 8425
+4. (49, 42) -> 145
+5. (11, 41) -> 2698
+6. (83, 4) -> 18721
+7. (90, 39) -> 7801
+
+Query:
+(82, 36) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=-2 -> affine a=3, b=4.
+2. abs diff -> square offset b=-2 -> affine a=3, b=4.
+3. abs diff -> square offset b=-2 -> digit product.
+4. abs diff -> square offset b=-2 -> swap digits.
+5. square offset b=-2 -> abs diff -> affine a=3, b=4.
+
+Testing:
+- Candidate 1 fails: (22, 12) would map to 3466, but the demonstration output is 298.
+- Candidate 2 checks:
+  - (22, 12): 10^2 + -2 = 98; 3*98 + 4 = 298; output 298.
+  - (51, 36): 15^2 + -2 = 223; 3*223 + 4 = 673; output 673.
+  - (60, 7): 53^2 + -2 = 2807; 3*2807 + 4 = 8425; output 8425.
+  - Matches every demonstration.
+- Candidate 3 fails: (22, 12) would map to 72, but the demonstration output is 298.
+- Candidate 4 fails: (22, 12) would map to 89, but the demonstration output is 298.
+- Candidate 5 fails: (22, 12) would map to <invalid>, but the demonstration output is 298.
+
+Apply:
+- |82 - 36| = 46.
+- 46^2 + -2 = 2114.
+- 3*2114 + 4 = 6346.
+- Therefore (82, 36) maps to 6346.
+
+Verify:
+- Independent stage check: 46^2 + -2 = 2114; 3*2114 + 4 = 6346.
+- The boxed answer is 6346.
+
+\boxed{6346}

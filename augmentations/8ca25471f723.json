@@ -1,0 +1,171 @@
+{
+  "ambiguity_reason": "",
+  "answer": "195",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "add -> affine a=5, b=1 -> affine a=3, b=-2",
+    "add -> affine a=5, b=1 -> affine a=3, b=-3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      64,
+      21
+    ],
+    [
+      41,
+      7
+    ],
+    [
+      81,
+      20
+    ],
+    [
+      37,
+      40
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      27,
+      11
+    ]
+  ],
+  "demonstration_outputs": [
+    "1275",
+    "720",
+    "1515",
+    "1155",
+    "390",
+    "570"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "add -> affine a=5, b=1 -> affine a=3, b=-3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "f8ba6f93bbf2",
+  "prompt_style": "plain",
+  "query_input": [
+    2,
+    11
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(2, 11)",
+      "output": "13",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "13",
+      "output": "66",
+      "stage": "affine a=5, b=1",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "66",
+      "output": "195",
+      "stage": "affine a=3, b=-3",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "add -> affine a=5, b=1 -> affine a=3, b=-3",
+  "rule_primitives": [
+    "add",
+    "affine"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 1
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_affine_then_affine"
+}

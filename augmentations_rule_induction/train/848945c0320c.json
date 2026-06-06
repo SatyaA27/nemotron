@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "31573168",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "or -> square offset b=7",
+    "or -> mask bits mask=7",
+    "square offset b=7 -> or"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      9789,
+      4613
+    ],
+    [
+      1877,
+      452
+    ],
+    [
+      4473,
+      292
+    ],
+    [
+      2943,
+      3852
+    ],
+    [
+      8434,
+      4821
+    ],
+    [
+      1154,
+      3905
+    ],
+    [
+      5792,
+      4257
+    ]
+  ],
+  "demonstration_outputs": [
+    "192793232",
+    "4020032",
+    "20043536",
+    "15737096",
+    "170224216",
+    "16281232",
+    "33558856"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> square offset b=7"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "a7900e8a42e4",
+  "prompt_style": "plain",
+  "query_input": [
+    5617,
+    466
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5617, 466)",
+      "output": "5619",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5619",
+      "output": "31573168",
+      "stage": "square offset b=7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> square offset b=7",
+  "rule_primitives": [
+    "or",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_square_offset"
+}

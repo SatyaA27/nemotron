@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (34, 15) -> 10
+2. (86, 5) -> 10
+3. (89, 3) -> 2
+4. (80, 28) -> 8
+5. (91, 19) -> 2
+6. (120, 60) -> 8
+7. (42, 18) -> 0
+
+Query:
+(103, 56) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=5 -> left shift shift=1.
+2. or -> mask bits mask=5 -> left shift shift=1.
+3. or -> digit sum -> left shift shift=1.
+4. or -> mask bits mask=5 -> digit product.
+5. multiply -> mask bits mask=5 -> left shift shift=1.
+
+Testing:
+- Candidate 1 fails: (86, 5) would map to 2, but the demonstration output is 10.
+- Candidate 2 checks:
+  - (34, 15): 47 & 5 = 5; 5 << 1 = 10; output 10.
+  - (86, 5): 87 & 5 = 5; 5 << 1 = 10; output 10.
+  - (89, 3): 91 & 5 = 1; 1 << 1 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 3 fails: (34, 15) would map to 22, but the demonstration output is 10.
+- Candidate 4 fails: (34, 15) would map to 5, but the demonstration output is 10.
+- Candidate 5 fails: (34, 15) would map to 8, but the demonstration output is 10.
+
+Apply:
+- 103 or 56 = 127.
+- 127 & 5 = 5.
+- 5 << 1 = 10.
+- Therefore (103, 56) maps to 10.
+
+Verify:
+- Independent stage check: 127 & 5 = 5; 5 << 1 = 10.
+- The boxed answer is 10.
+
+\boxed{10}

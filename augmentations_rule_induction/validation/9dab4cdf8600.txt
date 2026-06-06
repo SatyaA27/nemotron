@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 3 -> -3
+2. 108 -> 1593
+3. -69 -> -201
+4. 6 -> 3
+5. -14 -> -91
+
+Query:
+74 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then reverse digits; otherwise swap digits -> swap digits.
+2. if x has at least 2 digits then reverse digits; otherwise swap digits -> affine a=2, b=-9.
+3. if x has at least 2 digits then reverse digits; otherwise swap digits -> count set bits width=8.
+4. if a and b have the same digit length then reverse digits; otherwise swap digits -> affine a=2, b=-9.
+5. if x has at least 2 digits then reverse digits; otherwise swap digits -> digit sum.
+
+Testing:
+- Candidate 1 fails: 3 would map to 3, but the demonstration output is -3.
+- Candidate 2 checks:
+  - 3: swap digits(3) = 3; 2*3 + -9 = -3; output -3.
+  - 108: reverse digits(108) = 801; 2*801 + -9 = 1593; output 1593.
+  - -69: reverse digits(-69) = -96; 2*-96 + -9 = -201; output -201.
+  - Matches every demonstration.
+- Candidate 3 fails: 3 would map to 2, but the demonstration output is -3.
+- Candidate 4 fails: 3 would map to <invalid>, but the demonstration output is -3.
+- Candidate 5 fails: 3 would map to 3, but the demonstration output is -3.
+
+Apply:
+- 74: x has at least 2 digits is True; use reverse digits.
+- reverse digits(74) = 47.
+- 2*47 + -9 = 85.
+- Therefore 74 maps to 85.
+
+Verify:
+- Independent stage check: reverse digits(74) = 47; 2*47 + -9 = 85.
+- The boxed answer is 85.
+
+\boxed{85}

@@ -1,0 +1,130 @@
+{
+  "ambiguity_reason": "",
+  "answer": "6",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> count set bits width=8",
+    "and -> count set bits width=8",
+    "xor -> count set bits width=8",
+    "multiply -> digit sum",
+    "count set bits width=8 -> multiply"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      1607,
+      4534
+    ],
+    [
+      1450,
+      1753
+    ],
+    [
+      6712,
+      2310
+    ],
+    [
+      7101,
+      3684
+    ]
+  ],
+  "demonstration_outputs": [
+    "5",
+    "3",
+    "2",
+    "4"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> count set bits width=8"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "prompt_hash": "597654022ff9",
+  "prompt_style": "plain",
+  "query_input": [
+    7115,
+    3063
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(7115, 3063)",
+      "output": "21793245",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "21793245",
+      "output": "6",
+      "stage": "count set bits width=8",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> count set bits width=8",
+  "rule_primitives": [
+    "count_set_bits",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 8
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_count_set_bits"
+}

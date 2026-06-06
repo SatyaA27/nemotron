@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 69 # $ -> 9
+2. 20 # $ -> 0
+3. 83 # $ -> 6
+4. 24 # $ -> 8
+5. 5 # $ -> 5
+
+Query:
+25 # $ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> reverse digits.
+2. mask bits mask=7 -> digit sum.
+3. affine a=2, b=1 -> digit sum.
+4. digit product -> count set bits width=8.
+5. digit product -> digit sum.
+
+Testing:
+- Candidate 1 fails: 69 would map to 45, but the demonstration output is 9.
+- Candidate 2 fails: 69 would map to 5, but the demonstration output is 9.
+- Candidate 3 fails: 69 would map to 13, but the demonstration output is 9.
+- Candidate 4 fails: 69 would map to 4, but the demonstration output is 9.
+- Candidate 5 checks:
+  - 69: digit product(69) = 54; digit sum(54) = 9; output 9.
+  - 20: digit product(20) = 0; digit sum(0) = 0; output 0.
+  - 83: digit product(83) = 24; digit sum(24) = 6; output 6.
+  - Matches every demonstration.
+
+Apply:
+- digit product(25) = 10.
+- digit sum(10) = 1.
+- Therefore 25 # $ maps to 1.
+
+Verify:
+- Independent stage check: digit product(25) = 10; digit sum(10) = 1.
+- The boxed answer is 1.
+
+\boxed{1}

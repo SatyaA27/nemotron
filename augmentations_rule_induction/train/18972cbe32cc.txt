@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 17 -> 8
+2. -43 -> 1847
+3. 79 -> 16
+4. -19 -> 359
+
+Query:
+-31 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then digit sum; otherwise square offset b=-2.
+2. if x is nonnegative then square offset b=-2; otherwise digit sum.
+3. if x is nonnegative then digit sum; otherwise square offset b=-2.
+4. if x is odd then digit sum; otherwise square offset b=-2.
+5. if a is greater than b then digit sum; otherwise square offset b=-2.
+
+Testing:
+- Candidate 1 fails: 17 would map to <invalid>, but the demonstration output is 8.
+- Candidate 2 fails: 17 would map to 287, but the demonstration output is 8.
+- Candidate 3 checks:
+  - 17: 17: x is nonnegative is True; use digit sum; digit sum(17) = 8; output 8.
+  - -43: -43: x is nonnegative is False; use square offset b=-2; -43^2 + -2 = 1847; output 1847.
+  - 79: 79: x is nonnegative is True; use digit sum; digit sum(79) = 16; output 16.
+  - Matches every demonstration.
+- Candidate 4 fails: -43 would map to 7, but the demonstration output is 1847.
+- Candidate 5 fails: 17 would map to <invalid>, but the demonstration output is 8.
+
+Apply:
+- -31: x is nonnegative is False; use square offset b=-2.
+- -31^2 + -2 = 959.
+- Therefore -31 maps to 959.
+
+Verify:
+- Independent stage check: -31: x is nonnegative is False; use square offset b=-2; -31^2 + -2 = 959.
+- The boxed answer is 959.
+
+\boxed{959}

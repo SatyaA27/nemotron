@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (98, 35) -> 3964
+2. (90, 39) -> 2596
+3. (37, 42) -> 20
+4. (49, 22) -> 724
+5. (6, 34) -> 779
+
+Query:
+(32, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=-5.
+2. multiply -> square offset b=-5.
+3. abs diff -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (98, 35): |98 - 35| = 63; 63^2 + -5 = 3964; output 3964.
+  - (90, 39): |90 - 39| = 51; 51^2 + -5 = 2596; output 2596.
+  - (37, 42): |37 - 42| = 5; 5^2 + -5 = 20; output 20.
+  - Matches every demonstration.
+- Candidate 2 fails: (98, 35) would map to 11764895, but the demonstration output is 3964.
+- Candidate 3 fails: (98, 35) would map to 36, but the demonstration output is 3964.
+
+Apply:
+- |32 - 25| = 7.
+- 7^2 + -5 = 44.
+- Therefore (32, 25) maps to 44.
+
+Verify:
+- Independent stage check: |32 - 25| = 7; 7^2 + -5 = 44.
+- The boxed answer is 44.
+
+\boxed{44}

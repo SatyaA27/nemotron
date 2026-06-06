@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 269 ? -> 962
+2. 166 ? -> 661
+3. 140 ? -> 41
+4. 237 ? -> 732
+5. 159 ? -> 951
+6. 266 ? -> 662
+7. 270 ? -> 72
+
+Query:
+176 ? -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits.
+2. digit sum.
+3. digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 269: swap digits(269) = 962; output 962.
+  - 166: swap digits(166) = 661; output 661.
+  - 140: swap digits(140) = 41; output 41.
+  - Matches every demonstration.
+- Candidate 2 fails: 269 would map to 17, but the demonstration output is 962.
+- Candidate 3 fails: 269 would map to 108, but the demonstration output is 962.
+
+Apply:
+- swap digits(176) = 671.
+- Therefore 176 ? maps to 671.
+
+Verify:
+- Independent stage check: swap digits(176) = 671.
+- The boxed answer is 671.
+
+\boxed{671}

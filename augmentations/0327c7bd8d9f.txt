@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9, 10) -> -25
+2. (13, 45) -> -71
+3. (1, 31) -> -9
+4. (2, 14) -> -11
+5. (70, 33) -> -213
+6. (18, 29) -> -37
+7. (88, 2) -> -7
+
+Query:
+(85, 20) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then xor; otherwise mod -> affine a=-2, b=-7.
+2. if a and b have the same digit length then xor; otherwise mod -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (9, 10): 9 mod 10 = 9; -2*9 + -7 = -25; output -25.
+  - (13, 45): 13 xor 45 = 32; -2*32 + -7 = -71; output -71.
+  - (1, 31): 1 mod 31 = 1; -2*1 + -7 = -9; output -9.
+  - Matches every demonstration.
+- Candidate 2 fails: (9, 10) would map to 2, but the demonstration output is -25.
+
+Apply:
+- (85, 20): a and b have the same digit length is True; use xor.
+- 85 xor 20 = 65.
+- -2*65 + -7 = -137.
+- Therefore (85, 20) maps to -137.
+
+Verify:
+- Independent stage check: 85 xor 20 = 65; -2*65 + -7 = -137.
+- The boxed answer is -137.
+
+\boxed{-137}

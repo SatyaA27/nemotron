@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (23, 47) -> 6
+2. (5, 5) -> 2
+3. (51, 33) -> 4
+4. (64, 37) -> 3
+5. (66, 29) -> 5
+
+Query:
+(77, 27) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> count set bits width=6.
+2. abs diff -> count set bits width=6.
+3. and -> count set bits width=6.
+
+Testing:
+- Candidate 1 checks:
+  - (23, 47): 23 or 47 = 63; count set bits(63) = 6; output 6.
+  - (5, 5): 5 or 5 = 5; count set bits(5) = 2; output 2.
+  - (51, 33): 51 or 33 = 51; count set bits(51) = 4; output 4.
+  - Matches every demonstration.
+- Candidate 2 fails: (23, 47) would map to 2, but the demonstration output is 6.
+- Candidate 3 fails: (23, 47) would map to 3, but the demonstration output is 6.
+
+Apply:
+- 77 or 27 = 95.
+- count set bits(95) = 5.
+- Therefore (77, 27) maps to 5.
+
+Verify:
+- Independent stage check: 77 or 27 = 95; count set bits(95) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

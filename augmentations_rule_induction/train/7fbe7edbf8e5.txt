@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 65 $ 5 -> 0
+2. 24 $ 31 -> 24
+3. 93 $ 19 -> 17
+4. 67 $ 9 -> 4
+5. 65 $ 39 -> 26
+6. 85 $ 2 -> 1
+
+Query:
+9 $ 36 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add.
+2. mod.
+3. or.
+
+Testing:
+- Candidate 1 fails: (65, 5) would map to 70, but the demonstration output is 0.
+- Candidate 2 checks:
+  - (65, 5): 65 mod 5 = 0; output 0.
+  - (24, 31): 24 mod 31 = 24; output 24.
+  - (93, 19): 93 mod 19 = 17; output 17.
+  - Matches every demonstration.
+- Candidate 3 fails: (65, 5) would map to 69, but the demonstration output is 0.
+
+Apply:
+- 9 mod 36 = 9.
+- Therefore 9 $ 36 maps to 9.
+
+Verify:
+- Independent stage check: 9 mod 36 = 9.
+- The boxed answer is 9.
+
+\boxed{9}

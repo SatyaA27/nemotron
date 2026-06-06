@@ -22,6 +22,7 @@ import re
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from tokenizers import Tokenizer  # type: ignore[import-untyped]
 from transformers import AutoTokenizer  # type: ignore[import-untyped]
@@ -79,13 +80,16 @@ class CorpusEntry:
     unmasked_token_count: int
     answer: str
     included: bool = False
+    rule_family: str | None = None
+    difficulty: str | None = None
+    rule_graph: dict[str, Any] | None = None
 
     @property
     def token_count(self) -> int:
         return len(self.tokens)
 
     def to_index_dict(self) -> dict:
-        return {
+        out = {
             "problem_id": self.problem_id,
             "segment": "synthetic.jsonl",
             "category": self.category,
@@ -95,6 +99,28 @@ class CorpusEntry:
             "answer": self.answer,
             "included": self.included,
         }
+        if self.rule_family is not None:
+            out["rule_family"] = self.rule_family
+        if self.difficulty is not None:
+            out["difficulty"] = self.difficulty
+        if self.rule_graph is not None:
+            out["rule_graph"] = self.rule_graph
+        return out
+
+
+def parse_augmentation_text(text: str) -> tuple[str, str, str]:
+    """Parse [category], [prompt], [completion] augmentation text."""
+    category = text.split("[category]\n", 1)[1].split("\n[prompt]\n", 1)[0]
+    prompt_text = text.split("[prompt]\n", 1)[1].split("\n[completion]\n", 1)[0]
+    completion = text.split("\n[completion]\n", 1)[1].rstrip("\n")
+    return category, prompt_text, completion
+
+
+def load_augmentation_metadata(path: Path) -> dict[str, Any]:
+    metadata_path = path.with_suffix(".json")
+    if not metadata_path.exists():
+        return {}
+    return json.loads(metadata_path.read_text())
 
 
 def build_segments(
@@ -230,10 +256,8 @@ def main() -> None:
     if AUGMENTATIONS_DIR.exists():
         for aug_path in sorted(AUGMENTATIONS_DIR.glob("*.txt")):
             text = aug_path.read_text()
-            # Parse [category], [prompt], and [completion] sections
-            category = text.split("[category]\n", 1)[1].split("\n[prompt]\n", 1)[0]
-            prompt_text = text.split("[prompt]\n", 1)[1].split("\n[completion]\n", 1)[0]
-            completion = text.split("\n[completion]\n", 1)[1].rstrip("\n")
+            category, prompt_text, completion = parse_augmentation_text(text)
+            metadata = load_augmentation_metadata(aug_path)
 
             problem_id = aug_path.stem
 
@@ -262,8 +286,11 @@ def main() -> None:
                 mask=mask,
                 masked_token_count=masked_count,
                 unmasked_token_count=unmasked_count,
-                answer=completion,
+                answer=metadata.get("answer", completion),
                 included=True,
+                rule_family=metadata.get("rule_family"),
+                difficulty=metadata.get("difficulty"),
+                rule_graph=metadata.get("rule_graph"),
             )
 
             segments = build_segments(all_tokens, mask)

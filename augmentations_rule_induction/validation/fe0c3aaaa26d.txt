@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 148 -> 72
+2. 276 -> 82
+3. 138 -> 67
+4. 261 -> 52
+5. 140 -> 32
+6. 110 -> 17
+7. 145 -> 57
+
+Query:
+222 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=5, b=11 -> digit product.
+2. digit sum -> affine a=5, b=11 -> affine a=1, b=-3.
+3. digit sum -> affine a=5, b=11 -> affine a=1, b=-4.
+4. swap digits -> affine a=5, b=11 -> affine a=1, b=-4.
+5. digit sum -> affine a=5, b=11 -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 148 would map to 42, but the demonstration output is 72.
+- Candidate 2 fails: 148 would map to 73, but the demonstration output is 72.
+- Candidate 3 checks:
+  - 148: 5*13 + 11 = 76; 1*76 + -4 = 72; output 72.
+  - 276: 5*15 + 11 = 86; 1*86 + -4 = 82; output 82.
+  - 138: 5*12 + 11 = 71; 1*71 + -4 = 67; output 67.
+  - Matches every demonstration.
+- Candidate 4 fails: 148 would map to 4212, but the demonstration output is 72.
+- Candidate 5 fails: 148 would map to 3, but the demonstration output is 72.
+
+Apply:
+- digit sum(222) = 6.
+- 5*6 + 11 = 41.
+- 1*41 + -4 = 37.
+- Therefore 222 maps to 37.
+
+Verify:
+- Independent stage check: 5*6 + 11 = 41; 1*41 + -4 = 37.
+- The boxed answer is 37.
+
+\boxed{37}

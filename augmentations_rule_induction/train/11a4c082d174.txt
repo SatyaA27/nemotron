@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (77, 38) -> -229
+2. (33, 11) -> -93
+3. (28, 26) -> -67
+4. (38, 49) -> -117
+5. (2, 6) -> -19
+
+Query:
+(85, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> digit product.
+2. or -> count set bits width=8.
+3. xor -> affine a=-2, b=-7.
+4. or -> affine a=-2, b=-7.
+
+Testing:
+- Candidate 1 fails: (77, 38) would map to 1, but the demonstration output is -229.
+- Candidate 2 fails: (77, 38) would map to 6, but the demonstration output is -229.
+- Candidate 3 fails: (77, 38) would map to -221, but the demonstration output is -229.
+- Candidate 4 checks:
+  - (77, 38): 77 or 38 = 111; -2*111 + -7 = -229; output -229.
+  - (33, 11): 33 or 11 = 43; -2*43 + -7 = -93; output -93.
+  - (28, 26): 28 or 26 = 30; -2*30 + -7 = -67; output -67.
+  - Matches every demonstration.
+
+Apply:
+- 85 or 35 = 119.
+- -2*119 + -7 = -245.
+- Therefore (85, 35) maps to -245.
+
+Verify:
+- Independent stage check: 85 or 35 = 119; -2*119 + -7 = -245.
+- The boxed answer is -245.
+
+\boxed{-245}

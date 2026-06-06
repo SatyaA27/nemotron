@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4053, 722) -> 4775
+2. (8791, 3798) -> 1489
+3. (9488, 1924) -> 302
+4. (5399, 685) -> 5974
+5. (4226, 515) -> 4731
+6. (5431, 3757) -> 8188
+7. (5782, 4472) -> 9154
+
+Query:
+(8772, 2880) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or.
+2. abs diff.
+3. and.
+4. digit sum pair.
+
+Testing:
+- Candidate 1 fails: (4053, 722) would map to 4055, but the demonstration output is 4775.
+- Candidate 2 fails: (4053, 722) would map to 3331, but the demonstration output is 4775.
+- Candidate 3 fails: (4053, 722) would map to 720, but the demonstration output is 4775.
+- Candidate 4 checks:
+  - (4053, 722): 4053 digit_sum_pair 722 = 4775; output 4775.
+  - (8791, 3798): 8791 digit_sum_pair 3798 = 1489; output 1489.
+  - (9488, 1924): 9488 digit_sum_pair 1924 = 302; output 302.
+  - Matches every demonstration.
+
+Apply:
+- 8772 digit_sum_pair 2880 = 552.
+- Therefore (8772, 2880) maps to 552.
+
+Verify:
+- Independent stage check: 8772 digit_sum_pair 2880 = 552.
+- The boxed answer is 552.
+
+\boxed{552}

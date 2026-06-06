@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 95 ^ # -> 1
+2. 31 ^ # -> 5
+3. 63 ^ # -> 4
+4. 94 ^ # -> 1
+5. 32 ^ # -> 5
+6. 61 ^ # -> 0
+7. 2 ^ # -> 0
+
+Query:
+69 ^ # -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> mask bits mask=5.
+2. reverse digits -> count set bits width=8.
+3. reverse digits -> mask bits mask=5.
+4. mask bits mask=5 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 95 would map to 5, but the demonstration output is 1.
+- Candidate 2 fails: 95 would map to 5, but the demonstration output is 1.
+- Candidate 3 checks:
+  - 95: reverse digits(95) = 59; 59 & 5 = 1; output 1.
+  - 31: reverse digits(31) = 13; 13 & 5 = 5; output 5.
+  - 63: reverse digits(63) = 36; 36 & 5 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 4 fails: 95 would map to 5, but the demonstration output is 1.
+
+Apply:
+- reverse digits(69) = 96.
+- 96 & 5 = 0.
+- Therefore 69 ^ # maps to 0.
+
+Verify:
+- Independent stage check: reverse digits(69) = 96; 96 & 5 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 32 & ? -> 5
+2. 74 & ? -> 3
+3. 6 & ? -> 7
+4. 31 & ? -> 2
+5. 20 & ? -> 1
+6. 5 & ? -> 4
+7. 75 & ? -> 6
+
+Query:
+97 & ? -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=-3 -> mask bits mask=7.
+2. mask bits mask=7 -> affine a=3, b=-3.
+3. count set bits width=8 -> mask bits mask=7.
+4. affine a=3, b=-3 -> swap digits.
+5. reverse digits -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - 32: 3*32 + -3 = 93; 93 & 7 = 5; output 5.
+  - 74: 3*74 + -3 = 219; 219 & 7 = 3; output 3.
+  - 6: 3*6 + -3 = 15; 15 & 7 = 7; output 7.
+  - Matches every demonstration.
+- Candidate 2 fails: 32 would map to -3, but the demonstration output is 5.
+- Candidate 3 fails: 32 would map to 1, but the demonstration output is 5.
+- Candidate 4 fails: 32 would map to 39, but the demonstration output is 5.
+- Candidate 5 fails: 32 would map to 7, but the demonstration output is 5.
+
+Apply:
+- 3*97 + -3 = 288.
+- 288 & 7 = 0.
+- Therefore 97 & ? maps to 0.
+
+Verify:
+- Independent stage check: 3*97 + -3 = 288; 288 & 7 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

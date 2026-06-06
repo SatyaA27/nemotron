@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "and -> count set bits width=5",
+    "count set bits width=5 -> and"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      8475,
+      1439
+    ],
+    [
+      9441,
+      1280
+    ],
+    [
+      2942,
+      3542
+    ],
+    [
+      8802,
+      4789
+    ],
+    [
+      7350,
+      2709
+    ],
+    [
+      6513,
+      466
+    ],
+    [
+      9259,
+      2497
+    ]
+  ],
+  "demonstration_outputs": [
+    "4",
+    "0",
+    "3",
+    "0",
+    "2",
+    "1",
+    "1"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "and -> count set bits width=5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "22e9e07c7542",
+  "prompt_style": "plain",
+  "query_input": [
+    7450,
+    1411
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(7450, 1411)",
+      "output": "1282",
+      "stage": "and",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1282",
+      "output": "1",
+      "stage": "count set bits width=5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "and -> count set bits width=5",
+  "rule_primitives": [
+    "and",
+    "count_set_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "and",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "and_then_count_set_bits"
+}

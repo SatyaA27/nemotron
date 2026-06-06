@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 74 -> 1177
+2. 0 -> -7
+3. -8 -> 241
+4. -12 -> 561
+5. -31 -> 3829
+6. 93 -> 1481
+
+Query:
+-37 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then left shift shift=2; otherwise square offset b=-2 -> affine a=4, b=-7.
+2. if x is nonnegative then left shift shift=2; otherwise square offset b=-2 -> affine a=4, b=-6.
+
+Testing:
+- Candidate 1 checks:
+  - 74: 74 << 2 = 296; 4*296 + -7 = 1177; output 1177.
+  - 0: 0 << 2 = 0; 4*0 + -7 = -7; output -7.
+  - -8: -8^2 + -2 = 62; 4*62 + -7 = 241; output 241.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 1178, but the demonstration output is 1177.
+
+Apply:
+- -37: x is nonnegative is False; use square offset b=-2.
+- -37^2 + -2 = 1367.
+- 4*1367 + -7 = 5461.
+- Therefore -37 maps to 5461.
+
+Verify:
+- Independent stage check: -37^2 + -2 = 1367; 4*1367 + -7 = 5461.
+- The boxed answer is 5461.
+
+\boxed{5461}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 20 ? ^ -> -13
+2. 31 ? ^ -> -35
+3. 94 ? ^ -> -971
+4. 40 ? ^ -> -17
+5. 74 ? ^ -> -931
+
+Query:
+61 ? ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=9 -> digit product.
+2. affine a=-2, b=9 -> reverse digits.
+3. digit sum -> reverse digits.
+4. reverse digits -> affine a=-2, b=9.
+
+Testing:
+- Candidate 1 fails: 20 would map to 3, but the demonstration output is -13.
+- Candidate 2 checks:
+  - 20: -2*20 + 9 = -31; reverse digits(-31) = -13; output -13.
+  - 31: -2*31 + 9 = -53; reverse digits(-53) = -35; output -35.
+  - 94: -2*94 + 9 = -179; reverse digits(-179) = -971; output -971.
+  - Matches every demonstration.
+- Candidate 3 fails: 20 would map to 2, but the demonstration output is -13.
+- Candidate 4 fails: 20 would map to 5, but the demonstration output is -13.
+
+Apply:
+- -2*61 + 9 = -113.
+- reverse digits(-113) = -311.
+- Therefore 61 ? ^ maps to -311.
+
+Verify:
+- Independent stage check: -2*61 + 9 = -113; reverse digits(-113) = -311.
+- The boxed answer is -311.
+
+\boxed{-311}

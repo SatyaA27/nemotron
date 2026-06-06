@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 7779 -> 3087
+2. 9578 -> 2520
+3. 5976 -> 1890
+4. 1403 -> 0
+
+Query:
+8446 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. digit product.
+3. reverse digits.
+
+Testing:
+- Candidate 1 fails: 7779 would map to 4, but the demonstration output is 3087.
+- Candidate 2 checks:
+  - 7779: digit product(7779) = 3087; output 3087.
+  - 9578: digit product(9578) = 2520; output 2520.
+  - 5976: digit product(5976) = 1890; output 1890.
+  - Matches every demonstration.
+- Candidate 3 fails: 7779 would map to 9777, but the demonstration output is 3087.
+
+Apply:
+- digit product(8446) = 768.
+- Therefore 8446 maps to 768.
+
+Verify:
+- Independent stage check: digit product(8446) = 768.
+- The boxed answer is 768.
+
+\boxed{768}

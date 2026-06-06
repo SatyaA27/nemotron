@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (29, 15) -> 4361
+2. (73, 46) -> 33591
+3. (37, 29) -> 10741
+4. (3, 34) -> 1031
+
+Query:
+(54, 7) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=5, b=1 -> affine a=2, b=9.
+2. multiply -> affine a=5, b=1 -> mask bits mask=7.
+3. and -> affine a=5, b=1 -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (29, 15): 5*435 + 1 = 2176; 2*2176 + 9 = 4361; output 4361.
+  - (73, 46): 5*3358 + 1 = 16791; 2*16791 + 9 = 33591; output 33591.
+  - (37, 29): 5*1073 + 1 = 5366; 2*5366 + 9 = 10741; output 10741.
+  - Matches every demonstration.
+- Candidate 2 fails: (29, 15) would map to 0, but the demonstration output is 4361.
+- Candidate 3 fails: (29, 15) would map to 141, but the demonstration output is 4361.
+
+Apply:
+- 54 * 7 = 378.
+- 5*378 + 1 = 1891.
+- 2*1891 + 9 = 3791.
+- Therefore (54, 7) maps to 3791.
+
+Verify:
+- Independent stage check: 5*378 + 1 = 1891; 2*1891 + 9 = 3791.
+- The boxed answer is 3791.
+
+\boxed{3791}

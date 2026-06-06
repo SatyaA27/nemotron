@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4315, 1078) -> 5
+2. (7658, 1963) -> 5
+3. (4662, 2006) -> 0
+4. (7407, 201) -> 4
+5. (9831, 1980) -> 1
+
+Query:
+(2599, 1798) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> swap digits.
+2. mod -> mask bits mask=5.
+3. abs diff -> digit product.
+4. abs diff -> mask bits mask=5.
+5. abs diff -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (4315, 1078) would map to 7233, but the demonstration output is 5.
+- Candidate 2 fails: (4315, 1078) would map to 1, but the demonstration output is 5.
+- Candidate 3 fails: (4315, 1078) would map to 126, but the demonstration output is 5.
+- Candidate 4 checks:
+  - (4315, 1078): |4315 - 1078| = 3237; 3237 & 5 = 5; output 5.
+  - (7658, 1963): |7658 - 1963| = 5695; 5695 & 5 = 5; output 5.
+  - (4662, 2006): |4662 - 2006| = 2656; 2656 & 5 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 5 fails: (4315, 1078) would map to 7323, but the demonstration output is 5.
+
+Apply:
+- |2599 - 1798| = 801.
+- 801 & 5 = 1.
+- Therefore (2599, 1798) maps to 1.
+
+Verify:
+- Independent stage check: |2599 - 1798| = 801; 801 & 5 = 1.
+- The boxed answer is 1.
+
+\boxed{1}

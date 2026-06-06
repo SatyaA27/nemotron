@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5178, 210) -> 552
+2. (2660, 2137) -> 2092
+3. (9147, 1783) -> 928
+4. (8945, 4714) -> 16924
+5. (6963, 1536) -> 3276
+
+Query:
+(4171, 2550) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> left shift shift=2.
+2. mod -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (5178, 210) would map to 4349520, but the demonstration output is 552.
+- Candidate 2 checks:
+  - (5178, 210): 5178 mod 210 = 138; 138 << 2 = 552; output 552.
+  - (2660, 2137): 2660 mod 2137 = 523; 523 << 2 = 2092; output 2092.
+  - (9147, 1783): 9147 mod 1783 = 232; 232 << 2 = 928; output 928.
+  - Matches every demonstration.
+
+Apply:
+- 4171 mod 2550 = 1621.
+- 1621 << 2 = 6484.
+- Therefore (4171, 2550) maps to 6484.
+
+Verify:
+- Independent stage check: 4171 mod 2550 = 1621; 1621 << 2 = 6484.
+- The boxed answer is 6484.
+
+\boxed{6484}

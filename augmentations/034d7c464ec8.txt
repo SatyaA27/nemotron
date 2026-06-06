@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 ^ @ -> 11
+2. 20 ^ @ -> 2
+3. 63 ^ @ -> 9
+4. 70 ^ @ -> 7
+5. 57 ^ @ -> 21
+6. 76 ^ @ -> 31
+
+Query:
+95 ^ @ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> reverse digits.
+2. digit sum -> count set bits width=8.
+3. count set bits width=8 -> reverse digits.
+4. affine a=2, b=1 -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 74: digit sum(74) = 11; reverse digits(11) = 11; output 11.
+  - 20: digit sum(20) = 2; reverse digits(2) = 2; output 2.
+  - 63: digit sum(63) = 9; reverse digits(9) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 3, but the demonstration output is 11.
+- Candidate 3 fails: 74 would map to 3, but the demonstration output is 11.
+- Candidate 4 fails: 74 would map to 941, but the demonstration output is 11.
+
+Apply:
+- digit sum(95) = 14.
+- reverse digits(14) = 41.
+- Therefore 95 ^ @ maps to 41.
+
+Verify:
+- Independent stage check: digit sum(95) = 14; reverse digits(14) = 41.
+- The boxed answer is 41.
+
+\boxed{41}

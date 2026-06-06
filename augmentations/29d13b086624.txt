@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2 -> 8
+2. 70 -> 280
+3. 89 -> 356
+4. 20 -> 80
+5. 76 -> 304
+
+Query:
+69 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=2.
+2. affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - 2: 2 << 2 = 8; output 8.
+  - 70: 70 << 2 = 280; output 280.
+  - 89: 89 << 2 = 356; output 356.
+  - Matches every demonstration.
+- Candidate 2 fails: 2 would map to 5, but the demonstration output is 8.
+
+Apply:
+- 69 << 2 = 276.
+- Therefore 69 maps to 276.
+
+Verify:
+- Independent stage check: 69 << 2 = 276.
+- The boxed answer is 276.
+
+\boxed{276}

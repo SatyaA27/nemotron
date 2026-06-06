@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 74 -> 14
+2. 24 -> 4
+3. 33 -> 36
+4. 97 -> 63
+5. 75 -> 49
+6. 61 -> 24
+7. 31 -> 48
+
+Query:
+83 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> reverse bits width=6.
+2. digit product -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - 74: digit product(74) = 28; reverse bits(28) = 14; output 14.
+  - 24: digit product(24) = 8; reverse bits(8) = 4; output 4.
+  - 33: digit product(33) = 9; reverse bits(9) = 36; output 36.
+  - Matches every demonstration.
+- Candidate 2 fails: 74 would map to 4, but the demonstration output is 14.
+
+Apply:
+- digit product(83) = 24.
+- reverse bits(24) = 6.
+- Therefore 83 maps to 6.
+
+Verify:
+- Independent stage check: digit product(83) = 24; reverse bits(24) = 6.
+- The boxed answer is 6.
+
+\boxed{6}

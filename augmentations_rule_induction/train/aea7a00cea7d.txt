@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 9 & 12 -> 108
+2. 33 & 24 -> 792
+3. 60 & 7 -> 420
+4. 30 & 13 -> 390
+5. 67 & 13 -> 871
+6. 24 & 25 -> 600
+
+Query:
+66 & 9 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply.
+2. or.
+3. mod.
+
+Testing:
+- Candidate 1 checks:
+  - (9, 12): 9 * 12 = 108; output 108.
+  - (33, 24): 33 * 24 = 792; output 792.
+  - (60, 7): 60 * 7 = 420; output 420.
+  - Matches every demonstration.
+- Candidate 2 fails: (9, 12) would map to 13, but the demonstration output is 108.
+- Candidate 3 fails: (9, 12) would map to 9, but the demonstration output is 108.
+
+Apply:
+- 66 * 9 = 594.
+- Therefore 66 & 9 maps to 594.
+
+Verify:
+- Independent stage check: 66 * 9 = 594.
+- The boxed answer is 594.
+
+\boxed{594}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 192 @ -> 567
+2. 137 @ -> 402
+3. 169 @ -> 498
+4. 131 @ -> 384
+5. 148 @ -> 435
+
+Query:
+143 @ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=-8.
+2. affine a=3, b=-9.
+
+Testing:
+- Candidate 1 fails: 192 would map to 568, but the demonstration output is 567.
+- Candidate 2 checks:
+  - 192: 3*192 + -9 = 567; output 567.
+  - 137: 3*137 + -9 = 402; output 402.
+  - 169: 3*169 + -9 = 498; output 498.
+  - Matches every demonstration.
+
+Apply:
+- 3*143 + -9 = 420.
+- Therefore 143 @ maps to 420.
+
+Verify:
+- Independent stage check: 3*143 + -9 = 420.
+- The boxed answer is 420.
+
+\boxed{420}

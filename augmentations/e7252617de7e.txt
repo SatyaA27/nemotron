@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 75 & ^ -> 3
+2. 63 & ^ -> 2
+3. 6 & ^ -> 6
+4. 74 & ^ -> 4
+5. 5 & ^ -> 5
+
+Query:
+97 & ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> digit product.
+2. digit product -> count set bits width=8.
+3. digit product -> mask bits mask=7.
+4. swap digits -> mask bits mask=7.
+5. digit product -> mask bits mask=4.
+
+Testing:
+- Candidate 1 fails: 63 would map to 7, but the demonstration output is 2.
+- Candidate 2 fails: 6 would map to 2, but the demonstration output is 6.
+- Candidate 3 checks:
+  - 75: digit product(75) = 35; 35 & 7 = 3; output 3.
+  - 63: digit product(63) = 18; 18 & 7 = 2; output 2.
+  - 6: digit product(6) = 6; 6 & 7 = 6; output 6.
+  - Matches every demonstration.
+- Candidate 4 fails: 75 would map to 1, but the demonstration output is 3.
+- Candidate 5 fails: 75 would map to 0, but the demonstration output is 3.
+
+Apply:
+- digit product(97) = 63.
+- 63 & 7 = 7.
+- Therefore 97 & ^ maps to 7.
+
+Verify:
+- Independent stage check: digit product(97) = 63; 63 & 7 = 7.
+- The boxed answer is 7.
+
+\boxed{7}

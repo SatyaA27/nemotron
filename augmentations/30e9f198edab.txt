@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (95, 24) -> 32
+2. (27, 26) -> 40
+3. (39, 41) -> 4
+4. (89, 47) -> 36
+5. (7, 29) -> 20
+6. (40, 50) -> 0
+
+Query:
+(110, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> mask bits mask=15 -> left shift shift=2.
+2. and -> mask bits mask=15 -> left shift shift=2.
+3. and -> reverse digits -> left shift shift=2.
+4. and -> mask bits mask=15 -> mask bits mask=7.
+5. and -> count set bits width=8 -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (95, 24) would map to 28, but the demonstration output is 32.
+- Candidate 2 checks:
+  - (95, 24): 24 & 15 = 8; 8 << 2 = 32; output 32.
+  - (27, 26): 26 & 15 = 10; 10 << 2 = 40; output 40.
+  - (39, 41): 33 & 15 = 1; 1 << 2 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 3 fails: (95, 24) would map to 168, but the demonstration output is 32.
+- Candidate 4 fails: (95, 24) would map to 0, but the demonstration output is 32.
+- Candidate 5 fails: (95, 24) would map to 8, but the demonstration output is 32.
+
+Apply:
+- 110 and 39 = 38.
+- 38 & 15 = 6.
+- 6 << 2 = 24.
+- Therefore (110, 39) maps to 24.
+
+Verify:
+- Independent stage check: 38 & 15 = 6; 6 << 2 = 24.
+- The boxed answer is 24.
+
+\boxed{24}

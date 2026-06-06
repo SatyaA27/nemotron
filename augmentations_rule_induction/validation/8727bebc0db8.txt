@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (41054, 23906) -> 4202669576
+2. (20032, 8760) -> 771061816
+3. (45170, 7325) -> 1959921433
+4. (51145, 10981) -> 3686432648
+5. (28770, 21532) -> 87272956
+6. (41334, 23014) -> 4049031416
+
+Query:
+(31844, 20554) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=7.
+2. mod -> square offset b=-8.
+3. xor -> square offset b=-8.
+4. xor -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (41054, 23906) would map to 4, but the demonstration output is 4202669576.
+- Candidate 2 fails: (41054, 23906) would map to 294053896, but the demonstration output is 4202669576.
+- Candidate 3 checks:
+  - (41054, 23906): 41054 xor 23906 = 64828; 64828^2 + -8 = 4202669576; output 4202669576.
+  - (20032, 8760): 20032 xor 8760 = 27768; 27768^2 + -8 = 771061816; output 771061816.
+  - (45170, 7325): 45170 xor 7325 = 44271; 44271^2 + -8 = 1959921433; output 1959921433.
+  - Matches every demonstration.
+- Candidate 4 fails: (41054, 23906) would map to 82846, but the demonstration output is 4202669576.
+
+Apply:
+- 31844 xor 20554 = 11310.
+- 11310^2 + -8 = 127916092.
+- Therefore (31844, 20554) maps to 127916092.
+
+Verify:
+- Independent stage check: 31844 xor 20554 = 11310; 11310^2 + -8 = 127916092.
+- The boxed answer is 127916092.
+
+\boxed{127916092}

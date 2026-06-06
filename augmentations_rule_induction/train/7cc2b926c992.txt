@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (103, 55) -> 1
+2. (23, 55) -> 1
+3. (100, 48) -> 0
+4. (54, 46) -> 0
+5. (76, 62) -> 2
+6. (69, 7) -> 3
+
+Query:
+(64, 9) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> mask bits mask=3.
+2. and -> mask bits mask=3.
+3. digit product pair -> mask bits mask=3.
+4. digit product pair -> swap digits.
+
+Testing:
+- Candidate 1 fails: (76, 62) would map to 0, but the demonstration output is 2.
+- Candidate 2 fails: (103, 55) would map to 3, but the demonstration output is 1.
+- Candidate 3 checks:
+  - (103, 55): 103 digit_product_pair 55 = 5; 5 & 3 = 1; output 1.
+  - (23, 55): 23 digit_product_pair 55 = 5; 5 & 3 = 1; output 1.
+  - (100, 48): 100 digit_product_pair 48 = 0; 0 & 3 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 4 fails: (103, 55) would map to 5, but the demonstration output is 1.
+
+Apply:
+- 64 digit_product_pair 9 = 6.
+- 6 & 3 = 2.
+- Therefore (64, 9) maps to 2.
+
+Verify:
+- Independent stage check: 64 digit_product_pair 9 = 6; 6 & 3 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

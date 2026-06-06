@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -31 -> -13
+2. -39 -> -93
+3. -35 -> -53
+4. 62 -> 12
+5. 14 -> 4
+
+Query:
+75 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then reverse digits; otherwise digit product.
+2. if a is greater than b then reverse digits; otherwise digit product.
+
+Testing:
+- Candidate 1 checks:
+  - -31: -31: x is odd is True; use reverse digits; reverse digits(-31) = -13; output -13.
+  - -39: -39: x is odd is True; use reverse digits; reverse digits(-39) = -93; output -93.
+  - -35: -35: x is odd is True; use reverse digits; reverse digits(-35) = -53; output -53.
+  - Matches every demonstration.
+- Candidate 2 fails: -31 would map to <invalid>, but the demonstration output is -13.
+
+Apply:
+- 75: x is odd is True; use reverse digits.
+- reverse digits(75) = 57.
+- Therefore 75 maps to 57.
+
+Verify:
+- Independent stage check: 75: x is odd is True; use reverse digits; reverse digits(75) = 57.
+- The boxed answer is 57.
+
+\boxed{57}

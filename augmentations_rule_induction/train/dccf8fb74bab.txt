@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 72 -> 5191
+2. 0 -> 7
+3. 75 -> 150
+4. 83 -> 166
+5. -31 -> -62
+6. 73 -> 146
+
+Query:
+-37 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=1; otherwise square offset b=7.
+2. if a and b have the same digit length then left shift shift=1; otherwise square offset b=7.
+3. if x is nonnegative then left shift shift=1; otherwise square offset b=7.
+4. if x has at least 2 digits then left shift shift=1; otherwise square offset b=7.
+
+Testing:
+- Candidate 1 checks:
+  - 72: 72: x is odd is False; use square offset b=7; 72^2 + 7 = 5191; output 5191.
+  - 0: 0: x is odd is False; use square offset b=7; 0^2 + 7 = 7; output 7.
+  - 75: 75: x is odd is True; use left shift shift=1; 75 << 1 = 150; output 150.
+  - Matches every demonstration.
+- Candidate 2 fails: 72 would map to <invalid>, but the demonstration output is 5191.
+- Candidate 3 fails: 72 would map to 144, but the demonstration output is 5191.
+- Candidate 4 fails: 72 would map to 144, but the demonstration output is 5191.
+
+Apply:
+- -37: x is odd is True; use left shift shift=1.
+- -37 << 1 = -74.
+- Therefore -37 maps to -74.
+
+Verify:
+- Independent stage check: -37: x is odd is True; use left shift shift=1; -37 << 1 = -74.
+- The boxed answer is -74.
+
+\boxed{-74}

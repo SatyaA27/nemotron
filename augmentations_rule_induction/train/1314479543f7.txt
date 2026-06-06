@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (73, 16) -> 14044
+2. (60, 18) -> 12988
+3. (11, 41) -> 5440
+4. (92, 3) -> 3340
+5. (38, 49) -> 22372
+6. (54, 44) -> 28540
+7. (25, 4) -> 1228
+
+Query:
+(72, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=4, b=9 -> affine a=3, b=1.
+2. multiply -> affine a=4, b=9 -> reverse digits.
+3. multiply -> affine a=4, b=9 -> digit product.
+4. and -> affine a=4, b=9 -> affine a=3, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (73, 16): 4*1168 + 9 = 4681; 3*4681 + 1 = 14044; output 14044.
+  - (60, 18): 4*1080 + 9 = 4329; 3*4329 + 1 = 12988; output 12988.
+  - (11, 41): 4*451 + 9 = 1813; 3*1813 + 1 = 5440; output 5440.
+  - Matches every demonstration.
+- Candidate 2 fails: (73, 16) would map to 1864, but the demonstration output is 14044.
+- Candidate 3 fails: (73, 16) would map to 192, but the demonstration output is 14044.
+- Candidate 4 fails: (73, 16) would map to 28, but the demonstration output is 14044.
+
+Apply:
+- 72 * 17 = 1224.
+- 4*1224 + 9 = 4905.
+- 3*4905 + 1 = 14716.
+- Therefore (72, 17) maps to 14716.
+
+Verify:
+- Independent stage check: 4*1224 + 9 = 4905; 3*4905 + 1 = 14716.
+- The boxed answer is 14716.
+
+\boxed{14716}

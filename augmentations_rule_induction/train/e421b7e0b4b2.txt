@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 70 $ -> -131
+2. 15 $ -> -21
+3. 97 $ -> -185
+4. 75 $ -> -141
+5. 94 $ -> -179
+
+Query:
+89 $ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. swap digits.
+3. affine a=-2, b=9.
+4. digit product.
+5. affine a=-2, b=10.
+
+Testing:
+- Candidate 1 fails: 70 would map to 7, but the demonstration output is -131.
+- Candidate 2 fails: 70 would map to 7, but the demonstration output is -131.
+- Candidate 3 checks:
+  - 70: -2*70 + 9 = -131; output -131.
+  - 15: -2*15 + 9 = -21; output -21.
+  - 97: -2*97 + 9 = -185; output -185.
+  - Matches every demonstration.
+- Candidate 4 fails: 70 would map to 0, but the demonstration output is -131.
+- Candidate 5 fails: 70 would map to -130, but the demonstration output is -131.
+
+Apply:
+- -2*89 + 9 = -169.
+- Therefore 89 $ maps to -169.
+
+Verify:
+- Independent stage check: -2*89 + 9 = -169.
+- The boxed answer is -169.
+
+\boxed{-169}

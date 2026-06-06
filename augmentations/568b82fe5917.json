@@ -1,0 +1,166 @@
+{
+  "ambiguity_reason": "",
+  "answer": "97994",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "multiply -> square offset b=-2 -> affine a=5, b=4",
+    "multiply -> square offset b=-2 -> affine a=5, b=5",
+    "multiply -> square offset b=-2 -> digit sum",
+    "multiply -> square offset b=-2 -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      16,
+      21
+    ],
+    [
+      97,
+      46
+    ],
+    [
+      48,
+      34
+    ],
+    [
+      78,
+      32
+    ],
+    [
+      61,
+      21
+    ]
+  ],
+  "demonstration_outputs": [
+    "564474",
+    "99547214",
+    "13317114",
+    "31150074",
+    "8204799"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "multiply -> square offset b=-2 -> affine a=5, b=4"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "e26cc2395ba8",
+  "prompt_style": "plain",
+  "query_input": [
+    5,
+    28
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5, 28)",
+      "output": "140",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "140",
+      "output": "19598",
+      "stage": "square offset b=-2",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "19598",
+      "output": "97994",
+      "stage": "affine a=5, b=4",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> square offset b=-2 -> affine a=5, b=4",
+  "rule_primitives": [
+    "affine",
+    "multiply",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -2
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_square_offset_then_affine"
+}

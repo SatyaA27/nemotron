@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (17347, 16380) -> 22
+2. (40639, 18055) -> 20
+3. (15407, 2351) -> 5
+4. (46822, 1202) -> 12
+
+Query:
+(30418, 18523) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> affine a=2, b=1.
+2. abs diff -> digit sum.
+3. mod -> digit sum.
+4. xor -> digit sum.
+5. and -> digit sum.
+
+Testing:
+- Candidate 1 fails: (17347, 16380) would map to 1935, but the demonstration output is 22.
+- Candidate 2 fails: (40639, 18055) would map to 21, but the demonstration output is 20.
+- Candidate 3 checks:
+  - (17347, 16380): 17347 mod 16380 = 967; digit sum(967) = 22; output 22.
+  - (40639, 18055): 40639 mod 18055 = 4529; digit sum(4529) = 20; output 20.
+  - (15407, 2351): 15407 mod 2351 = 1301; digit sum(1301) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 4 fails: (17347, 16380) would map to 19, but the demonstration output is 22.
+- Candidate 5 fails: (17347, 16380) would map to 15, but the demonstration output is 22.
+
+Apply:
+- 30418 mod 18523 = 11895.
+- digit sum(11895) = 24.
+- Therefore (30418, 18523) maps to 24.
+
+Verify:
+- Independent stage check: 30418 mod 18523 = 11895; digit sum(11895) = 24.
+- The boxed answer is 24.
+
+\boxed{24}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 96 -> 27678
+2. -45 -> -405
+3. 74 -> 16458
+4. 51 -> 459
+5. 31 -> 279
+6. 82 -> 20202
+7. 15 -> 135
+
+Query:
+32 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=3, b=-3; otherwise square offset b=7 -> swap digits.
+2. if x is odd then affine a=3, b=-3; otherwise square offset b=7 -> affine a=3, b=9.
+3. affine a=3, b=9 -> if x is odd then affine a=3, b=-3; otherwise square offset b=7.
+
+Testing:
+- Candidate 1 fails: 96 would map to 3229, but the demonstration output is 27678.
+- Candidate 2 checks:
+  - 96: 96^2 + 7 = 9223; 3*9223 + 9 = 27678; output 27678.
+  - -45: 3*-45 + -3 = -138; 3*-138 + 9 = -405; output -405.
+  - 74: 74^2 + 7 = 5483; 3*5483 + 9 = 16458; output 16458.
+  - Matches every demonstration.
+- Candidate 3 fails: 96 would map to 888, but the demonstration output is 27678.
+
+Apply:
+- 32: x is odd is False; use square offset b=7.
+- 32^2 + 7 = 1031.
+- 3*1031 + 9 = 3102.
+- Therefore 32 maps to 3102.
+
+Verify:
+- Independent stage check: 32^2 + 7 = 1031; 3*1031 + 9 = 3102.
+- The boxed answer is 3102.
+
+\boxed{3102}

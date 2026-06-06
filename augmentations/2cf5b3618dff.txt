@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (41, 25) -> 0
+2. (63, 1) -> 16
+3. (5, 56) -> 20
+4. (28, 1) -> 20
+5. (65, 18) -> 4
+6. (44, 42) -> 16
+7. (57, 17) -> 0
+
+Query:
+(77, 35) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=6 -> left shift shift=2.
+2. multiply -> mask bits mask=5 -> left shift shift=2.
+3. xor -> mask bits mask=5 -> count set bits.
+4. xor -> mask bits mask=5 -> left shift shift=2.
+5. xor -> affine a=2, b=1 -> left shift shift=2.
+
+Testing:
+- Candidate 1 fails: (63, 1) would map to 24, but the demonstration output is 16.
+- Candidate 2 fails: (41, 25) would map to 4, but the demonstration output is 0.
+- Candidate 3 fails: (63, 1) would map to 1, but the demonstration output is 16.
+- Candidate 4 checks:
+  - (41, 25): 48 & 5 = 0; 0 << 2 = 0; output 0.
+  - (63, 1): 62 & 5 = 4; 4 << 2 = 16; output 16.
+  - (5, 56): 61 & 5 = 5; 5 << 2 = 20; output 20.
+  - Matches every demonstration.
+- Candidate 5 fails: (41, 25) would map to 388, but the demonstration output is 0.
+
+Apply:
+- 77 xor 35 = 110.
+- 110 & 5 = 4.
+- 4 << 2 = 16.
+- Therefore (77, 35) maps to 16.
+
+Verify:
+- Independent stage check: 110 & 5 = 4; 4 << 2 = 16.
+- The boxed answer is 16.
+
+\boxed{16}

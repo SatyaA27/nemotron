@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 0 -> 0
+2. -39 -> 1516
+3. -42 -> 1759
+4. 9 -> 9
+5. -14 -> 191
+6. 76 -> 13
+
+Query:
+20 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then digit sum; otherwise square offset b=-5.
+2. if a is greater than b then digit sum; otherwise square offset b=-5.
+3. if x has at least 2 digits then digit sum; otherwise square offset b=-5.
+4. if x is nonnegative then digit sum; otherwise square offset b=-5.
+5. if x is odd then digit sum; otherwise square offset b=-5.
+
+Testing:
+- Candidate 1 fails: 0 would map to <invalid>, but the demonstration output is 0.
+- Candidate 2 fails: 0 would map to <invalid>, but the demonstration output is 0.
+- Candidate 3 fails: 0 would map to -5, but the demonstration output is 0.
+- Candidate 4 checks:
+  - 0: 0: x is nonnegative is True; use digit sum; digit sum(0) = 0; output 0.
+  - -39: -39: x is nonnegative is False; use square offset b=-5; -39^2 + -5 = 1516; output 1516.
+  - -42: -42: x is nonnegative is False; use square offset b=-5; -42^2 + -5 = 1759; output 1759.
+  - Matches every demonstration.
+- Candidate 5 fails: 0 would map to -5, but the demonstration output is 0.
+
+Apply:
+- 20: x is nonnegative is True; use digit sum.
+- digit sum(20) = 2.
+- Therefore 20 maps to 2.
+
+Verify:
+- Independent stage check: 20: x is nonnegative is True; use digit sum; digit sum(20) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

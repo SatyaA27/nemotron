@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9789, 4613) -> 192793232
+2. (1877, 452) -> 4020032
+3. (4473, 292) -> 20043536
+4. (2943, 3852) -> 15737096
+5. (8434, 4821) -> 170224216
+6. (1154, 3905) -> 16281232
+7. (5792, 4257) -> 33558856
+
+Query:
+(5617, 466) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=7.
+2. or -> mask bits mask=7.
+3. square offset b=7 -> or.
+
+Testing:
+- Candidate 1 checks:
+  - (9789, 4613): 9789 or 4613 = 13885; 13885^2 + 7 = 192793232; output 192793232.
+  - (1877, 452): 1877 or 452 = 2005; 2005^2 + 7 = 4020032; output 4020032.
+  - (4473, 292): 4473 or 292 = 4477; 4477^2 + 7 = 20043536; output 20043536.
+  - Matches every demonstration.
+- Candidate 2 fails: (9789, 4613) would map to 5, but the demonstration output is 192793232.
+- Candidate 3 fails: (9789, 4613) would map to <invalid>, but the demonstration output is 192793232.
+
+Apply:
+- 5617 or 466 = 5619.
+- 5619^2 + 7 = 31573168.
+- Therefore (5617, 466) maps to 31573168.
+
+Verify:
+- Independent stage check: 5617 or 466 = 5619; 5619^2 + 7 = 31573168.
+- The boxed answer is 31573168.
+
+\boxed{31573168}

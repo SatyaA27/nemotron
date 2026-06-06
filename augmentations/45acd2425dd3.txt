@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (43, 25) -> -206
+2. (26, 14) -> -146
+3. (90, 39) -> -536
+4. (21, 15) -> -86
+5. (36, 29) -> -96
+6. (25, 6) -> -216
+
+Query:
+(18, 17) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> affine a=-2, b=-7 -> affine a=5, b=9.
+2. abs diff -> digit product -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (43, 25): -2*18 + -7 = -43; 5*-43 + 9 = -206; output -206.
+  - (26, 14): -2*12 + -7 = -31; 5*-31 + 9 = -146; output -146.
+  - (90, 39): -2*51 + -7 = -109; 5*-109 + 9 = -536; output -536.
+  - Matches every demonstration.
+- Candidate 2 fails: (43, 25) would map to 49, but the demonstration output is -206.
+
+Apply:
+- |18 - 17| = 1.
+- -2*1 + -7 = -9.
+- 5*-9 + 9 = -36.
+- Therefore (18, 17) maps to -36.
+
+Verify:
+- Independent stage check: -2*1 + -7 = -9; 5*-9 + 9 = -36.
+- The boxed answer is -36.
+
+\boxed{-36}

@@ -9,8 +9,8 @@ uv run python3 -m train_sft
 """
 
 from __future__ import annotations
-from collections import Counter
 
+import argparse
 import asyncio
 import dataclasses
 import json
@@ -18,13 +18,14 @@ import logging
 import math
 import random
 import time
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
 
 import tinker
 from tinker import types
-from trainer.client import ServiceClient
+from trainer.client import ServiceClient, TrainingClient as WrappedTrainingClient
 
 from loss_config import (
     CrossEntropyLossConfig,
@@ -35,6 +36,25 @@ from lr_schedule import LRSchedule, StepLinearDecayLRSchedule
 from train_common import TrainingExample, load_corpus_entries
 
 logger = logging.getLogger(__name__)
+
+REPLAY_CATEGORIES: tuple[str, ...] = (
+    "bit_manipulation",
+    "cipher",
+    "cryptarithm_deduce",
+    "cryptarithm_guess",
+    "equation_numeric_deduce",
+    "equation_numeric_guess",
+    "gravity",
+    "numeral",
+    "unit_conversion",
+)
+
+PRESETS: tuple[str, ...] = (
+    "all",
+    "spelling",
+    "rule_induction_smoke",
+    "rule_induction_v1",
+)
 
 
 def _stratified_batches(
@@ -100,7 +120,7 @@ class Cfg:
     model_name: str = "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
     batch_size: int = 64
     num_epochs: int = 1
-    lora_rank: int = 32 # 32
+    lora_rank: int = 32  # 32
     max_length: int = 8192
     train_mlp: bool = True
     train_attn: bool = True
@@ -108,6 +128,12 @@ class Cfg:
     adam_config: AdamConfig = dataclasses.field(default_factory=AdamConfig)
     backend: Literal["tinker", "modal"] = "tinker"
     micro_batch_size: int | None = 16  # None for tinker (server decides), int for modal
+    preset: str = "all"
+    dry_run: bool = False
+    replay_count: int | None = None
+    selection_seed: int = 20260603
+    external_adapter_path: str | None = None
+    tinker_state_path: str | None = None
 
 
 @dataclasses.dataclass
@@ -256,22 +282,219 @@ def compute_epoch_metrics(
     return metrics_grouped[:2] + general_metrics + metrics_grouped[2:]
 
 
-def filter_training_examples(examples: list[TrainingExample]) -> list[TrainingExample]:
-    # return [
-    #     e
-    #     for e in examples
-    #     if e.category in ("numeral", "cryptarithm_deduce", "cryptarithm_guess")
-    # ]
-    return [
-        e
-        for e in examples
-        if e.category in ("spelling")
-    ]
-    # return examples
+def _sample_exact(
+    examples: list[TrainingExample],
+    count: int,
+    rng: random.Random,
+) -> list[TrainingExample]:
+    if count >= len(examples):
+        shuffled = examples[:]
+        rng.shuffle(shuffled)
+        return shuffled
+    return rng.sample(examples, count)
+
+
+def _target_counts_proportional(
+    available: dict[str, list[TrainingExample]], total: int
+) -> dict[str, int]:
+    population = {cat: len(rows) for cat, rows in available.items() if rows}
+    pop_total = sum(population.values())
+    if total <= 0 or pop_total == 0:
+        return {cat: 0 for cat in available}
+
+    raw = {cat: total * n / pop_total for cat, n in population.items()}
+    counts = {
+        cat: min(len(available[cat]), int(math.floor(value)))
+        for cat, value in raw.items()
+    }
+    remaining = total - sum(counts.values())
+    order = sorted(
+        population,
+        key=lambda cat: (raw[cat] - math.floor(raw[cat]), population[cat]),
+        reverse=True,
+    )
+    while remaining > 0:
+        progressed = False
+        for cat in order:
+            if counts[cat] < len(available[cat]):
+                counts[cat] += 1
+                remaining -= 1
+                progressed = True
+                if remaining == 0:
+                    break
+        if not progressed:
+            break
+    return {cat: counts.get(cat, 0) for cat in available}
+
+
+def _sample_replay(
+    examples: list[TrainingExample],
+    replay_count: int,
+    rng: random.Random,
+) -> list[TrainingExample]:
+    by_cat = {
+        cat: [e for e in examples if e.category == cat] for cat in REPLAY_CATEGORIES
+    }
+    targets = _target_counts_proportional(by_cat, replay_count)
+    selected: list[TrainingExample] = []
+    for cat in REPLAY_CATEGORIES:
+        selected.extend(_sample_exact(by_cat[cat], targets[cat], rng))
+    rng.shuffle(selected)
+    return selected
+
+
+def select_training_examples(
+    examples: list[TrainingExample],
+    cfg: Cfg,
+) -> list[TrainingExample]:
+    """Select examples for an experiment preset."""
+    rng = random.Random(cfg.selection_seed)
+    if cfg.preset == "all":
+        selected = examples[:]
+        rng.shuffle(selected)
+        return selected
+    if cfg.preset == "spelling":
+        selected = [e for e in examples if e.category == "spelling"]
+        rng.shuffle(selected)
+        return selected
+    if cfg.preset == "rule_induction_smoke":
+        rule_examples = [e for e in examples if e.category == "rule_induction"]
+        selected = _sample_exact(rule_examples, 128, rng)
+        selected.extend(_sample_replay(examples, 128, rng))
+        rng.shuffle(selected)
+        return selected
+    if cfg.preset == "rule_induction_v1":
+        rule_examples = [e for e in examples if e.category == "rule_induction"]
+        replay_count = cfg.replay_count or 0
+        selected = rule_examples[:]
+        selected.extend(_sample_replay(examples, replay_count, rng))
+        rng.shuffle(selected)
+        return selected
+    raise ValueError(f"unknown preset {cfg.preset!r}; expected one of {PRESETS}")
+
+
+def _category_stats(examples: list[TrainingExample]) -> dict[str, dict[str, int]]:
+    stats: dict[str, dict[str, int]] = {}
+    for example in examples:
+        entry = stats.setdefault(
+            example.category,
+            {"rows": 0, "unmasked_tokens": 0, "masked_tokens": 0},
+        )
+        entry["rows"] += 1
+        entry["unmasked_tokens"] += example.unmasked_token_count
+        entry["masked_tokens"] += example.masked_token_count
+    return stats
+
+
+def _adapter_start_mode(cfg: Cfg) -> str:
+    if cfg.tinker_state_path:
+        return f"tinker checkpoint/state: {cfg.tinker_state_path}"
+    if cfg.external_adapter_path:
+        return f"external local adapter requested: {cfg.external_adapter_path}"
+    return "fresh LoRA from base model"
+
+
+def print_dry_run_summary(
+    cfg: Cfg,
+    examples: list[TrainingExample],
+    log_path: Path,
+) -> None:
+    total_rows = len(examples)
+    total_unmasked = sum(e.unmasked_token_count for e in examples)
+    total_masked = sum(e.masked_token_count for e in examples)
+    total_tokens = total_unmasked + total_masked
+    n_batches = math.ceil(total_rows / cfg.batch_size) if total_rows else 0
+    total_steps = n_batches * cfg.num_epochs
+    lr_params = dataclasses.asdict(cfg.lr_schedule)
+
+    print("DRY RUN: no Tinker client will be created and no training will start.")
+    print(f"Preset: {cfg.preset}")
+    print(f"Selection seed: {cfg.selection_seed}")
+    print(f"Base model: {cfg.model_name}")
+    print(f"Adapter start: {_adapter_start_mode(cfg)}")
+    print(f"Learning rate schedule: {type(cfg.lr_schedule).__name__} {lr_params}")
+    print(f"Epochs: {cfg.num_epochs}")
+    print(f"Batch size: {cfg.batch_size}")
+    print(f"Total selected rows: {total_rows}")
+    print(f"Total selected tokens: {total_tokens:,}")
+    print(f"Total selected unmasked tokens: {total_unmasked:,}")
+    print(f"Total selected masked tokens: {total_masked:,}")
+    print(f"Total steps: {total_steps} ({n_batches} batches x {cfg.num_epochs} epochs)")
+    print(f"Output path: {log_path}")
+    print("")
+    print("Selected categories:")
+    stats = _category_stats(examples)
+    for cat in sorted(stats):
+        rows = stats[cat]["rows"]
+        unmasked = stats[cat]["unmasked_tokens"]
+        row_pct = rows / total_rows * 100 if total_rows else 0
+        token_pct = unmasked / total_unmasked * 100 if total_unmasked else 0
+        print(
+            f"  {cat}: {rows} rows ({row_pct:.1f}%), "
+            f"{unmasked:,} unmasked tokens ({token_pct:.1f}%)"
+        )
+    if cfg.preset == "rule_induction_v1" and cfg.replay_count is None:
+        print("")
+        print(
+            "Note: --replay-count was not set for rule_induction_v1, "
+            "so only rule_induction rows were selected."
+        )
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--preset", choices=PRESETS, default="all")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "--replay-count",
+        type=int,
+        default=None,
+        help="Replay sample size for presets that support configurable replay.",
+    )
+    parser.add_argument("--selection-seed", type=int, default=20260603)
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--learning-rate", type=float, default=None)
+    parser.add_argument("--log-path", type=str, default=None)
+    parser.add_argument("--base-model", type=str, default=None)
+    parser.add_argument(
+        "--external-adapter-path",
+        type=str,
+        default=None,
+        help="Local adapter path to report in dry-run. Direct local adapter resume is not wired.",
+    )
+    parser.add_argument(
+        "--tinker-state-path",
+        type=str,
+        default=None,
+        help="Tinker checkpoint path, e.g. tinker://run-id/weights/checkpoint-id.",
+    )
+    return parser.parse_args()
+
+
+def build_cfg(args: argparse.Namespace) -> Cfg:
+    cfg = Cfg()
+    cfg.preset = args.preset
+    cfg.dry_run = args.dry_run
+    cfg.replay_count = args.replay_count
+    cfg.selection_seed = args.selection_seed
+    cfg.external_adapter_path = args.external_adapter_path
+    cfg.tinker_state_path = args.tinker_state_path
+    if args.batch_size is not None:
+        cfg.batch_size = args.batch_size
+    if args.epochs is not None:
+        cfg.num_epochs = args.epochs
+    if args.learning_rate is not None:
+        cfg.lr_schedule = StepLinearDecayLRSchedule(learning_rate=args.learning_rate)
+    if args.log_path is not None:
+        cfg.log_path = args.log_path
+    if args.base_model is not None:
+        cfg.model_name = args.base_model
+    return cfg
 
 
 async def main():
-    cfg = Cfg()
+    cfg = build_cfg(parse_args())
 
     sft_dir = Path("./training/sft")
     log_path = sft_dir / cfg.log_path
@@ -281,7 +504,7 @@ async def main():
     entries = load_corpus_entries()
     entries = [e for e in entries if e["included"]]
     examples = [TrainingExample.from_dict(e) for e in entries]
-    examples = filter_training_examples(examples)
+    examples = select_training_examples(examples, cfg)
     total_masked = sum(e.masked_token_count for e in examples)
     total_unmasked = sum(e.unmasked_token_count for e in examples)
     logger.info(
@@ -299,15 +522,40 @@ async def main():
     lr_params = dataclasses.asdict(cfg.lr_schedule)
     logger.info(f"LR schedule: {type(cfg.lr_schedule).__name__} {lr_params}")
 
+    if cfg.dry_run:
+        print_dry_run_summary(cfg, examples, log_path)
+        return
+
     # Create training client
     service_client = ServiceClient(backend=cfg.backend)
-    training_client = await service_client.create_lora_training_client_async(
-        base_model=cfg.model_name,
-        rank=cfg.lora_rank,
-        train_mlp=cfg.train_mlp,
-        train_attn=cfg.train_attn,
-        train_unembed=cfg.train_unembed,
-    )
+    if cfg.external_adapter_path:
+        raise NotImplementedError(
+            "Direct training from a local external adapter is not supported by this "
+            "script. Use --dry-run for planning, or provide --tinker-state-path for "
+            "a Tinker checkpoint once available."
+        )
+    if cfg.tinker_state_path:
+        if cfg.backend != "tinker":
+            raise NotImplementedError(
+                "--tinker-state-path is only supported with backend='tinker'"
+            )
+        import tinker as tinker_pkg
+
+        tinker_sc = tinker_pkg.ServiceClient()
+        tinker_tc = await tinker_sc.create_training_client_from_state_async(
+            cfg.tinker_state_path
+        )
+        training_client = WrappedTrainingClient(
+            backend="tinker", tinker_client=tinker_tc
+        )
+    else:
+        training_client = await service_client.create_lora_training_client_async(
+            base_model=cfg.model_name,
+            rank=cfg.lora_rank,
+            train_mlp=cfg.train_mlp,
+            train_attn=cfg.train_attn,
+            train_unembed=cfg.train_unembed,
+        )
 
     logprob_dir.mkdir(parents=True, exist_ok=True)
 
@@ -325,7 +573,9 @@ async def main():
 
     # Append to logpaths index for GitHub Pages
     logpaths_file = sft_dir / "logpaths.txt"
-    existing = set(logpaths_file.read_text().splitlines()) if logpaths_file.exists() else set()
+    existing = (
+        set(logpaths_file.read_text().splitlines()) if logpaths_file.exists() else set()
+    )
     if cfg.log_path not in existing:
         with open(logpaths_file, "a") as f:
             f.write(cfg.log_path + "\n")

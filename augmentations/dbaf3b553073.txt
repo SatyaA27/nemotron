@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 # @ -> -441
+2. 76 # @ -> -841
+3. 6 # @ -> -8
+4. 20 # @ -> -63
+
+Query:
+15 # @ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=4 -> digit sum.
+2. affine a=-2, b=4 -> reverse digits.
+3. affine a=-2, b=5 -> reverse digits.
+4. affine a=-2, b=4 -> mask bits mask=7.
+5. digit sum -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 74 would map to 9, but the demonstration output is -441.
+- Candidate 2 checks:
+  - 74: -2*74 + 4 = -144; reverse digits(-144) = -441; output -441.
+  - 76: -2*76 + 4 = -148; reverse digits(-148) = -841; output -841.
+  - 6: -2*6 + 4 = -8; reverse digits(-8) = -8; output -8.
+  - Matches every demonstration.
+- Candidate 3 fails: 74 would map to -341, but the demonstration output is -441.
+- Candidate 4 fails: 74 would map to 0, but the demonstration output is -441.
+- Candidate 5 fails: 74 would map to 11, but the demonstration output is -441.
+
+Apply:
+- -2*15 + 4 = -26.
+- reverse digits(-26) = -62.
+- Therefore 15 # @ maps to -62.
+
+Verify:
+- Independent stage check: -2*15 + 4 = -26; reverse digits(-26) = -62.
+- The boxed answer is -62.
+
+\boxed{-62}

@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "41",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> affine a=5, b=1",
+    "digit sum pair -> mask bits mask=7",
+    "digit sum pair -> affine a=5, b=2",
+    "digit sum pair -> count set bits width=8",
+    "digit sum pair -> affine a=5, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      22,
+      28
+    ],
+    [
+      85,
+      2
+    ],
+    [
+      33,
+      15
+    ],
+    [
+      67,
+      39
+    ],
+    [
+      22,
+      35
+    ],
+    [
+      40,
+      15
+    ]
+  ],
+  "demonstration_outputs": [
+    "201",
+    "436",
+    "241",
+    "481",
+    "286",
+    "276"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> affine a=5, b=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "26f065fc7d66",
+  "prompt_style": "plain",
+  "query_input": [
+    71,
+    37
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(71, 37)",
+      "output": "8",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "8",
+      "output": "41",
+      "stage": "affine a=5, b=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> affine a=5, b=1",
+  "rule_primitives": [
+    "affine",
+    "digit_sum_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_affine"
+}

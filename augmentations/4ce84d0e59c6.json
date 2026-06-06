@@ -1,0 +1,145 @@
+{
+  "ambiguity_reason": "",
+  "answer": "8268",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> digit product",
+    "multiply -> left shift shift=2",
+    "or -> left shift shift=2",
+    "mod -> left shift shift=2",
+    "left shift shift=2 -> multiply"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      57,
+      16
+    ],
+    [
+      95,
+      3
+    ],
+    [
+      7,
+      16
+    ],
+    [
+      21,
+      46
+    ],
+    [
+      21,
+      42
+    ],
+    [
+      9,
+      12
+    ],
+    [
+      78,
+      23
+    ]
+  ],
+  "demonstration_outputs": [
+    "3648",
+    "1140",
+    "448",
+    "3864",
+    "3528",
+    "432",
+    "7176"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> left shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "9b86974fdea0",
+  "prompt_style": "plain",
+  "query_input": [
+    53,
+    39
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(53, 39)",
+      "output": "2067",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2067",
+      "output": "8268",
+      "stage": "left shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> left shift shift=2",
+  "rule_primitives": [
+    "left_shift",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_left_shift"
+}

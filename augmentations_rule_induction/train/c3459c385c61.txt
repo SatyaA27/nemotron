@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2, 17) -> -166
+2. (94, 9) -> -1006
+3. (63, 27) -> -876
+4. (7, 15) -> -196
+
+Query:
+(22, 16) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> count set bits width=8 -> affine a=5, b=4.
+2. add -> affine a=-2, b=4 -> reverse digits.
+3. add -> reverse digits -> affine a=5, b=4.
+4. or -> affine a=-2, b=4 -> affine a=5, b=4.
+5. add -> affine a=-2, b=4 -> affine a=5, b=4.
+
+Testing:
+- Candidate 1 fails: (2, 17) would map to 19, but the demonstration output is -166.
+- Candidate 2 fails: (2, 17) would map to -43, but the demonstration output is -166.
+- Candidate 3 fails: (2, 17) would map to 459, but the demonstration output is -166.
+- Candidate 4 fails: (94, 9) would map to -926, but the demonstration output is -1006.
+- Candidate 5 checks:
+  - (2, 17): -2*19 + 4 = -34; 5*-34 + 4 = -166; output -166.
+  - (94, 9): -2*103 + 4 = -202; 5*-202 + 4 = -1006; output -1006.
+  - (63, 27): -2*90 + 4 = -176; 5*-176 + 4 = -876; output -876.
+  - Matches every demonstration.
+
+Apply:
+- 22 + 16 = 38.
+- -2*38 + 4 = -72.
+- 5*-72 + 4 = -356.
+- Therefore (22, 16) maps to -356.
+
+Verify:
+- Independent stage check: -2*38 + 4 = -72; 5*-72 + 4 = -356.
+- The boxed answer is -356.
+
+\boxed{-356}

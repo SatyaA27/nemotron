@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 269 -> 962|108
+2. 188 -> 17|7
+3. 237 -> 732|42
+4. 260 -> 8|8
+5. 175 -> 571|35
+6. 140 -> 5|5
+7. 197 -> 791|63
+
+Query:
+252 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then reverse digits; otherwise digit sum -> concatenate intermediate values.
+2. if x is odd then reverse digits; otherwise digit sum -> concatenate intermediate values.
+3. if a and b have the same digit length then reverse digits; otherwise digit sum -> concatenate intermediate values.
+4. concatenate intermediate values -> if x is odd then reverse digits; otherwise digit sum.
+
+Testing:
+- Candidate 1 fails: 188 would map to 881|64, but the demonstration output is 17|7.
+- Candidate 2 checks:
+  - 269: reverse digits(269) = 962; concatenate intermediate values gives 962|108; output 962|108.
+  - 188: digit sum(188) = 17; concatenate intermediate values gives 17|7; output 17|7.
+  - 237: reverse digits(237) = 732; concatenate intermediate values gives 732|42; output 732|42.
+  - Matches every demonstration.
+- Candidate 3 fails: 269 would map to <invalid>, but the demonstration output is 962|108.
+- Candidate 4 fails: 269 would map to <invalid>, but the demonstration output is 962|108.
+
+Apply:
+- 252: x is odd is False; use digit sum.
+- digit sum(252) = 9.
+- concatenate intermediate values gives 9|9.
+- Therefore 252 maps to 9|9.
+
+Verify:
+- Independent stage check: digit sum(252) = 9; concatenate intermediate values gives 9|9.
+- The boxed answer is 9|9.
+
+\boxed{9|9}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (12, 22) -> 2
+2. (111, 51) -> 2
+3. (60, 14) -> 1
+4. (55, 51) -> 1
+5. (60, 12) -> 0
+6. (33, 63) -> 3
+
+Query:
+(59, 37) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=15 -> count set bits.
+2. xor -> mask bits mask=15 -> digit sum.
+3. xor -> reverse digits -> count set bits.
+4. xor -> mask bits mask=15 -> count set bits.
+5. abs diff -> mask bits mask=15 -> count set bits.
+
+Testing:
+- Candidate 1 fails: (12, 22) would map to 1, but the demonstration output is 2.
+- Candidate 2 fails: (12, 22) would map to 1, but the demonstration output is 2.
+- Candidate 3 fails: (12, 22) would map to 5, but the demonstration output is 2.
+- Candidate 4 checks:
+  - (12, 22): 26 & 15 = 10; count set bits(10) = 2; output 2.
+  - (111, 51): 92 & 15 = 12; count set bits(12) = 2; output 2.
+  - (60, 14): 50 & 15 = 2; count set bits(2) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 5 fails: (60, 14) would map to 3, but the demonstration output is 1.
+
+Apply:
+- 59 xor 37 = 30.
+- 30 & 15 = 14.
+- count set bits(14) = 3.
+- Therefore (59, 37) maps to 3.
+
+Verify:
+- Independent stage check: 30 & 15 = 14; count set bits(14) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

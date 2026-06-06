@@ -1,0 +1,131 @@
+{
+  "ambiguity_reason": "",
+  "answer": "7890",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "digit sum pair -> affine a=2, b=4",
+    "digit sum pair -> reverse digits",
+    "and -> affine a=2, b=4"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      5385,
+      4370
+    ],
+    [
+      8541,
+      3742
+    ],
+    [
+      8062,
+      148
+    ],
+    [
+      2558,
+      1182
+    ]
+  ],
+  "demonstration_outputs": [
+    "19314",
+    "2570",
+    "16204",
+    "7264"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> affine a=2, b=4"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "5dd32fa9a9f9",
+  "prompt_style": "plain",
+  "query_input": [
+    1962,
+    2081
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(1962, 2081)",
+      "output": "3943",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "3943",
+      "output": "7890",
+      "stage": "affine a=2, b=4",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> affine a=2, b=4",
+  "rule_primitives": [
+    "affine",
+    "digit_sum_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_affine"
+}

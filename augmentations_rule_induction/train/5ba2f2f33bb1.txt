@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 12 -> 8
+2. 70 -> 7
+3. 8 -> 8
+4. 97 -> 16
+5. 76 -> 10
+6. -21 -> 13
+7. 9 -> 16
+
+Query:
+-26 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum.
+2. digit sum -> if x has at least 2 digits then affine a=2, b=-7; otherwise square offset b=-2.
+3. if x has at least 2 digits then square offset b=-2; otherwise affine a=2, b=-7 -> digit sum.
+4. if a is greater than b then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum.
+5. if a and b have the same digit length then affine a=2, b=-7; otherwise square offset b=-2 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 12: 2*12 + -7 = 17; digit sum(17) = 8; output 8.
+  - 70: 2*70 + -7 = 133; digit sum(133) = 7; output 7.
+  - 8: 8^2 + -2 = 62; digit sum(62) = 8; output 8.
+  - Matches every demonstration.
+- Candidate 2 fails: 12 would map to 7, but the demonstration output is 8.
+- Candidate 3 fails: 12 would map to 7, but the demonstration output is 8.
+- Candidate 4 fails: 12 would map to <invalid>, but the demonstration output is 8.
+- Candidate 5 fails: 12 would map to <invalid>, but the demonstration output is 8.
+
+Apply:
+- -26: x has at least 2 digits is True; use affine a=2, b=-7.
+- 2*-26 + -7 = -59.
+- digit sum(-59) = 14.
+- Therefore -26 maps to 14.
+
+Verify:
+- Independent stage check: 2*-26 + -7 = -59; digit sum(-59) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (46, 5) -> 105805
+2. (22, 48) -> 2230277
+3. (90, 24) -> 9331205
+4. (34, 15) -> 520205
+
+Query:
+(33, 22) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-2 -> affine a=2, b=9.
+2. multiply -> square offset b=-2 -> affine a=2, b=10.
+3. multiply -> digit product -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (46, 5): 230^2 + -2 = 52898; 2*52898 + 9 = 105805; output 105805.
+  - (22, 48): 1056^2 + -2 = 1115134; 2*1115134 + 9 = 2230277; output 2230277.
+  - (90, 24): 2160^2 + -2 = 4665598; 2*4665598 + 9 = 9331205; output 9331205.
+  - Matches every demonstration.
+- Candidate 2 fails: (46, 5) would map to 105806, but the demonstration output is 105805.
+- Candidate 3 fails: (46, 5) would map to 9, but the demonstration output is 105805.
+
+Apply:
+- 33 * 22 = 726.
+- 726^2 + -2 = 527074.
+- 2*527074 + 9 = 1054157.
+- Therefore (33, 22) maps to 1054157.
+
+Verify:
+- Independent stage check: 726^2 + -2 = 527074; 2*527074 + 9 = 1054157.
+- The boxed answer is 1054157.
+
+\boxed{1054157}

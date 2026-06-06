@@ -1,0 +1,94 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "mask bits mask=7",
+    "reverse bits width=4",
+    "reverse digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    111,
+    70,
+    20,
+    40,
+    74,
+    97
+  ],
+  "demonstration_outputs": [
+    "15",
+    "6",
+    "2",
+    "1",
+    "5",
+    "8"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "reverse bits width=4"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "7bbd13e68c52",
+  "prompt_style": "plain",
+  "query_input": 2,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "2",
+      "output": "4",
+      "stage": "reverse bits width=4",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse bits width=4",
+  "rule_primitives": [
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_bits"
+}

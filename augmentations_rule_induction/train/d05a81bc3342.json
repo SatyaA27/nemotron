@@ -1,0 +1,121 @@
+{
+  "ambiguity_reason": "",
+  "answer": "44",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "count set bits width=8 -> reverse bits width=6",
+    "reverse bits width=4 -> reverse bits width=6"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    2410,
+    4736,
+    4025,
+    8205,
+    7991,
+    2629
+  ],
+  "demonstration_outputs": [
+    "40",
+    "0",
+    "36",
+    "52",
+    "28",
+    "20"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse bits width=4 -> reverse bits width=6"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "prompt_hash": "0705492c8fe0",
+  "prompt_style": "plain",
+  "query_input": 1355,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "1355",
+      "output": "13",
+      "stage": "reverse bits width=4",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "13",
+      "output": "44",
+      "stage": "reverse bits width=6",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse bits width=4 -> reverse bits width=6",
+  "rule_primitives": [
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "reverse_bits_then_reverse_bits"
+}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2830, 3463) -> 12
+2. (3991, 2124) -> 4
+3. (3443, 631) -> 25
+4. (2005, 2365) -> 21
+5. (3723, 4704) -> 0
+6. (5521, 4604) -> 1
+7. (3244, 3176) -> 2
+
+Query:
+(1541, 4433) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse bits width=5.
+2. add -> reverse bits width=5.
+3. and -> mask bits mask=7.
+4. and -> reverse bits width=5.
+
+Testing:
+- Candidate 1 fails: (2830, 3463) would map to 19, but the demonstration output is 12.
+- Candidate 2 fails: (2830, 3463) would map to 21, but the demonstration output is 12.
+- Candidate 3 fails: (2830, 3463) would map to 6, but the demonstration output is 12.
+- Candidate 4 checks:
+  - (2830, 3463): 2830 and 3463 = 2310; reverse bits(2310) = 12; output 12.
+  - (3991, 2124): 3991 and 2124 = 2052; reverse bits(2052) = 4; output 4.
+  - (3443, 631): 3443 and 631 = 115; reverse bits(115) = 25; output 25.
+  - Matches every demonstration.
+
+Apply:
+- 1541 and 4433 = 1.
+- reverse bits(1) = 16.
+- Therefore (1541, 4433) maps to 16.
+
+Verify:
+- Independent stage check: 1541 and 4433 = 1; reverse bits(1) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

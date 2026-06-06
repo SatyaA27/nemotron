@@ -1,0 +1,127 @@
+{
+  "ambiguity_reason": "",
+  "answer": "63",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "abs diff -> affine a=2, b=1",
+    "abs diff -> digit product",
+    "or -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      46,
+      23
+    ],
+    [
+      2,
+      48
+    ],
+    [
+      98,
+      35
+    ],
+    [
+      113,
+      62
+    ],
+    [
+      122,
+      36
+    ]
+  ],
+  "demonstration_outputs": [
+    "6",
+    "24",
+    "18",
+    "5",
+    "48"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "4a46a3286727",
+  "prompt_style": "plain",
+  "query_input": [
+    125,
+    46
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(125, 46)",
+      "output": "79",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "79",
+      "output": "63",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> digit product",
+  "rule_primitives": [
+    "abs_diff",
+    "digit_product"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_digit_product"
+}

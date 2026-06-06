@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 15 -> 15
+2. 5 -> 5
+3. 74 -> 10
+4. 57 -> 9
+5. 40 -> 8
+
+Query:
+83 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. mask bits mask=15.
+3. reverse digits.
+4. affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 15 would map to 4, but the demonstration output is 15.
+- Candidate 2 checks:
+  - 15: 15 & 15 = 15; output 15.
+  - 5: 5 & 15 = 5; output 5.
+  - 74: 74 & 15 = 10; output 10.
+  - Matches every demonstration.
+- Candidate 3 fails: 15 would map to 51, but the demonstration output is 15.
+- Candidate 4 fails: 15 would map to 31, but the demonstration output is 15.
+
+Apply:
+- 83 & 15 = 3.
+- Therefore 83 maps to 3.
+
+Verify:
+- Independent stage check: 83 & 15 = 3.
+- The boxed answer is 3.
+
+\boxed{3}

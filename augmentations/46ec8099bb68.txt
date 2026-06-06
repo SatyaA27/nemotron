@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (97, 33) -> 14
+2. (7, 22) -> 7
+3. (16, 33) -> 15
+4. (74, 16) -> 8
+5. (25, 32) -> 11
+
+Query:
+(43, 20) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> swap digits -> digit sum.
+2. abs diff -> affine a=4, b=1 -> mask bits mask=7.
+3. abs diff -> affine a=4, b=1 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (97, 33) would map to 10, but the demonstration output is 14.
+- Candidate 2 fails: (97, 33) would map to 1, but the demonstration output is 14.
+- Candidate 3 checks:
+  - (97, 33): 4*64 + 1 = 257; digit sum(257) = 14; output 14.
+  - (7, 22): 4*15 + 1 = 61; digit sum(61) = 7; output 7.
+  - (16, 33): 4*17 + 1 = 69; digit sum(69) = 15; output 15.
+  - Matches every demonstration.
+
+Apply:
+- |43 - 20| = 23.
+- 4*23 + 1 = 93.
+- digit sum(93) = 12.
+- Therefore (43, 20) maps to 12.
+
+Verify:
+- Independent stage check: 4*23 + 1 = 93; digit sum(93) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

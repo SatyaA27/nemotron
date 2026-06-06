@@ -1,0 +1,170 @@
+{
+  "ambiguity_reason": "",
+  "answer": "5",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 4
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "affine a=2, b=-3 -> if x is nonnegative then digit sum; otherwise digit product",
+    "if x is nonnegative then digit sum; otherwise digit product -> affine a=2, b=-2",
+    "if x is nonnegative then digit sum; otherwise digit product -> affine a=2, b=-3",
+    "if a and b have the same digit length then digit sum; otherwise digit product -> affine a=2, b=-3"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    76,
+    -13,
+    79,
+    75,
+    -38,
+    -27,
+    72
+  ],
+  "demonstration_outputs": [
+    "23",
+    "3",
+    "29",
+    "21",
+    "45",
+    "25",
+    "15"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then digit sum; otherwise digit product -> affine a=2, b=-3"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "prompt_hash": "923771724947",
+  "prompt_style": "plain",
+  "query_input": -14,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "-14",
+      "output": "4",
+      "stage": "if x is nonnegative then digit sum; otherwise digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "4",
+      "output": "5",
+      "stage": "affine a=2, b=-3",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then digit sum; otherwise digit product -> affine a=2, b=-3",
+  "rule_primitives": [
+    "affine",
+    "digit_product",
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_sum",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -3
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_nonnegative_digit_sum_digit_product_then_affine"
+}

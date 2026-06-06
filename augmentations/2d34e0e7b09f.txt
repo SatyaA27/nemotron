@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3247, 744) -> 10009
+2. (4329, 2154) -> 8697
+3. (1641, 3) -> 6549
+4. (2311, 2607) -> 1181
+5. (6330, 4743) -> 6345
+6. (6565, 2752) -> 15249
+
+Query:
+(4502, 66) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> affine a=4, b=-3.
+2. abs diff -> affine a=4, b=-2.
+3. abs diff -> mask bits mask=7.
+4. abs diff -> affine a=4, b=-3.
+
+Testing:
+- Candidate 1 fails: (3247, 744) would map to 14617, but the demonstration output is 10009.
+- Candidate 2 fails: (3247, 744) would map to 10010, but the demonstration output is 10009.
+- Candidate 3 fails: (3247, 744) would map to 7, but the demonstration output is 10009.
+- Candidate 4 checks:
+  - (3247, 744): |3247 - 744| = 2503; 4*2503 + -3 = 10009; output 10009.
+  - (4329, 2154): |4329 - 2154| = 2175; 4*2175 + -3 = 8697; output 8697.
+  - (1641, 3): |1641 - 3| = 1638; 4*1638 + -3 = 6549; output 6549.
+  - Matches every demonstration.
+
+Apply:
+- |4502 - 66| = 4436.
+- 4*4436 + -3 = 17741.
+- Therefore (4502, 66) maps to 17741.
+
+Verify:
+- Independent stage check: |4502 - 66| = 4436; 4*4436 + -3 = 17741.
+- The boxed answer is 17741.
+
+\boxed{17741}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5741, 4013) -> 530778610508687
+2. (3354, 509) -> 2914484038594
+3. (9634, 4834) -> 2168835314411534
+4. (4892, 2484) -> 147664493385982
+5. (1006, 1087) -> 1195790364482
+6. (2056, 4248) -> 76280799596542
+7. (3381, 2723) -> 84758960970367
+
+Query:
+(9332, 1953) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> square offset b=-2.
+2. multiply -> square offset b=-2.
+3. mod -> square offset b=-2.
+4. and -> square offset b=-2.
+
+Testing:
+- Candidate 1 fails: (5741, 4013) would map to 43454462, but the demonstration output is 530778610508687.
+- Candidate 2 checks:
+  - (5741, 4013): 5741 * 4013 = 23038633; 23038633^2 + -2 = 530778610508687; output 530778610508687.
+  - (3354, 509): 3354 * 509 = 1707186; 1707186^2 + -2 = 2914484038594; output 2914484038594.
+  - (9634, 4834): 9634 * 4834 = 46570756; 46570756^2 + -2 = 2168835314411534; output 2168835314411534.
+  - Matches every demonstration.
+- Candidate 3 fails: (5741, 4013) would map to 2985982, but the demonstration output is 530778610508687.
+- Candidate 4 fails: (5741, 4013) would map to 2499559, but the demonstration output is 530778610508687.
+
+Apply:
+- 9332 * 1953 = 18225396.
+- 18225396^2 + -2 = 332165059356814.
+- Therefore (9332, 1953) maps to 332165059356814.
+
+Verify:
+- Independent stage check: 9332 * 1953 = 18225396; 18225396^2 + -2 = 332165059356814.
+- The boxed answer is 332165059356814.
+
+\boxed{332165059356814}

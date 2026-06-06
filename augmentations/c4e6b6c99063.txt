@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (37, 27) -> -487
+2. (53, 48) -> -783
+3. (5, 31) -> -263
+4. (93, 9) -> -791
+5. (60, 22) -> -631
+6. (6, 34) -> -295
+
+Query:
+(67, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=4, b=9 -> affine a=-2, b=4.
+2. add -> affine a=-2, b=4 -> affine a=4, b=9.
+3. add -> affine a=-2, b=4 -> affine a=4, b=10.
+4. or -> affine a=-2, b=4 -> affine a=4, b=9.
+
+Testing:
+- Candidate 1 fails: (37, 27) would map to -526, but the demonstration output is -487.
+- Candidate 2 checks:
+  - (37, 27): -2*64 + 4 = -124; 4*-124 + 9 = -487; output -487.
+  - (53, 48): -2*101 + 4 = -198; 4*-198 + 9 = -783; output -783.
+  - (5, 31): -2*36 + 4 = -68; 4*-68 + 9 = -263; output -263.
+  - Matches every demonstration.
+- Candidate 3 fails: (37, 27) would map to -486, but the demonstration output is -487.
+- Candidate 4 fails: (37, 27) would map to -479, but the demonstration output is -487.
+
+Apply:
+- 67 + 11 = 78.
+- -2*78 + 4 = -152.
+- 4*-152 + 9 = -599.
+- Therefore (67, 11) maps to -599.
+
+Verify:
+- Independent stage check: -2*78 + 4 = -152; 4*-152 + 9 = -599.
+- The boxed answer is -599.
+
+\boxed{-599}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (40, 17) -> 32
+2. (78, 41) -> 73
+3. (43, 40) -> 3
+4. (77, 45) -> 23
+5. (95, 32) -> 36
+6. (26, 38) -> 21
+7. (12, 39) -> 72
+
+Query:
+(71, 18) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> abs diff.
+2. abs diff -> digit product.
+3. abs diff -> swap digits.
+4. abs diff -> digit sum.
+5. abs diff -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: (40, 17) would map to <invalid>, but the demonstration output is 32.
+- Candidate 2 fails: (40, 17) would map to 6, but the demonstration output is 32.
+- Candidate 3 checks:
+  - (40, 17): |40 - 17| = 23; swap digits(23) = 32; output 32.
+  - (78, 41): |78 - 41| = 37; swap digits(37) = 73; output 73.
+  - (43, 40): |43 - 40| = 3; swap digits(3) = 3; output 3.
+  - Matches every demonstration.
+- Candidate 4 fails: (40, 17) would map to 5, but the demonstration output is 32.
+- Candidate 5 fails: (40, 17) would map to 47, but the demonstration output is 32.
+
+Apply:
+- |71 - 18| = 53.
+- swap digits(53) = 35.
+- Therefore (71, 18) maps to 35.
+
+Verify:
+- Independent stage check: |71 - 18| = 53; swap digits(53) = 35.
+- The boxed answer is 35.
+
+\boxed{35}

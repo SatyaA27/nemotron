@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 111 -> 12333
+2. 279 -> 944796
+3. 192 -> 84693
+4. 261 -> 26256
+5. 131 -> 17173
+6. 169 -> 923533
+
+Query:
+116 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> square offset b=12.
+2. mask bits mask=7 -> square offset b=12.
+3. digit sum -> square offset b=12.
+4. affine a=2, b=1 -> square offset b=12.
+
+Testing:
+- Candidate 1 checks:
+  - 111: reverse digits(111) = 111; 111^2 + 12 = 12333; output 12333.
+  - 279: reverse digits(279) = 972; 972^2 + 12 = 944796; output 944796.
+  - 192: reverse digits(192) = 291; 291^2 + 12 = 84693; output 84693.
+  - Matches every demonstration.
+- Candidate 2 fails: 111 would map to 61, but the demonstration output is 12333.
+- Candidate 3 fails: 111 would map to 21, but the demonstration output is 12333.
+- Candidate 4 fails: 111 would map to 49741, but the demonstration output is 12333.
+
+Apply:
+- reverse digits(116) = 611.
+- 611^2 + 12 = 373333.
+- Therefore 116 maps to 373333.
+
+Verify:
+- Independent stage check: reverse digits(116) = 611; 611^2 + 12 = 373333.
+- The boxed answer is 373333.
+
+\boxed{373333}

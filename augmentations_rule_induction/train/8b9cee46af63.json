@@ -1,0 +1,97 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1096",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "square offset b=7",
+    "swap digits",
+    "mask bits mask=7",
+    "affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    94,
+    70,
+    2,
+    57,
+    75,
+    61
+  ],
+  "demonstration_outputs": [
+    "8843",
+    "4907",
+    "11",
+    "3256",
+    "5632",
+    "3728"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "square offset b=7"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "b8c41e5bfc85",
+  "prompt_style": "symbol_unary",
+  "query_input": 33,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "33",
+      "output": "1096",
+      "stage": "square offset b=7",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "square offset b=7",
+  "rule_primitives": [
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [
+    "^"
+  ],
+  "template": "symbol_unary_square_offset"
+}

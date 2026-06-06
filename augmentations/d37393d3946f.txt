@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (93, 19) -> 78
+2. (77, 5) -> 77
+3. (13, 14) -> 3
+4. (25, 22) -> 15
+5. (64, 8) -> 72
+6. (2, 48) -> 50
+7. (79, 16) -> 95
+
+Query:
+(64, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then or; otherwise xor.
+2. if a and b have the same digit length then xor; otherwise or.
+
+Testing:
+- Candidate 1 fails: (93, 19) would map to 95, but the demonstration output is 78.
+- Candidate 2 checks:
+  - (93, 19): (93, 19): a and b have the same digit length is True; use xor; 93 xor 19 = 78; output 78.
+  - (77, 5): (77, 5): a and b have the same digit length is False; use or; 77 or 5 = 77; output 77.
+  - (13, 14): (13, 14): a and b have the same digit length is True; use xor; 13 xor 14 = 3; output 3.
+  - Matches every demonstration.
+
+Apply:
+- (64, 11): a and b have the same digit length is True; use xor.
+- 64 xor 11 = 75.
+- Therefore (64, 11) maps to 75.
+
+Verify:
+- Independent stage check: (64, 11): a and b have the same digit length is True; use xor; 64 xor 11 = 75.
+- The boxed answer is 75.
+
+\boxed{75}

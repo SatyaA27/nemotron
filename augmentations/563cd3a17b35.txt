@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (13, 36) -> -85
+2. (64, 30) -> -191
+3. (47, 48) -> -65
+4. (64, 19) -> -169
+5. (66, 4) -> -7
+6. (5, 21) -> -13
+
+Query:
+(62, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=-2, b=-3 -> if a and b have the same digit length then xor; otherwise mod.
+2. if x has at least 2 digits then xor; otherwise mod -> affine a=-2, b=-3.
+3. if a and b have the same digit length then xor; otherwise mod -> affine a=-2, b=-3.
+4. if a and b have the same digit length then mod; otherwise xor -> affine a=-2, b=-3.
+
+Testing:
+- Candidate 1 fails: (13, 36) would map to <invalid>, but the demonstration output is -85.
+- Candidate 2 fails: (13, 36) would map to <invalid>, but the demonstration output is -85.
+- Candidate 3 checks:
+  - (13, 36): 13 xor 36 = 41; -2*41 + -3 = -85; output -85.
+  - (64, 30): 64 xor 30 = 94; -2*94 + -3 = -191; output -191.
+  - (47, 48): 47 xor 48 = 31; -2*31 + -3 = -65; output -65.
+  - Matches every demonstration.
+- Candidate 4 fails: (13, 36) would map to -29, but the demonstration output is -85.
+
+Apply:
+- (62, 21): a and b have the same digit length is True; use xor.
+- 62 xor 21 = 43.
+- -2*43 + -3 = -89.
+- Therefore (62, 21) maps to -89.
+
+Verify:
+- Independent stage check: 62 xor 21 = 43; -2*43 + -3 = -89.
+- The boxed answer is -89.
+
+\boxed{-89}

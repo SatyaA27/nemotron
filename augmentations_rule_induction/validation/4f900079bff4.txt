@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (173, 137) -> 1
+2. (221, 93) -> 0
+3. (120, 111) -> 2
+4. (233, 116) -> 3
+
+Query:
+(155, 126) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=13 -> count set bits.
+2. add -> mask bits mask=13 -> count set bits.
+3. xor -> mask bits mask=13 -> mask bits mask=7.
+4. xor -> mask bits mask=13 -> swap digits.
+5. xor -> mask bits mask=13 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (173, 137): 36 & 13 = 4; count set bits(4) = 1; output 1.
+  - (221, 93): 128 & 13 = 0; count set bits(0) = 0; output 0.
+  - (120, 111): 23 & 13 = 5; count set bits(5) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (221, 93) would map to 1, but the demonstration output is 0.
+- Candidate 3 fails: (173, 137) would map to 4, but the demonstration output is 1.
+- Candidate 4 fails: (173, 137) would map to 4, but the demonstration output is 1.
+- Candidate 5 fails: (173, 137) would map to 4, but the demonstration output is 1.
+
+Apply:
+- 155 xor 126 = 229.
+- 229 & 13 = 5.
+- count set bits(5) = 2.
+- Therefore (155, 126) maps to 2.
+
+Verify:
+- Independent stage check: 229 & 13 = 5; count set bits(5) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

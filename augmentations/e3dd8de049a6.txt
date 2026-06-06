@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (90, 17) -> 0
+2. (54, 27) -> 4
+3. (63, 52) -> 8
+4. (17, 61) -> 2
+
+Query:
+(62, 54) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=7 -> left shift shift=1.
+2. and -> digit sum -> left shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (90, 17): 16 & 7 = 0; 0 << 1 = 0; output 0.
+  - (54, 27): 18 & 7 = 2; 2 << 1 = 4; output 4.
+  - (63, 52): 52 & 7 = 4; 4 << 1 = 8; output 8.
+  - Matches every demonstration.
+- Candidate 2 fails: (90, 17) would map to 14, but the demonstration output is 0.
+
+Apply:
+- 62 and 54 = 54.
+- 54 & 7 = 6.
+- 6 << 1 = 12.
+- Therefore (62, 54) maps to 12.
+
+Verify:
+- Independent stage check: 54 & 7 = 6; 6 << 1 = 12.
+- The boxed answer is 12.
+
+\boxed{12}

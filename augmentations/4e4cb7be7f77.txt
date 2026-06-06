@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1035, 2211) -> 3
+2. (3567, 3820) -> 4
+3. (3280, 456) -> 2
+4. (1986, 50) -> 1
+
+Query:
+(6167, 4254) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=5 -> mod.
+2. abs diff -> count set bits width=5.
+3. mod -> count set bits width=5.
+4. mod -> reverse digits.
+5. or -> count set bits width=5.
+
+Testing:
+- Candidate 1 fails: (1035, 2211) would map to <invalid>, but the demonstration output is 3.
+- Candidate 2 fails: (1035, 2211) would map to 2, but the demonstration output is 3.
+- Candidate 3 checks:
+  - (1035, 2211): 1035 mod 2211 = 1035; count set bits(1035) = 3; output 3.
+  - (3567, 3820): 3567 mod 3820 = 3567; count set bits(3567) = 4; output 4.
+  - (3280, 456): 3280 mod 456 = 88; count set bits(88) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 4 fails: (1035, 2211) would map to 5301, but the demonstration output is 3.
+- Candidate 5 fails: (1986, 50) would map to 2, but the demonstration output is 1.
+
+Apply:
+- 6167 mod 4254 = 1913.
+- count set bits(1913) = 3.
+- Therefore (6167, 4254) maps to 3.
+
+Verify:
+- Independent stage check: 6167 mod 4254 = 1913; count set bits(1913) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

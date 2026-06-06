@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6001 -> 1
+2. 1227 -> 3
+3. 5888 -> 7
+4. 8349 -> 6
+
+Query:
+4468 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> right shift shift=2.
+2. right shift shift=2 -> digit sum.
+3. reverse digits -> right shift shift=2.
+4. digit sum -> right shift shift=2.
+5. swap digits -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: 6001 would map to 3000, but the demonstration output is 1.
+- Candidate 2 fails: 6001 would map to 6, but the demonstration output is 1.
+- Candidate 3 fails: 6001 would map to 251, but the demonstration output is 1.
+- Candidate 4 checks:
+  - 6001: digit sum(6001) = 7; 7 >> 2 = 1; output 1.
+  - 1227: digit sum(1227) = 12; 12 >> 2 = 3; output 3.
+  - 5888: digit sum(5888) = 29; 29 >> 2 = 7; output 7.
+  - Matches every demonstration.
+- Candidate 5 fails: 6001 would map to 251, but the demonstration output is 1.
+
+Apply:
+- digit sum(4468) = 22.
+- 22 >> 2 = 5.
+- Therefore 4468 maps to 5.
+
+Verify:
+- Independent stage check: digit sum(4468) = 22; 22 >> 2 = 5.
+- The boxed answer is 5.
+
+\boxed{5}

@@ -1,0 +1,140 @@
+{
+  "ambiguity_reason": "",
+  "answer": "11",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> reverse bits width=4",
+    "and -> reverse bits width=4",
+    "multiply -> count set bits width=8",
+    "abs diff -> reverse bits width=4",
+    "multiply -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      63,
+      40
+    ],
+    [
+      70,
+      27
+    ],
+    [
+      31,
+      22
+    ],
+    [
+      48,
+      46
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      54,
+      58
+    ]
+  ],
+  "demonstration_outputs": [
+    "1",
+    "4",
+    "5",
+    "0",
+    "6",
+    "3"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "multiply -> reverse bits width=4"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "49c21d90f99e",
+  "prompt_style": "plain",
+  "query_input": [
+    101,
+    41
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(101, 41)",
+      "output": "4141",
+      "stage": "multiply",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "4141",
+      "output": "11",
+      "stage": "reverse bits width=4",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "multiply -> reverse bits width=4",
+  "rule_primitives": [
+    "multiply",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "multiply",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "multiply_then_reverse_bits"
+}

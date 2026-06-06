@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (57, 1) -> 294
+2. (80, 47) -> 644
+3. (44, 42) -> 39
+4. (15, 8) -> 84
+5. (32, 44) -> 69
+6. (55, 40) -> 164
+7. (68, 7) -> 364
+
+Query:
+(14, 24) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then xor; otherwise or -> affine a=5, b=9.
+2. if a and b have the same digit length then xor; otherwise or -> digit product.
+3. if a and b have the same digit length then xor; otherwise or -> affine a=5, b=9.
+4. if a and b have the same digit length then xor; otherwise or -> swap digits.
+5. if a and b have the same digit length then or; otherwise xor -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 fails: (57, 1) would map to <invalid>, but the demonstration output is 294.
+- Candidate 2 fails: (57, 1) would map to 35, but the demonstration output is 294.
+- Candidate 3 checks:
+  - (57, 1): 57 or 1 = 57; 5*57 + 9 = 294; output 294.
+  - (80, 47): 80 xor 47 = 127; 5*127 + 9 = 644; output 644.
+  - (44, 42): 44 xor 42 = 6; 5*6 + 9 = 39; output 39.
+  - Matches every demonstration.
+- Candidate 4 fails: (57, 1) would map to 75, but the demonstration output is 294.
+- Candidate 5 fails: (57, 1) would map to 289, but the demonstration output is 294.
+
+Apply:
+- (14, 24): a and b have the same digit length is True; use xor.
+- 14 xor 24 = 22.
+- 5*22 + 9 = 119.
+- Therefore (14, 24) maps to 119.
+
+Verify:
+- Independent stage check: 14 xor 24 = 22; 5*22 + 9 = 119.
+- The boxed answer is 119.
+
+\boxed{119}

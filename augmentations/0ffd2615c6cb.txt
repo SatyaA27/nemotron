@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2383, 2736) -> 8414
+2. (5298, 4909) -> 208
+3. (9037, 4811) -> 7306
+4. (9025, 1062) -> 209
+5. (7638, 1501) -> 8007
+6. (5751, 2735) -> 559
+
+Query:
+(4377, 2516) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse digits.
+2. add -> reverse digits.
+3. mod -> reverse digits.
+4. digit product pair -> reverse digits.
+5. or -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (2383, 2736) would map to 353, but the demonstration output is 8414.
+- Candidate 2 fails: (2383, 2736) would map to 9115, but the demonstration output is 8414.
+- Candidate 3 fails: (2383, 2736) would map to 3832, but the demonstration output is 8414.
+- Candidate 4 checks:
+  - (2383, 2736): 2383 digit_product_pair 2736 = 4148; reverse digits(4148) = 8414; output 8414.
+  - (5298, 4909): 5298 digit_product_pair 4909 = 802; reverse digits(802) = 208; output 208.
+  - (9037, 4811): 9037 digit_product_pair 4811 = 6037; reverse digits(6037) = 7306; output 7306.
+  - Matches every demonstration.
+- Candidate 5 fails: (2383, 2736) would map to 1703, but the demonstration output is 8414.
+
+Apply:
+- 4377 digit_product_pair 2516 = 8572.
+- reverse digits(8572) = 2758.
+- Therefore (4377, 2516) maps to 2758.
+
+Verify:
+- Independent stage check: 4377 digit_product_pair 2516 = 8572; reverse digits(8572) = 2758.
+- The boxed answer is 2758.
+
+\boxed{2758}

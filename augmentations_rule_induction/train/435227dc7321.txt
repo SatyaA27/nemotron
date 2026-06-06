@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (44, 32) -> 2
+2. (39, 24) -> 5
+3. (19, 11) -> 4
+4. (88, 40) -> 0
+5. (119, 10) -> 1
+6. (93, 56) -> 3
+
+Query:
+(62, 7) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> count set bits width=5.
+2. add -> reverse digits.
+3. count set bits width=5 -> add.
+4. add -> count set bits width=5.
+5. add -> digit sum.
+
+Testing:
+- Candidate 1 fails: (88, 40) would map to 2, but the demonstration output is 0.
+- Candidate 2 fails: (44, 32) would map to 67, but the demonstration output is 2.
+- Candidate 3 fails: (44, 32) would map to <invalid>, but the demonstration output is 2.
+- Candidate 4 checks:
+  - (44, 32): 44 + 32 = 76; count set bits(76) = 2; output 2.
+  - (39, 24): 39 + 24 = 63; count set bits(63) = 5; output 5.
+  - (19, 11): 19 + 11 = 30; count set bits(30) = 4; output 4.
+  - Matches every demonstration.
+- Candidate 5 fails: (44, 32) would map to 13, but the demonstration output is 2.
+
+Apply:
+- 62 + 7 = 69.
+- count set bits(69) = 2.
+- Therefore (62, 7) maps to 2.
+
+Verify:
+- Independent stage check: 62 + 7 = 69; count set bits(69) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1244, 3107) -> 13
+2. (2660, 2000) -> 4
+3. (3264, 4382) -> 24
+4. (9202, 2785) -> 12
+5. (6235, 248) -> 6
+6. (9361, 2370) -> 19
+7. (6160, 3422) -> 14
+
+Query:
+(2900, 255) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum.
+2. digit product pair -> digit sum.
+
+Testing:
+- Candidate 1 fails: (1244, 3107) would map to 31, but the demonstration output is 13.
+- Candidate 2 checks:
+  - (1244, 3107): 1244 digit_product_pair 3107 = 3208; digit sum(3208) = 13; output 13.
+  - (2660, 2000): 2660 digit_product_pair 2000 = 4000; digit sum(4000) = 4; output 4.
+  - (3264, 4382): 3264 digit_product_pair 4382 = 2688; digit sum(2688) = 24; output 24.
+  - Matches every demonstration.
+
+Apply:
+- 2900 digit_product_pair 255 = 800.
+- digit sum(800) = 8.
+- Therefore (2900, 255) maps to 8.
+
+Verify:
+- Independent stage check: 2900 digit_product_pair 255 = 800; digit sum(800) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

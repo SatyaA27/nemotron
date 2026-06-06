@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (247, 111) -> 46
+2. (163, 115) -> 32
+3. (102, 4) -> 28
+4. (246, 72) -> 37
+
+Query:
+(178, 73) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-8 -> digit sum.
+2. multiply -> square offset b=-8 -> mask bits mask=7.
+3. multiply -> square offset b=-8 -> affine a=2, b=1.
+4. add -> square offset b=-8 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (247, 111): 27417^2 + -8 = 751691881; digit sum(751691881) = 46; output 46.
+  - (163, 115): 18745^2 + -8 = 351375017; digit sum(351375017) = 32; output 32.
+  - (102, 4): 408^2 + -8 = 166456; digit sum(166456) = 28; output 28.
+  - Matches every demonstration.
+- Candidate 2 fails: (247, 111) would map to 1, but the demonstration output is 46.
+- Candidate 3 fails: (247, 111) would map to 1503383763, but the demonstration output is 46.
+- Candidate 4 fails: (247, 111) would map to 23, but the demonstration output is 46.
+
+Apply:
+- 178 * 73 = 12994.
+- 12994^2 + -8 = 168844028.
+- digit sum(168844028) = 41.
+- Therefore (178, 73) maps to 41.
+
+Verify:
+- Independent stage check: 12994^2 + -8 = 168844028; digit sum(168844028) = 41.
+- The boxed answer is 41.
+
+\boxed{41}

@@ -1,0 +1,182 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-21",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x is odd then left shift shift=2; otherwise right shift shift=2 -> affine a=2, b=-7",
+    "if x has at least 2 digits then left shift shift=2; otherwise right shift shift=2 -> affine a=2, b=-7",
+    "affine a=2, b=-7 -> if x is odd then left shift shift=2; otherwise right shift shift=2",
+    "if x is odd then left shift shift=2; otherwise right shift shift=2 -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    75,
+    -8,
+    78,
+    39,
+    -17,
+    6,
+    84
+  ],
+  "demonstration_outputs": [
+    "593",
+    "-11",
+    "31",
+    "305",
+    "-143",
+    "-5",
+    "35"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is odd then left shift shift=2; otherwise right shift shift=2 -> affine a=2, b=-7"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "prompt_hash": "42d9e304de58",
+  "prompt_style": "plain",
+  "query_input": -26,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "false",
+      "input": "-26",
+      "output": "-7",
+      "stage": "if x is odd then left shift shift=2; otherwise right shift shift=2",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-7",
+      "output": "-21",
+      "stage": "affine a=2, b=-7",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then left shift shift=2; otherwise right shift shift=2 -> affine a=2, b=-7",
+  "rule_primitives": [
+    "affine",
+    "left_shift",
+    "right_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "right_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 2
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 2,
+          "b": -7
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_odd_left_shift_right_shift_then_affine"
+}

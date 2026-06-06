@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 76 -> 4
+2. 39 -> 3
+3. -1 -> 1
+4. 1 -> 0
+5. 12 -> 3
+
+Query:
+74 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x has at least 2 digits then digit sum; otherwise right shift shift=1 -> digit sum.
+2. if x has at least 2 digits then digit sum; otherwise right shift shift=1 -> swap digits.
+3. digit sum -> if x has at least 2 digits then digit sum; otherwise right shift shift=1.
+4. if a and b have the same digit length then digit sum; otherwise right shift shift=1 -> digit sum.
+5. if x is odd then digit sum; otherwise right shift shift=1 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 76: digit sum(76) = 13; digit sum(13) = 4; output 4.
+  - 39: digit sum(39) = 12; digit sum(12) = 3; output 3.
+  - -1: -1 >> 1 = -1; digit sum(-1) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 2 fails: 76 would map to 31, but the demonstration output is 4.
+- Candidate 3 fails: -1 would map to 0, but the demonstration output is 1.
+- Candidate 4 fails: 76 would map to <invalid>, but the demonstration output is 4.
+- Candidate 5 fails: 76 would map to 11, but the demonstration output is 4.
+
+Apply:
+- 74: x has at least 2 digits is True; use digit sum.
+- digit sum(74) = 11.
+- digit sum(11) = 2.
+- Therefore 74 maps to 2.
+
+Verify:
+- Independent stage check: digit sum(74) = 11; digit sum(11) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

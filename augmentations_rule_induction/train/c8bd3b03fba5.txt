@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 7974 -> 5289
+2. 3891 -> 645
+3. 7081 -> -3
+4. 3151 -> 42
+5. 3438 -> 861
+
+Query:
+1760 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit sum -> affine a=3, b=-3.
+2. swap digits -> digit product -> affine a=3, b=-3.
+3. swap digits -> affine a=2, b=1 -> affine a=3, b=-3.
+
+Testing:
+- Candidate 1 fails: 7974 would map to 78, but the demonstration output is 5289.
+- Candidate 2 checks:
+  - 7974: digit product(4977) = 1764; 3*1764 + -3 = 5289; output 5289.
+  - 3891: digit product(1893) = 216; 3*216 + -3 = 645; output 645.
+  - 7081: digit product(1087) = 0; 3*0 + -3 = -3; output -3.
+  - Matches every demonstration.
+- Candidate 3 fails: 7974 would map to 29862, but the demonstration output is 5289.
+
+Apply:
+- swap digits(1760) = 761.
+- digit product(761) = 42.
+- 3*42 + -3 = 123.
+- Therefore 1760 maps to 123.
+
+Verify:
+- Independent stage check: digit product(761) = 42; 3*42 + -3 = 123.
+- The boxed answer is 123.
+
+\boxed{123}

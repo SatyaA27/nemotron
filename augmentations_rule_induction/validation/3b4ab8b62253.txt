@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (72, 60) -> 1
+2. (155, 39) -> 3
+3. (183, 1) -> 2
+4. (122, 24) -> 2
+5. (72, 28) -> 1
+
+Query:
+(93, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 3 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> affine a=2, b=1 -> count set bits.
+2. add -> mask bits mask=11 -> count set bits.
+3. or -> mask bits mask=11 -> count set bits.
+
+Testing:
+- Candidate 1 fails: (72, 60) would map to 6, but the demonstration output is 1.
+- Candidate 2 fails: (72, 60) would map to 0, but the demonstration output is 1.
+- Candidate 3 checks:
+  - (72, 60): 124 & 11 = 8; count set bits(8) = 1; output 1.
+  - (155, 39): 191 & 11 = 11; count set bits(11) = 3; output 3.
+  - (183, 1): 183 & 11 = 3; count set bits(3) = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- 93 or 4 = 93.
+- 93 & 11 = 9.
+- count set bits(9) = 2.
+- Therefore (93, 4) maps to 2.
+
+Verify:
+- Independent stage check: 93 & 11 = 9; count set bits(9) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

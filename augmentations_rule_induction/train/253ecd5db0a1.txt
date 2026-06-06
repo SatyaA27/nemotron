@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5913, 247) -> 13
+2. (9117, 705) -> 21
+3. (8958, 2894) -> 17
+4. (2262, 2598) -> 18
+5. (6771, 4278) -> 15
+6. (7857, 1531) -> 28
+7. (6858, 190) -> 19
+
+Query:
+(1498, 1716) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> count set bits width=8.
+2. add -> swap digits.
+3. add -> digit sum.
+4. mod -> digit sum.
+5. or -> digit sum.
+
+Testing:
+- Candidate 1 fails: (5913, 247) would map to 1, but the demonstration output is 13.
+- Candidate 2 fails: (5913, 247) would map to 166, but the demonstration output is 13.
+- Candidate 3 checks:
+  - (5913, 247): 5913 + 247 = 6160; digit sum(6160) = 13; output 13.
+  - (9117, 705): 9117 + 705 = 9822; digit sum(9822) = 21; output 21.
+  - (8958, 2894): 8958 + 2894 = 11852; digit sum(11852) = 17; output 17.
+  - Matches every demonstration.
+- Candidate 4 fails: (5913, 247) would map to 7, but the demonstration output is 13.
+- Candidate 5 fails: (5913, 247) would map to 14, but the demonstration output is 13.
+
+Apply:
+- 1498 + 1716 = 3214.
+- digit sum(3214) = 10.
+- Therefore (1498, 1716) maps to 10.
+
+Verify:
+- Independent stage check: 1498 + 1716 = 3214; digit sum(3214) = 10.
+- The boxed answer is 10.
+
+\boxed{10}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 82 -> 10
+2. 70 -> 7
+3. -5 -> 23
+4. 44 -> 8
+5. -1 -> -1
+6. 5 -> 5
+
+Query:
+94 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit sum; otherwise square offset b=-2.
+2. if a and b have the same digit length then digit sum; otherwise square offset b=-2.
+3. if x is nonnegative then square offset b=-2; otherwise digit sum.
+4. if x is nonnegative then digit sum; otherwise square offset b=-2.
+
+Testing:
+- Candidate 1 fails: 82 would map to 6722, but the demonstration output is 10.
+- Candidate 2 fails: 82 would map to <invalid>, but the demonstration output is 10.
+- Candidate 3 fails: 82 would map to 6722, but the demonstration output is 10.
+- Candidate 4 checks:
+  - 82: 82: x is nonnegative is True; use digit sum; digit sum(82) = 10; output 10.
+  - 70: 70: x is nonnegative is True; use digit sum; digit sum(70) = 7; output 7.
+  - -5: -5: x is nonnegative is False; use square offset b=-2; -5^2 + -2 = 23; output 23.
+  - Matches every demonstration.
+
+Apply:
+- 94: x is nonnegative is True; use digit sum.
+- digit sum(94) = 13.
+- Therefore 94 maps to 13.
+
+Verify:
+- Independent stage check: 94: x is nonnegative is True; use digit sum; digit sum(94) = 13.
+- The boxed answer is 13.
+
+\boxed{13}

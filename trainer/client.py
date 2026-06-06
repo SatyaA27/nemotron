@@ -126,7 +126,6 @@ class TrainingClient:
             await self._modal_remote.save_checkpoint.remote.aio(path="/adapter/weights")
 
 
-
 class ServiceClient:
     """ServiceClient that supports both tinker and modal backends."""
 

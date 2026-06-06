@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 75 -> 52
+2. -4 -> 96
+3. 67 -> 56
+4. -2 -> 48
+5. 46 -> 44
+6. 0 -> 32
+
+Query:
+-17 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then digit sum; otherwise square offset b=7 -> affine a=4, b=4.
+2. if x is nonnegative then digit sum; otherwise square offset b=7 -> affine a=4, b=4.
+3. if x has at least 2 digits then digit sum; otherwise square offset b=7 -> affine a=4, b=4.
+
+Testing:
+- Candidate 1 fails: 46 would map to 8496, but the demonstration output is 44.
+- Candidate 2 fails: 0 would map to 4, but the demonstration output is 32.
+- Candidate 3 checks:
+  - 75: digit sum(75) = 12; 4*12 + 4 = 52; output 52.
+  - -4: -4^2 + 7 = 23; 4*23 + 4 = 96; output 96.
+  - 67: digit sum(67) = 13; 4*13 + 4 = 56; output 56.
+  - Matches every demonstration.
+
+Apply:
+- -17: x has at least 2 digits is True; use digit sum.
+- digit sum(-17) = 8.
+- 4*8 + 4 = 36.
+- Therefore -17 maps to 36.
+
+Verify:
+- Independent stage check: digit sum(-17) = 8; 4*8 + 4 = 36.
+- The boxed answer is 36.
+
+\boxed{36}

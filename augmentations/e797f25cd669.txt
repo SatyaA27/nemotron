@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (113, 28) -> 6
+2. (30, 48) -> 15
+3. (66, 17) -> 11
+4. (67, 45) -> 4
+5. (41, 26) -> 13
+6. (118, 2) -> 3
+7. (14, 22) -> 9
+
+Query:
+(24, 20) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum.
+2. add -> count set bits width=8.
+3. and -> digit sum.
+4. or -> digit sum.
+5. add -> digit sum.
+
+Testing:
+- Candidate 1 fails: (113, 28) would map to 14, but the demonstration output is 6.
+- Candidate 2 fails: (113, 28) would map to 4, but the demonstration output is 6.
+- Candidate 3 fails: (113, 28) would map to 7, but the demonstration output is 6.
+- Candidate 4 fails: (113, 28) would map to 8, but the demonstration output is 6.
+- Candidate 5 checks:
+  - (113, 28): 113 + 28 = 141; digit sum(141) = 6; output 6.
+  - (30, 48): 30 + 48 = 78; digit sum(78) = 15; output 15.
+  - (66, 17): 66 + 17 = 83; digit sum(83) = 11; output 11.
+  - Matches every demonstration.
+
+Apply:
+- 24 + 20 = 44.
+- digit sum(44) = 8.
+- Therefore (24, 20) maps to 8.
+
+Verify:
+- Independent stage check: 24 + 20 = 44; digit sum(44) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

@@ -1,0 +1,134 @@
+{
+  "ambiguity_reason": "",
+  "answer": "31",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "digit sum pair -> digit product",
+    "digit sum pair -> count set bits width=8",
+    "and -> reverse bits width=6",
+    "digit sum pair -> reverse bits width=6"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      27,
+      61
+    ],
+    [
+      82,
+      37
+    ],
+    [
+      98,
+      14
+    ],
+    [
+      47,
+      6
+    ],
+    [
+      6,
+      50
+    ]
+  ],
+  "demonstration_outputs": [
+    "6",
+    "50",
+    "16",
+    "53",
+    "7"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> reverse bits width=6"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "prompt_hash": "a96b680f2e47",
+  "prompt_style": "plain",
+  "query_input": [
+    22,
+    40
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(22, 40)",
+      "output": "62",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "62",
+      "output": "31",
+      "stage": "reverse bits width=6",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> reverse bits width=6",
+  "rule_primitives": [
+    "digit_sum_pair",
+    "reverse_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_bits",
+        "params": {
+          "width": 6
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_sum_pair_then_reverse_bits"
+}

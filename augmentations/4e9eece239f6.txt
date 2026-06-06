@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8909, 3753) -> 21
+2. (5396, 1210) -> 2
+3. (4707, 2015) -> 23
+4. (8868, 4025) -> 4
+5. (5280, 4462) -> 0
+6. (9863, 2126) -> 8
+
+Query:
+(7543, 3081) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> reverse bits width=5.
+2. multiply -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (8909, 3753): 8909 * 3753 = 33435477; reverse bits(33435477) = 21; output 21.
+  - (5396, 1210): 5396 * 1210 = 6529160; reverse bits(6529160) = 2; output 2.
+  - (4707, 2015): 4707 * 2015 = 9484605; reverse bits(9484605) = 23; output 23.
+  - Matches every demonstration.
+- Candidate 2 fails: (8909, 3753) would map to 105840, but the demonstration output is 21.
+
+Apply:
+- 7543 * 3081 = 23239983.
+- reverse bits(23239983) = 30.
+- Therefore (7543, 3081) maps to 30.
+
+Verify:
+- Independent stage check: 7543 * 3081 = 23239983; reverse bits(23239983) = 30.
+- The boxed answer is 30.
+
+\boxed{30}

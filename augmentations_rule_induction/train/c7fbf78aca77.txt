@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 3961 -> 2297
+2. 6786 -> 27531
+3. 4029 -> 8508
+4. 9296 -> 29581
+5. 3412 -> 4286
+6. 1550 -> 13
+
+Query:
+7085 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=1 -> swap digits.
+2. left shift shift=1 -> digit product.
+3. left shift shift=1 -> reverse digits.
+4. left shift shift=1 -> mask bits mask=7.
+5. left shift shift=1 -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 3961 would map to 2927, but the demonstration output is 2297.
+- Candidate 2 fails: 3961 would map to 252, but the demonstration output is 2297.
+- Candidate 3 checks:
+  - 3961: 3961 << 1 = 7922; reverse digits(7922) = 2297; output 2297.
+  - 6786: 6786 << 1 = 13572; reverse digits(13572) = 27531; output 27531.
+  - 4029: 4029 << 1 = 8058; reverse digits(8058) = 8508; output 8508.
+  - Matches every demonstration.
+- Candidate 4 fails: 3961 would map to 2, but the demonstration output is 2297.
+- Candidate 5 fails: 3961 would map to 5, but the demonstration output is 2297.
+
+Apply:
+- 7085 << 1 = 14170.
+- reverse digits(14170) = 7141.
+- Therefore 7085 maps to 7141.
+
+Verify:
+- Independent stage check: 7085 << 1 = 14170; reverse digits(14170) = 7141.
+- The boxed answer is 7141.
+
+\boxed{7141}

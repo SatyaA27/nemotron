@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (46, 37) -> 1
+2. (1, 1) -> 0
+3. (108, 46) -> 36
+4. (105, 35) -> 28
+5. (92, 39) -> 6
+6. (98, 29) -> 14
+7. (83, 10) -> 72
+
+Query:
+(47, 24) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit product.
+2. xor -> digit product.
+3. xor -> reverse digits.
+4. or -> digit product.
+5. xor -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: (46, 37) would map to 0, but the demonstration output is 1.
+- Candidate 2 checks:
+  - (46, 37): 46 xor 37 = 11; digit product(11) = 1; output 1.
+  - (1, 1): 1 xor 1 = 0; digit product(0) = 0; output 0.
+  - (108, 46): 108 xor 46 = 66; digit product(66) = 36; output 36.
+  - Matches every demonstration.
+- Candidate 3 fails: (46, 37) would map to 11, but the demonstration output is 1.
+- Candidate 4 fails: (46, 37) would map to 28, but the demonstration output is 1.
+- Candidate 5 fails: (46, 37) would map to 23, but the demonstration output is 1.
+
+Apply:
+- 47 xor 24 = 55.
+- digit product(55) = 25.
+- Therefore (47, 24) maps to 25.
+
+Verify:
+- Independent stage check: 47 xor 24 = 55; digit product(55) = 25.
+- The boxed answer is 25.
+
+\boxed{25}

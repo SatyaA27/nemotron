@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 74 ? -> 305
+2. 75 ? -> 309
+3. 31 ? -> 133
+4. 20 ? -> 89
+
+Query:
+6 ? -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7.
+2. affine a=4, b=9.
+3. digit product.
+4. count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 74 would map to 2, but the demonstration output is 305.
+- Candidate 2 checks:
+  - 74: 4*74 + 9 = 305; output 305.
+  - 75: 4*75 + 9 = 309; output 309.
+  - 31: 4*31 + 9 = 133; output 133.
+  - Matches every demonstration.
+- Candidate 3 fails: 74 would map to 28, but the demonstration output is 305.
+- Candidate 4 fails: 74 would map to 3, but the demonstration output is 305.
+
+Apply:
+- 4*6 + 9 = 33.
+- Therefore 6 ? maps to 33.
+
+Verify:
+- Independent stage check: 4*6 + 9 = 33.
+- The boxed answer is 33.
+
+\boxed{33}

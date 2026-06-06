@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (52, 1) -> 17
+2. (73, 10) -> 29
+3. (38, 38) -> 23
+4. (91, 10) -> 11
+5. (36, 27) -> 25
+
+Query:
+(30, 31) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=7 -> digit sum.
+2. and -> square offset b=7 -> digit sum.
+3. mod -> square offset b=7 -> digit sum.
+4. add -> square offset b=7 -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (52, 1): 53^2 + 7 = 2816; digit sum(2816) = 17; output 17.
+  - (73, 10): 83^2 + 7 = 6896; digit sum(6896) = 29; output 29.
+  - (38, 38): 76^2 + 7 = 5783; digit sum(5783) = 23; output 23.
+  - Matches every demonstration.
+- Candidate 2 fails: (52, 1) would map to 7, but the demonstration output is 17.
+- Candidate 3 fails: (52, 1) would map to 7, but the demonstration output is 17.
+- Candidate 4 fails: (52, 1) would map to 6182, but the demonstration output is 17.
+
+Apply:
+- 30 + 31 = 61.
+- 61^2 + 7 = 3728.
+- digit sum(3728) = 20.
+- Therefore (30, 31) maps to 20.
+
+Verify:
+- Independent stage check: 61^2 + 7 = 3728; digit sum(3728) = 20.
+- The boxed answer is 20.
+
+\boxed{20}

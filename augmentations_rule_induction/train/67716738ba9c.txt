@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 97 -> 3
+2. 75 -> 4
+3. 31 -> 5
+4. 68 -> 2
+5. 111 -> 6
+6. 15 -> 4
+7. 2 -> 1
+
+Query:
+25 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. affine a=2, b=1.
+3. digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 97: count set bits(97) = 3; output 3.
+  - 75: count set bits(75) = 4; output 4.
+  - 31: count set bits(31) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: 97 would map to 195, but the demonstration output is 3.
+- Candidate 3 fails: 97 would map to 16, but the demonstration output is 3.
+
+Apply:
+- count set bits(25) = 3.
+- Therefore 25 maps to 3.
+
+Verify:
+- Independent stage check: count set bits(25) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

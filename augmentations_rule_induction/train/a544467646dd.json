@@ -1,0 +1,123 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3535",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "xor -> mask bits mask=7",
+    "xor -> count set bits width=8",
+    "xor -> swap digits",
+    "or -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      5619,
+      1273
+    ],
+    [
+      9575,
+      1863
+    ],
+    [
+      2040,
+      331
+    ],
+    [
+      8042,
+      1331
+    ]
+  ],
+  "demonstration_outputs": [
+    "2364",
+    "6738",
+    "5711",
+    "5746"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "5864f6b819d1",
+  "prompt_style": "plain",
+  "query_input": [
+    5356,
+    369
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5356, 369)",
+      "output": "5533",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5533",
+      "output": "3535",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> swap digits",
+  "rule_primitives": [
+    "swap_digits",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_swap_digits"
+}

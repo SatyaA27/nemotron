@@ -1,0 +1,116 @@
+{
+  "ambiguity_reason": "",
+  "answer": "564010",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "reverse digits -> count set bits width=8",
+    "reverse digits -> square offset b=9"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    137,
+    269,
+    237,
+    169,
+    212,
+    138
+  ],
+  "demonstration_outputs": [
+    "534370",
+    "925453",
+    "535833",
+    "923530",
+    "44953",
+    "690570"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "reverse digits -> square offset b=9"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 9
+        }
+      }
+    ]
+  },
+  "prompt_hash": "2ae7d9246752",
+  "prompt_style": "plain",
+  "query_input": 157,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "157",
+      "output": "751",
+      "stage": "reverse digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "751",
+      "output": "564010",
+      "stage": "square offset b=9",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "composition",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 9
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "reverse digits -> square offset b=9",
+  "rule_primitives": [
+    "reverse_digits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": 9
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "reverse_then_square"
+}

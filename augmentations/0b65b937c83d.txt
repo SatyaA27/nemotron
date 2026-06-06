@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 70 ? $ -> 412
+2. 32 ? $ -> 1
+3. 20 ? $ -> 46
+4. 97 ? $ -> 592
+5. 40 ? $ -> 421
+
+Query:
+87 ? $ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> affine a=3, b=4.
+2. affine a=3, b=4 -> reverse digits.
+3. mask bits mask=7 -> reverse digits.
+4. affine a=3, b=4 -> digit product.
+5. affine a=3, b=4 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 70 would map to 25, but the demonstration output is 412.
+- Candidate 2 checks:
+  - 70: 3*70 + 4 = 214; reverse digits(214) = 412; output 412.
+  - 32: 3*32 + 4 = 100; reverse digits(100) = 1; output 1.
+  - 20: 3*20 + 4 = 64; reverse digits(64) = 46; output 46.
+  - Matches every demonstration.
+- Candidate 3 fails: 70 would map to 6, but the demonstration output is 412.
+- Candidate 4 fails: 70 would map to 8, but the demonstration output is 412.
+- Candidate 5 fails: 70 would map to 7, but the demonstration output is 412.
+
+Apply:
+- 3*87 + 4 = 265.
+- reverse digits(265) = 562.
+- Therefore 87 ? $ maps to 562.
+
+Verify:
+- Independent stage check: 3*87 + 4 = 265; reverse digits(265) = 562.
+- The boxed answer is 562.
+
+\boxed{562}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8401, 1063) -> 4731
+2. (7029, 1637) -> 4026
+3. (6705, 1143) -> 3899
+4. (5021, 1096) -> 3054
+
+Query:
+(6950, 3544) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> right shift shift=1.
+2. or -> reverse digits.
+3. or -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (8401, 1063): 8401 or 1063 = 9463; 9463 >> 1 = 4731; output 4731.
+  - (7029, 1637): 7029 or 1637 = 8053; 8053 >> 1 = 4026; output 4026.
+  - (6705, 1143): 6705 or 1143 = 7799; 7799 >> 1 = 3899; output 3899.
+  - Matches every demonstration.
+- Candidate 2 fails: (8401, 1063) would map to 3649, but the demonstration output is 4731.
+- Candidate 3 fails: (8401, 1063) would map to 3469, but the demonstration output is 4731.
+
+Apply:
+- 6950 or 3544 = 8190.
+- 8190 >> 1 = 4095.
+- Therefore (6950, 3544) maps to 4095.
+
+Verify:
+- Independent stage check: 6950 or 3544 = 8190; 8190 >> 1 = 4095.
+- The boxed answer is 4095.
+
+\boxed{4095}

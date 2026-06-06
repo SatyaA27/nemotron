@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 3159 -> 279
+2. 1229 -> 81
+3. 4357 -> 849
+4. 7104 -> 9
+
+Query:
+4800 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit product -> digit sum.
+2. reverse digits -> digit product -> affine a=2, b=9.
+3. reverse digits -> affine a=2, b=1 -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 fails: 3159 would map to 9, but the demonstration output is 279.
+- Candidate 2 checks:
+  - 3159: digit product(9513) = 135; 2*135 + 9 = 279; output 279.
+  - 1229: digit product(9221) = 36; 2*36 + 9 = 81; output 81.
+  - 4357: digit product(7534) = 420; 2*420 + 9 = 849; output 849.
+  - Matches every demonstration.
+- Candidate 3 fails: 3159 would map to 38063, but the demonstration output is 279.
+
+Apply:
+- reverse digits(4800) = 84.
+- digit product(84) = 32.
+- 2*32 + 9 = 73.
+- Therefore 4800 maps to 73.
+
+Verify:
+- Independent stage check: digit product(84) = 32; 2*32 + 9 = 73.
+- The boxed answer is 73.
+
+\boxed{73}

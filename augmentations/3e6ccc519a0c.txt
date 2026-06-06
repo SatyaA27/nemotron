@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7, 35) -> 39
+2. (32, 47) -> 164
+3. (61, 35) -> 10679
+4. (34, 17) -> 2894
+5. (63, 27) -> 8509
+6. (43, 1) -> 219
+7. (35, 28) -> 4904
+
+Query:
+(92, 12) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise mod -> affine a=5, b=4.
+2. if x is nonnegative then multiply; otherwise mod -> affine a=5, b=4.
+3. if a is greater than b then multiply; otherwise mod -> count set bits width=8.
+4. if a is greater than b then multiply; otherwise mod -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (7, 35): 7 mod 35 = 7; 5*7 + 4 = 39; output 39.
+  - (32, 47): 32 mod 47 = 32; 5*32 + 4 = 164; output 164.
+  - (61, 35): 61 * 35 = 2135; 5*2135 + 4 = 10679; output 10679.
+  - Matches every demonstration.
+- Candidate 2 fails: (7, 35) would map to <invalid>, but the demonstration output is 39.
+- Candidate 3 fails: (7, 35) would map to 3, but the demonstration output is 39.
+- Candidate 4 fails: (7, 35) would map to 7, but the demonstration output is 39.
+
+Apply:
+- (92, 12): a is greater than b is True; use multiply.
+- 92 * 12 = 1104.
+- 5*1104 + 4 = 5524.
+- Therefore (92, 12) maps to 5524.
+
+Verify:
+- Independent stage check: 92 * 12 = 1104; 5*1104 + 4 = 5524.
+- The boxed answer is 5524.
+
+\boxed{5524}

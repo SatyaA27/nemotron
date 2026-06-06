@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -13 -> -25
+2. 98 -> 72
+3. 85 -> 171
+4. 46 -> 24
+
+Query:
+-42 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then affine a=2, b=1; otherwise digit product.
+2. if x has at least 2 digits then affine a=2, b=1; otherwise digit product.
+3. if x is odd then affine a=2, b=1; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: -13 would map to <invalid>, but the demonstration output is -25.
+- Candidate 2 fails: 98 would map to 197, but the demonstration output is 72.
+- Candidate 3 checks:
+  - -13: -13: x is odd is True; use affine a=2, b=1; 2*-13 + 1 = -25; output -25.
+  - 98: 98: x is odd is False; use digit product; digit product(98) = 72; output 72.
+  - 85: 85: x is odd is True; use affine a=2, b=1; 2*85 + 1 = 171; output 171.
+  - Matches every demonstration.
+
+Apply:
+- -42: x is odd is False; use digit product.
+- digit product(-42) = 8.
+- Therefore -42 maps to 8.
+
+Verify:
+- Independent stage check: -42: x is odd is False; use digit product; digit product(-42) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

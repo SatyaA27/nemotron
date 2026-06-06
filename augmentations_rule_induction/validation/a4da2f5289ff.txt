@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (203, 46) -> 82391
+2. (215, 84) -> 67542
+3. (252, 89) -> 69642
+4. (181, 109) -> 180361
+5. (170, 7) -> 794
+
+Query:
+(208, 126) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. apply reverse digits to each input -> multiply -> digit product.
+2. apply reverse digits to each input -> mod -> reverse digits.
+3. apply reverse digits to each input -> multiply -> reverse digits.
+4. apply mask bits mask=7 to each input -> multiply -> reverse digits.
+5. apply reverse digits to each input -> add -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (203, 46) would map to 432, but the demonstration output is 82391.
+- Candidate 2 fails: (203, 46) would map to 64, but the demonstration output is 82391.
+- Candidate 3 checks:
+  - (203, 46): 302 * 64 = 19328; reverse digits(19328) = 82391; output 82391.
+  - (215, 84): 512 * 48 = 24576; reverse digits(24576) = 67542; output 67542.
+  - (252, 89): 252 * 98 = 24696; reverse digits(24696) = 69642; output 69642.
+  - Matches every demonstration.
+- Candidate 4 fails: (203, 46) would map to 81, but the demonstration output is 82391.
+- Candidate 5 fails: (203, 46) would map to 663, but the demonstration output is 82391.
+
+Apply:
+- reverse digits each input: (208, 126) -> (802, 621).
+- 802 * 621 = 498042.
+- reverse digits(498042) = 240894.
+- Therefore (208, 126) maps to 240894.
+
+Verify:
+- Independent stage check: 802 * 621 = 498042; reverse digits(498042) = 240894.
+- The boxed answer is 240894.
+
+\boxed{240894}

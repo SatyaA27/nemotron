@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -26 -> 8
+2. -42 -> 6
+3. -32 -> 5
+4. 61 -> 10
+5. 79 -> 10
+6. -40 -> 4
+
+Query:
+89 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then left shift shift=2; otherwise swap digits -> digit sum.
+2. digit sum -> if x is nonnegative then left shift shift=2; otherwise swap digits.
+3. if x is nonnegative then swap digits; otherwise left shift shift=2 -> digit sum.
+4. if x has at least 2 digits then left shift shift=2; otherwise swap digits -> digit sum.
+5. if x is nonnegative then left shift shift=2; otherwise swap digits -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - -26: swap digits(-26) = -62; digit sum(-62) = 8; output 8.
+  - -42: swap digits(-42) = -24; digit sum(-24) = 6; output 6.
+  - -32: swap digits(-32) = -23; digit sum(-23) = 5; output 5.
+  - Matches every demonstration.
+- Candidate 2 fails: -26 would map to 32, but the demonstration output is 8.
+- Candidate 3 fails: -26 would map to 5, but the demonstration output is 8.
+- Candidate 4 fails: -26 would map to 5, but the demonstration output is 8.
+- Candidate 5 fails: -26 would map to 2, but the demonstration output is 8.
+
+Apply:
+- 89: x is nonnegative is True; use left shift shift=2.
+- 89 << 2 = 356.
+- digit sum(356) = 14.
+- Therefore 89 maps to 14.
+
+Verify:
+- Independent stage check: 89 << 2 = 356; digit sum(356) = 14.
+- The boxed answer is 14.
+
+\boxed{14}

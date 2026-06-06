@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 97 -> 9416
+2. 15 -> 232
+3. 5 -> 32
+4. 74 -> 5483
+5. 94 -> 8843
+
+Query:
+2 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1.
+2. square offset b=7.
+
+Testing:
+- Candidate 1 fails: 97 would map to 195, but the demonstration output is 9416.
+- Candidate 2 checks:
+  - 97: 97^2 + 7 = 9416; output 9416.
+  - 15: 15^2 + 7 = 232; output 232.
+  - 5: 5^2 + 7 = 32; output 32.
+  - Matches every demonstration.
+
+Apply:
+- 2^2 + 7 = 11.
+- Therefore 2 maps to 11.
+
+Verify:
+- Independent stage check: 2^2 + 7 = 11.
+- The boxed answer is 11.
+
+\boxed{11}

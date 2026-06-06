@@ -1,0 +1,124 @@
+{
+  "ambiguity_reason": "",
+  "answer": "392",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "or -> affine a=2, b=1",
+    "or -> reverse digits",
+    "multiply -> reverse digits",
+    "and -> reverse digits",
+    "reverse digits -> or"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      176,
+      69
+    ],
+    [
+      244,
+      73
+    ],
+    [
+      141,
+      140
+    ],
+    [
+      275,
+      64
+    ]
+  ],
+  "demonstration_outputs": [
+    "542",
+    "352",
+    "141",
+    "933"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> reverse digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "0776b3e7effa",
+  "prompt_style": "plain",
+  "query_input": [
+    261,
+    33
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(261, 33)",
+      "output": "293",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "293",
+      "output": "392",
+      "stage": "reverse digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "or -> reverse digits",
+  "rule_primitives": [
+    "or",
+    "reverse_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "reverse_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "or_then_reverse_digits"
+}

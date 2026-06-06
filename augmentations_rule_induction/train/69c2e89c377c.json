@@ -1,0 +1,174 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "xor -> mask bits mask=3 -> digit sum",
+    "xor -> mask bits mask=3 -> reverse digits",
+    "add -> mask bits mask=3 -> left shift shift=1",
+    "xor -> mask bits mask=3 -> affine a=2, b=1",
+    "xor -> mask bits mask=3 -> left shift shift=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      69,
+      15
+    ],
+    [
+      30,
+      31
+    ],
+    [
+      57,
+      40
+    ],
+    [
+      95,
+      47
+    ],
+    [
+      62,
+      57
+    ],
+    [
+      33,
+      63
+    ],
+    [
+      88,
+      36
+    ]
+  ],
+  "demonstration_outputs": [
+    "4",
+    "2",
+    "2",
+    "0",
+    "6",
+    "4",
+    "0"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "xor -> mask bits mask=3 -> left shift shift=1"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "fdbd84b8313e",
+  "prompt_style": "plain",
+  "query_input": [
+    116,
+    14
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(116, 14)",
+      "output": "122",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "122",
+      "output": "2",
+      "stage": "mask bits mask=3",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "2",
+      "output": "4",
+      "stage": "left shift shift=1",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> mask bits mask=3 -> left shift shift=1",
+  "rule_primitives": [
+    "left_shift",
+    "mask_bits",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_mask_bits_then_left_shift"
+}

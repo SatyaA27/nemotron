@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (83, 26) -> 901
+2. (47, 43) -> 9
+3. (18, 29) -> 74
+4. (5, 22) -> 72
+5. (76, 28) -> 401
+
+Query:
+(95, 39) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=1.
+2. add -> swap digits.
+
+Testing:
+- Candidate 1 fails: (83, 26) would map to 219, but the demonstration output is 901.
+- Candidate 2 checks:
+  - (83, 26): 83 + 26 = 109; swap digits(109) = 901; output 901.
+  - (47, 43): 47 + 43 = 90; swap digits(90) = 9; output 9.
+  - (18, 29): 18 + 29 = 47; swap digits(47) = 74; output 74.
+  - Matches every demonstration.
+
+Apply:
+- 95 + 39 = 134.
+- swap digits(134) = 431.
+- Therefore (95, 39) maps to 431.
+
+Verify:
+- Independent stage check: 95 + 39 = 134; swap digits(134) = 431.
+- The boxed answer is 431.
+
+\boxed{431}

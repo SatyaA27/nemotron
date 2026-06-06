@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (99, 19) -> 1
+2. (69, 47) -> 3
+3. (128, 72) -> 1
+4. (96, 95) -> 3
+5. (172, 28) -> 2
+
+Query:
+(139, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 3 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> mask bits mask=13 -> count set bits.
+2. or -> mask bits mask=13 -> affine a=2, b=1.
+3. or -> count set bits width=8 -> count set bits.
+4. or -> mask bits mask=13 -> count set bits.
+
+Testing:
+- Candidate 1 fails: (69, 47) would map to 1, but the demonstration output is 3.
+- Candidate 2 fails: (99, 19) would map to 3, but the demonstration output is 1.
+- Candidate 3 fails: (99, 19) would map to 2, but the demonstration output is 1.
+- Candidate 4 checks:
+  - (99, 19): 115 & 13 = 1; count set bits(1) = 1; output 1.
+  - (69, 47): 111 & 13 = 13; count set bits(13) = 3; output 3.
+  - (128, 72): 200 & 13 = 8; count set bits(8) = 1; output 1.
+  - Matches every demonstration.
+
+Apply:
+- 139 or 21 = 159.
+- 159 & 13 = 13.
+- count set bits(13) = 3.
+- Therefore (139, 21) maps to 3.
+
+Verify:
+- Independent stage check: 159 & 13 = 13; count set bits(13) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -31 -> -62
+2. 75 -> 150
+3. 77 -> 154
+4. 28 -> 787
+5. -45 -> -90
+6. 30 -> 903
+
+Query:
+-38 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=1; otherwise square offset b=3.
+2. if x is nonnegative then left shift shift=1; otherwise square offset b=3.
+
+Testing:
+- Candidate 1 checks:
+  - -31: -31: x is odd is True; use left shift shift=1; -31 << 1 = -62; output -62.
+  - 75: 75: x is odd is True; use left shift shift=1; 75 << 1 = 150; output 150.
+  - 77: 77: x is odd is True; use left shift shift=1; 77 << 1 = 154; output 154.
+  - Matches every demonstration.
+- Candidate 2 fails: -31 would map to 964, but the demonstration output is -62.
+
+Apply:
+- -38: x is odd is False; use square offset b=3.
+- -38^2 + 3 = 1447.
+- Therefore -38 maps to 1447.
+
+Verify:
+- Independent stage check: -38: x is odd is False; use square offset b=3; -38^2 + 3 = 1447.
+- The boxed answer is 1447.
+
+\boxed{1447}

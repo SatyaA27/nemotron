@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2, 27) -> 11641
+2. (80, 48) -> 58982377
+3. (66, 48) -> 40144873
+4. (95, 11) -> 4368077
+5. (67, 5) -> 448877
+6. (77, 12) -> 3415081
+
+Query:
+(41, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=-5 -> affine a=4, b=-3.
+2. multiply -> square offset b=-5 -> swap digits.
+3. multiply -> digit sum -> affine a=4, b=-3.
+4. multiply -> reverse digits -> affine a=4, b=-3.
+
+Testing:
+- Candidate 1 checks:
+  - (2, 27): 54^2 + -5 = 2911; 4*2911 + -3 = 11641; output 11641.
+  - (80, 48): 3840^2 + -5 = 14745595; 4*14745595 + -3 = 58982377; output 58982377.
+  - (66, 48): 3168^2 + -5 = 10036219; 4*10036219 + -3 = 40144873; output 40144873.
+  - Matches every demonstration.
+- Candidate 2 fails: (2, 27) would map to 1912, but the demonstration output is 11641.
+- Candidate 3 fails: (2, 27) would map to 33, but the demonstration output is 11641.
+- Candidate 4 fails: (2, 27) would map to 177, but the demonstration output is 11641.
+
+Apply:
+- 41 * 21 = 861.
+- 861^2 + -5 = 741316.
+- 4*741316 + -3 = 2965261.
+- Therefore (41, 21) maps to 2965261.
+
+Verify:
+- Independent stage check: 861^2 + -5 = 741316; 4*741316 + -3 = 2965261.
+- The boxed answer is 2965261.
+
+\boxed{2965261}

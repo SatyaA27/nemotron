@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 58 -> 163
+2. 49 -> 181
+3. 70 -> 7
+4. -34 -> -41
+5. -18 -> -25
+
+Query:
+31 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=-7 -> if x is nonnegative then reverse digits; otherwise right shift shift=1.
+2. if a is greater than b then reverse digits; otherwise right shift shift=1 -> affine a=2, b=-7.
+3. if x is nonnegative then reverse digits; otherwise right shift shift=1 -> reverse digits.
+4. if x is nonnegative then reverse digits; otherwise right shift shift=1 -> affine a=2, b=-7.
+5. if x is nonnegative then reverse digits; otherwise right shift shift=1 -> affine a=2, b=-6.
+
+Testing:
+- Candidate 1 fails: 58 would map to 901, but the demonstration output is 163.
+- Candidate 2 fails: 58 would map to <invalid>, but the demonstration output is 163.
+- Candidate 3 fails: 58 would map to 58, but the demonstration output is 163.
+- Candidate 4 checks:
+  - 58: reverse digits(58) = 85; 2*85 + -7 = 163; output 163.
+  - 49: reverse digits(49) = 94; 2*94 + -7 = 181; output 181.
+  - 70: reverse digits(70) = 7; 2*7 + -7 = 7; output 7.
+  - Matches every demonstration.
+- Candidate 5 fails: 58 would map to 164, but the demonstration output is 163.
+
+Apply:
+- 31: x is nonnegative is True; use reverse digits.
+- reverse digits(31) = 13.
+- 2*13 + -7 = 19.
+- Therefore 31 maps to 19.
+
+Verify:
+- Independent stage check: reverse digits(31) = 13; 2*13 + -7 = 19.
+- The boxed answer is 19.
+
+\boxed{19}

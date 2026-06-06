@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (133, 101) -> 43
+2. (125, 100) -> 28
+3. (108, 40) -> 36
+4. (246, 125) -> 45
+5. (215, 7) -> 22
+6. (172, 29) -> 31
+
+Query:
+(222, 87) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum -> square offset b=9.
+2. abs diff -> square offset b=9 -> digit sum.
+3. and -> square offset b=9 -> digit sum.
+4. multiply -> square offset b=9 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (133, 101) would map to 205, but the demonstration output is 43.
+- Candidate 2 fails: (133, 101) would map to 7, but the demonstration output is 43.
+- Candidate 3 fails: (133, 101) would map to 7, but the demonstration output is 43.
+- Candidate 4 checks:
+  - (133, 101): 13433^2 + 9 = 180445498; digit sum(180445498) = 43; output 43.
+  - (125, 100): 12500^2 + 9 = 156250009; digit sum(156250009) = 28; output 28.
+  - (108, 40): 4320^2 + 9 = 18662409; digit sum(18662409) = 36; output 36.
+  - Matches every demonstration.
+
+Apply:
+- 222 * 87 = 19314.
+- 19314^2 + 9 = 373030605.
+- digit sum(373030605) = 27.
+- Therefore (222, 87) maps to 27.
+
+Verify:
+- Independent stage check: 19314^2 + 9 = 373030605; digit sum(373030605) = 27.
+- The boxed answer is 27.
+
+\boxed{27}

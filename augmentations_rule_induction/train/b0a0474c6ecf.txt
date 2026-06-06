@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1642, 4094) -> 33611749
+2. (4711, 130) -> 3062159
+3. (1521, 2528) -> 19225449
+4. (5186, 1434) -> 37183629
+5. (1892, 2695) -> 25494709
+6. (5577, 471) -> 13133844
+
+Query:
+(6163, 567) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=5, b=9.
+2. multiply -> digit sum.
+3. xor -> affine a=5, b=9.
+4. mod -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - (1642, 4094): 1642 * 4094 = 6722348; 5*6722348 + 9 = 33611749; output 33611749.
+  - (4711, 130): 4711 * 130 = 612430; 5*612430 + 9 = 3062159; output 3062159.
+  - (1521, 2528): 1521 * 2528 = 3845088; 5*3845088 + 9 = 19225449; output 19225449.
+  - Matches every demonstration.
+- Candidate 2 fails: (1642, 4094) would map to 32, but the demonstration output is 33611749.
+- Candidate 3 fails: (1642, 4094) would map to 12269, but the demonstration output is 33611749.
+- Candidate 4 fails: (1642, 4094) would map to 8219, but the demonstration output is 33611749.
+
+Apply:
+- 6163 * 567 = 3494421.
+- 5*3494421 + 9 = 17472114.
+- Therefore (6163, 567) maps to 17472114.
+
+Verify:
+- Independent stage check: 6163 * 567 = 3494421; 5*3494421 + 9 = 17472114.
+- The boxed answer is 17472114.
+
+\boxed{17472114}

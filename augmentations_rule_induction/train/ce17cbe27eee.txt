@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9707, 1390) -> 29
+2. (3358, 2575) -> 37
+3. (3382, 4645) -> 34
+4. (1740, 623) -> 15
+5. (1148, 4526) -> 40
+6. (5299, 3458) -> 32
+
+Query:
+(5516, 3367) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> count set bits width=8.
+2. add -> digit sum.
+3. multiply -> digit sum.
+4. multiply -> swap digits.
+5. mod -> digit sum.
+
+Testing:
+- Candidate 1 fails: (9707, 1390) would map to 6, but the demonstration output is 29.
+- Candidate 2 fails: (9707, 1390) would map to 18, but the demonstration output is 29.
+- Candidate 3 checks:
+  - (9707, 1390): 9707 * 1390 = 13492730; digit sum(13492730) = 29; output 29.
+  - (3358, 2575): 3358 * 2575 = 8646850; digit sum(8646850) = 37; output 37.
+  - (3382, 4645): 3382 * 4645 = 15709390; digit sum(15709390) = 34; output 34.
+  - Matches every demonstration.
+- Candidate 4 fails: (9707, 1390) would map to 3492731, but the demonstration output is 29.
+- Candidate 5 fails: (9707, 1390) would map to 17, but the demonstration output is 29.
+
+Apply:
+- 5516 * 3367 = 18572372.
+- digit sum(18572372) = 35.
+- Therefore (5516, 3367) maps to 35.
+
+Verify:
+- Independent stage check: 5516 * 3367 = 18572372; digit sum(18572372) = 35.
+- The boxed answer is 35.
+
+\boxed{35}

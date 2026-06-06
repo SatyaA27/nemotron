@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5003, 2984) -> 51840
+2. (2876, 831) -> 116640
+3. (6154, 2229) -> 10584
+4. (9622, 3153) -> 0
+
+Query:
+(6553, 4784) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit product.
+2. or -> digit product.
+3. multiply -> affine a=2, b=1.
+4. multiply -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (5003, 2984): 5003 * 2984 = 14928952; digit product(14928952) = 51840; output 51840.
+  - (2876, 831): 2876 * 831 = 2389956; digit product(2389956) = 116640; output 116640.
+  - (6154, 2229): 6154 * 2229 = 13717266; digit product(13717266) = 10584; output 10584.
+  - Matches every demonstration.
+- Candidate 2 fails: (5003, 2984) would map to 0, but the demonstration output is 51840.
+- Candidate 3 fails: (5003, 2984) would map to 29857905, but the demonstration output is 51840.
+- Candidate 4 fails: (5003, 2984) would map to 0, but the demonstration output is 51840.
+
+Apply:
+- 6553 * 4784 = 31349552.
+- digit product(31349552) = 16200.
+- Therefore (6553, 4784) maps to 16200.
+
+Verify:
+- Independent stage check: 6553 * 4784 = 31349552; digit product(31349552) = 16200.
+- The boxed answer is 16200.
+
+\boxed{16200}

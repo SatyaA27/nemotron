@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (11, 9) -> -7
+2. (10, 44) -> -883
+3. (57, 14) -> -1599
+4. (97, 40) -> -7763
+5. (42, 5) -> -7
+6. (91, 31) -> -5645
+7. (75, 27) -> -4053
+
+Query:
+(53, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then multiply; otherwise mod -> affine a=-2, b=-3.
+2. if a and b have the same digit length then multiply; otherwise mod -> affine a=-2, b=-3.
+3. if a and b have the same digit length then mod; otherwise multiply -> affine a=-2, b=-3.
+
+Testing:
+- Candidate 1 fails: (11, 9) would map to <invalid>, but the demonstration output is -7.
+- Candidate 2 checks:
+  - (11, 9): 11 mod 9 = 2; -2*2 + -3 = -7; output -7.
+  - (10, 44): 10 * 44 = 440; -2*440 + -3 = -883; output -883.
+  - (57, 14): 57 * 14 = 798; -2*798 + -3 = -1599; output -1599.
+  - Matches every demonstration.
+- Candidate 3 fails: (11, 9) would map to -201, but the demonstration output is -7.
+
+Apply:
+- (53, 21): a and b have the same digit length is True; use multiply.
+- 53 * 21 = 1113.
+- -2*1113 + -3 = -2229.
+- Therefore (53, 21) maps to -2229.
+
+Verify:
+- Independent stage check: 53 * 21 = 1113; -2*1113 + -3 = -2229.
+- The boxed answer is -2229.
+
+\boxed{-2229}

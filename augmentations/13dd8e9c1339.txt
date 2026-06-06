@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 3990 -> 993
+2. 5499 -> 9945
+3. 9092 -> 2909
+4. 2846 -> 6482
+5. 3120 -> 213
+
+Query:
+3068 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum.
+2. reverse digits.
+
+Testing:
+- Candidate 1 fails: 3990 would map to 21, but the demonstration output is 993.
+- Candidate 2 checks:
+  - 3990: reverse digits(3990) = 993; output 993.
+  - 5499: reverse digits(5499) = 9945; output 9945.
+  - 9092: reverse digits(9092) = 2909; output 2909.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits(3068) = 8603.
+- Therefore 3068 maps to 8603.
+
+Verify:
+- Independent stage check: reverse digits(3068) = 8603.
+- The boxed answer is 8603.
+
+\boxed{8603}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 137 -> 18778
+2. 269 -> 72370
+3. 215 -> 46234
+4. 143 -> 20458
+5. 278 -> 77293
+6. 279 -> 77850
+
+Query:
+188 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=9.
+2. reverse digits.
+3. mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - 137: 137^2 + 9 = 18778; output 18778.
+  - 269: 269^2 + 9 = 72370; output 72370.
+  - 215: 215^2 + 9 = 46234; output 46234.
+  - Matches every demonstration.
+- Candidate 2 fails: 137 would map to 731, but the demonstration output is 18778.
+- Candidate 3 fails: 137 would map to 1, but the demonstration output is 18778.
+
+Apply:
+- 188^2 + 9 = 35353.
+- Therefore 188 maps to 35353.
+
+Verify:
+- Independent stage check: 188^2 + 9 = 35353.
+- The boxed answer is 35353.
+
+\boxed{35353}

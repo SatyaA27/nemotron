@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 0 -> 0
+2. -1 -> 2
+3. 88 -> 10
+4. -42 -> 8
+5. -31 -> 13
+
+Query:
+31 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=2, b=4; otherwise digit product -> digit sum.
+2. if x has at least 2 digits then affine a=2, b=4; otherwise digit product -> digit sum.
+3. if a is greater than b then affine a=2, b=4; otherwise digit product -> digit sum.
+4. if x is odd then affine a=2, b=4; otherwise digit product -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - 0: digit product(0) = 0; digit sum(0) = 0; output 0.
+  - -1: 2*-1 + 4 = 2; digit sum(2) = 2; output 2.
+  - 88: digit product(88) = 64; digit sum(64) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 2 fails: -1 would map to 1, but the demonstration output is 2.
+- Candidate 3 fails: 0 would map to <invalid>, but the demonstration output is 0.
+- Candidate 4 fails: 88 would map to 46, but the demonstration output is 10.
+
+Apply:
+- 31: x is odd is True; use affine a=2, b=4.
+- 2*31 + 4 = 66.
+- digit sum(66) = 12.
+- Therefore 31 maps to 12.
+
+Verify:
+- Independent stage check: 2*31 + 4 = 66; digit sum(66) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

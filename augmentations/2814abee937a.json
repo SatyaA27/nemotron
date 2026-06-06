@@ -1,0 +1,133 @@
+{
+  "ambiguity_reason": "",
+  "answer": "3",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "mod -> affine a=2, b=1",
+    "mod -> digit product",
+    "mod -> reverse digits",
+    "digit product -> mod"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      37,
+      23
+    ],
+    [
+      25,
+      4
+    ],
+    [
+      95,
+      38
+    ],
+    [
+      35,
+      15
+    ],
+    [
+      27,
+      20
+    ],
+    [
+      92,
+      23
+    ]
+  ],
+  "demonstration_outputs": [
+    "4",
+    "1",
+    "9",
+    "5",
+    "7",
+    "0"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mod -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "d011c6a1cecf",
+  "prompt_style": "plain",
+  "query_input": [
+    13,
+    43
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(13, 43)",
+      "output": "13",
+      "stage": "mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "13",
+      "output": "3",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "mod -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "mod"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "mod",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mod_then_digit_product"
+}

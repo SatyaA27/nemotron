@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 202 % 73 -> 275
+2. 136 % 42 -> 178
+3. 171 % 67 -> 238
+4. 111 % 31 -> 142
+5. 185 % 9 -> 194
+
+Query:
+178 % 53 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and.
+2. add.
+3. mod.
+
+Testing:
+- Candidate 1 fails: (202, 73) would map to 72, but the demonstration output is 275.
+- Candidate 2 checks:
+  - (202, 73): 202 + 73 = 275; output 275.
+  - (136, 42): 136 + 42 = 178; output 178.
+  - (171, 67): 171 + 67 = 238; output 238.
+  - Matches every demonstration.
+- Candidate 3 fails: (202, 73) would map to 56, but the demonstration output is 275.
+
+Apply:
+- 178 + 53 = 231.
+- Therefore 178 % 53 maps to 231.
+
+Verify:
+- Independent stage check: 178 + 53 = 231.
+- The boxed answer is 231.
+
+\boxed{231}

@@ -1,0 +1,148 @@
+{
+  "ambiguity_reason": "",
+  "answer": "43",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then xor; otherwise abs diff",
+    "if x has at least 2 digits then xor; otherwise abs diff",
+    "if a and b have the same digit length then abs diff; otherwise xor",
+    "if a is greater than b then xor; otherwise abs diff",
+    "if x is nonnegative then xor; otherwise abs diff"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      60,
+      5
+    ],
+    [
+      65,
+      42
+    ],
+    [
+      40,
+      24
+    ],
+    [
+      54,
+      4
+    ]
+  ],
+  "demonstration_outputs": [
+    "55",
+    "107",
+    "48",
+    "50"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then xor; otherwise abs diff"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "a4b39e2a3a09",
+  "prompt_style": "plain",
+  "query_input": [
+    60,
+    23
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(60, 23)",
+      "output": "43",
+      "stage": "if a and b have the same digit length then xor; otherwise abs diff",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then xor; otherwise abs diff",
+  "rule_primitives": [
+    "abs_diff",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "abs_diff",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_xor_abs_diff"
+}

@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 140 -> 1693
+2. 137 -> 534373
+3. 215 -> 262156
+4. 166 -> 436933
+5. 142 -> 58093
+
+Query:
+176 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> square offset b=12.
+2. reverse digits -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - 140: reverse digits(140) = 41; 41^2 + 12 = 1693; output 1693.
+  - 137: reverse digits(137) = 731; 731^2 + 12 = 534373; output 534373.
+  - 215: reverse digits(215) = 512; 512^2 + 12 = 262156; output 262156.
+  - Matches every demonstration.
+- Candidate 2 fails: 140 would map to 3, but the demonstration output is 1693.
+
+Apply:
+- reverse digits(176) = 671.
+- 671^2 + 12 = 450253.
+- Therefore 176 maps to 450253.
+
+Verify:
+- Independent stage check: reverse digits(176) = 671; 671^2 + 12 = 450253.
+- The boxed answer is 450253.
+
+\boxed{450253}

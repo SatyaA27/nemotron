@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (216, 10) -> 204343
+2. (170, 40) -> 176439
+3. (275, 64) -> 459723
+4. (119, 106) -> 202539
+5. (192, 54) -> 242103
+6. (213, 75) -> 331815
+
+Query:
+(225, 98) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> square offset b=12 -> mask bits mask=7.
+2. square offset b=12 -> add -> affine a=4, b=-9.
+3. add -> count set bits width=8 -> affine a=4, b=-9.
+4. add -> square offset b=12 -> affine a=4, b=-9.
+5. and -> square offset b=12 -> affine a=4, b=-9.
+
+Testing:
+- Candidate 1 fails: (216, 10) would map to 0, but the demonstration output is 204343.
+- Candidate 2 fails: (216, 10) would map to <invalid>, but the demonstration output is 204343.
+- Candidate 3 fails: (216, 10) would map to 7, but the demonstration output is 204343.
+- Candidate 4 checks:
+  - (216, 10): 226^2 + 12 = 51088; 4*51088 + -9 = 204343; output 204343.
+  - (170, 40): 210^2 + 12 = 44112; 4*44112 + -9 = 176439; output 176439.
+  - (275, 64): 339^2 + 12 = 114933; 4*114933 + -9 = 459723; output 459723.
+  - Matches every demonstration.
+- Candidate 5 fails: (216, 10) would map to 295, but the demonstration output is 204343.
+
+Apply:
+- 225 + 98 = 323.
+- 323^2 + 12 = 104341.
+- 4*104341 + -9 = 417355.
+- Therefore (225, 98) maps to 417355.
+
+Verify:
+- Independent stage check: 323^2 + 12 = 104341; 4*104341 + -9 = 417355.
+- The boxed answer is 417355.
+
+\boxed{417355}

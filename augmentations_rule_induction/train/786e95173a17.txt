@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (54, 5) -> 218710
+2. (49, 21) -> 3176533
+3. (83, 31) -> 19860997
+4. (90, 17) -> 7022710
+
+Query:
+(26, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=3 -> affine a=3, b=1.
+2. multiply -> square offset b=3 -> affine a=3, b=2.
+3. multiply -> affine a=2, b=1 -> affine a=3, b=1.
+4. multiply -> square offset b=3 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (54, 5): 270^2 + 3 = 72903; 3*72903 + 1 = 218710; output 218710.
+  - (49, 21): 1029^2 + 3 = 1058844; 3*1058844 + 1 = 3176533; output 3176533.
+  - (83, 31): 2573^2 + 3 = 6620332; 3*6620332 + 1 = 19860997; output 19860997.
+  - Matches every demonstration.
+- Candidate 2 fails: (54, 5) would map to 218711, but the demonstration output is 218710.
+- Candidate 3 fails: (54, 5) would map to 1624, but the demonstration output is 218710.
+- Candidate 4 fails: (54, 5) would map to 32907, but the demonstration output is 218710.
+
+Apply:
+- 26 * 44 = 1144.
+- 1144^2 + 3 = 1308739.
+- 3*1308739 + 1 = 3926218.
+- Therefore (26, 44) maps to 3926218.
+
+Verify:
+- Independent stage check: 1144^2 + 3 = 1308739; 3*1308739 + 1 = 3926218.
+- The boxed answer is 3926218.
+
+\boxed{3926218}

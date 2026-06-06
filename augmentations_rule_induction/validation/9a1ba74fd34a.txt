@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 166 : % -> 9
+2. 137 : % -> 3
+3. 142 : % -> 8
+4. 138 : % -> 6
+5. 204 : % -> 0
+6. 148 : % -> 5
+
+Query:
+254 : % -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit sum.
+2. digit product -> digit sum.
+3. mask bits mask=7 -> digit sum.
+
+Testing:
+- Candidate 1 fails: 166 would map to 13, but the demonstration output is 9.
+- Candidate 2 checks:
+  - 166: digit product(166) = 36; digit sum(36) = 9; output 9.
+  - 137: digit product(137) = 21; digit sum(21) = 3; output 3.
+  - 142: digit product(142) = 8; digit sum(8) = 8; output 8.
+  - Matches every demonstration.
+- Candidate 3 fails: 166 would map to 6, but the demonstration output is 9.
+
+Apply:
+- digit product(254) = 40.
+- digit sum(40) = 4.
+- Therefore 254 : % maps to 4.
+
+Verify:
+- Independent stage check: digit product(254) = 40; digit sum(40) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

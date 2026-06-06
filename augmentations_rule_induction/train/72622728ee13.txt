@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -43 -> -175
+2. 16 -> 8
+3. 78 -> 39
+4. -42 -> -21
+5. -7 -> -31
+
+Query:
+76 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=4, b=-3; otherwise right shift shift=1.
+2. if x is nonnegative then affine a=4, b=-3; otherwise right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - -43: -43: x is odd is True; use affine a=4, b=-3; 4*-43 + -3 = -175; output -175.
+  - 16: 16: x is odd is False; use right shift shift=1; 16 >> 1 = 8; output 8.
+  - 78: 78: x is odd is False; use right shift shift=1; 78 >> 1 = 39; output 39.
+  - Matches every demonstration.
+- Candidate 2 fails: -43 would map to -22, but the demonstration output is -175.
+
+Apply:
+- 76: x is odd is False; use right shift shift=1.
+- 76 >> 1 = 38.
+- Therefore 76 maps to 38.
+
+Verify:
+- Independent stage check: 76: x is odd is False; use right shift shift=1; 76 >> 1 = 38.
+- The boxed answer is 38.
+
+\boxed{38}

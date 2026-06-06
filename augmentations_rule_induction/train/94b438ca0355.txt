@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 69 -> 287
+2. 33 -> 62
+3. 111 -> 727
+4. 20 -> 23
+5. 97 -> 574
+6. 6 -> -1
+7. 61 -> 223
+
+Query:
+25 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=2 -> square offset b=-2.
+2. right shift shift=2 -> mask bits mask=7.
+3. affine a=2, b=1 -> square offset b=-2.
+4. right shift shift=2 -> digit sum.
+5. right shift shift=2 -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 69: 69 >> 2 = 17; 17^2 + -2 = 287; output 287.
+  - 33: 33 >> 2 = 8; 8^2 + -2 = 62; output 62.
+  - 111: 111 >> 2 = 27; 27^2 + -2 = 727; output 727.
+  - Matches every demonstration.
+- Candidate 2 fails: 69 would map to 1, but the demonstration output is 287.
+- Candidate 3 fails: 69 would map to 19319, but the demonstration output is 287.
+- Candidate 4 fails: 69 would map to 8, but the demonstration output is 287.
+- Candidate 5 fails: 69 would map to 71, but the demonstration output is 287.
+
+Apply:
+- 25 >> 2 = 6.
+- 6^2 + -2 = 34.
+- Therefore 25 maps to 34.
+
+Verify:
+- Independent stage check: 25 >> 2 = 6; 6^2 + -2 = 34.
+- The boxed answer is 34.
+
+\boxed{34}

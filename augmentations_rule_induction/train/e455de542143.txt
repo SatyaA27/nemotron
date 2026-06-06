@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 45 -> 9
+2. 70 -> 7
+3. 66 -> 12
+4. -42 -> 8
+5. -19 -> 9
+6. -31 -> 3
+
+Query:
+-36 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then digit product; otherwise digit sum.
+2. if x is nonnegative then digit sum; otherwise digit product.
+3. if a and b have the same digit length then digit sum; otherwise digit product.
+4. if x has at least 2 digits then digit sum; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: 45 would map to 20, but the demonstration output is 9.
+- Candidate 2 checks:
+  - 45: 45: x is nonnegative is True; use digit sum; digit sum(45) = 9; output 9.
+  - 70: 70: x is nonnegative is True; use digit sum; digit sum(70) = 7; output 7.
+  - 66: 66: x is nonnegative is True; use digit sum; digit sum(66) = 12; output 12.
+  - Matches every demonstration.
+- Candidate 3 fails: 45 would map to <invalid>, but the demonstration output is 9.
+- Candidate 4 fails: -42 would map to 6, but the demonstration output is 8.
+
+Apply:
+- -36: x is nonnegative is False; use digit product.
+- digit product(-36) = 18.
+- Therefore -36 maps to 18.
+
+Verify:
+- Independent stage check: -36: x is nonnegative is False; use digit product; digit product(-36) = 18.
+- The boxed answer is 18.
+
+\boxed{18}

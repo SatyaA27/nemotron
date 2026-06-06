@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (28, 4) -> 14
+2. (51, 42) -> 34
+3. (64, 37) -> 26
+4. (63, 2) -> 25
+5. (49, 22) -> 20
+
+Query:
+(66, 28) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=7 -> digit sum.
+2. multiply -> swap digits -> digit sum.
+3. multiply -> square offset b=7 -> affine a=2, b=1.
+4. xor -> square offset b=7 -> digit sum.
+5. square offset b=7 -> multiply -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (28, 4): 112^2 + 7 = 12551; digit sum(12551) = 14; output 14.
+  - (51, 42): 2142^2 + 7 = 4588171; digit sum(4588171) = 34; output 34.
+  - (64, 37): 2368^2 + 7 = 5607431; digit sum(5607431) = 26; output 26.
+  - Matches every demonstration.
+- Candidate 2 fails: (28, 4) would map to 4, but the demonstration output is 14.
+- Candidate 3 fails: (28, 4) would map to 25103, but the demonstration output is 14.
+- Candidate 4 fails: (28, 4) would map to 16, but the demonstration output is 14.
+- Candidate 5 fails: (28, 4) would map to <invalid>, but the demonstration output is 14.
+
+Apply:
+- 66 * 28 = 1848.
+- 1848^2 + 7 = 3415111.
+- digit sum(3415111) = 16.
+- Therefore (66, 28) maps to 16.
+
+Verify:
+- Independent stage check: 1848^2 + 7 = 3415111; digit sum(3415111) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

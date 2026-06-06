@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9292, 152) -> 37705
+2. (9638, 2117) -> 46981
+3. (5632, 4913) -> 5309
+4. (4640, 795) -> 17637
+5. (5149, 4371) -> 5169
+
+Query:
+(6088, 567) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> reverse digits.
+2. xor -> affine a=4, b=-7.
+3. add -> affine a=4, b=-7.
+4. abs diff -> affine a=4, b=-7.
+5. xor -> digit product.
+
+Testing:
+- Candidate 1 fails: (9292, 152) would map to 8249, but the demonstration output is 37705.
+- Candidate 2 checks:
+  - (9292, 152): 9292 xor 152 = 9428; 4*9428 + -7 = 37705; output 37705.
+  - (9638, 2117): 9638 xor 2117 = 11747; 4*11747 + -7 = 46981; output 46981.
+  - (5632, 4913): 5632 xor 4913 = 1329; 4*1329 + -7 = 5309; output 5309.
+  - Matches every demonstration.
+- Candidate 3 fails: (9292, 152) would map to 37769, but the demonstration output is 37705.
+- Candidate 4 fails: (9292, 152) would map to 36553, but the demonstration output is 37705.
+- Candidate 5 fails: (9292, 152) would map to 576, but the demonstration output is 37705.
+
+Apply:
+- 6088 xor 567 = 5631.
+- 4*5631 + -7 = 22517.
+- Therefore (6088, 567) maps to 22517.
+
+Verify:
+- Independent stage check: 6088 xor 567 = 5631; 4*5631 + -7 = 22517.
+- The boxed answer is 22517.
+
+\boxed{22517}

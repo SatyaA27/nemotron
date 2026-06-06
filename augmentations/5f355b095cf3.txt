@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7457, 1475) -> 28
+2. (6987, 2776) -> 5431
+3. (4618, 4928) -> 8614
+4. (6414, 3110) -> 491
+5. (1109, 1487) -> 9101
+6. (5598, 1494) -> 6111
+7. (7385, 973) -> 475
+
+Query:
+(3214, 571) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> swap digits.
+2. mod -> mask bits mask=7.
+3. multiply -> swap digits.
+4. or -> swap digits.
+5. add -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - (7457, 1475): 7457 mod 1475 = 82; swap digits(82) = 28; output 28.
+  - (6987, 2776): 6987 mod 2776 = 1435; swap digits(1435) = 5431; output 5431.
+  - (4618, 4928): 4618 mod 4928 = 4618; swap digits(4618) = 8614; output 8614.
+  - Matches every demonstration.
+- Candidate 2 fails: (7457, 1475) would map to 2, but the demonstration output is 28.
+- Candidate 3 fails: (7457, 1475) would map to 50999071, but the demonstration output is 28.
+- Candidate 4 fails: (7457, 1475) would map to 1657, but the demonstration output is 28.
+- Candidate 5 fails: (7457, 1475) would map to 2938, but the demonstration output is 28.
+
+Apply:
+- 3214 mod 571 = 359.
+- swap digits(359) = 953.
+- Therefore (3214, 571) maps to 953.
+
+Verify:
+- Independent stage check: 3214 mod 571 = 359; swap digits(359) = 953.
+- The boxed answer is 953.
+
+\boxed{953}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4572, 1989) -> 32001656
+2. (4385, 3952) -> 60233128
+3. (5198, 2296) -> 54022507
+4. (4717, 620) -> 16785416
+
+Query:
+(2248, 3000) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> square offset b=7.
+2. or -> square offset b=7.
+3. xor -> reverse digits.
+
+Testing:
+- Candidate 1 checks:
+  - (4572, 1989): 4572 xor 1989 = 5657; 5657^2 + 7 = 32001656; output 32001656.
+  - (4385, 3952): 4385 xor 3952 = 7761; 7761^2 + 7 = 60233128; output 60233128.
+  - (5198, 2296): 5198 xor 2296 = 7350; 7350^2 + 7 = 54022507; output 54022507.
+  - Matches every demonstration.
+- Candidate 2 fails: (4572, 1989) would map to 37319888, but the demonstration output is 32001656.
+- Candidate 3 fails: (4572, 1989) would map to 7565, but the demonstration output is 32001656.
+
+Apply:
+- 2248 xor 3000 = 880.
+- 880^2 + 7 = 774407.
+- Therefore (2248, 3000) maps to 774407.
+
+Verify:
+- Independent stage check: 2248 xor 3000 = 880; 880^2 + 7 = 774407.
+- The boxed answer is 774407.
+
+\boxed{774407}

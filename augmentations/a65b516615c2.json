@@ -1,0 +1,132 @@
+{
+  "ambiguity_reason": "",
+  "answer": "1997",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "xor -> right shift shift=2",
+    "xor -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      1063,
+      1417
+    ],
+    [
+      2815,
+      2347
+    ],
+    [
+      8646,
+      3715
+    ],
+    [
+      3501,
+      1338
+    ],
+    [
+      6883,
+      4765
+    ]
+  ],
+  "demonstration_outputs": [
+    "107",
+    "245",
+    "3025",
+    "549",
+    "543"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> right shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "48a302f941bd",
+  "prompt_style": "plain",
+  "query_input": [
+    4685,
+    3449
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(4685, 3449)",
+      "output": "7988",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "7988",
+      "output": "1997",
+      "stage": "right shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> right shift shift=2",
+  "rule_primitives": [
+    "right_shift",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "right_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_right_shift"
+}

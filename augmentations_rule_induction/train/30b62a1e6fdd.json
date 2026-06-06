@@ -1,0 +1,113 @@
+{
+  "ambiguity_reason": "",
+  "answer": "37",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "abs diff",
+    "xor"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      77,
+      5
+    ],
+    [
+      93,
+      4
+    ],
+    [
+      30,
+      44
+    ],
+    [
+      63,
+      27
+    ],
+    [
+      91,
+      48
+    ],
+    [
+      93,
+      11
+    ],
+    [
+      54,
+      4
+    ]
+  ],
+  "demonstration_outputs": [
+    "72",
+    "89",
+    "14",
+    "36",
+    "43",
+    "82",
+    "50"
+  ],
+  "difficulty": "easy",
+  "fitting_graph_summaries": [
+    "abs diff"
+  ],
+  "normalized_graph_length": 1,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 1,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "7e47b18ac23a",
+  "prompt_style": "plain",
+  "query_input": [
+    44,
+    7
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(44, 7)",
+      "output": "37",
+      "stage": "abs diff",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "easy",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff",
+  "rule_primitives": [
+    "abs_diff"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff"
+}

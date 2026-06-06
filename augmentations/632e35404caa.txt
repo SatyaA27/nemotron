@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 75 -> 22498
+2. 2 -> 14
+3. 32 -> 4094
+4. 94 -> 35342
+
+Query:
+89 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=1 -> digit product.
+2. left shift shift=1 -> square offset b=-2.
+3. digit product -> square offset b=-2.
+
+Testing:
+- Candidate 1 fails: 75 would map to 0, but the demonstration output is 22498.
+- Candidate 2 checks:
+  - 75: 75 << 1 = 150; 150^2 + -2 = 22498; output 22498.
+  - 2: 2 << 1 = 4; 4^2 + -2 = 14; output 14.
+  - 32: 32 << 1 = 64; 64^2 + -2 = 4094; output 4094.
+  - Matches every demonstration.
+- Candidate 3 fails: 75 would map to 1223, but the demonstration output is 22498.
+
+Apply:
+- 89 << 1 = 178.
+- 178^2 + -2 = 31682.
+- Therefore 89 maps to 31682.
+
+Verify:
+- Independent stage check: 89 << 1 = 178; 178^2 + -2 = 31682.
+- The boxed answer is 31682.
+
+\boxed{31682}

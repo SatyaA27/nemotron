@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 17549 -> 3
+2. 12110 -> 2
+3. 17154 -> 0
+4. 24458 -> 1
+5. 18570 -> 1
+
+Query:
+20942 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=14 -> count set bits.
+2. mask bits mask=13 -> affine a=2, b=1.
+3. count set bits width=8 -> count set bits.
+4. mask bits mask=13 -> count set bits.
+5. swap digits -> count set bits.
+
+Testing:
+- Candidate 1 fails: 17549 would map to 2, but the demonstration output is 3.
+- Candidate 2 fails: 17549 would map to 27, but the demonstration output is 3.
+- Candidate 3 fails: 17549 would map to 1, but the demonstration output is 3.
+- Candidate 4 checks:
+  - 17549: 17549 & 13 = 13; count set bits(13) = 3; output 3.
+  - 12110: 12110 & 13 = 12; count set bits(12) = 2; output 2.
+  - 17154: 17154 & 13 = 0; count set bits(0) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 5 fails: 17549 would map to 2, but the demonstration output is 3.
+
+Apply:
+- 20942 & 13 = 12.
+- count set bits(12) = 2.
+- Therefore 20942 maps to 2.
+
+Verify:
+- Independent stage check: 20942 & 13 = 12; count set bits(12) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

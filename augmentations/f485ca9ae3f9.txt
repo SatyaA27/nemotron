@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 76 -> -19
+2. 69 -> -23
+3. 5 -> -3
+4. 40 -> -1
+5. 63 -> -11
+
+Query:
+33 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> affine a=-2, b=4 -> affine a=1, b=3.
+2. digit sum -> affine a=-2, b=4 -> count set bits width=8.
+3. digit sum -> affine a=-2, b=4 -> affine a=1, b=3.
+4. affine a=2, b=1 -> affine a=-2, b=4 -> affine a=1, b=3.
+5. digit sum -> affine a=1, b=3 -> affine a=-2, b=4.
+
+Testing:
+- Candidate 1 fails: 76 would map to -1, but the demonstration output is -19.
+- Candidate 2 fails: 76 would map to 5, but the demonstration output is -19.
+- Candidate 3 checks:
+  - 76: -2*13 + 4 = -22; 1*-22 + 3 = -19; output -19.
+  - 69: -2*15 + 4 = -26; 1*-26 + 3 = -23; output -23.
+  - 5: -2*5 + 4 = -6; 1*-6 + 3 = -3; output -3.
+  - Matches every demonstration.
+- Candidate 4 fails: 76 would map to -299, but the demonstration output is -19.
+- Candidate 5 fails: 76 would map to -28, but the demonstration output is -19.
+
+Apply:
+- digit sum(33) = 6.
+- -2*6 + 4 = -8.
+- 1*-8 + 3 = -5.
+- Therefore 33 maps to -5.
+
+Verify:
+- Independent stage check: -2*6 + 4 = -8; 1*-8 + 3 = -5.
+- The boxed answer is -5.
+
+\boxed{-5}

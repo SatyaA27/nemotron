@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6378 -> 3
+2. 4270 -> 11
+3. 5922 -> 8
+4. 5970 -> 9
+
+Query:
+3459 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse bits width=6 -> swap digits.
+2. reverse bits width=6 -> mask bits mask=7.
+3. reverse bits width=6 -> digit sum.
+4. count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 6378 would map to 12, but the demonstration output is 3.
+- Candidate 2 fails: 6378 would map to 5, but the demonstration output is 3.
+- Candidate 3 checks:
+  - 6378: reverse bits(6378) = 21; digit sum(21) = 3; output 3.
+  - 4270: reverse bits(4270) = 29; digit sum(29) = 11; output 11.
+  - 5922: reverse bits(5922) = 17; digit sum(17) = 8; output 8.
+  - Matches every demonstration.
+- Candidate 4 fails: 6378 would map to 5, but the demonstration output is 3.
+
+Apply:
+- reverse bits(3459) = 48.
+- digit sum(48) = 12.
+- Therefore 3459 maps to 12.
+
+Verify:
+- Independent stage check: reverse bits(3459) = 48; digit sum(48) = 12.
+- The boxed answer is 12.
+
+\boxed{12}

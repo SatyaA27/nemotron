@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (81, 15) -> 21
+2. (91, 41) -> 15
+3. (81, 45) -> 6
+4. (46, 37) -> 5
+5. (7, 46) -> 0
+
+Query:
+(59, 13) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product pair -> swap digits.
+2. digit product pair -> right shift shift=2.
+3. or -> right shift shift=2.
+
+Testing:
+- Candidate 1 fails: (81, 15) would map to 58, but the demonstration output is 21.
+- Candidate 2 checks:
+  - (81, 15): 81 digit_product_pair 15 = 85; 85 >> 2 = 21; output 21.
+  - (91, 41): 91 digit_product_pair 41 = 61; 61 >> 2 = 15; output 15.
+  - (81, 45): 81 digit_product_pair 45 = 25; 25 >> 2 = 6; output 6.
+  - Matches every demonstration.
+- Candidate 3 fails: (81, 15) would map to 23, but the demonstration output is 21.
+
+Apply:
+- 59 digit_product_pair 13 = 57.
+- 57 >> 2 = 14.
+- Therefore (59, 13) maps to 14.
+
+Verify:
+- Independent stage check: 59 digit_product_pair 13 = 57; 57 >> 2 = 14.
+- The boxed answer is 14.
+
+\boxed{14}

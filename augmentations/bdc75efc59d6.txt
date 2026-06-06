@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 8747 -> 2
+2. 6878 -> 2
+3. 8928 -> 0
+4. 9636 -> 1
+5. 9409 -> 0
+6. 3327 -> 3
+7. 5036 -> 1
+
+Query:
+7854 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=6 -> swap digits.
+2. count set bits width=6 -> right shift shift=1.
+
+Testing:
+- Candidate 1 fails: 8747 would map to 4, but the demonstration output is 2.
+- Candidate 2 checks:
+  - 8747: count set bits(8747) = 4; 4 >> 1 = 2; output 2.
+  - 6878: count set bits(6878) = 4; 4 >> 1 = 2; output 2.
+  - 8928: count set bits(8928) = 1; 1 >> 1 = 0; output 0.
+  - Matches every demonstration.
+
+Apply:
+- count set bits(7854) = 4.
+- 4 >> 1 = 2.
+- Therefore 7854 maps to 2.
+
+Verify:
+- Independent stage check: count set bits(7854) = 4; 4 >> 1 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

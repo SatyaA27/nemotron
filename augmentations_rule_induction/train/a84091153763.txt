@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 63 -> 3
+2. 88 -> 0
+3. 94 -> 2
+4. 6 -> 2
+5. 25 -> 1
+6. 15 -> 3
+7. 64 -> 0
+
+Query:
+2 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits.
+2. reverse digits.
+3. mask bits mask=3.
+
+Testing:
+- Candidate 1 fails: 63 would map to 36, but the demonstration output is 3.
+- Candidate 2 fails: 63 would map to 36, but the demonstration output is 3.
+- Candidate 3 checks:
+  - 63: 63 & 3 = 3; output 3.
+  - 88: 88 & 3 = 0; output 0.
+  - 94: 94 & 3 = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- 2 & 3 = 2.
+- Therefore 2 maps to 2.
+
+Verify:
+- Independent stage check: 2 & 3 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

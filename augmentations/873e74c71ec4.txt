@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1962, 3493) -> 5545
+2. (8666, 2041) -> 70701
+3. (6453, 3247) -> 79
+4. (3710, 2222) -> 2395
+5. (5680, 496) -> 6716
+
+Query:
+(2909, 1706) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> reverse digits.
+2. or -> reverse digits.
+3. and -> reverse digits.
+4. add -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (1962, 3493): 1962 + 3493 = 5455; reverse digits(5455) = 5545; output 5545.
+  - (8666, 2041): 8666 + 2041 = 10707; reverse digits(10707) = 70701; output 70701.
+  - (6453, 3247): 6453 + 3247 = 9700; reverse digits(9700) = 79; output 79.
+  - Matches every demonstration.
+- Candidate 2 fails: (1962, 3493) would map to 5104, but the demonstration output is 5545.
+- Candidate 3 fails: (1962, 3493) would map to 441, but the demonstration output is 5545.
+- Candidate 4 fails: (1962, 3493) would map to 10911, but the demonstration output is 5545.
+
+Apply:
+- 2909 + 1706 = 4615.
+- reverse digits(4615) = 5164.
+- Therefore (2909, 1706) maps to 5164.
+
+Verify:
+- Independent stage check: 2909 + 1706 = 4615; reverse digits(4615) = 5164.
+- The boxed answer is 5164.
+
+\boxed{5164}

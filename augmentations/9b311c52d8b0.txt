@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (10, 4) -> 6396
+2. (33, 8) -> 278780
+3. (84, 34) -> 32626940
+4. (24, 13) -> 389372
+5. (69, 15) -> 4284896
+6. (97, 46) -> 79637772
+7. (34, 2) -> 18492
+
+Query:
+(96, 41) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=-2 -> affine a=4, b=4.
+2. multiply -> square offset b=-2 -> affine a=4, b=5.
+3. multiply -> square offset b=-2 -> affine a=4, b=4.
+
+Testing:
+- Candidate 1 fails: (10, 4) would map to 780, but the demonstration output is 6396.
+- Candidate 2 fails: (10, 4) would map to 6397, but the demonstration output is 6396.
+- Candidate 3 checks:
+  - (10, 4): 40^2 + -2 = 1598; 4*1598 + 4 = 6396; output 6396.
+  - (33, 8): 264^2 + -2 = 69694; 4*69694 + 4 = 278780; output 278780.
+  - (84, 34): 2856^2 + -2 = 8156734; 4*8156734 + 4 = 32626940; output 32626940.
+  - Matches every demonstration.
+
+Apply:
+- 96 * 41 = 3936.
+- 3936^2 + -2 = 15492094.
+- 4*15492094 + 4 = 61968380.
+- Therefore (96, 41) maps to 61968380.
+
+Verify:
+- Independent stage check: 3936^2 + -2 = 15492094; 4*15492094 + 4 = 61968380.
+- The boxed answer is 61968380.
+
+\boxed{61968380}

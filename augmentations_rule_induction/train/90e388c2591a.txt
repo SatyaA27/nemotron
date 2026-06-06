@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (26, 4) -> 9
+2. (15, 15) -> 17
+3. (13, 20) -> 15
+4. (27, 1) -> 8
+5. (38, 24) -> 14
+6. (25, 46) -> 22
+7. (59, 46) -> 18
+
+Query:
+(75, 14) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=-2, b=1 -> affine a=2, b=1.
+2. and -> affine a=-2, b=1 -> digit sum.
+3. multiply -> mask bits mask=7 -> digit sum.
+4. mod -> affine a=-2, b=1 -> digit sum.
+5. multiply -> affine a=-2, b=1 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (26, 4) would map to -413, but the demonstration output is 9.
+- Candidate 2 fails: (26, 4) would map to 1, but the demonstration output is 9.
+- Candidate 3 fails: (26, 4) would map to 0, but the demonstration output is 9.
+- Candidate 4 fails: (26, 4) would map to 3, but the demonstration output is 9.
+- Candidate 5 checks:
+  - (26, 4): -2*104 + 1 = -207; digit sum(-207) = 9; output 9.
+  - (15, 15): -2*225 + 1 = -449; digit sum(-449) = 17; output 17.
+  - (13, 20): -2*260 + 1 = -519; digit sum(-519) = 15; output 15.
+  - Matches every demonstration.
+
+Apply:
+- 75 * 14 = 1050.
+- -2*1050 + 1 = -2099.
+- digit sum(-2099) = 20.
+- Therefore (75, 14) maps to 20.
+
+Verify:
+- Independent stage check: -2*1050 + 1 = -2099; digit sum(-2099) = 20.
+- The boxed answer is 20.
+
+\boxed{20}

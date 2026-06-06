@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 40 $ ^ -> 711
+2. 63 $ ^ -> 681
+3. 15 $ ^ -> 24
+4. 76 $ ^ -> 522
+5. 6 $ ^ -> 51
+
+Query:
+61 $ ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7 -> reverse digits.
+2. affine a=3, b=-3 -> reverse digits.
+3. affine a=3, b=-3 -> count set bits width=8.
+4. digit product -> reverse digits.
+5. affine a=3, b=-3 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: 40 would map to 0, but the demonstration output is 711.
+- Candidate 2 checks:
+  - 40: 3*40 + -3 = 117; reverse digits(117) = 711; output 711.
+  - 63: 3*63 + -3 = 186; reverse digits(186) = 681; output 681.
+  - 15: 3*15 + -3 = 42; reverse digits(42) = 24; output 24.
+  - Matches every demonstration.
+- Candidate 3 fails: 40 would map to 5, but the demonstration output is 711.
+- Candidate 4 fails: 40 would map to 0, but the demonstration output is 711.
+- Candidate 5 fails: 40 would map to 5, but the demonstration output is 711.
+
+Apply:
+- 3*61 + -3 = 180.
+- reverse digits(180) = 81.
+- Therefore 61 $ ^ maps to 81.
+
+Verify:
+- Independent stage check: 3*61 + -3 = 180; reverse digits(180) = 81.
+- The boxed answer is 81.
+
+\boxed{81}

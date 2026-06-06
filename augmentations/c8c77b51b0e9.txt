@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7992, 4143) -> 30
+2. (1297, 1966) -> 108
+3. (8820, 2986) -> 0
+4. (1694, 971) -> 360
+5. (6894, 2023) -> 504
+6. (4821, 47) -> 1536
+7. (6725, 2000) -> 560
+
+Query:
+(3267, 4405) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> digit product.
+2. add -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - (7992, 4143): 7992 + 4143 = 12135; digit product(12135) = 30; output 30.
+  - (1297, 1966): 1297 + 1966 = 3263; digit product(3263) = 108; output 108.
+  - (8820, 2986): 8820 + 2986 = 11806; digit product(11806) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: (7992, 4143) would map to 24271, but the demonstration output is 30.
+
+Apply:
+- 3267 + 4405 = 7672.
+- digit product(7672) = 588.
+- Therefore (3267, 4405) maps to 588.
+
+Verify:
+- Independent stage check: 3267 + 4405 = 7672; digit product(7672) = 588.
+- The boxed answer is 588.
+
+\boxed{588}

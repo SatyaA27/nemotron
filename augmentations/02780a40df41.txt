@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 20 -> 10
+2. 31 -> 16
+3. 89 -> 55
+4. 15 -> 22
+5. 5 -> 19
+6. 63 -> 31
+7. 94 -> 43
+
+Query:
+87 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> reverse digits.
+2. digit sum -> affine a=3, b=4.
+
+Testing:
+- Candidate 1 fails: 20 would map to 2, but the demonstration output is 10.
+- Candidate 2 checks:
+  - 20: digit sum(20) = 2; 3*2 + 4 = 10; output 10.
+  - 31: digit sum(31) = 4; 3*4 + 4 = 16; output 16.
+  - 89: digit sum(89) = 17; 3*17 + 4 = 55; output 55.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(87) = 15.
+- 3*15 + 4 = 49.
+- Therefore 87 maps to 49.
+
+Verify:
+- Independent stage check: digit sum(87) = 15; 3*15 + 4 = 49.
+- The boxed answer is 49.
+
+\boxed{49}

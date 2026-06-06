@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5328, 743) -> 26
+2. (1889, 429) -> 12
+3. (3446, 4498) -> 25
+4. (9688, 288) -> 23
+5. (8224, 3352) -> 20
+6. (4906, 2914) -> 15
+7. (9285, 3931) -> 13
+
+Query:
+(4384, 3199) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> digit sum.
+2. xor -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (5328, 743): 5328 xor 743 = 5687; digit sum(5687) = 26; output 26.
+  - (1889, 429): 1889 xor 429 = 1740; digit sum(1740) = 12; output 12.
+  - (3446, 4498): 3446 xor 4498 = 7396; digit sum(7396) = 25; output 25.
+  - Matches every demonstration.
+- Candidate 2 fails: (5328, 743) would map to 5, but the demonstration output is 26.
+
+Apply:
+- 4384 xor 3199 = 7519.
+- digit sum(7519) = 22.
+- Therefore (4384, 3199) maps to 22.
+
+Verify:
+- Independent stage check: 4384 xor 3199 = 7519; digit sum(7519) = 22.
+- The boxed answer is 22.
+
+\boxed{22}

@@ -1,0 +1,40 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (62, 30) -> 1860
+2. (15, 25) -> 375
+3. (11, 13) -> 143
+4. (89, 3) -> 267
+
+Query:
+(98, 23) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod.
+2. multiply.
+
+Testing:
+- Candidate 1 fails: (62, 30) would map to 2, but the demonstration output is 1860.
+- Candidate 2 checks:
+  - (62, 30): 62 * 30 = 1860; output 1860.
+  - (15, 25): 15 * 25 = 375; output 375.
+  - (11, 13): 11 * 13 = 143; output 143.
+  - Matches every demonstration.
+
+Apply:
+- 98 * 23 = 2254.
+- Therefore (98, 23) maps to 2254.
+
+Verify:
+- Independent stage check: 98 * 23 = 2254.
+- The boxed answer is 2254.
+
+\boxed{2254}

@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 137 : % -> 1
+2. 193 : % -> 11
+3. 212 : % -> 0
+4. 169 : % -> 2
+5. 143 : % -> 8
+6. 113 : % -> 3
+7. 279 : % -> 10
+
+Query:
+195 : % -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=11 -> digit product.
+2. affine a=2, b=1 -> mask bits mask=11.
+3. reverse digits -> mask bits mask=11.
+4. digit product -> mask bits mask=11.
+5. digit product -> mask bits mask=8.
+
+Testing:
+- Candidate 1 fails: 137 would map to 9, but the demonstration output is 1.
+- Candidate 2 fails: 137 would map to 3, but the demonstration output is 1.
+- Candidate 3 fails: 137 would map to 11, but the demonstration output is 1.
+- Candidate 4 checks:
+  - 137: digit product(137) = 21; 21 & 11 = 1; output 1.
+  - 193: digit product(193) = 27; 27 & 11 = 11; output 11.
+  - 212: digit product(212) = 4; 4 & 11 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 5 fails: 137 would map to 0, but the demonstration output is 1.
+
+Apply:
+- digit product(195) = 45.
+- 45 & 11 = 9.
+- Therefore 195 : % maps to 9.
+
+Verify:
+- Independent stage check: digit product(195) = 45; 45 & 11 = 9.
+- The boxed answer is 9.
+
+\boxed{9}

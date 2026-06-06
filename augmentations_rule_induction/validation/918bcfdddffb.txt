@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 116 : ~ -> 3
+2. 278 : ~ -> 9
+3. 204 : ~ -> 11
+4. 205 : ~ -> 10
+5. 111 : ~ -> 0
+
+Query:
+142 : ~ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=3, b=-9 -> mask bits mask=11.
+2. affine a=3, b=-9 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 116: 3*116 + -9 = 339; 339 & 11 = 3; output 3.
+  - 278: 3*278 + -9 = 825; 825 & 11 = 9; output 9.
+  - 204: 3*204 + -9 = 603; 603 & 11 = 11; output 11.
+  - Matches every demonstration.
+- Candidate 2 fails: 116 would map to 15, but the demonstration output is 3.
+
+Apply:
+- 3*142 + -9 = 417.
+- 417 & 11 = 1.
+- Therefore 142 : ~ maps to 1.
+
+Verify:
+- Independent stage check: 3*142 + -9 = 417; 417 & 11 = 1.
+- The boxed answer is 1.
+
+\boxed{1}

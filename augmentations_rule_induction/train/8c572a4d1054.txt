@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (79, 10) -> 1
+2. (42, 6) -> 0
+3. (91, 16) -> 3
+4. (11, 41) -> 0
+5. (53, 21) -> 2
+
+Query:
+(112, 9) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=3 -> digit sum pair.
+2. xor -> mask bits mask=3.
+3. digit sum pair -> digit sum.
+4. digit sum pair -> mask bits mask=3.
+
+Testing:
+- Candidate 1 fails: (79, 10) would map to <invalid>, but the demonstration output is 1.
+- Candidate 2 fails: (11, 41) would map to 2, but the demonstration output is 0.
+- Candidate 3 fails: (79, 10) would map to 17, but the demonstration output is 1.
+- Candidate 4 checks:
+  - (79, 10): 79 digit_sum_pair 10 = 89; 89 & 3 = 1; output 1.
+  - (42, 6): 42 digit_sum_pair 6 = 48; 48 & 3 = 0; output 0.
+  - (91, 16): 91 digit_sum_pair 16 = 7; 7 & 3 = 3; output 3.
+  - Matches every demonstration.
+
+Apply:
+- 112 digit_sum_pair 9 = 111.
+- 111 & 3 = 3.
+- Therefore (112, 9) maps to 3.
+
+Verify:
+- Independent stage check: 112 digit_sum_pair 9 = 111; 111 & 3 = 3.
+- The boxed answer is 3.
+
+\boxed{3}

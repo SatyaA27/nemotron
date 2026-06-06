@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1112 -> 17
+2. 2375 -> 849
+3. 4664 -> 2313
+4. 8548 -> 5129
+5. 6310 -> 81
+6. 8021 -> 9
+7. 7427 -> 1577
+
+Query:
+2320 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits -> digit sum -> affine a=4, b=9.
+2. swap digits -> mask bits mask=7 -> affine a=4, b=9.
+3. swap digits -> digit product -> swap digits.
+4. swap digits -> digit product -> affine a=4, b=9.
+
+Testing:
+- Candidate 1 fails: 1112 would map to 29, but the demonstration output is 17.
+- Candidate 2 fails: 1112 would map to 37, but the demonstration output is 17.
+- Candidate 3 fails: 1112 would map to 2, but the demonstration output is 17.
+- Candidate 4 checks:
+  - 1112: digit product(2111) = 2; 4*2 + 9 = 17; output 17.
+  - 2375: digit product(5372) = 210; 4*210 + 9 = 849; output 849.
+  - 4664: digit product(4664) = 576; 4*576 + 9 = 2313; output 2313.
+  - Matches every demonstration.
+
+Apply:
+- swap digits(2320) = 322.
+- digit product(322) = 12.
+- 4*12 + 9 = 57.
+- Therefore 2320 maps to 57.
+
+Verify:
+- Independent stage check: digit product(322) = 12; 4*12 + 9 = 57.
+- The boxed answer is 57.
+
+\boxed{57}

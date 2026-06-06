@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (29, 15) -> 219
+2. (64, 37) -> 414
+3. (32, 22) -> 159
+4. (37, 29) -> 129
+5. (16, 33) -> 264
+6. (39, 36) -> 54
+7. (78, 40) -> 579
+
+Query:
+(69, 40) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> affine a=5, b=4 -> affine a=3, b=-3.
+2. abs diff -> affine a=5, b=4 -> affine a=3, b=-3.
+3. abs diff -> affine a=5, b=4 -> reverse digits.
+4. abs diff -> digit product -> affine a=3, b=-3.
+5. abs diff -> mask bits mask=7 -> affine a=3, b=-3.
+
+Testing:
+- Candidate 1 fails: (16, 33) would map to 249, but the demonstration output is 264.
+- Candidate 2 checks:
+  - (29, 15): 5*14 + 4 = 74; 3*74 + -3 = 219; output 219.
+  - (64, 37): 5*27 + 4 = 139; 3*139 + -3 = 414; output 414.
+  - (32, 22): 5*10 + 4 = 54; 3*54 + -3 = 159; output 159.
+  - Matches every demonstration.
+- Candidate 3 fails: (29, 15) would map to 47, but the demonstration output is 219.
+- Candidate 4 fails: (29, 15) would map to 9, but the demonstration output is 219.
+- Candidate 5 fails: (29, 15) would map to 15, but the demonstration output is 219.
+
+Apply:
+- |69 - 40| = 29.
+- 5*29 + 4 = 149.
+- 3*149 + -3 = 444.
+- Therefore (69, 40) maps to 444.
+
+Verify:
+- Independent stage check: 5*29 + 4 = 149; 3*149 + -3 = 444.
+- The boxed answer is 444.
+
+\boxed{444}

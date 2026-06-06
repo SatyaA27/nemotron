@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (5, 36) -> 16
+2. (10, 25) -> 20
+3. (89, 11) -> 38
+4. (66, 26) -> 34
+5. (66, 29) -> 25
+6. (89, 25) -> 29
+
+Query:
+(11, 14) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=7 -> digit sum.
+2. multiply -> mask bits mask=7 -> digit sum.
+3. multiply -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (5, 36): 180^2 + 7 = 32407; digit sum(32407) = 16; output 16.
+  - (10, 25): 250^2 + 7 = 62507; digit sum(62507) = 20; output 20.
+  - (89, 11): 979^2 + 7 = 958448; digit sum(958448) = 38; output 38.
+  - Matches every demonstration.
+- Candidate 2 fails: (5, 36) would map to 4, but the demonstration output is 16.
+- Candidate 3 fails: (5, 36) would map to 4, but the demonstration output is 16.
+
+Apply:
+- 11 * 14 = 154.
+- 154^2 + 7 = 23723.
+- digit sum(23723) = 17.
+- Therefore (11, 14) maps to 17.
+
+Verify:
+- Independent stage check: 154^2 + 7 = 23723; digit sum(23723) = 17.
+- The boxed answer is 17.
+
+\boxed{17}

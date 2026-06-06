@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 137 -> 52
+2. 215 -> 43
+3. 279 -> 73
+4. 159 -> 64
+5. 111 -> 28
+6. 278 -> 70
+
+Query:
+145 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> affine a=3, b=13 -> affine a=1, b=6.
+2. affine a=2, b=1 -> affine a=3, b=13 -> affine a=1, b=6.
+3. digit sum -> mask bits mask=7 -> affine a=1, b=6.
+4. digit sum -> affine a=3, b=13 -> mask bits mask=7.
+5. digit sum -> affine a=3, b=13 -> affine a=1, b=6.
+
+Testing:
+- Candidate 1 fails: 137 would map to 82, but the demonstration output is 52.
+- Candidate 2 fails: 137 would map to 844, but the demonstration output is 52.
+- Candidate 3 fails: 137 would map to 9, but the demonstration output is 52.
+- Candidate 4 fails: 137 would map to 6, but the demonstration output is 52.
+- Candidate 5 checks:
+  - 137: 3*11 + 13 = 46; 1*46 + 6 = 52; output 52.
+  - 215: 3*8 + 13 = 37; 1*37 + 6 = 43; output 43.
+  - 279: 3*18 + 13 = 67; 1*67 + 6 = 73; output 73.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(145) = 10.
+- 3*10 + 13 = 43.
+- 1*43 + 6 = 49.
+- Therefore 145 maps to 49.
+
+Verify:
+- Independent stage check: 3*10 + 13 = 43; 1*43 + 6 = 49.
+- The boxed answer is 49.
+
+\boxed{49}

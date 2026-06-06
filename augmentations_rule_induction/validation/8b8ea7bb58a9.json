@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "12",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "or -> mask bits mask=13",
+    "digit sum pair -> reverse digits",
+    "digit sum pair -> swap digits",
+    "digit sum pair -> mask bits mask=13"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      12553,
+      15919
+    ],
+    [
+      19046,
+      3065
+    ],
+    [
+      27656,
+      24741
+    ],
+    [
+      18867,
+      11502
+    ],
+    [
+      23431,
+      18671
+    ],
+    [
+      15665,
+      12638
+    ]
+  ],
+  "demonstration_outputs": [
+    "4",
+    "1",
+    "5",
+    "9",
+    "8",
+    "13"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit sum pair -> mask bits mask=13"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "prompt_hash": "3ea580270bf7",
+  "prompt_style": "plain",
+  "query_input": [
+    47375,
+    13491
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(47375, 13491)",
+      "output": "50766",
+      "stage": "digit sum pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "50766",
+      "output": "12",
+      "stage": "mask bits mask=13",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit sum pair -> mask bits mask=13",
+  "rule_primitives": [
+    "digit_sum_pair",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_sum_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "digit_sum_pair_then_mask_bits"
+}

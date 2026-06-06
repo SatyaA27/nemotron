@@ -1,0 +1,168 @@
+{
+  "ambiguity_reason": "",
+  "answer": "18",
+  "branch_coverage_counts": {
+    "false": 4,
+    "true": 3
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if x is odd then left shift shift=3; otherwise digit product -> digit sum",
+    "if x is nonnegative then left shift shift=3; otherwise digit product -> digit sum",
+    "if a and b have the same digit length then left shift shift=3; otherwise digit product -> digit sum",
+    "if x is odd then left shift shift=3; otherwise digit product -> mask bits mask=7",
+    "digit sum -> if x is odd then left shift shift=3; otherwise digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    86,
+    149,
+    94,
+    -37,
+    -58,
+    3,
+    70
+  ],
+  "demonstration_outputs": [
+    "12",
+    "13",
+    "9",
+    "17",
+    "4",
+    "6",
+    "0"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x is odd then left shift shift=3; otherwise digit product -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "3a8b5281400c",
+  "prompt_style": "plain",
+  "query_input": -81,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "-81",
+      "output": "-648",
+      "stage": "if x is odd then left shift shift=3; otherwise digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-648",
+      "output": "18",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if x is odd then left shift shift=3; otherwise digit product -> digit sum",
+  "rule_primitives": [
+    "digit_product",
+    "digit_sum",
+    "left_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "odd",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "left_shift",
+            "params": {
+              "shift": 3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_odd_left_shift_digit_product_then_digit_sum"
+}

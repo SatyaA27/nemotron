@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (60, 31) -> 3720
+2. (10, 4) -> 80
+3. (46, 19) -> 1748
+4. (49, 42) -> 4116
+
+Query:
+(45, 38) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> left shift shift=1.
+2. and -> left shift shift=1.
+3. multiply -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (60, 31): 60 * 31 = 1860; 1860 << 1 = 3720; output 3720.
+  - (10, 4): 10 * 4 = 40; 40 << 1 = 80; output 80.
+  - (46, 19): 46 * 19 = 874; 874 << 1 = 1748; output 1748.
+  - Matches every demonstration.
+- Candidate 2 fails: (60, 31) would map to 56, but the demonstration output is 3720.
+- Candidate 3 fails: (60, 31) would map to 4, but the demonstration output is 3720.
+
+Apply:
+- 45 * 38 = 1710.
+- 1710 << 1 = 3420.
+- Therefore (45, 38) maps to 3420.
+
+Verify:
+- Independent stage check: 45 * 38 = 1710; 1710 << 1 = 3420.
+- The boxed answer is 3420.
+
+\boxed{3420}

@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (157, 117) -> 169335
+2. (207, 69) -> 29376
+3. (139, 115) -> 147574
+4. (224, 138) -> 286053
+5. (121, 24) -> 2805
+6. (228, 119) -> 248847
+7. (275, 70) -> 4004
+
+Query:
+(191, 92) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. apply reverse digits to each input -> abs diff -> reverse digits.
+2. apply digit product to each input -> multiply -> reverse digits.
+3. apply reverse digits to each input -> multiply -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (157, 117) would map to 4, but the demonstration output is 169335.
+- Candidate 2 fails: (157, 117) would map to 542, but the demonstration output is 169335.
+- Candidate 3 checks:
+  - (157, 117): 751 * 711 = 533961; reverse digits(533961) = 169335; output 169335.
+  - (207, 69): 702 * 96 = 67392; reverse digits(67392) = 29376; output 29376.
+  - (139, 115): 931 * 511 = 475741; reverse digits(475741) = 147574; output 147574.
+  - Matches every demonstration.
+
+Apply:
+- reverse digits each input: (191, 92) -> (191, 29).
+- 191 * 29 = 5539.
+- reverse digits(5539) = 9355.
+- Therefore (191, 92) maps to 9355.
+
+Verify:
+- Independent stage check: 191 * 29 = 5539; reverse digits(5539) = 9355.
+- The boxed answer is 9355.
+
+\boxed{9355}

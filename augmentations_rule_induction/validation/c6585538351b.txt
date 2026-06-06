@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 204 -> 9
+2. 249 -> 36
+3. 145 -> 21
+4. 233 -> 15
+5. 202 -> 3
+6. 137 -> 24
+7. 261 -> 18
+
+Query:
+228 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=3, b=-8.
+2. affine a=3, b=-9 -> digit sum.
+3. digit sum -> affine a=3, b=-9.
+
+Testing:
+- Candidate 1 fails: 204 would map to 10, but the demonstration output is 9.
+- Candidate 2 fails: 249 would map to 18, but the demonstration output is 36.
+- Candidate 3 checks:
+  - 204: digit sum(204) = 6; 3*6 + -9 = 9; output 9.
+  - 249: digit sum(249) = 15; 3*15 + -9 = 36; output 36.
+  - 145: digit sum(145) = 10; 3*10 + -9 = 21; output 21.
+  - Matches every demonstration.
+
+Apply:
+- digit sum(228) = 12.
+- 3*12 + -9 = 27.
+- Therefore 228 maps to 27.
+
+Verify:
+- Independent stage check: digit sum(228) = 12; 3*12 + -9 = 27.
+- The boxed answer is 27.
+
+\boxed{27}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (104, 24) -> 0
+2. (50, 63) -> 2
+3. (82, 30) -> 1
+4. (84, 61) -> 2
+
+Query:
+(111, 34) -> ?
+[completion]
+Observations:
+- Outputs vary across 3 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> mask bits mask=5 -> reverse digits.
+2. or -> mask bits mask=5 -> count set bits.
+3. or -> count set bits width=8 -> count set bits.
+
+Testing:
+- Candidate 1 fails: (50, 63) would map to 5, but the demonstration output is 2.
+- Candidate 2 checks:
+  - (104, 24): 120 & 5 = 0; count set bits(0) = 0; output 0.
+  - (50, 63): 63 & 5 = 5; count set bits(5) = 2; output 2.
+  - (82, 30): 94 & 5 = 4; count set bits(4) = 1; output 1.
+  - Matches every demonstration.
+- Candidate 3 fails: (104, 24) would map to 1, but the demonstration output is 0.
+
+Apply:
+- 111 or 34 = 111.
+- 111 & 5 = 5.
+- count set bits(5) = 2.
+- Therefore (111, 34) maps to 2.
+
+Verify:
+- Independent stage check: 111 & 5 = 5; count set bits(5) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

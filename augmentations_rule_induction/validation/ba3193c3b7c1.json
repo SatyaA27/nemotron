@@ -1,0 +1,141 @@
+{
+  "ambiguity_reason": "",
+  "answer": "383",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 2
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if x is nonnegative then swap digits; otherwise affine a=5, b=13",
+    "if a is greater than b then affine a=5, b=13; otherwise swap digits",
+    "if x has at least 2 digits then affine a=5, b=13; otherwise swap digits",
+    "if x is nonnegative then affine a=5, b=13; otherwise swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    -14,
+    -48,
+    47,
+    135
+  ],
+  "demonstration_outputs": [
+    "-41",
+    "-84",
+    "248",
+    "688"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x is nonnegative then affine a=5, b=13; otherwise swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 5,
+              "b": 13
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "e449cafc454b",
+  "prompt_style": "plain",
+  "query_input": 74,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "74",
+      "output": "383",
+      "stage": "if x is nonnegative then affine a=5, b=13; otherwise swap digits",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 5,
+              "b": 13
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x is nonnegative then affine a=5, b=13; otherwise swap digits",
+  "rule_primitives": [
+    "affine",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "swap_digits",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "nonnegative",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": 5,
+              "b": 13
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "conditional_nonnegative_affine_swap_digits"
+}

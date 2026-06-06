@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 9450 -> -7
+2. 4371 -> -9
+3. 5009 -> -9
+4. 6197 -> -17
+5. 8071 -> -17
+6. 2482 -> -7
+7. 4238 -> -15
+
+Query:
+3539 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=5 -> affine a=-2, b=-6.
+2. mask bits mask=5 -> swap digits.
+3. swap digits -> affine a=-2, b=-7.
+4. mask bits mask=5 -> digit product.
+5. mask bits mask=5 -> affine a=-2, b=-7.
+
+Testing:
+- Candidate 1 fails: 9450 would map to -6, but the demonstration output is -7.
+- Candidate 2 fails: 9450 would map to 0, but the demonstration output is -7.
+- Candidate 3 fails: 9450 would map to -925, but the demonstration output is -7.
+- Candidate 4 fails: 9450 would map to 0, but the demonstration output is -7.
+- Candidate 5 checks:
+  - 9450: 9450 & 5 = 0; -2*0 + -7 = -7; output -7.
+  - 4371: 4371 & 5 = 1; -2*1 + -7 = -9; output -9.
+  - 5009: 5009 & 5 = 1; -2*1 + -7 = -9; output -9.
+  - Matches every demonstration.
+
+Apply:
+- 3539 & 5 = 1.
+- -2*1 + -7 = -9.
+- Therefore 3539 maps to -9.
+
+Verify:
+- Independent stage check: 3539 & 5 = 1; -2*1 + -7 = -9.
+- The boxed answer is -9.
+
+\boxed{-9}

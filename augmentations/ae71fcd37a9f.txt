@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 16 -> 21
+2. -42 -> 29
+3. 23 -> 125
+4. 5 -> 17
+5. -31 -> -55
+6. 44 -> 61
+
+Query:
+-38 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then reverse digits; otherwise digit product -> count set bits width=8.
+2. if x is odd then reverse digits; otherwise digit product -> affine a=4, b=-3.
+3. if x is odd then reverse digits; otherwise digit product -> swap digits.
+4. if x has at least 2 digits then reverse digits; otherwise digit product -> affine a=4, b=-3.
+
+Testing:
+- Candidate 1 fails: 16 would map to 2, but the demonstration output is 21.
+- Candidate 2 checks:
+  - 16: digit product(16) = 6; 4*6 + -3 = 21; output 21.
+  - -42: digit product(-42) = 8; 4*8 + -3 = 29; output 29.
+  - 23: reverse digits(23) = 32; 4*32 + -3 = 125; output 125.
+  - Matches every demonstration.
+- Candidate 3 fails: 16 would map to 6, but the demonstration output is 21.
+- Candidate 4 fails: 16 would map to 241, but the demonstration output is 21.
+
+Apply:
+- -38: x is odd is False; use digit product.
+- digit product(-38) = 24.
+- 4*24 + -3 = 93.
+- Therefore -38 maps to 93.
+
+Verify:
+- Independent stage check: digit product(-38) = 24; 4*24 + -3 = 93.
+- The boxed answer is 93.
+
+\boxed{93}

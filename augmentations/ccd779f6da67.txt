@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 57 # @ -> 6
+2. 2 # @ -> 3
+3. 75 # @ -> 0
+4. 61 # @ -> 2
+
+Query:
+38 # @ -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=5, b=9 -> mask bits mask=7.
+2. affine a=5, b=9 -> mask bits mask=4.
+3. affine a=5, b=9 -> count set bits width=8.
+4. digit product -> mask bits mask=7.
+5. affine a=5, b=9 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 57: 5*57 + 9 = 294; 294 & 7 = 6; output 6.
+  - 2: 5*2 + 9 = 19; 19 & 7 = 3; output 3.
+  - 75: 5*75 + 9 = 384; 384 & 7 = 0; output 0.
+  - Matches every demonstration.
+- Candidate 2 fails: 57 would map to 4, but the demonstration output is 6.
+- Candidate 3 fails: 57 would map to 3, but the demonstration output is 6.
+- Candidate 4 fails: 57 would map to 3, but the demonstration output is 6.
+- Candidate 5 fails: 57 would map to 72, but the demonstration output is 6.
+
+Apply:
+- 5*38 + 9 = 199.
+- 199 & 7 = 7.
+- Therefore 38 # @ maps to 7.
+
+Verify:
+- Independent stage check: 5*38 + 9 = 199; 199 & 7 = 7.
+- The boxed answer is 7.
+
+\boxed{7}

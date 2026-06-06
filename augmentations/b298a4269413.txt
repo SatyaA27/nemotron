@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 30 & 8 -> 6
+2. 71 & 39 -> 32
+3. 30 & 34 -> 30
+4. 60 & 48 -> 12
+5. 58 & 15 -> 13
+6. 67 & 44 -> 23
+
+Query:
+41 & 42 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply.
+2. mod.
+
+Testing:
+- Candidate 1 fails: (30, 8) would map to 240, but the demonstration output is 6.
+- Candidate 2 checks:
+  - (30, 8): 30 mod 8 = 6; output 6.
+  - (71, 39): 71 mod 39 = 32; output 32.
+  - (30, 34): 30 mod 34 = 30; output 30.
+  - Matches every demonstration.
+
+Apply:
+- 41 mod 42 = 41.
+- Therefore 41 & 42 maps to 41.
+
+Verify:
+- Independent stage check: 41 mod 42 = 41.
+- The boxed answer is 41.
+
+\boxed{41}

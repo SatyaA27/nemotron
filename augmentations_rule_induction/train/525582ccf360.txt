@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 33 @ -> 1084
+2. 31 @ -> 956
+3. 6 @ -> 31
+4. 97 @ -> 9404
+5. 70 @ -> 4895
+6. 63 @ -> 3964
+
+Query:
+24 @ -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=-5.
+2. swap digits.
+3. affine a=2, b=1.
+4. digit sum.
+5. digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 33: 33^2 + -5 = 1084; output 1084.
+  - 31: 31^2 + -5 = 956; output 956.
+  - 6: 6^2 + -5 = 31; output 31.
+  - Matches every demonstration.
+- Candidate 2 fails: 33 would map to 33, but the demonstration output is 1084.
+- Candidate 3 fails: 33 would map to 67, but the demonstration output is 1084.
+- Candidate 4 fails: 33 would map to 6, but the demonstration output is 1084.
+- Candidate 5 fails: 33 would map to 9, but the demonstration output is 1084.
+
+Apply:
+- 24^2 + -5 = 571.
+- Therefore 24 @ maps to 571.
+
+Verify:
+- Independent stage check: 24^2 + -5 = 571.
+- The boxed answer is 571.
+
+\boxed{571}

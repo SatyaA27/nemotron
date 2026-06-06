@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (49, 7) -> 9
+2. (24, 31) -> 7
+3. (90, 45) -> 11
+4. (41, 35) -> 1
+5. (52, 10) -> 8
+6. (27, 15) -> 2
+7. (15, 25) -> 1
+
+Query:
+(60, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then xor; otherwise abs diff -> reverse digits.
+2. if a is greater than b then abs diff; otherwise xor -> digit sum.
+3. if a is greater than b then xor; otherwise abs diff -> affine a=2, b=1.
+4. if a is greater than b then xor; otherwise abs diff -> digit sum.
+5. if x is nonnegative then xor; otherwise abs diff -> digit sum.
+
+Testing:
+- Candidate 1 fails: (49, 7) would map to 45, but the demonstration output is 9.
+- Candidate 2 fails: (49, 7) would map to 6, but the demonstration output is 9.
+- Candidate 3 fails: (49, 7) would map to 109, but the demonstration output is 9.
+- Candidate 4 checks:
+  - (49, 7): 49 xor 7 = 54; digit sum(54) = 9; output 9.
+  - (24, 31): |24 - 31| = 7; digit sum(7) = 7; output 7.
+  - (90, 45): 90 xor 45 = 119; digit sum(119) = 11; output 11.
+  - Matches every demonstration.
+- Candidate 5 fails: (49, 7) would map to <invalid>, but the demonstration output is 9.
+
+Apply:
+- (60, 21): a is greater than b is True; use xor.
+- 60 xor 21 = 41.
+- digit sum(41) = 5.
+- Therefore (60, 21) maps to 5.
+
+Verify:
+- Independent stage check: 60 xor 21 = 41; digit sum(41) = 5.
+- The boxed answer is 5.
+
+\boxed{5}

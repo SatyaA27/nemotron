@@ -1,0 +1,42 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -39 -> -581
+2. 25 -> 379
+3. 56 -> 9430
+4. 42 -> 5314
+
+Query:
+70 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then affine a=5, b=1; otherwise square offset b=7 -> affine a=3, b=1.
+2. if x is odd then affine a=5, b=1; otherwise square offset b=7 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - -39: 5*-39 + 1 = -194; 3*-194 + 1 = -581; output -581.
+  - 25: 5*25 + 1 = 126; 3*126 + 1 = 379; output 379.
+  - 56: 56^2 + 7 = 3143; 3*3143 + 1 = 9430; output 9430.
+  - Matches every demonstration.
+- Candidate 2 fails: -39 would map to 6, but the demonstration output is -581.
+
+Apply:
+- 70: x is odd is False; use square offset b=7.
+- 70^2 + 7 = 4907.
+- 3*4907 + 1 = 14722.
+- Therefore 70 maps to 14722.
+
+Verify:
+- Independent stage check: 70^2 + 7 = 4907; 3*4907 + 1 = 14722.
+- The boxed answer is 14722.
+
+\boxed{14722}

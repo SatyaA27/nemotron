@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 47897 -> 638992
+2. 40080 -> 64032
+3. 33003 -> 240264
+4. 20663 -> 292816
+5. 13067 -> 608248
+
+Query:
+44653 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> left shift shift=3.
+2. count set bits width=8 -> left shift shift=3.
+3. digit sum -> left shift shift=3.
+4. reverse digits -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - 47897: reverse digits(47897) = 79874; 79874 << 3 = 638992; output 638992.
+  - 40080: reverse digits(40080) = 8004; 8004 << 3 = 64032; output 64032.
+  - 33003: reverse digits(33003) = 30033; 30033 << 3 = 240264; output 240264.
+  - Matches every demonstration.
+- Candidate 2 fails: 47897 would map to 24, but the demonstration output is 638992.
+- Candidate 3 fails: 47897 would map to 280, but the demonstration output is 638992.
+- Candidate 4 fails: 47897 would map to 2, but the demonstration output is 638992.
+
+Apply:
+- reverse digits(44653) = 35644.
+- 35644 << 3 = 285152.
+- Therefore 44653 maps to 285152.
+
+Verify:
+- Independent stage check: reverse digits(44653) = 35644; 35644 << 3 = 285152.
+- The boxed answer is 285152.
+
+\boxed{285152}

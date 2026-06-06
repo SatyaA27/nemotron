@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "25",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "multiply -> digit product",
+    "xor -> digit product",
+    "xor -> reverse digits",
+    "or -> digit product",
+    "xor -> affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      46,
+      37
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      108,
+      46
+    ],
+    [
+      105,
+      35
+    ],
+    [
+      92,
+      39
+    ],
+    [
+      98,
+      29
+    ],
+    [
+      83,
+      10
+    ]
+  ],
+  "demonstration_outputs": [
+    "1",
+    "0",
+    "36",
+    "28",
+    "6",
+    "14",
+    "72"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "xor -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "257a166b4a00",
+  "prompt_style": "plain",
+  "query_input": [
+    47,
+    24
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(47, 24)",
+      "output": "55",
+      "stage": "xor",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "55",
+      "output": "25",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "xor -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "xor",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "xor_then_digit_product"
+}

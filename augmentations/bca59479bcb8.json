@@ -1,0 +1,190 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2497",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 4
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then multiply; otherwise mod -> affine a=3, b=1",
+    "if a is greater than b then multiply; otherwise mod -> affine a=3, b=1",
+    "if a and b have the same digit length then multiply; otherwise mod -> digit product",
+    "if a and b have the same digit length then multiply; otherwise mod -> digit sum",
+    "if a and b have the same digit length then multiply; otherwise mod -> affine a=3, b=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      48,
+      47
+    ],
+    [
+      92,
+      12
+    ],
+    [
+      35,
+      33
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      57,
+      45
+    ],
+    [
+      96,
+      4
+    ]
+  ],
+  "demonstration_outputs": [
+    "6769",
+    "3313",
+    "3466",
+    "28",
+    "7696",
+    "1"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then multiply; otherwise mod -> affine a=3, b=1"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "762086a61a96",
+  "prompt_style": "plain",
+  "query_input": [
+    32,
+    26
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(32, 26)",
+      "output": "832",
+      "stage": "if a and b have the same digit length then multiply; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "832",
+      "output": "2497",
+      "stage": "affine a=3, b=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then multiply; otherwise mod -> affine a=3, b=1",
+  "rule_primitives": [
+    "affine",
+    "mod",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 3,
+          "b": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_multiply_mod_then_affine"
+}

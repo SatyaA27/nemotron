@@ -1,0 +1,194 @@
+{
+  "ambiguity_reason": "",
+  "answer": "5524",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "if a is greater than b then multiply; otherwise mod -> affine a=5, b=4",
+    "if x is nonnegative then multiply; otherwise mod -> affine a=5, b=4",
+    "if a is greater than b then multiply; otherwise mod -> count set bits width=8",
+    "if a is greater than b then multiply; otherwise mod -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 1,
+  "demonstration_inputs": [
+    [
+      7,
+      35
+    ],
+    [
+      32,
+      47
+    ],
+    [
+      61,
+      35
+    ],
+    [
+      34,
+      17
+    ],
+    [
+      63,
+      27
+    ],
+    [
+      43,
+      1
+    ],
+    [
+      35,
+      28
+    ]
+  ],
+  "demonstration_outputs": [
+    "39",
+    "164",
+    "10679",
+    "2894",
+    "8509",
+    "219",
+    "4904"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a is greater than b then multiply; otherwise mod -> affine a=5, b=4"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "prompt_hash": "275a8dccb015",
+  "prompt_style": "plain",
+  "query_input": [
+    92,
+    12
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(92, 12)",
+      "output": "1104",
+      "stage": "if a is greater than b then multiply; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1104",
+      "output": "5524",
+      "stage": "affine a=5, b=4",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "if a is greater than b then multiply; otherwise mod -> affine a=5, b=4",
+  "rule_primitives": [
+    "affine",
+    "mod",
+    "multiply"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "a_gt_b",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "multiply",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 5,
+          "b": 4
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_a_gt_b_multiply_mod_then_affine"
+}

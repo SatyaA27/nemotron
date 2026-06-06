@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 1431 -> 12
+2. 5130 -> 0
+3. 6481 -> 192
+4. 9436 -> 648
+5. 5547 -> 700
+
+Query:
+8684 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1.
+2. digit product.
+
+Testing:
+- Candidate 1 fails: 1431 would map to 2863, but the demonstration output is 12.
+- Candidate 2 checks:
+  - 1431: digit product(1431) = 12; output 12.
+  - 5130: digit product(5130) = 0; output 0.
+  - 6481: digit product(6481) = 192; output 192.
+  - Matches every demonstration.
+
+Apply:
+- digit product(8684) = 1536.
+- Therefore 8684 maps to 1536.
+
+Verify:
+- Independent stage check: digit product(8684) = 1536.
+- The boxed answer is 1536.
+
+\boxed{1536}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 51925 -> 450
+2. 52962 -> 1080
+3. 47458 -> 4480
+4. 42492 -> 576
+
+Query:
+32981 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7.
+2. swap digits.
+3. digit product.
+4. count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 51925 would map to 5, but the demonstration output is 450.
+- Candidate 2 fails: 51925 would map to 51925, but the demonstration output is 450.
+- Candidate 3 checks:
+  - 51925: digit product(51925) = 450; output 450.
+  - 52962: digit product(52962) = 1080; output 1080.
+  - 47458: digit product(47458) = 4480; output 4480.
+  - Matches every demonstration.
+- Candidate 4 fails: 51925 would map to 5, but the demonstration output is 450.
+
+Apply:
+- digit product(32981) = 432.
+- Therefore 32981 maps to 432.
+
+Verify:
+- Independent stage check: digit product(32981) = 432.
+- The boxed answer is 432.
+
+\boxed{432}

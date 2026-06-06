@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 97 -> 37
+2. 75 -> 25
+3. 32 -> 4
+4. 2 -> -5
+5. 74 -> 22
+6. 76 -> 28
+7. 40 -> 1
+
+Query:
+61 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8 -> affine a=3, b=-7 -> affine a=1, b=-4.
+2. digit sum -> affine a=3, b=-7 -> affine a=1, b=-4.
+3. digit sum -> swap digits -> affine a=1, b=-4.
+4. affine a=2, b=1 -> affine a=3, b=-7 -> affine a=1, b=-4.
+5. digit sum -> affine a=3, b=-7 -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 97 would map to -2, but the demonstration output is 37.
+- Candidate 2 checks:
+  - 97: 3*16 + -7 = 41; 1*41 + -4 = 37; output 37.
+  - 75: 3*12 + -7 = 29; 1*29 + -4 = 25; output 25.
+  - 32: 3*5 + -7 = 8; 1*8 + -4 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 3 fails: 97 would map to 57, but the demonstration output is 37.
+- Candidate 4 fails: 97 would map to 574, but the demonstration output is 37.
+- Candidate 5 fails: 97 would map to 14, but the demonstration output is 37.
+
+Apply:
+- digit sum(61) = 7.
+- 3*7 + -7 = 14.
+- 1*14 + -4 = 10.
+- Therefore 61 maps to 10.
+
+Verify:
+- Independent stage check: 3*7 + -7 = 14; 1*14 + -4 = 10.
+- The boxed answer is 10.
+
+\boxed{10}

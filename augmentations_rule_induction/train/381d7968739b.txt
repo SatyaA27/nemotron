@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2901, 819) -> 1570
+2. (6145, 3208) -> 4096
+3. (7672, 3318) -> 6624
+4. (2268, 3272) -> 4496
+5. (6363, 2563) -> 4102
+6. (2045, 1982) -> 3960
+7. (6861, 499) -> 386
+
+Query:
+(9402, 1872) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit product.
+2. and -> left shift shift=1.
+3. xor -> left shift shift=1.
+4. abs diff -> left shift shift=1.
+
+Testing:
+- Candidate 1 fails: (2901, 819) would map to 280, but the demonstration output is 1570.
+- Candidate 2 checks:
+  - (2901, 819): 2901 and 819 = 785; 785 << 1 = 1570; output 1570.
+  - (6145, 3208): 6145 and 3208 = 2048; 2048 << 1 = 4096; output 4096.
+  - (7672, 3318): 7672 and 3318 = 3312; 3312 << 1 = 6624; output 6624.
+  - Matches every demonstration.
+- Candidate 3 fails: (2901, 819) would map to 4300, but the demonstration output is 1570.
+- Candidate 4 fails: (2901, 819) would map to 4164, but the demonstration output is 1570.
+
+Apply:
+- 9402 and 1872 = 1040.
+- 1040 << 1 = 2080.
+- Therefore (9402, 1872) maps to 2080.
+
+Verify:
+- Independent stage check: 9402 and 1872 = 1040; 1040 << 1 = 2080.
+- The boxed answer is 2080.
+
+\boxed{2080}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (76, 7) -> 16
+2. (13, 36) -> 18
+3. (15, 12) -> 9
+4. (18, 1) -> 10
+
+Query:
+(25, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then multiply; otherwise or -> digit sum.
+2. if a and b have the same digit length then multiply; otherwise or -> swap digits.
+3. if a is greater than b then multiply; otherwise or -> digit sum.
+4. if a and b have the same digit length then multiply; otherwise or -> mask bits mask=7.
+5. if a and b have the same digit length then multiply; otherwise or -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (76, 7): 76 or 7 = 79; digit sum(79) = 16; output 16.
+  - (13, 36): 13 * 36 = 468; digit sum(468) = 18; output 18.
+  - (15, 12): 15 * 12 = 180; digit sum(180) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 2 fails: (76, 7) would map to 97, but the demonstration output is 16.
+- Candidate 3 fails: (76, 7) would map to 10, but the demonstration output is 16.
+- Candidate 4 fails: (76, 7) would map to 7, but the demonstration output is 16.
+- Candidate 5 fails: (76, 7) would map to 5, but the demonstration output is 16.
+
+Apply:
+- (25, 32): a and b have the same digit length is True; use multiply.
+- 25 * 32 = 800.
+- digit sum(800) = 8.
+- Therefore (25, 32) maps to 8.
+
+Verify:
+- Independent stage check: 25 * 32 = 800; digit sum(800) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

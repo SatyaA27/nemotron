@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3555, 3665) -> 9840772
+2. (3673, 1930) -> 2383939
+3. (2691, 69) -> 4
+4. (2598, 17) -> 3
+5. (2643, 4355) -> 12
+6. (6564, 4587) -> 20358147
+
+Query:
+(7705, 3260) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> digit product.
+2. and -> square offset b=3.
+
+Testing:
+- Candidate 1 fails: (3555, 3665) would map to 63, but the demonstration output is 9840772.
+- Candidate 2 checks:
+  - (3555, 3665): 3555 and 3665 = 3137; 3137^2 + 3 = 9840772; output 9840772.
+  - (3673, 1930): 3673 and 1930 = 1544; 1544^2 + 3 = 2383939; output 2383939.
+  - (2691, 69): 2691 and 69 = 1; 1^2 + 3 = 4; output 4.
+  - Matches every demonstration.
+
+Apply:
+- 7705 and 3260 = 3096.
+- 3096^2 + 3 = 9585219.
+- Therefore (7705, 3260) maps to 9585219.
+
+Verify:
+- Independent stage check: 7705 and 3260 = 3096; 3096^2 + 3 = 9585219.
+- The boxed answer is 9585219.
+
+\boxed{9585219}

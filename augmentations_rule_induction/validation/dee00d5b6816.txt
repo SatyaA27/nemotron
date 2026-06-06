@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (23287, 10623) -> 833
+2. (40828, 23242) -> 6036
+3. (16894, 3997) -> 18791
+4. (40127, 1009) -> 62114
+5. (53767, 8461) -> 82115
+6. (33282, 5077) -> 95283
+
+Query:
+(14049, 1680) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> reverse digits.
+2. multiply -> reverse digits.
+3. abs diff -> reverse digits.
+4. digit sum pair -> digit sum.
+5. digit sum pair -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (23287, 10623) would map to 67592, but the demonstration output is 833.
+- Candidate 2 fails: (23287, 10623) would map to 108773742, but the demonstration output is 833.
+- Candidate 3 fails: (23287, 10623) would map to 46621, but the demonstration output is 833.
+- Candidate 4 fails: (23287, 10623) would map to 14, but the demonstration output is 833.
+- Candidate 5 checks:
+  - (23287, 10623): 23287 digit_sum_pair 10623 = 33800; reverse digits(33800) = 833; output 833.
+  - (40828, 23242): 40828 digit_sum_pair 23242 = 63060; reverse digits(63060) = 6036; output 6036.
+  - (16894, 3997): 16894 digit_sum_pair 3997 = 19781; reverse digits(19781) = 18791; output 18791.
+  - Matches every demonstration.
+
+Apply:
+- 14049 digit_sum_pair 1680 = 15629.
+- reverse digits(15629) = 92651.
+- Therefore (14049, 1680) maps to 92651.
+
+Verify:
+- Independent stage check: 14049 digit_sum_pair 1680 = 15629; reverse digits(15629) = 92651.
+- The boxed answer is 92651.
+
+\boxed{92651}

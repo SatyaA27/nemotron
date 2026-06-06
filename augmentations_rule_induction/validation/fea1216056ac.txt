@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (215, 114) -> 17
+2. (176, 34) -> 13
+3. (192, 75) -> 10
+4. (111, 15) -> 7
+
+Query:
+(148, 41) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=-2, b=11 -> swap digits.
+2. add -> affine a=-2, b=11 -> digit sum.
+3. add -> digit sum -> affine a=-2, b=11.
+4. add -> mask bits mask=7 -> digit sum.
+
+Testing:
+- Candidate 1 fails: (215, 114) would map to -746, but the demonstration output is 17.
+- Candidate 2 checks:
+  - (215, 114): -2*329 + 11 = -647; digit sum(-647) = 17; output 17.
+  - (176, 34): -2*210 + 11 = -409; digit sum(-409) = 13; output 13.
+  - (192, 75): -2*267 + 11 = -523; digit sum(-523) = 10; output 10.
+  - Matches every demonstration.
+- Candidate 3 fails: (215, 114) would map to -17, but the demonstration output is 17.
+- Candidate 4 fails: (215, 114) would map to 1, but the demonstration output is 17.
+
+Apply:
+- 148 + 41 = 189.
+- -2*189 + 11 = -367.
+- digit sum(-367) = 16.
+- Therefore (148, 41) maps to 16.
+
+Verify:
+- Independent stage check: -2*189 + 11 = -367; digit sum(-367) = 16.
+- The boxed answer is 16.
+
+\boxed{16}

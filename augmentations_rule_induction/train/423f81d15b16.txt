@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (7873, 246) -> 62837332
+2. (6640, 1509) -> 58813564
+3. (2917, 3084) -> 15594604
+4. (2308, 2231) -> 6185172
+5. (8248, 36) -> 68095507
+6. (6839, 537) -> 46881412
+
+Query:
+(5955, 4160) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. or -> square offset b=3.
+2. add -> square offset b=3.
+3. or -> swap digits.
+4. xor -> square offset b=3.
+
+Testing:
+- Candidate 1 checks:
+  - (7873, 246): 7873 or 246 = 7927; 7927^2 + 3 = 62837332; output 62837332.
+  - (6640, 1509): 6640 or 1509 = 7669; 7669^2 + 3 = 58813564; output 58813564.
+  - (2917, 3084): 2917 or 3084 = 3949; 3949^2 + 3 = 15594604; output 15594604.
+  - Matches every demonstration.
+- Candidate 2 fails: (7873, 246) would map to 65918164, but the demonstration output is 62837332.
+- Candidate 3 fails: (7873, 246) would map to 7927, but the demonstration output is 62837332.
+- Candidate 4 fails: (7873, 246) would map to 59830228, but the demonstration output is 62837332.
+
+Apply:
+- 5955 or 4160 = 5955.
+- 5955^2 + 3 = 35462028.
+- Therefore (5955, 4160) maps to 35462028.
+
+Verify:
+- Independent stage check: 5955 or 4160 = 5955; 5955^2 + 3 = 35462028.
+- The boxed answer is 35462028.
+
+\boxed{35462028}

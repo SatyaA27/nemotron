@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 86 -> 5
+2. -8 -> 14
+3. 90 -> 9
+4. -12 -> 13
+
+Query:
+75 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then square offset b=-5; otherwise digit sum -> digit sum.
+2. if x is nonnegative then digit sum; otherwise square offset b=-5 -> count set bits width=8.
+3. if x is nonnegative then digit sum; otherwise square offset b=-5 -> digit sum.
+4. if x is nonnegative then digit sum; otherwise square offset b=-5 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: 86 would map to 20, but the demonstration output is 5.
+- Candidate 2 fails: 86 would map to 3, but the demonstration output is 5.
+- Candidate 3 checks:
+  - 86: digit sum(86) = 14; digit sum(14) = 5; output 5.
+  - -8: -8^2 + -5 = 59; digit sum(59) = 14; output 14.
+  - 90: digit sum(90) = 9; digit sum(9) = 9; output 9.
+  - Matches every demonstration.
+- Candidate 4 fails: 86 would map to 6, but the demonstration output is 5.
+
+Apply:
+- 75: x is nonnegative is True; use digit sum.
+- digit sum(75) = 12.
+- digit sum(12) = 3.
+- Therefore 75 maps to 3.
+
+Verify:
+- Independent stage check: digit sum(75) = 12; digit sum(12) = 3.
+- The boxed answer is 3.
+
+\boxed{3}

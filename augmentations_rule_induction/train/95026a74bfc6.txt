@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4699, 4408) -> 192
+2. (4773, 3781) -> 299
+3. (3119, 2301) -> 818
+4. (2032, 4514) -> 2482
+5. (6314, 4649) -> 5661
+
+Query:
+(4843, 1617) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> mask bits mask=7.
+2. mod -> swap digits.
+3. abs diff -> swap digits.
+
+Testing:
+- Candidate 1 fails: (4699, 4408) would map to 3, but the demonstration output is 192.
+- Candidate 2 fails: (2032, 4514) would map to 2032, but the demonstration output is 2482.
+- Candidate 3 checks:
+  - (4699, 4408): |4699 - 4408| = 291; swap digits(291) = 192; output 192.
+  - (4773, 3781): |4773 - 3781| = 992; swap digits(992) = 299; output 299.
+  - (3119, 2301): |3119 - 2301| = 818; swap digits(818) = 818; output 818.
+  - Matches every demonstration.
+
+Apply:
+- |4843 - 1617| = 3226.
+- swap digits(3226) = 6223.
+- Therefore (4843, 1617) maps to 6223.
+
+Verify:
+- Independent stage check: |4843 - 1617| = 3226; swap digits(3226) = 6223.
+- The boxed answer is 6223.
+
+\boxed{6223}

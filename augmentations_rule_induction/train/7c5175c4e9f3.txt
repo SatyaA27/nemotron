@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -42 -> -11
+2. -8 -> -2
+3. -13 -> -26
+4. 70 -> 17
+5. 91 -> 182
+
+Query:
+76 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then left shift shift=1; otherwise right shift shift=2.
+2. if x is nonnegative then left shift shift=1; otherwise right shift shift=2.
+3. if x is odd then left shift shift=1; otherwise right shift shift=2.
+
+Testing:
+- Candidate 1 fails: -42 would map to <invalid>, but the demonstration output is -11.
+- Candidate 2 fails: -13 would map to -4, but the demonstration output is -26.
+- Candidate 3 checks:
+  - -42: -42: x is odd is False; use right shift shift=2; -42 >> 2 = -11; output -11.
+  - -8: -8: x is odd is False; use right shift shift=2; -8 >> 2 = -2; output -2.
+  - -13: -13: x is odd is True; use left shift shift=1; -13 << 1 = -26; output -26.
+  - Matches every demonstration.
+
+Apply:
+- 76: x is odd is False; use right shift shift=2.
+- 76 >> 2 = 19.
+- Therefore 76 maps to 19.
+
+Verify:
+- Independent stage check: 76: x is odd is False; use right shift shift=2; 76 >> 2 = 19.
+- The boxed answer is 19.
+
+\boxed{19}

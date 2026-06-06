@@ -1,0 +1,123 @@
+{
+  "ambiguity_reason": "",
+  "answer": "4",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "digit product -> affine a=2, b=1",
+    "digit product -> swap digits",
+    "count set bits width=8 -> mask bits mask=13",
+    "digit product -> mask bits mask=13"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    111,
+    253,
+    142,
+    233,
+    117,
+    212,
+    159
+  ],
+  "demonstration_outputs": [
+    "1",
+    "12",
+    "8",
+    "0",
+    "5",
+    "4",
+    "13"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "digit product -> mask bits mask=13"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "prompt_hash": "5a370e6ebe26",
+  "prompt_style": "symbol_sequence",
+  "query_input": 169,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "169",
+      "output": "54",
+      "stage": "digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "54",
+      "output": "4",
+      "stage": "mask bits mask=13",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "symbolic_mapping",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product -> mask bits mask=13",
+  "rule_primitives": [
+    "digit_product",
+    "mask_bits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 13
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [
+    "^",
+    "&"
+  ],
+  "template": "symbol_sequence_digit_product_mask_bits"
+}

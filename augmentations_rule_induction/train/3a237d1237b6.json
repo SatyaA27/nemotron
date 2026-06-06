@@ -1,0 +1,138 @@
+{
+  "ambiguity_reason": "",
+  "answer": "126",
+  "branch_coverage_counts": {},
+  "candidate_count": 3,
+  "candidate_rule_summaries": [
+    "and -> left shift shift=1",
+    "or -> left shift shift=1",
+    "or -> count set bits width=8"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      81,
+      24
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      18,
+      13
+    ],
+    [
+      52,
+      7
+    ],
+    [
+      30,
+      34
+    ],
+    [
+      40,
+      41
+    ]
+  ],
+  "demonstration_outputs": [
+    "178",
+    "30",
+    "62",
+    "110",
+    "124",
+    "82"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "or -> left shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "1edda5a8d26b",
+  "prompt_style": "plain",
+  "query_input": [
+    55,
+    47
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(55, 47)",
+      "output": "63",
+      "stage": "or",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "63",
+      "output": "126",
+      "stage": "left shift shift=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "or -> left shift shift=1",
+  "rule_primitives": [
+    "left_shift",
+    "or"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "or",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "or_then_left_shift"
+}

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6490, 3097) -> 2702
+2. (2521, 3381) -> 1232
+3. (1283, 2786) -> 2
+4. (1739, 3945) -> 9061
+5. (5013, 1160) -> 821
+6. (5936, 3739) -> 2551
+
+Query:
+(3535, 4026) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> reverse digits.
+2. and -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (6490, 3097): 6490 and 3097 = 2072; reverse digits(2072) = 2702; output 2702.
+  - (2521, 3381): 2521 and 3381 = 2321; reverse digits(2321) = 1232; output 1232.
+  - (1283, 2786): 1283 and 2786 = 2; reverse digits(2) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (6490, 3097) would map to 2, but the demonstration output is 2702.
+
+Apply:
+- 3535 and 4026 = 3466.
+- reverse digits(3466) = 6643.
+- Therefore (3535, 4026) maps to 6643.
+
+Verify:
+- Independent stage check: 3535 and 4026 = 3466; reverse digits(3466) = 6643.
+- The boxed answer is 6643.
+
+\boxed{6643}

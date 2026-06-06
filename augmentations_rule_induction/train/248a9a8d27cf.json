@@ -1,0 +1,123 @@
+{
+  "ambiguity_reason": "",
+  "answer": "-1",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "swap digits -> square offset b=-5",
+    "square offset b=-5 -> mask bits mask=15",
+    "mask bits mask=15 -> mask bits mask=7",
+    "mask bits mask=15 -> square offset b=-5",
+    "count set bits width=8 -> square offset b=-5"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    97,
+    32,
+    70,
+    5,
+    31
+  ],
+  "demonstration_outputs": [
+    "-4",
+    "-5",
+    "31",
+    "20",
+    "220"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "mask bits mask=15 -> square offset b=-5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "e19fc8474042",
+  "prompt_style": "plain",
+  "query_input": 82,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "82",
+      "output": "2",
+      "stage": "mask bits mask=15",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "2",
+      "output": "-1",
+      "stage": "square offset b=-5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "mask bits mask=15 -> square offset b=-5",
+  "rule_primitives": [
+    "mask_bits",
+    "square_offset"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "mask_bits",
+        "params": {
+          "mask": 15
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "square_offset",
+        "params": {
+          "b": -5
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "mask_bits_then_square_offset"
+}

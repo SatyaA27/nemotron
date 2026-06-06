@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3997, 4551) -> 29792
+2. (8045, 1268) -> 36812
+3. (8631, 1038) -> 38676
+4. (6663, 2807) -> 33840
+5. (2577, 3180) -> 22628
+6. (6712, 130) -> 27368
+7. (9307, 514) -> 39244
+
+Query:
+(5667, 1986) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> left shift shift=2.
+2. digit sum pair -> count set bits width=8.
+3. digit sum pair -> reverse digits.
+4. or -> left shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (3997, 4551): 3997 digit_sum_pair 4551 = 7448; 7448 << 2 = 29792; output 29792.
+  - (8045, 1268): 8045 digit_sum_pair 1268 = 9203; 9203 << 2 = 36812; output 36812.
+  - (8631, 1038): 8631 digit_sum_pair 1038 = 9669; 9669 << 2 = 38676; output 38676.
+  - Matches every demonstration.
+- Candidate 2 fails: (3997, 4551) would map to 2, but the demonstration output is 29792.
+- Candidate 3 fails: (3997, 4551) would map to 8447, but the demonstration output is 29792.
+- Candidate 4 fails: (3997, 4551) would map to 32636, but the demonstration output is 29792.
+
+Apply:
+- 5667 digit_sum_pair 1986 = 6543.
+- 6543 << 2 = 26172.
+- Therefore (5667, 1986) maps to 26172.
+
+Verify:
+- Independent stage check: 5667 digit_sum_pair 1986 = 6543; 6543 << 2 = 26172.
+- The boxed answer is 26172.
+
+\boxed{26172}

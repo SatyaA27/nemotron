@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 97 -> 883
+2. 6 -> 42
+3. 94 -> 673
+4. 76 -> 403
+5. 20 -> 8
+
+Query:
+69 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. left shift shift=2 -> affine a=2, b=1.
+2. left shift shift=2 -> swap digits.
+3. digit product -> swap digits.
+
+Testing:
+- Candidate 1 fails: 97 would map to 777, but the demonstration output is 883.
+- Candidate 2 checks:
+  - 97: 97 << 2 = 388; swap digits(388) = 883; output 883.
+  - 6: 6 << 2 = 24; swap digits(24) = 42; output 42.
+  - 94: 94 << 2 = 376; swap digits(376) = 673; output 673.
+  - Matches every demonstration.
+- Candidate 3 fails: 97 would map to 36, but the demonstration output is 883.
+
+Apply:
+- 69 << 2 = 276.
+- swap digits(276) = 672.
+- Therefore 69 maps to 672.
+
+Verify:
+- Independent stage check: 69 << 2 = 276; swap digits(276) = 672.
+- The boxed answer is 672.
+
+\boxed{672}

@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (45, 38) -> 1
+2. (62, 56) -> 2
+3. (14, 26) -> 2
+4. (45, 31) -> 3
+5. (125, 46) -> 3
+6. (5, 9) -> 0
+7. (116, 1) -> 0
+
+Query:
+(103, 49) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> mask bits mask=15 -> right shift shift=2.
+2. and -> mask bits mask=15 -> count set bits.
+3. and -> mask bits mask=15 -> reverse digits.
+4. and -> mask bits mask=15 -> digit product.
+5. and -> digit sum -> right shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (45, 38): 36 & 15 = 4; 4 >> 2 = 1; output 1.
+  - (62, 56): 56 & 15 = 8; 8 >> 2 = 2; output 2.
+  - (14, 26): 10 & 15 = 10; 10 >> 2 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 2 fails: (62, 56) would map to 1, but the demonstration output is 2.
+- Candidate 3 fails: (45, 38) would map to 4, but the demonstration output is 1.
+- Candidate 4 fails: (45, 38) would map to 4, but the demonstration output is 1.
+- Candidate 5 fails: (45, 38) would map to 2, but the demonstration output is 1.
+
+Apply:
+- 103 and 49 = 33.
+- 33 & 15 = 1.
+- 1 >> 2 = 0.
+- Therefore (103, 49) maps to 0.
+
+Verify:
+- Independent stage check: 33 & 15 = 1; 1 >> 2 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

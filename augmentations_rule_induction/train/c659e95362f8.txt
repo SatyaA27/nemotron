@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4685 -> 1711
+2. 1271 -> 713
+3. 6050 -> 2151
+4. 5166 -> 1921
+5. 5393 -> 8431
+
+Query:
+5851 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. right shift shift=2 -> reverse digits.
+2. digit sum -> reverse digits.
+3. right shift shift=2 -> swap digits.
+4. digit product -> reverse digits.
+5. reverse digits -> right shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - 4685: 4685 >> 2 = 1171; reverse digits(1171) = 1711; output 1711.
+  - 1271: 1271 >> 2 = 317; reverse digits(317) = 713; output 713.
+  - 6050: 6050 >> 2 = 1512; reverse digits(1512) = 2151; output 2151.
+  - Matches every demonstration.
+- Candidate 2 fails: 4685 would map to 32, but the demonstration output is 1711.
+- Candidate 3 fails: 4685 would map to 1171, but the demonstration output is 1711.
+- Candidate 4 fails: 4685 would map to 69, but the demonstration output is 1711.
+- Candidate 5 fails: 4685 would map to 1466, but the demonstration output is 1711.
+
+Apply:
+- 5851 >> 2 = 1462.
+- reverse digits(1462) = 2641.
+- Therefore 5851 maps to 2641.
+
+Verify:
+- Independent stage check: 5851 >> 2 = 1462; reverse digits(1462) = 2641.
+- The boxed answer is 2641.
+
+\boxed{2641}

@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -20 -> 0
+2. 87 -> 78
+3. 20 -> 2
+4. -42 -> 8
+5. 76 -> 67
+6. 30 -> 3
+7. -4 -> 4
+
+Query:
+15 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then reverse digits; otherwise digit product.
+2. if x is nonnegative then reverse digits; otherwise digit product.
+3. if x has at least 2 digits then reverse digits; otherwise digit product.
+4. if x is odd then reverse digits; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: -20 would map to <invalid>, but the demonstration output is 0.
+- Candidate 2 checks:
+  - -20: -20: x is nonnegative is False; use digit product; digit product(-20) = 0; output 0.
+  - 87: 87: x is nonnegative is True; use reverse digits; reverse digits(87) = 78; output 78.
+  - 20: 20: x is nonnegative is True; use reverse digits; reverse digits(20) = 2; output 2.
+  - Matches every demonstration.
+- Candidate 3 fails: -20 would map to -2, but the demonstration output is 0.
+- Candidate 4 fails: 20 would map to 0, but the demonstration output is 2.
+
+Apply:
+- 15: x is nonnegative is True; use reverse digits.
+- reverse digits(15) = 51.
+- Therefore 15 maps to 51.
+
+Verify:
+- Independent stage check: 15: x is nonnegative is True; use reverse digits; reverse digits(15) = 51.
+- The boxed answer is 51.
+
+\boxed{51}

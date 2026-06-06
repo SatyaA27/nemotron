@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -8 -> -8
+2. -42 -> -24
+3. -33 -> -33
+4. 40 -> 80
+5. 95 -> 190
+6. -15 -> -51
+
+Query:
+6 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then swap digits; otherwise left shift shift=1.
+2. if x is nonnegative then left shift shift=1; otherwise swap digits.
+3. if x has at least 2 digits then left shift shift=1; otherwise swap digits.
+4. if a and b have the same digit length then left shift shift=1; otherwise swap digits.
+
+Testing:
+- Candidate 1 fails: -8 would map to -16, but the demonstration output is -8.
+- Candidate 2 checks:
+  - -8: -8: x is nonnegative is False; use swap digits; swap digits(-8) = -8; output -8.
+  - -42: -42: x is nonnegative is False; use swap digits; swap digits(-42) = -24; output -24.
+  - -33: -33: x is nonnegative is False; use swap digits; swap digits(-33) = -33; output -33.
+  - Matches every demonstration.
+- Candidate 3 fails: -42 would map to -84, but the demonstration output is -24.
+- Candidate 4 fails: -8 would map to <invalid>, but the demonstration output is -8.
+
+Apply:
+- 6: x is nonnegative is True; use left shift shift=1.
+- 6 << 1 = 12.
+- Therefore 6 maps to 12.
+
+Verify:
+- Independent stage check: 6: x is nonnegative is True; use left shift shift=1; 6 << 1 = 12.
+- The boxed answer is 12.
+
+\boxed{12}

@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 16 -> 44
+2. 5 -> 34
+3. 57 -> 69
+4. 97 -> 89
+5. 15 -> 39
+6. 85 -> 74
+
+Query:
+95 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> affine a=5, b=9.
+2. digit sum -> affine a=5, b=10.
+3. count set bits width=8 -> affine a=5, b=9.
+
+Testing:
+- Candidate 1 checks:
+  - 16: digit sum(16) = 7; 5*7 + 9 = 44; output 44.
+  - 5: digit sum(5) = 5; 5*5 + 9 = 34; output 34.
+  - 57: digit sum(57) = 12; 5*12 + 9 = 69; output 69.
+  - Matches every demonstration.
+- Candidate 2 fails: 16 would map to 45, but the demonstration output is 44.
+- Candidate 3 fails: 16 would map to 14, but the demonstration output is 44.
+
+Apply:
+- digit sum(95) = 14.
+- 5*14 + 9 = 79.
+- Therefore 95 maps to 79.
+
+Verify:
+- Independent stage check: digit sum(95) = 14; 5*14 + 9 = 79.
+- The boxed answer is 79.
+
+\boxed{79}

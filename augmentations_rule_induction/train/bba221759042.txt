@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2, 6) -> 229
+2. (97, 2) -> 3869
+3. (79, 33) -> 52129
+4. (89, 4) -> 7109
+5. (37, 29) -> 21449
+6. (14, 23) -> 6429
+7. (58, 38) -> 44069
+
+Query:
+(48, 29) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=4, b=-3 -> affine a=5, b=4.
+2. multiply -> affine a=4, b=-3 -> reverse digits.
+3. multiply -> affine a=4, b=-3 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (2, 6): 4*12 + -3 = 45; 5*45 + 4 = 229; output 229.
+  - (97, 2): 4*194 + -3 = 773; 5*773 + 4 = 3869; output 3869.
+  - (79, 33): 4*2607 + -3 = 10425; 5*10425 + 4 = 52129; output 52129.
+  - Matches every demonstration.
+- Candidate 2 fails: (2, 6) would map to 54, but the demonstration output is 229.
+- Candidate 3 fails: (2, 6) would map to 9, but the demonstration output is 229.
+
+Apply:
+- 48 * 29 = 1392.
+- 4*1392 + -3 = 5565.
+- 5*5565 + 4 = 27829.
+- Therefore (48, 29) maps to 27829.
+
+Verify:
+- Independent stage check: 4*1392 + -3 = 5565; 5*5565 + 4 = 27829.
+- The boxed answer is 27829.
+
+\boxed{27829}

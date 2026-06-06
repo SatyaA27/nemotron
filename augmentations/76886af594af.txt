@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 44 -> 88
+2. 5 -> 10
+3. -29 -> -15
+4. -20 -> -10
+
+Query:
+-42 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then left shift shift=1; otherwise right shift shift=1.
+2. if a is greater than b then left shift shift=1; otherwise right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - 44: 44: x is nonnegative is True; use left shift shift=1; 44 << 1 = 88; output 88.
+  - 5: 5: x is nonnegative is True; use left shift shift=1; 5 << 1 = 10; output 10.
+  - -29: -29: x is nonnegative is False; use right shift shift=1; -29 >> 1 = -15; output -15.
+  - Matches every demonstration.
+- Candidate 2 fails: 44 would map to <invalid>, but the demonstration output is 88.
+
+Apply:
+- -42: x is nonnegative is False; use right shift shift=1.
+- -42 >> 1 = -21.
+- Therefore -42 maps to -21.
+
+Verify:
+- Independent stage check: -42: x is nonnegative is False; use right shift shift=1; -42 >> 1 = -21.
+- The boxed answer is -21.
+
+\boxed{-21}

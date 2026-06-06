@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (93, 22) -> 2046
+2. (22, 1) -> 23
+3. (95, 28) -> 2660
+4. (26, 9) -> 27
+
+Query:
+(60, 37) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then multiply; otherwise or.
+2. if a and b have the same digit length then multiply; otherwise or.
+3. if x is odd then multiply; otherwise or.
+4. if a and b have the same digit length then or; otherwise multiply.
+5. if a is greater than b then multiply; otherwise or.
+
+Testing:
+- Candidate 1 fails: (93, 22) would map to <invalid>, but the demonstration output is 2046.
+- Candidate 2 checks:
+  - (93, 22): (93, 22): a and b have the same digit length is True; use multiply; 93 * 22 = 2046; output 2046.
+  - (22, 1): (22, 1): a and b have the same digit length is False; use or; 22 or 1 = 23; output 23.
+  - (95, 28): (95, 28): a and b have the same digit length is True; use multiply; 95 * 28 = 2660; output 2660.
+  - Matches every demonstration.
+- Candidate 3 fails: (93, 22) would map to <invalid>, but the demonstration output is 2046.
+- Candidate 4 fails: (93, 22) would map to 95, but the demonstration output is 2046.
+- Candidate 5 fails: (22, 1) would map to 22, but the demonstration output is 23.
+
+Apply:
+- (60, 37): a and b have the same digit length is True; use multiply.
+- 60 * 37 = 2220.
+- Therefore (60, 37) maps to 2220.
+
+Verify:
+- Independent stage check: (60, 37): a and b have the same digit length is True; use multiply; 60 * 37 = 2220.
+- The boxed answer is 2220.
+
+\boxed{2220}

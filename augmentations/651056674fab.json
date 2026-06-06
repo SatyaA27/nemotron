@@ -1,0 +1,175 @@
+{
+  "ambiguity_reason": "",
+  "answer": "15",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 4
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "digit sum -> if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product",
+    "if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product -> digit sum",
+    "if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product -> mask bits mask=7",
+    "if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product -> swap digits",
+    "if x has at least 2 digits then digit product; otherwise affine a=-2, b=-7 -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    47,
+    66,
+    2,
+    -42,
+    0,
+    70
+  ],
+  "demonstration_outputs": [
+    "2",
+    "13",
+    "2",
+    "14",
+    "0",
+    "12"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "184c429938d2",
+  "prompt_style": "plain",
+  "query_input": 76,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "76",
+      "output": "-159",
+      "stage": "if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "-159",
+      "output": "15",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then affine a=-2, b=-7; otherwise digit product -> digit sum",
+  "rule_primitives": [
+    "affine",
+    "digit_product",
+    "digit_sum"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": -7
+            }
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_affine_digit_product_then_digit_sum"
+}

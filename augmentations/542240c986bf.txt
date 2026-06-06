@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (63, 2) -> 13
+2. (74, 54) -> 89
+3. (34, 30) -> 25
+4. (102, 58) -> 185
+5. (10, 4) -> 17
+
+Query:
+(88, 60) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> affine a=4, b=9.
+2. and -> affine a=4, b=9.
+3. mod -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - (63, 2): 63 mod 2 = 1; 4*1 + 9 = 13; output 13.
+  - (74, 54): 74 mod 54 = 20; 4*20 + 9 = 89; output 89.
+  - (34, 30): 34 mod 30 = 4; 4*4 + 9 = 25; output 25.
+  - Matches every demonstration.
+- Candidate 2 fails: (63, 2) would map to 17, but the demonstration output is 13.
+- Candidate 3 fails: (63, 2) would map to 1, but the demonstration output is 13.
+
+Apply:
+- 88 mod 60 = 28.
+- 4*28 + 9 = 121.
+- Therefore (88, 60) maps to 121.
+
+Verify:
+- Independent stage check: 88 mod 60 = 28; 4*28 + 9 = 121.
+- The boxed answer is 121.
+
+\boxed{121}

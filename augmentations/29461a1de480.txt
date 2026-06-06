@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (1378, 4233) -> 9
+2. (2649, 3068) -> 7
+3. (5300, 3838) -> 3
+4. (9641, 4671) -> 29
+5. (7952, 1785) -> 1
+6. (8266, 1002) -> 4
+7. (9334, 39) -> 11
+
+Query:
+(4021, 2721) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> mask bits mask=7.
+2. multiply -> reverse bits width=5.
+3. or -> reverse bits width=5.
+4. xor -> reverse bits width=5.
+5. multiply -> swap digits.
+
+Testing:
+- Candidate 1 fails: (1378, 4233) would map to 2, but the demonstration output is 9.
+- Candidate 2 checks:
+  - (1378, 4233): 1378 * 4233 = 5833074; reverse bits(5833074) = 9; output 9.
+  - (2649, 3068): 2649 * 3068 = 8127132; reverse bits(8127132) = 7; output 7.
+  - (5300, 3838): 5300 * 3838 = 20341400; reverse bits(20341400) = 3; output 3.
+  - Matches every demonstration.
+- Candidate 3 fails: (1378, 4233) would map to 26, but the demonstration output is 9.
+- Candidate 4 fails: (1378, 4233) would map to 26, but the demonstration output is 9.
+- Candidate 5 fails: (1378, 4233) would map to 4833075, but the demonstration output is 9.
+
+Apply:
+- 4021 * 2721 = 10941141.
+- reverse bits(10941141) = 21.
+- Therefore (4021, 2721) maps to 21.
+
+Verify:
+- Independent stage check: 4021 * 2721 = 10941141; reverse bits(10941141) = 21.
+- The boxed answer is 21.
+
+\boxed{21}

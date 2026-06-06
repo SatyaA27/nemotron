@@ -36,3 +36,51 @@ uv run python3 corpus.py
 uv run python3 train_sft.py
 uv run modal run upload_adapter.py
 ```
+
+Kaggle-local LoRA continuation smoke test:
+
+```bash
+python3 scripts/kaggle_train_lora.py \
+  --preset rule_induction_kaggle_smoke \
+  --adapter-zip /kaggle/input/datasets/satyasrinivasanandh/nemotron-multi-adapters/multi_adapters/baseline_086.zip \
+  --max-steps 1 \
+  --max-seq-length 1024
+```
+
+`--adapter-zip` may also point at an already extracted adapter directory.
+Validate paths, corpus selection, and truncation without loading the 30B model:
+
+```bash
+python3 scripts/kaggle_train_lora.py \
+  --preset rule_induction_kaggle_smoke \
+  --dry-run
+```
+
+Inspect an adapter ZIP or extracted adapter directory without loading the base model:
+
+```bash
+python3 scripts/kaggle_train_lora.py \
+  --adapter-zip /kaggle/input/YOUR-ADAPTER/baseline_086.zip \
+  --inspect-adapter-only \
+  --diagnostics-json /kaggle/working/adapter_inspection.json
+```
+
+Round-trip the baseline adapter through PEFT with zero optimizer steps:
+
+```bash
+python3 scripts/kaggle_train_lora.py \
+  --preset rule_induction_kaggle_smoke \
+  --adapter-zip /kaggle/input/YOUR-ADAPTER/baseline_086.zip \
+  --roundtrip-only \
+  --output-dir /kaggle/working/baseline_roundtrip_adapter \
+  --output-zip /kaggle/working/baseline_roundtrip_adapter.zip
+```
+
+Bounded pilot dry run with duration estimate:
+
+```bash
+python3 scripts/kaggle_train_lora.py \
+  --preset rule_induction_kaggle_pilot \
+  --dry-run \
+  --seconds-per-step 50.65
+```

@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 40 -> 21
+2. 97 -> 396
+3. 94 -> 246
+4. 2 -> 11
+5. 70 -> 36
+6. 63 -> 181
+
+Query:
+89 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> affine a=5, b=1.
+2. reverse digits -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - 40: reverse digits(40) = 4; 5*4 + 1 = 21; output 21.
+  - 97: reverse digits(97) = 79; 5*79 + 1 = 396; output 396.
+  - 94: reverse digits(94) = 49; 5*49 + 1 = 246; output 246.
+  - Matches every demonstration.
+- Candidate 2 fails: 40 would map to 4, but the demonstration output is 21.
+
+Apply:
+- reverse digits(89) = 98.
+- 5*98 + 1 = 491.
+- Therefore 89 maps to 491.
+
+Verify:
+- Independent stage check: reverse digits(89) = 98; 5*98 + 1 = 491.
+- The boxed answer is 491.
+
+\boxed{491}

@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 4975 -> 0
+2. 2949 -> 0
+3. 7279 -> 2
+4. 1111 -> 1
+5. 3515 -> 3
+
+Query:
+2274 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> digit sum.
+2. swap digits -> mask bits mask=3.
+3. digit product -> mask bits mask=3.
+4. digit product -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 4975 would map to 9, but the demonstration output is 0.
+- Candidate 2 fails: 4975 would map to 2, but the demonstration output is 0.
+- Candidate 3 checks:
+  - 4975: digit product(4975) = 1260; 1260 & 3 = 0; output 0.
+  - 2949: digit product(2949) = 648; 648 & 3 = 0; output 0.
+  - 7279: digit product(7279) = 882; 882 & 3 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 4 fails: 4975 would map to 621, but the demonstration output is 0.
+
+Apply:
+- digit product(2274) = 112.
+- 112 & 3 = 0.
+- Therefore 2274 maps to 0.
+
+Verify:
+- Independent stage check: digit product(2274) = 112; 112 & 3 = 0.
+- The boxed answer is 0.
+
+\boxed{0}

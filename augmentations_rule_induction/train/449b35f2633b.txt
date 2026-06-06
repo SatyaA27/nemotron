@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (82, 30) -> -4923
+2. (70, 12) -> -1683
+3. (30, 44) -> -63
+4. (22, 4) -> -179
+5. (83, 10) -> -1663
+6. (5, 42) -> -13
+7. (76, 28) -> -4259
+
+Query:
+(51, 2) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then multiply; otherwise mod -> affine a=-2, b=-3.
+2. if a is greater than b then multiply; otherwise mod -> digit product.
+3. if a is greater than b then multiply; otherwise mod -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - (82, 30): 82 * 30 = 2460; -2*2460 + -3 = -4923; output -4923.
+  - (70, 12): 70 * 12 = 840; -2*840 + -3 = -1683; output -1683.
+  - (30, 44): 30 mod 44 = 30; -2*30 + -3 = -63; output -63.
+  - Matches every demonstration.
+- Candidate 2 fails: (82, 30) would map to 0, but the demonstration output is -4923.
+- Candidate 3 fails: (82, 30) would map to 12, but the demonstration output is -4923.
+
+Apply:
+- (51, 2): a is greater than b is True; use multiply.
+- 51 * 2 = 102.
+- -2*102 + -3 = -207.
+- Therefore (51, 2) maps to -207.
+
+Verify:
+- Independent stage check: 51 * 2 = 102; -2*102 + -3 = -207.
+- The boxed answer is -207.
+
+\boxed{-207}

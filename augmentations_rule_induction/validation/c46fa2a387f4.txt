@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 269 -> 50
+2. 148 -> 42
+3. 132 -> 28
+4. 159 -> 46
+5. 227 -> 38
+
+Query:
+210 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> digit product -> affine a=1, b=3.
+2. digit sum -> affine a=2, b=13 -> affine a=1, b=3.
+3. affine a=2, b=13 -> digit sum -> affine a=1, b=3.
+
+Testing:
+- Candidate 1 fails: 269 would map to 10, but the demonstration output is 50.
+- Candidate 2 checks:
+  - 269: 2*17 + 13 = 47; 1*47 + 3 = 50; output 50.
+  - 148: 2*13 + 13 = 39; 1*39 + 3 = 42; output 42.
+  - 132: 2*6 + 13 = 25; 1*25 + 3 = 28; output 28.
+  - Matches every demonstration.
+- Candidate 3 fails: 269 would map to 14, but the demonstration output is 50.
+
+Apply:
+- digit sum(210) = 3.
+- 2*3 + 13 = 19.
+- 1*19 + 3 = 22.
+- Therefore 210 maps to 22.
+
+Verify:
+- Independent stage check: 2*3 + 13 = 19; 1*19 + 3 = 22.
+- The boxed answer is 22.
+
+\boxed{22}

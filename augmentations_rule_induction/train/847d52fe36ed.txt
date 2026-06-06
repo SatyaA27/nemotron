@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -28 -> 2374
+2. -20 -> 1222
+3. 76 -> 676
+4. 10 -> 82
+5. 43 -> 379
+6. -36 -> 3910
+
+Query:
+6 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then affine a=3, b=-3; otherwise square offset b=7 -> affine a=3, b=1.
+2. if x is nonnegative then square offset b=7; otherwise affine a=3, b=-3 -> affine a=3, b=1.
+
+Testing:
+- Candidate 1 checks:
+  - -28: -28^2 + 7 = 791; 3*791 + 1 = 2374; output 2374.
+  - -20: -20^2 + 7 = 407; 3*407 + 1 = 1222; output 1222.
+  - 76: 3*76 + -3 = 225; 3*225 + 1 = 676; output 676.
+  - Matches every demonstration.
+- Candidate 2 fails: -28 would map to -260, but the demonstration output is 2374.
+
+Apply:
+- 6: x is nonnegative is True; use affine a=3, b=-3.
+- 3*6 + -3 = 15.
+- 3*15 + 1 = 46.
+- Therefore 6 maps to 46.
+
+Verify:
+- Independent stage check: 3*6 + -3 = 15; 3*15 + 1 = 46.
+- The boxed answer is 46.
+
+\boxed{46}

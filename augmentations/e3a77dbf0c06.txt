@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 2 -> 1
+2. 75 -> 4
+3. 6 -> 2
+4. 94 -> 5
+5. 74 -> 3
+
+Query:
+119 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mask bits mask=7.
+2. count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 2 would map to 2, but the demonstration output is 1.
+- Candidate 2 checks:
+  - 2: count set bits(2) = 1; output 1.
+  - 75: count set bits(75) = 4; output 4.
+  - 6: count set bits(6) = 2; output 2.
+  - Matches every demonstration.
+
+Apply:
+- count set bits(119) = 6.
+- Therefore 119 maps to 6.
+
+Verify:
+- Independent stage check: count set bits(119) = 6.
+- The boxed answer is 6.
+
+\boxed{6}

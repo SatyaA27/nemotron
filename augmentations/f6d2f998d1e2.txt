@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (33, 1) -> 8
+2. (52, 3) -> 12
+3. (99, 6) -> 23
+4. (28, 16) -> 3
+5. (54, 7) -> 11
+6. (48, 26) -> 5
+7. (28, 17) -> 2
+
+Query:
+(111, 37) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> mask bits mask=7.
+2. abs diff -> right shift shift=2.
+3. add -> right shift shift=2.
+4. abs diff -> swap digits.
+
+Testing:
+- Candidate 1 fails: (33, 1) would map to 0, but the demonstration output is 8.
+- Candidate 2 checks:
+  - (33, 1): |33 - 1| = 32; 32 >> 2 = 8; output 8.
+  - (52, 3): |52 - 3| = 49; 49 >> 2 = 12; output 12.
+  - (99, 6): |99 - 6| = 93; 93 >> 2 = 23; output 23.
+  - Matches every demonstration.
+- Candidate 3 fails: (52, 3) would map to 13, but the demonstration output is 12.
+- Candidate 4 fails: (33, 1) would map to 23, but the demonstration output is 8.
+
+Apply:
+- |111 - 37| = 74.
+- 74 >> 2 = 18.
+- Therefore (111, 37) maps to 18.
+
+Verify:
+- Independent stage check: |111 - 37| = 74; 74 >> 2 = 18.
+- The boxed answer is 18.
+
+\boxed{18}

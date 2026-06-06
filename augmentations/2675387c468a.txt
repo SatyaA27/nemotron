@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 20 -> -11
+2. 33 -> -73
+3. -25 -> -1271
+4. 89 -> -203
+5. -20 -> -821
+
+Query:
+31 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then reverse digits; otherwise square offset b=7 -> affine a=-2, b=-7.
+2. if x is nonnegative then reverse digits; otherwise square offset b=7 -> count set bits width=8.
+3. if a is greater than b then reverse digits; otherwise square offset b=7 -> affine a=-2, b=-7.
+4. if x is nonnegative then square offset b=7; otherwise reverse digits -> affine a=-2, b=-7.
+5. if x is nonnegative then reverse digits; otherwise square offset b=7 -> mask bits mask=7.
+
+Testing:
+- Candidate 1 checks:
+  - 20: reverse digits(20) = 2; -2*2 + -7 = -11; output -11.
+  - 33: reverse digits(33) = 33; -2*33 + -7 = -73; output -73.
+  - -25: -25^2 + 7 = 632; -2*632 + -7 = -1271; output -1271.
+  - Matches every demonstration.
+- Candidate 2 fails: 20 would map to 1, but the demonstration output is -11.
+- Candidate 3 fails: 20 would map to <invalid>, but the demonstration output is -11.
+- Candidate 4 fails: 20 would map to -821, but the demonstration output is -11.
+- Candidate 5 fails: 20 would map to 2, but the demonstration output is -11.
+
+Apply:
+- 31: x is nonnegative is True; use reverse digits.
+- reverse digits(31) = 13.
+- -2*13 + -7 = -33.
+- Therefore 31 maps to -33.
+
+Verify:
+- Independent stage check: reverse digits(31) = 13; -2*13 + -7 = -33.
+- The boxed answer is -33.
+
+\boxed{-33}

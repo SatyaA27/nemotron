@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 279 -> 2322
+2. 278 -> 4222
+3. 227 -> 6181
+4. 116 -> 829
+5. 166 -> 8231
+6. 140 -> 211
+7. 215 -> 271
+
+Query:
+213 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> reverse digits.
+2. left shift shift=3 -> reverse digits.
+3. mask bits mask=7 -> reverse digits.
+4. left shift shift=3 -> digit product.
+5. digit product -> reverse digits.
+
+Testing:
+- Candidate 1 fails: 279 would map to 955, but the demonstration output is 2322.
+- Candidate 2 checks:
+  - 279: 279 << 3 = 2232; reverse digits(2232) = 2322; output 2322.
+  - 278: 278 << 3 = 2224; reverse digits(2224) = 4222; output 4222.
+  - 227: 227 << 3 = 1816; reverse digits(1816) = 6181; output 6181.
+  - Matches every demonstration.
+- Candidate 3 fails: 279 would map to 7, but the demonstration output is 2322.
+- Candidate 4 fails: 279 would map to 24, but the demonstration output is 2322.
+- Candidate 5 fails: 279 would map to 621, but the demonstration output is 2322.
+
+Apply:
+- 213 << 3 = 1704.
+- reverse digits(1704) = 4071.
+- Therefore 213 maps to 4071.
+
+Verify:
+- Independent stage check: 213 << 3 = 1704; reverse digits(1704) = 4071.
+- The boxed answer is 4071.
+
+\boxed{4071}

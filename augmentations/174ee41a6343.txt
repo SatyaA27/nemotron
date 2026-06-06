@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (61, 12) -> 374
+2. (44, 35) -> 404
+3. (85, 4) -> 434
+4. (48, 29) -> 394
+5. (19, 1) -> 104
+
+Query:
+(42, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a and b have the same digit length then add; otherwise or -> affine a=5, b=9.
+2. if a and b have the same digit length then or; otherwise add -> affine a=5, b=9.
+3. if a and b have the same digit length then add; otherwise or -> reverse digits.
+4. if a and b have the same digit length then add; otherwise or -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - (61, 12): 61 + 12 = 73; 5*73 + 9 = 374; output 374.
+  - (44, 35): 44 + 35 = 79; 5*79 + 9 = 404; output 404.
+  - (85, 4): 85 or 4 = 85; 5*85 + 9 = 434; output 434.
+  - Matches every demonstration.
+- Candidate 2 fails: (61, 12) would map to 314, but the demonstration output is 374.
+- Candidate 3 fails: (61, 12) would map to 37, but the demonstration output is 374.
+- Candidate 4 fails: (61, 12) would map to 3, but the demonstration output is 374.
+
+Apply:
+- (42, 21): a and b have the same digit length is True; use add.
+- 42 + 21 = 63.
+- 5*63 + 9 = 324.
+- Therefore (42, 21) maps to 324.
+
+Verify:
+- Independent stage check: 42 + 21 = 63; 5*63 + 9 = 324.
+- The boxed answer is 324.
+
+\boxed{324}

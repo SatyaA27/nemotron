@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 75 ^ -> 304
+2. 33 ^ -> 136
+3. 24 ^ -> 100
+4. 32 ^ -> 132
+5. 76 ^ -> 308
+6. 15 ^ -> 64
+7. 87 ^ -> 352
+
+Query:
+38 ^ -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. swap digits.
+2. reverse digits.
+3. mask bits mask=7.
+4. affine a=4, b=4.
+
+Testing:
+- Candidate 1 fails: 75 would map to 57, but the demonstration output is 304.
+- Candidate 2 fails: 75 would map to 57, but the demonstration output is 304.
+- Candidate 3 fails: 75 would map to 3, but the demonstration output is 304.
+- Candidate 4 checks:
+  - 75: 4*75 + 4 = 304; output 304.
+  - 33: 4*33 + 4 = 136; output 136.
+  - 24: 4*24 + 4 = 100; output 100.
+  - Matches every demonstration.
+
+Apply:
+- 4*38 + 4 = 156.
+- Therefore 38 ^ maps to 156.
+
+Verify:
+- Independent stage check: 4*38 + 4 = 156.
+- The boxed answer is 156.
+
+\boxed{156}

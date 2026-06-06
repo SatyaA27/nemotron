@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (96, 13) -> 0
+2. (11, 13) -> 36
+3. (89, 42) -> 4
+4. (115, 33) -> 33
+5. (71, 21) -> 40
+6. (113, 38) -> 1
+7. (88, 21) -> 2
+
+Query:
+(111, 37) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> reverse bits width=6.
+2. reverse bits width=6 -> and.
+3. and -> digit product.
+4. and -> reverse bits width=6.
+5. and -> swap digits.
+
+Testing:
+- Candidate 1 fails: (96, 13) would map to 40, but the demonstration output is 0.
+- Candidate 2 fails: (96, 13) would map to <invalid>, but the demonstration output is 0.
+- Candidate 3 fails: (11, 13) would map to 9, but the demonstration output is 36.
+- Candidate 4 checks:
+  - (96, 13): 96 and 13 = 0; reverse bits(0) = 0; output 0.
+  - (11, 13): 11 and 13 = 9; reverse bits(9) = 36; output 36.
+  - (89, 42): 89 and 42 = 8; reverse bits(8) = 4; output 4.
+  - Matches every demonstration.
+- Candidate 5 fails: (11, 13) would map to 9, but the demonstration output is 36.
+
+Apply:
+- 111 and 37 = 37.
+- reverse bits(37) = 41.
+- Therefore (111, 37) maps to 41.
+
+Verify:
+- Independent stage check: 111 and 37 = 37; reverse bits(37) = 41.
+- The boxed answer is 41.
+
+\boxed{41}

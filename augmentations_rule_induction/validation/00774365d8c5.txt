@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (163, 129) -> 26
+2. (193, 123) -> 38
+3. (144, 51) -> 19
+4. (139, 125) -> 37
+5. (221, 26) -> 8
+6. (229, 100) -> 17
+
+Query:
+(148, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> swap digits -> digit sum.
+2. add -> square offset b=-8 -> mask bits mask=7.
+3. add -> digit product -> digit sum.
+4. add -> square offset b=-8 -> digit sum.
+5. add -> square offset b=-8 -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (163, 129) would map to 13, but the demonstration output is 26.
+- Candidate 2 fails: (163, 129) would map to 0, but the demonstration output is 26.
+- Candidate 3 fails: (163, 129) would map to 9, but the demonstration output is 26.
+- Candidate 4 checks:
+  - (163, 129): 292^2 + -8 = 85256; digit sum(85256) = 26; output 26.
+  - (193, 123): 316^2 + -8 = 99848; digit sum(99848) = 38; output 38.
+  - (144, 51): 195^2 + -8 = 38017; digit sum(38017) = 19; output 19.
+  - Matches every demonstration.
+- Candidate 5 fails: (163, 129) would map to 1, but the demonstration output is 26.
+
+Apply:
+- 148 + 44 = 192.
+- 192^2 + -8 = 36856.
+- digit sum(36856) = 28.
+- Therefore (148, 44) maps to 28.
+
+Verify:
+- Independent stage check: 192^2 + -8 = 36856; digit sum(36856) = 28.
+- The boxed answer is 28.
+
+\boxed{28}

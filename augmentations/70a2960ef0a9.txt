@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (8959, 4867) -> 62831
+2. (2330, 2805) -> 5315
+3. (9150, 1345) -> 59401
+4. (3927, 663) -> 954
+
+Query:
+(9671, 964) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> reverse digits.
+2. add -> mask bits mask=7.
+3. add -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (8959, 4867) would map to 69721, but the demonstration output is 62831.
+- Candidate 2 fails: (8959, 4867) would map to 2, but the demonstration output is 62831.
+- Candidate 3 checks:
+  - (8959, 4867): 8959 + 4867 = 13826; reverse digits(13826) = 62831; output 62831.
+  - (2330, 2805): 2330 + 2805 = 5135; reverse digits(5135) = 5315; output 5315.
+  - (9150, 1345): 9150 + 1345 = 10495; reverse digits(10495) = 59401; output 59401.
+  - Matches every demonstration.
+
+Apply:
+- 9671 + 964 = 10635.
+- reverse digits(10635) = 53601.
+- Therefore (9671, 964) maps to 53601.
+
+Verify:
+- Independent stage check: 9671 + 964 = 10635; reverse digits(10635) = 53601.
+- The boxed answer is 53601.
+
+\boxed{53601}

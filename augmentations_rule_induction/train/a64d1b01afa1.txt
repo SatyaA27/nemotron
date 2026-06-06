@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (77, 13) -> 8
+2. (56, 33) -> 14
+3. (92, 4) -> 20
+4. (26, 32) -> 7
+5. (56, 32) -> 16
+6. (6, 10) -> 5
+
+Query:
+(77, 25) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=7 -> digit sum.
+2. abs diff -> square offset b=7 -> digit product.
+
+Testing:
+- Candidate 1 checks:
+  - (77, 13): 64^2 + 7 = 4103; digit sum(4103) = 8; output 8.
+  - (56, 33): 23^2 + 7 = 536; digit sum(536) = 14; output 14.
+  - (92, 4): 88^2 + 7 = 7751; digit sum(7751) = 20; output 20.
+  - Matches every demonstration.
+- Candidate 2 fails: (77, 13) would map to 0, but the demonstration output is 8.
+
+Apply:
+- |77 - 25| = 52.
+- 52^2 + 7 = 2711.
+- digit sum(2711) = 11.
+- Therefore (77, 25) maps to 11.
+
+Verify:
+- Independent stage check: 52^2 + 7 = 2711; digit sum(2711) = 11.
+- The boxed answer is 11.
+
+\boxed{11}

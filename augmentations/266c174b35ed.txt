@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (4702, 3722) -> 70963774
+2. (6593, 594) -> 51652967
+3. (9285, 1847) -> 123921422
+4. (9599, 3425) -> 169624574
+5. (9347, 3591) -> 167391842
+6. (5077, 147) -> 27290174
+7. (4151, 2595) -> 45508514
+
+Query:
+(3869, 1092) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. square offset b=-2 -> add.
+2. add -> reverse digits.
+3. add -> square offset b=-2.
+4. abs diff -> square offset b=-2.
+5. mod -> square offset b=-2.
+
+Testing:
+- Candidate 1 fails: (4702, 3722) would map to <invalid>, but the demonstration output is 70963774.
+- Candidate 2 fails: (4702, 3722) would map to 4248, but the demonstration output is 70963774.
+- Candidate 3 checks:
+  - (4702, 3722): 4702 + 3722 = 8424; 8424^2 + -2 = 70963774; output 70963774.
+  - (6593, 594): 6593 + 594 = 7187; 7187^2 + -2 = 51652967; output 51652967.
+  - (9285, 1847): 9285 + 1847 = 11132; 11132^2 + -2 = 123921422; output 123921422.
+  - Matches every demonstration.
+- Candidate 4 fails: (4702, 3722) would map to 960398, but the demonstration output is 70963774.
+- Candidate 5 fails: (4702, 3722) would map to 960398, but the demonstration output is 70963774.
+
+Apply:
+- 3869 + 1092 = 4961.
+- 4961^2 + -2 = 24611519.
+- Therefore (3869, 1092) maps to 24611519.
+
+Verify:
+- Independent stage check: 3869 + 1092 = 4961; 4961^2 + -2 = 24611519.
+- The boxed answer is 24611519.
+
+\boxed{24611519}

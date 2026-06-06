@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. -26 -> 8
+2. 63 -> 9
+3. 95 -> 14
+4. -1 -> -1
+5. -37 -> 10
+6. -9 -> -5
+7. -30 -> 3
+
+Query:
+40 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then digit sum; otherwise right shift shift=1.
+2. if x has at least 2 digits then digit sum; otherwise right shift shift=1.
+3. if x is odd then digit sum; otherwise right shift shift=1.
+
+Testing:
+- Candidate 1 fails: -26 would map to <invalid>, but the demonstration output is 8.
+- Candidate 2 checks:
+  - -26: -26: x has at least 2 digits is True; use digit sum; digit sum(-26) = 8; output 8.
+  - 63: 63: x has at least 2 digits is True; use digit sum; digit sum(63) = 9; output 9.
+  - 95: 95: x has at least 2 digits is True; use digit sum; digit sum(95) = 14; output 14.
+  - Matches every demonstration.
+- Candidate 3 fails: -26 would map to -13, but the demonstration output is 8.
+
+Apply:
+- 40: x has at least 2 digits is True; use digit sum.
+- digit sum(40) = 4.
+- Therefore 40 maps to 4.
+
+Verify:
+- Independent stage check: 40: x has at least 2 digits is True; use digit sum; digit sum(40) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

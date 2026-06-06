@@ -1,0 +1,186 @@
+{
+  "ambiguity_reason": "",
+  "answer": "2",
+  "branch_coverage_counts": {
+    "false": 2,
+    "true": 5
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then xor; otherwise mod -> swap digits",
+    "if a and b have the same digit length then xor; otherwise mod -> reverse digits",
+    "if a is greater than b then xor; otherwise mod -> digit sum",
+    "if x has at least 2 digits then xor; otherwise mod -> digit sum",
+    "if a and b have the same digit length then xor; otherwise mod -> digit sum"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 5,
+  "demonstration_inputs": [
+    [
+      91,
+      47
+    ],
+    [
+      40,
+      2
+    ],
+    [
+      20,
+      16
+    ],
+    [
+      39,
+      46
+    ],
+    [
+      23,
+      45
+    ],
+    [
+      13,
+      2
+    ],
+    [
+      48,
+      16
+    ]
+  ],
+  "demonstration_outputs": [
+    "8",
+    "0",
+    "4",
+    "9",
+    "13",
+    "1",
+    "5"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "if a and b have the same digit length then xor; otherwise mod -> digit sum"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "a88c56c30021",
+  "prompt_style": "plain",
+  "query_input": [
+    50,
+    38
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "(50, 38)",
+      "output": "20",
+      "stage": "if a and b have the same digit length then xor; otherwise mod",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "20",
+      "output": "2",
+      "stage": "digit sum",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "if a and b have the same digit length then xor; otherwise mod -> digit sum",
+  "rule_primitives": [
+    "digit_sum",
+    "mod",
+    "xor"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "binary",
+            "op": "mod",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {},
+        "predicate": "same_digit_length",
+        "true_steps": [
+          {
+            "kind": "binary",
+            "op": "xor",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "kind": "unary",
+        "op": "digit_sum",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_same_digit_length_xor_mod_then_digit_sum"
+}

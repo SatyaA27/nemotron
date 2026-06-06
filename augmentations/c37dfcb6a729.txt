@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 9313 -> 1
+2. 2887 -> 3
+3. 6928 -> 3
+4. 7877 -> 4
+5. 5722 -> 1
+6. 4806 -> 2
+
+Query:
+4005 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> count set bits width=8.
+2. reverse digits -> count set bits width=8.
+3. digit sum -> affine a=2, b=1.
+4. affine a=2, b=1 -> count set bits width=8.
+5. digit product -> count set bits width=8.
+
+Testing:
+- Candidate 1 checks:
+  - 9313: digit sum(9313) = 16; count set bits(16) = 1; output 1.
+  - 2887: digit sum(2887) = 25; count set bits(25) = 3; output 3.
+  - 6928: digit sum(6928) = 25; count set bits(25) = 3; output 3.
+  - Matches every demonstration.
+- Candidate 2 fails: 9313 would map to 3, but the demonstration output is 1.
+- Candidate 3 fails: 9313 would map to 33, but the demonstration output is 1.
+- Candidate 4 fails: 9313 would map to 4, but the demonstration output is 1.
+- Candidate 5 fails: 9313 would map to 3, but the demonstration output is 1.
+
+Apply:
+- digit sum(4005) = 9.
+- count set bits(9) = 2.
+- Therefore 4005 maps to 2.
+
+Verify:
+- Independent stage check: digit sum(4005) = 9; count set bits(9) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

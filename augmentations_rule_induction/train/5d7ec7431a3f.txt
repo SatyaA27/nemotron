@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (104, 28) -> 62
+2. (49, 17) -> 287
+3. (20, 22) -> 398
+4. (66, 51) -> 2
+
+Query:
+(81, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> swap digits.
+2. and -> square offset b=-2.
+3. square offset b=-2 -> and.
+
+Testing:
+- Candidate 1 fails: (104, 28) would map to 8, but the demonstration output is 62.
+- Candidate 2 checks:
+  - (104, 28): 104 and 28 = 8; 8^2 + -2 = 62; output 62.
+  - (49, 17): 49 and 17 = 17; 17^2 + -2 = 287; output 287.
+  - (20, 22): 20 and 22 = 20; 20^2 + -2 = 398; output 398.
+  - Matches every demonstration.
+- Candidate 3 fails: (104, 28) would map to <invalid>, but the demonstration output is 62.
+
+Apply:
+- 81 and 4 = 0.
+- 0^2 + -2 = -2.
+- Therefore (81, 4) maps to -2.
+
+Verify:
+- Independent stage check: 81 and 4 = 0; 0^2 + -2 = -2.
+- The boxed answer is -2.
+
+\boxed{-2}

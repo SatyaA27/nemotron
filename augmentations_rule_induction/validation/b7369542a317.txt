@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 70 -> -9
+2. 169 -> 99
+3. 159 -> 81
+4. 75 -> 61
+
+Query:
+148 -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product -> swap digits.
+2. mask bits mask=7 -> affine a=2, b=-9.
+3. digit product -> reverse digits.
+4. digit product -> affine a=2, b=-9.
+
+Testing:
+- Candidate 1 fails: 70 would map to 0, but the demonstration output is -9.
+- Candidate 2 fails: 70 would map to 3, but the demonstration output is -9.
+- Candidate 3 fails: 70 would map to 0, but the demonstration output is -9.
+- Candidate 4 checks:
+  - 70: digit product(70) = 0; 2*0 + -9 = -9; output -9.
+  - 169: digit product(169) = 54; 2*54 + -9 = 99; output 99.
+  - 159: digit product(159) = 45; 2*45 + -9 = 81; output 81.
+  - Matches every demonstration.
+
+Apply:
+- digit product(148) = 32.
+- 2*32 + -9 = 55.
+- Therefore 148 maps to 55.
+
+Verify:
+- Independent stage check: digit product(148) = 32; 2*32 + -9 = 55.
+- The boxed answer is 55.
+
+\boxed{55}

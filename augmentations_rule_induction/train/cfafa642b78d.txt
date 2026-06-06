@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2171, 1228) -> 1332994
+2. (6046, 392) -> 1185016
+3. (6813, 2654) -> 9040851
+4. (2307, 3155) -> 3639292
+5. (9441, 1723) -> 8133421
+6. (4276, 3945) -> 8434410
+
+Query:
+(8337, 1484) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> right shift shift=1.
+2. and -> right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (2171, 1228): 2171 * 1228 = 2665988; 2665988 >> 1 = 1332994; output 1332994.
+  - (6046, 392): 6046 * 392 = 2370032; 2370032 >> 1 = 1185016; output 1185016.
+  - (6813, 2654): 6813 * 2654 = 18081702; 18081702 >> 1 = 9040851; output 9040851.
+  - Matches every demonstration.
+- Candidate 2 fails: (2171, 1228) would map to 36, but the demonstration output is 1332994.
+
+Apply:
+- 8337 * 1484 = 12372108.
+- 12372108 >> 1 = 6186054.
+- Therefore (8337, 1484) maps to 6186054.
+
+Verify:
+- Independent stage check: 8337 * 1484 = 12372108; 12372108 >> 1 = 6186054.
+- The boxed answer is 6186054.
+
+\boxed{6186054}

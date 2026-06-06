@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (17, 61) -> 87
+2. (95, 32) -> 72
+3. (110, 41) -> 151
+4. (89, 46) -> 52
+5. (124, 29) -> 341
+6. (25, 4) -> 92
+7. (105, 35) -> 31
+
+Query:
+(7, 63) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> swap digits.
+2. xor -> swap digits.
+3. digit sum pair -> swap digits.
+
+Testing:
+- Candidate 1 fails: (17, 61) would map to 71, but the demonstration output is 87.
+- Candidate 2 fails: (17, 61) would map to 44, but the demonstration output is 87.
+- Candidate 3 checks:
+  - (17, 61): 17 digit_sum_pair 61 = 78; swap digits(78) = 87; output 87.
+  - (95, 32): 95 digit_sum_pair 32 = 27; swap digits(27) = 72; output 72.
+  - (110, 41): 110 digit_sum_pair 41 = 151; swap digits(151) = 151; output 151.
+  - Matches every demonstration.
+
+Apply:
+- 7 digit_sum_pair 63 = 60.
+- swap digits(60) = 6.
+- Therefore (7, 63) maps to 6.
+
+Verify:
+- Independent stage check: 7 digit_sum_pair 63 = 60; swap digits(60) = 6.
+- The boxed answer is 6.
+
+\boxed{6}

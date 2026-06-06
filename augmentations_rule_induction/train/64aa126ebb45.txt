@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6414, 4410) -> 4
+2. (8248, 4283) -> 6
+3. (3871, 4647) -> 1
+4. (4675, 1356) -> 7
+5. (9849, 1933) -> 5
+6. (2750, 4736) -> 3
+7. (2815, 987) -> 2
+
+Query:
+(4873, 4145) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> reverse digits.
+2. or -> count set bits width=8.
+3. abs diff -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: (6414, 4410) would map to 4002, but the demonstration output is 4.
+- Candidate 2 fails: (6414, 4410) would map to 5, but the demonstration output is 4.
+- Candidate 3 checks:
+  - (6414, 4410): |6414 - 4410| = 2004; count set bits(2004) = 4; output 4.
+  - (8248, 4283): |8248 - 4283| = 3965; count set bits(3965) = 6; output 6.
+  - (3871, 4647): |3871 - 4647| = 776; count set bits(776) = 1; output 1.
+  - Matches every demonstration.
+
+Apply:
+- |4873 - 4145| = 728.
+- count set bits(728) = 4.
+- Therefore (4873, 4145) maps to 4.
+
+Verify:
+- Independent stage check: |4873 - 4145| = 728; count set bits(728) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

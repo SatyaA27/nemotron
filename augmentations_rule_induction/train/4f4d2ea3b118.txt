@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (115, 60) -> 55
+2. (105, 13) -> 29
+3. (119, 51) -> 86
+4. (73, 20) -> 35
+5. (58, 21) -> 73
+6. (72, 16) -> 65
+7. (124, 6) -> 811
+
+Query:
+(32, 44) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> swap digits.
+2. mod -> swap digits.
+3. abs diff -> swap digits.
+
+Testing:
+- Candidate 1 fails: (115, 60) would map to 906, but the demonstration output is 55.
+- Candidate 2 fails: (105, 13) would map to 1, but the demonstration output is 29.
+- Candidate 3 checks:
+  - (115, 60): |115 - 60| = 55; swap digits(55) = 55; output 55.
+  - (105, 13): |105 - 13| = 92; swap digits(92) = 29; output 29.
+  - (119, 51): |119 - 51| = 68; swap digits(68) = 86; output 86.
+  - Matches every demonstration.
+
+Apply:
+- |32 - 44| = 12.
+- swap digits(12) = 21.
+- Therefore (32, 44) maps to 21.
+
+Verify:
+- Independent stage check: |32 - 44| = 12; swap digits(12) = 21.
+- The boxed answer is 21.
+
+\boxed{21}

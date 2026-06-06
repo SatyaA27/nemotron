@@ -1,0 +1,142 @@
+{
+  "ambiguity_reason": "",
+  "answer": "22436",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "or -> left shift shift=2",
+    "digit product pair -> left shift shift=2"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      5921,
+      4824
+    ],
+    [
+      2164,
+      2832
+    ],
+    [
+      3391,
+      4077
+    ],
+    [
+      3548,
+      131
+    ],
+    [
+      8161,
+      1231
+    ],
+    [
+      6852,
+      4386
+    ],
+    [
+      9237,
+      3473
+    ]
+  ],
+  "demonstration_outputs": [
+    "976",
+    "19552",
+    "8148",
+    "2112",
+    "33124",
+    "17608",
+    "31244"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> left shift shift=2"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "prompt_hash": "b27ad72978dd",
+  "prompt_style": "plain",
+  "query_input": [
+    5877,
+    1207
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(5877, 1207)",
+      "output": "5609",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5609",
+      "output": "22436",
+      "stage": "left shift shift=2",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> left shift shift=2",
+  "rule_primitives": [
+    "digit_product_pair",
+    "left_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 2
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair_then_left_shift"
+}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 232 ^ 80 -> 72
+2. 133 ^ 18 -> 7
+3. 127 ^ 38 -> 13
+4. 249 ^ 43 -> 34
+5. 177 ^ 80 -> 17
+6. 227 ^ 99 -> 29
+7. 168 ^ 72 -> 24
+
+Query:
+168 ^ 52 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod.
+2. and.
+
+Testing:
+- Candidate 1 checks:
+  - (232, 80): 232 mod 80 = 72; output 72.
+  - (133, 18): 133 mod 18 = 7; output 7.
+  - (127, 38): 127 mod 38 = 13; output 13.
+  - Matches every demonstration.
+- Candidate 2 fails: (232, 80) would map to 64, but the demonstration output is 72.
+
+Apply:
+- 168 mod 52 = 12.
+- Therefore 168 ^ 52 maps to 12.
+
+Verify:
+- Independent stage check: 168 mod 52 = 12.
+- The boxed answer is 12.
+
+\boxed{12}

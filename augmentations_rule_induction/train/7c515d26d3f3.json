@@ -1,0 +1,154 @@
+{
+  "ambiguity_reason": "",
+  "answer": "85",
+  "branch_coverage_counts": {
+    "false": 3,
+    "true": 4
+  },
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "if a and b have the same digit length then affine a=-2, b=9; otherwise digit product",
+    "if a is greater than b then affine a=-2, b=9; otherwise digit product",
+    "if x has at least 2 digits then affine a=-2, b=9; otherwise digit product",
+    "if x has at least 2 digits then digit product; otherwise affine a=-2, b=9",
+    "if x is odd then affine a=-2, b=9; otherwise digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    70,
+    5,
+    -42,
+    37,
+    -2,
+    97,
+    -4
+  ],
+  "demonstration_outputs": [
+    "-131",
+    "5",
+    "93",
+    "-65",
+    "2",
+    "-185",
+    "4"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "if x has at least 2 digits then affine a=-2, b=9; otherwise digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": 9
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "prompt_hash": "7c0a51a03555",
+  "prompt_style": "plain",
+  "query_input": -38,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "branch_taken": "true",
+      "input": "-38",
+      "output": "85",
+      "stage": "if x has at least 2 digits then affine a=-2, b=9; otherwise digit product",
+      "stage_index": 0
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "conditional",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": 9
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rule_graph_label": "if x has at least 2 digits then affine a=-2, b=9; otherwise digit product",
+  "rule_primitives": [
+    "affine",
+    "digit_product"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "false_steps": [
+          {
+            "kind": "unary",
+            "op": "digit_product",
+            "params": {}
+          }
+        ],
+        "kind": "branch",
+        "params": {
+          "min_len": 2
+        },
+        "predicate": "digit_length",
+        "true_steps": [
+          {
+            "kind": "unary",
+            "op": "affine",
+            "params": {
+              "a": -2,
+              "b": 9
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "conditional_digit_length_affine_digit_product"
+}

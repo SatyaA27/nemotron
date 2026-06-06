@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (86, 7) -> 174
+2. (103, 19) -> 238
+3. (106, 56) -> 244
+4. (127, 3) -> 254
+5. (96, 33) -> 194
+6. (63, 36) -> 126
+7. (6, 8) -> 28
+
+Query:
+(57, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> left shift shift=1.
+2. and -> left shift shift=1.
+3. or -> left shift shift=1.
+4. or -> digit product.
+5. or -> digit sum.
+
+Testing:
+- Candidate 1 fails: (86, 7) would map to 162, but the demonstration output is 174.
+- Candidate 2 fails: (86, 7) would map to 12, but the demonstration output is 174.
+- Candidate 3 checks:
+  - (86, 7): 86 or 7 = 87; 87 << 1 = 174; output 174.
+  - (103, 19): 103 or 19 = 119; 119 << 1 = 238; output 238.
+  - (106, 56): 106 or 56 = 122; 122 << 1 = 244; output 244.
+  - Matches every demonstration.
+- Candidate 4 fails: (86, 7) would map to 56, but the demonstration output is 174.
+- Candidate 5 fails: (86, 7) would map to 15, but the demonstration output is 174.
+
+Apply:
+- 57 or 4 = 61.
+- 61 << 1 = 122.
+- Therefore (57, 4) maps to 122.
+
+Verify:
+- Independent stage check: 57 or 4 = 61; 61 << 1 = 122.
+- The boxed answer is 122.
+
+\boxed{122}

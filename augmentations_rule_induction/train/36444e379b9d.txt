@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (124, 28) -> 0
+2. (117, 53) -> 0
+3. (120, 47) -> 3
+4. (28, 3) -> 4
+5. (7, 38) -> 1
+6. (14, 23) -> 2
+
+Query:
+(6, 21) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. xor -> mask bits mask=15 -> digit sum.
+2. xor -> mask bits mask=15 -> count set bits.
+3. xor -> mask bits mask=15 -> affine a=2, b=1.
+4. xor -> mask bits mask=15 -> reverse digits.
+5. xor -> mask bits mask=15 -> swap digits.
+
+Testing:
+- Candidate 1 fails: (120, 47) would map to 7, but the demonstration output is 3.
+- Candidate 2 checks:
+  - (124, 28): 96 & 15 = 0; count set bits(0) = 0; output 0.
+  - (117, 53): 64 & 15 = 0; count set bits(0) = 0; output 0.
+  - (120, 47): 87 & 15 = 7; count set bits(7) = 3; output 3.
+  - Matches every demonstration.
+- Candidate 3 fails: (124, 28) would map to 1, but the demonstration output is 0.
+- Candidate 4 fails: (120, 47) would map to 7, but the demonstration output is 3.
+- Candidate 5 fails: (120, 47) would map to 7, but the demonstration output is 3.
+
+Apply:
+- 6 xor 21 = 19.
+- 19 & 15 = 3.
+- count set bits(3) = 2.
+- Therefore (6, 21) maps to 2.
+
+Verify:
+- Independent stage check: 19 & 15 = 3; count set bits(3) = 2.
+- The boxed answer is 2.
+
+\boxed{2}

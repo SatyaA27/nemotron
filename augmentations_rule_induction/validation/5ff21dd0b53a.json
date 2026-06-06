@@ -1,0 +1,126 @@
+{
+  "ambiguity_reason": "",
+  "answer": "0",
+  "branch_coverage_counts": {},
+  "candidate_count": 4,
+  "candidate_rule_summaries": [
+    "swap digits -> count set bits width=5",
+    "left shift shift=3 -> count set bits width=5",
+    "count set bits width=5 -> left shift shift=3",
+    "left shift shift=3 -> digit product"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    138,
+    140,
+    76,
+    143,
+    75,
+    97,
+    169
+  ],
+  "demonstration_outputs": [
+    "1",
+    "0",
+    "0",
+    "2",
+    "2",
+    "1",
+    "1"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "left shift shift=3 -> count set bits width=5"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "prompt_hash": "6329d9b956d1",
+  "prompt_style": "plain",
+  "query_input": 188,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "188",
+      "output": "1504",
+      "stage": "left shift shift=3",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "1504",
+      "output": "0",
+      "stage": "count set bits width=5",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "bit_style",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "left shift shift=3 -> count set bits width=5",
+  "rule_primitives": [
+    "count_set_bits",
+    "left_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 3
+        }
+      },
+      {
+        "kind": "unary",
+        "op": "count_set_bits",
+        "params": {
+          "width": 5
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "left_shift_then_count_set_bits"
+}

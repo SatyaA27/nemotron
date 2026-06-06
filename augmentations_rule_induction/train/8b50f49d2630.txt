@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 6750 -> 18
+2. 5761 -> 19
+3. 5768 -> 26
+4. 1964 -> 20
+5. 2560 -> 13
+
+Query:
+9758 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8.
+2. affine a=2, b=1.
+3. digit product.
+4. digit sum.
+5. reverse digits.
+
+Testing:
+- Candidate 1 fails: 6750 would map to 5, but the demonstration output is 18.
+- Candidate 2 fails: 6750 would map to 13501, but the demonstration output is 18.
+- Candidate 3 fails: 6750 would map to 0, but the demonstration output is 18.
+- Candidate 4 checks:
+  - 6750: digit sum(6750) = 18; output 18.
+  - 5761: digit sum(5761) = 19; output 19.
+  - 5768: digit sum(5768) = 26; output 26.
+  - Matches every demonstration.
+- Candidate 5 fails: 6750 would map to 576, but the demonstration output is 18.
+
+Apply:
+- digit sum(9758) = 29.
+- Therefore 9758 maps to 29.
+
+Verify:
+- Independent stage check: digit sum(9758) = 29.
+- The boxed answer is 29.
+
+\boxed{29}

@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (87, 1) -> 270
+2. (95, 24) -> 294
+3. (80, 46) -> 387
+4. (22, 1) -> 78
+5. (71, 32) -> 318
+6. (68, 45) -> 336
+
+Query:
+(54, 27) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> affine a=3, b=9.
+2. abs diff -> affine a=3, b=9.
+3. add -> affine a=3, b=9.
+4. mod -> affine a=3, b=9.
+5. or -> affine a=3, b=9.
+
+Testing:
+- Candidate 1 fails: (95, 24) would map to 6849, but the demonstration output is 294.
+- Candidate 2 fails: (87, 1) would map to 267, but the demonstration output is 270.
+- Candidate 3 fails: (87, 1) would map to 273, but the demonstration output is 270.
+- Candidate 4 fails: (87, 1) would map to 9, but the demonstration output is 270.
+- Candidate 5 checks:
+  - (87, 1): 87 or 1 = 87; 3*87 + 9 = 270; output 270.
+  - (95, 24): 95 or 24 = 95; 3*95 + 9 = 294; output 294.
+  - (80, 46): 80 or 46 = 126; 3*126 + 9 = 387; output 387.
+  - Matches every demonstration.
+
+Apply:
+- 54 or 27 = 63.
+- 3*63 + 9 = 198.
+- Therefore (54, 27) maps to 198.
+
+Verify:
+- Independent stage check: 54 or 27 = 63; 3*63 + 9 = 198.
+- The boxed answer is 198.
+
+\boxed{198}

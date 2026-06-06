@@ -1,0 +1,48 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+Opaque symbols may stand for operations; infer their meaning from the examples.
+
+Demonstrations:
+1. 75 $ -> 159
+2. 31 $ -> 71
+3. 94 $ -> 197
+4. 6 $ -> 21
+5. 76 $ -> 161
+
+Query:
+97 $ -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=9.
+2. mask bits mask=7.
+3. digit sum.
+4. digit product.
+5. swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 75: 2*75 + 9 = 159; output 159.
+  - 31: 2*31 + 9 = 71; output 71.
+  - 94: 2*94 + 9 = 197; output 197.
+  - Matches every demonstration.
+- Candidate 2 fails: 75 would map to 3, but the demonstration output is 159.
+- Candidate 3 fails: 75 would map to 12, but the demonstration output is 159.
+- Candidate 4 fails: 75 would map to 35, but the demonstration output is 159.
+- Candidate 5 fails: 75 would map to 57, but the demonstration output is 159.
+
+Apply:
+- 2*97 + 9 = 203.
+- Therefore 97 $ maps to 203.
+
+Verify:
+- Independent stage check: 2*97 + 9 = 203.
+- The boxed answer is 203.
+
+\boxed{203}

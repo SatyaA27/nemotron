@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (15006, 23907) -> 311224
+2. (30133, 12910) -> 336344
+3. (34310, 15118) -> 395424
+4. (15906, 16712) -> 172944
+5. (40353, 10937) -> 402240
+6. (49827, 4230) -> 344456
+
+Query:
+(32170, 22029) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> left shift shift=3.
+2. digit sum pair -> left shift shift=3.
+3. digit sum pair -> mask bits mask=7.
+4. digit sum pair -> digit sum.
+5. and -> left shift shift=3.
+
+Testing:
+- Candidate 1 fails: (15006, 23907) would map to 120048, but the demonstration output is 311224.
+- Candidate 2 checks:
+  - (15006, 23907): 15006 digit_sum_pair 23907 = 38903; 38903 << 3 = 311224; output 311224.
+  - (30133, 12910): 30133 digit_sum_pair 12910 = 42043; 42043 << 3 = 336344; output 336344.
+  - (34310, 15118): 34310 digit_sum_pair 15118 = 49428; 49428 << 3 = 395424; output 395424.
+  - Matches every demonstration.
+- Candidate 3 fails: (15006, 23907) would map to 7, but the demonstration output is 311224.
+- Candidate 4 fails: (15006, 23907) would map to 23, but the demonstration output is 311224.
+- Candidate 5 fails: (15006, 23907) would map to 49168, but the demonstration output is 311224.
+
+Apply:
+- 32170 digit_sum_pair 22029 = 54199.
+- 54199 << 3 = 433592.
+- Therefore (32170, 22029) maps to 433592.
+
+Verify:
+- Independent stage check: 32170 digit_sum_pair 22029 = 54199; 54199 << 3 = 433592.
+- The boxed answer is 433592.
+
+\boxed{433592}

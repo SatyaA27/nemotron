@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (17, 44) -> 12
+2. (15, 11) -> 6
+3. (47, 24) -> 15
+4. (76, 37) -> 0
+5. (47, 44) -> 20
+6. (68, 20) -> 22
+7. (117, 3) -> 27
+
+Query:
+(29, 50) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum pair -> right shift shift=2.
+2. xor -> right shift shift=2.
+
+Testing:
+- Candidate 1 checks:
+  - (17, 44): 17 digit_sum_pair 44 = 51; 51 >> 2 = 12; output 12.
+  - (15, 11): 15 digit_sum_pair 11 = 26; 26 >> 2 = 6; output 6.
+  - (47, 24): 47 digit_sum_pair 24 = 61; 61 >> 2 = 15; output 15.
+  - Matches every demonstration.
+- Candidate 2 fails: (17, 44) would map to 15, but the demonstration output is 12.
+
+Apply:
+- 29 digit_sum_pair 50 = 79.
+- 79 >> 2 = 19.
+- Therefore (29, 50) maps to 19.
+
+Verify:
+- Independent stage check: 29 digit_sum_pair 50 = 79; 79 >> 2 = 19.
+- The boxed answer is 19.
+
+\boxed{19}

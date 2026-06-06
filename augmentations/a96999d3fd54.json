@@ -1,0 +1,129 @@
+{
+  "ambiguity_reason": "",
+  "answer": "35",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "digit product -> digit product pair",
+    "abs diff -> digit product",
+    "and -> digit product",
+    "digit product pair -> digit product",
+    "digit product pair -> swap digits"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 4,
+  "demonstration_inputs": [
+    [
+      93,
+      11
+    ],
+    [
+      2,
+      21
+    ],
+    [
+      83,
+      31
+    ],
+    [
+      18,
+      3
+    ],
+    [
+      21,
+      28
+    ]
+  ],
+  "demonstration_outputs": [
+    "27",
+    "2",
+    "12",
+    "4",
+    "32"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "digit product pair -> digit product"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "1ace103cfbe8",
+  "prompt_style": "plain",
+  "query_input": [
+    53,
+    39
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(53, 39)",
+      "output": "57",
+      "stage": "digit product pair",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "57",
+      "output": "35",
+      "stage": "digit product",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "digit product pair -> digit product",
+  "rule_primitives": [
+    "digit_product",
+    "digit_product_pair"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "digit_product_pair",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "digit_product_pair_then_digit_product"
+}

@@ -1,0 +1,51 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (73, 20) -> 5641
+2. (33, 22) -> 265
+3. (78, 40) -> 2911
+4. (27, 1) -> 1375
+5. (44, 39) -> 73
+6. (96, 6) -> 16223
+7. (63, 40) -> 1081
+
+Query:
+(10, 1) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> square offset b=7 -> affine a=2, b=9.
+2. abs diff -> square offset b=7 -> affine a=2, b=9.
+3. mod -> square offset b=7 -> affine a=2, b=9.
+4. abs diff -> square offset b=7 -> reverse digits.
+5. abs diff -> reverse digits -> affine a=2, b=9.
+
+Testing:
+- Candidate 1 fails: (73, 20) would map to 4263223, but the demonstration output is 5641.
+- Candidate 2 checks:
+  - (73, 20): 53^2 + 7 = 2816; 2*2816 + 9 = 5641; output 5641.
+  - (33, 22): 11^2 + 7 = 128; 2*128 + 9 = 265; output 265.
+  - (78, 40): 38^2 + 7 = 1451; 2*1451 + 9 = 2911; output 2911.
+  - Matches every demonstration.
+- Candidate 3 fails: (73, 20) would map to 361, but the demonstration output is 5641.
+- Candidate 4 fails: (73, 20) would map to 6182, but the demonstration output is 5641.
+- Candidate 5 fails: (73, 20) would map to 79, but the demonstration output is 5641.
+
+Apply:
+- |10 - 1| = 9.
+- 9^2 + 7 = 88.
+- 2*88 + 9 = 185.
+- Therefore (10, 1) maps to 185.
+
+Verify:
+- Independent stage check: 9^2 + 7 = 88; 2*88 + 9 = 185.
+- The boxed answer is 185.
+
+\boxed{185}

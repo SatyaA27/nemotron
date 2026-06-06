@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 159 -> 904413
+2. 215 -> 262156
+3. 169 -> 923533
+4. 175 -> 326053
+5. 278 -> 760396
+
+Query:
+276 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits -> digit sum.
+2. square offset b=12 -> reverse digits.
+3. reverse digits -> square offset b=12.
+4. reverse digits -> digit product.
+
+Testing:
+- Candidate 1 fails: 159 would map to 15, but the demonstration output is 904413.
+- Candidate 2 fails: 159 would map to 39252, but the demonstration output is 904413.
+- Candidate 3 checks:
+  - 159: reverse digits(159) = 951; 951^2 + 12 = 904413; output 904413.
+  - 215: reverse digits(215) = 512; 512^2 + 12 = 262156; output 262156.
+  - 169: reverse digits(169) = 961; 961^2 + 12 = 923533; output 923533.
+  - Matches every demonstration.
+- Candidate 4 fails: 159 would map to 45, but the demonstration output is 904413.
+
+Apply:
+- reverse digits(276) = 672.
+- 672^2 + 12 = 451596.
+- Therefore 276 maps to 451596.
+
+Verify:
+- Independent stage check: reverse digits(276) = 672; 672^2 + 12 = 451596.
+- The boxed answer is 451596.
+
+\boxed{451596}

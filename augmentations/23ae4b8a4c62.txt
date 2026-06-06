@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (2552, 3293) -> 8
+2. (7201, 1306) -> 0
+3. (7973, 3524) -> 4
+4. (5713, 1085) -> 1
+
+Query:
+(2619, 3206) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. and -> count set bits width=8.
+2. and -> swap digits.
+3. and -> mask bits mask=15.
+4. multiply -> mask bits mask=15.
+
+Testing:
+- Candidate 1 fails: (2552, 3293) would map to 4, but the demonstration output is 8.
+- Candidate 2 fails: (2552, 3293) would map to 4262, but the demonstration output is 8.
+- Candidate 3 checks:
+  - (2552, 3293): 2552 and 3293 = 2264; 2264 & 15 = 8; output 8.
+  - (7201, 1306): 7201 and 1306 = 1024; 1024 & 15 = 0; output 0.
+  - (7973, 3524): 7973 and 3524 = 3332; 3332 & 15 = 4; output 4.
+  - Matches every demonstration.
+- Candidate 4 fails: (7201, 1306) would map to 10, but the demonstration output is 0.
+
+Apply:
+- 2619 and 3206 = 2050.
+- 2050 & 15 = 2.
+- Therefore (2619, 3206) maps to 2.
+
+Verify:
+- Independent stage check: 2619 and 3206 = 2050; 2050 & 15 = 2.
+- The boxed answer is 2.
+
+\boxed{2}

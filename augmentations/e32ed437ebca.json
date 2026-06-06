@@ -1,0 +1,139 @@
+{
+  "ambiguity_reason": "",
+  "answer": "35",
+  "branch_coverage_counts": {},
+  "candidate_count": 5,
+  "candidate_rule_summaries": [
+    "swap digits -> abs diff",
+    "abs diff -> digit product",
+    "abs diff -> swap digits",
+    "abs diff -> digit sum",
+    "abs diff -> affine a=2, b=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 3,
+  "demonstration_inputs": [
+    [
+      40,
+      17
+    ],
+    [
+      78,
+      41
+    ],
+    [
+      43,
+      40
+    ],
+    [
+      77,
+      45
+    ],
+    [
+      95,
+      32
+    ],
+    [
+      26,
+      38
+    ],
+    [
+      12,
+      39
+    ]
+  ],
+  "demonstration_outputs": [
+    "32",
+    "73",
+    "3",
+    "23",
+    "36",
+    "21",
+    "72"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "abs diff -> swap digits"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "prompt_hash": "fcf95ef600c7",
+  "prompt_style": "plain",
+  "query_input": [
+    71,
+    18
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(71, 18)",
+      "output": "53",
+      "stage": "abs diff",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "53",
+      "output": "35",
+      "stage": "swap digits",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "arithmetic",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "rule_graph_label": "abs diff -> swap digits",
+  "rule_primitives": [
+    "abs_diff",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "abs_diff",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "abs_diff_then_swap_digits"
+}

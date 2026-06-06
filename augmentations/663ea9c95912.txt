@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (9307, 3559) -> 11
+2. (5612, 734) -> 1
+3. (2722, 2648) -> 0
+4. (3174, 4185) -> 6
+5. (8388, 1477) -> 2
+6. (3579, 4430) -> 5
+
+Query:
+(2246, 67) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit sum.
+2. abs diff -> reverse bits width=4.
+3. multiply -> reverse bits width=4.
+4. add -> reverse bits width=4.
+5. and -> reverse bits width=4.
+
+Testing:
+- Candidate 1 fails: (9307, 3559) would map to 22, but the demonstration output is 11.
+- Candidate 2 fails: (9307, 3559) would map to 2, but the demonstration output is 11.
+- Candidate 3 checks:
+  - (9307, 3559): 9307 * 3559 = 33123613; reverse bits(33123613) = 11; output 11.
+  - (5612, 734): 5612 * 734 = 4119208; reverse bits(4119208) = 1; output 1.
+  - (2722, 2648): 2722 * 2648 = 7207856; reverse bits(7207856) = 0; output 0.
+  - Matches every demonstration.
+- Candidate 4 fails: (9307, 3559) would map to 4, but the demonstration output is 11.
+- Candidate 5 fails: (9307, 3559) would map to 12, but the demonstration output is 11.
+
+Apply:
+- 2246 * 67 = 150482.
+- reverse bits(150482) = 4.
+- Therefore (2246, 67) maps to 4.
+
+Verify:
+- Independent stage check: 2246 * 67 = 150482; reverse bits(150482) = 4.
+- The boxed answer is 4.
+
+\boxed{4}

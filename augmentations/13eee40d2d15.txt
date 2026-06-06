@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 94 -> 177
+2. 12 -> 7
+3. -8 -> 37
+4. 77 -> 1537
+5. 32 -> 27
+6. 53 -> 1057
+7. 63 -> 1257
+
+Query:
+89 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=2; otherwise digit product -> affine a=5, b=-3.
+2. if x is odd then left shift shift=2; otherwise digit product -> count set bits width=8.
+3. if x is odd then left shift shift=2; otherwise digit product -> swap digits.
+
+Testing:
+- Candidate 1 checks:
+  - 94: digit product(94) = 36; 5*36 + -3 = 177; output 177.
+  - 12: digit product(12) = 2; 5*2 + -3 = 7; output 7.
+  - -8: digit product(-8) = 8; 5*8 + -3 = 37; output 37.
+  - Matches every demonstration.
+- Candidate 2 fails: 94 would map to 2, but the demonstration output is 177.
+- Candidate 3 fails: 94 would map to 63, but the demonstration output is 177.
+
+Apply:
+- 89: x is odd is True; use left shift shift=2.
+- 89 << 2 = 356.
+- 5*356 + -3 = 1777.
+- Therefore 89 maps to 1777.
+
+Verify:
+- Independent stage check: 89 << 2 = 356; 5*356 + -3 = 1777.
+- The boxed answer is 1777.
+
+\boxed{1777}

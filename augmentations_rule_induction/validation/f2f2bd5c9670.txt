@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (104, 110) -> 0
+2. (171, 42) -> 112
+3. (253, 44) -> 6
+4. (226, 116) -> 144
+5. (106, 69) -> 84
+6. (156, 52) -> 16
+
+Query:
+(166, 33) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. multiply -> digit product.
+2. or -> digit product.
+3. digit product -> multiply.
+
+Testing:
+- Candidate 1 checks:
+  - (104, 110): 104 * 110 = 11440; digit product(11440) = 0; output 0.
+  - (171, 42): 171 * 42 = 7182; digit product(7182) = 112; output 112.
+  - (253, 44): 253 * 44 = 11132; digit product(11132) = 6; output 6.
+  - Matches every demonstration.
+- Candidate 2 fails: (171, 42) would map to 7, but the demonstration output is 112.
+- Candidate 3 fails: (104, 110) would map to <invalid>, but the demonstration output is 0.
+
+Apply:
+- 166 * 33 = 5478.
+- digit product(5478) = 1120.
+- Therefore (166, 33) maps to 1120.
+
+Verify:
+- Independent stage check: 166 * 33 = 5478; digit product(5478) = 1120.
+- The boxed answer is 1120.
+
+\boxed{1120}

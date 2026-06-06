@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (3567, 221) -> 1673
+2. (1204, 4125) -> 1460
+3. (5546, 3538) -> 1004
+4. (3354, 2880) -> 237
+
+Query:
+(1863, 1365) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> right shift shift=1.
+2. and -> right shift shift=1.
+
+Testing:
+- Candidate 1 checks:
+  - (3567, 221): |3567 - 221| = 3346; 3346 >> 1 = 1673; output 1673.
+  - (1204, 4125): |1204 - 4125| = 2921; 2921 >> 1 = 1460; output 1460.
+  - (5546, 3538): |5546 - 3538| = 2008; 2008 >> 1 = 1004; output 1004.
+  - Matches every demonstration.
+- Candidate 2 fails: (3567, 221) would map to 102, but the demonstration output is 1673.
+
+Apply:
+- |1863 - 1365| = 498.
+- 498 >> 1 = 249.
+- Therefore (1863, 1365) maps to 249.
+
+Verify:
+- Independent stage check: |1863 - 1365| = 498; 498 >> 1 = 249.
+- The boxed answer is 249.
+
+\boxed{249}

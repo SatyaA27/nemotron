@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 75 -> 593
+2. -8 -> -11
+3. 78 -> 31
+4. 39 -> 305
+5. -17 -> -143
+6. 6 -> -5
+7. 84 -> 35
+
+Query:
+-26 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then left shift shift=2; otherwise right shift shift=2 -> affine a=2, b=-7.
+2. if x has at least 2 digits then left shift shift=2; otherwise right shift shift=2 -> affine a=2, b=-7.
+3. affine a=2, b=-7 -> if x is odd then left shift shift=2; otherwise right shift shift=2.
+4. if x is odd then left shift shift=2; otherwise right shift shift=2 -> digit sum.
+
+Testing:
+- Candidate 1 checks:
+  - 75: 75 << 2 = 300; 2*300 + -7 = 593; output 593.
+  - -8: -8 >> 2 = -2; 2*-2 + -7 = -11; output -11.
+  - 78: 78 >> 2 = 19; 2*19 + -7 = 31; output 31.
+  - Matches every demonstration.
+- Candidate 2 fails: 78 would map to 617, but the demonstration output is 31.
+- Candidate 3 fails: 75 would map to 572, but the demonstration output is 593.
+- Candidate 4 fails: 75 would map to 3, but the demonstration output is 593.
+
+Apply:
+- -26: x is odd is False; use right shift shift=2.
+- -26 >> 2 = -7.
+- 2*-7 + -7 = -21.
+- Therefore -26 maps to -21.
+
+Verify:
+- Independent stage check: -26 >> 2 = -7; 2*-7 + -7 = -21.
+- The boxed answer is -21.
+
+\boxed{-21}

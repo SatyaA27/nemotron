@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 9249 -> 648
+2. 6287 -> 672
+3. 7658 -> 1680
+4. 6698 -> 2592
+5. 7112 -> 14
+
+Query:
+6442 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse digits.
+2. digit sum.
+3. digit product.
+4. mask bits mask=7.
+
+Testing:
+- Candidate 1 fails: 9249 would map to 9429, but the demonstration output is 648.
+- Candidate 2 fails: 9249 would map to 24, but the demonstration output is 648.
+- Candidate 3 checks:
+  - 9249: digit product(9249) = 648; output 648.
+  - 6287: digit product(6287) = 672; output 672.
+  - 7658: digit product(7658) = 1680; output 1680.
+  - Matches every demonstration.
+- Candidate 4 fails: 9249 would map to 1, but the demonstration output is 648.
+
+Apply:
+- digit product(6442) = 192.
+- Therefore 6442 maps to 192.
+
+Verify:
+- Independent stage check: digit product(6442) = 192.
+- The boxed answer is 192.
+
+\boxed{192}

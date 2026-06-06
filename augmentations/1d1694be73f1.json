@@ -1,0 +1,137 @@
+{
+  "ambiguity_reason": "",
+  "answer": "16342",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "or -> left shift shift=1",
+    "add -> left shift shift=1"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    [
+      7510,
+      1718
+    ],
+    [
+      8652,
+      1699
+    ],
+    [
+      4601,
+      404
+    ],
+    [
+      8626,
+      3339
+    ],
+    [
+      8156,
+      1688
+    ],
+    [
+      3504,
+      2873
+    ]
+  ],
+  "demonstration_outputs": [
+    "18456",
+    "20702",
+    "10010",
+    "23930",
+    "19688",
+    "12754"
+  ],
+  "difficulty": "medium",
+  "fitting_graph_summaries": [
+    "add -> left shift shift=1"
+  ],
+  "normalized_graph_length": 2,
+  "number_of_fitting_graphs": 1,
+  "original_graph_length": 2,
+  "original_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "prompt_hash": "cfc84b2a1665",
+  "prompt_style": "plain",
+  "query_input": [
+    3980,
+    4191
+  ],
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "(3980, 4191)",
+      "output": "8171",
+      "stage": "add",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "8171",
+      "output": "16342",
+      "stage": "left shift shift=1",
+      "stage_index": 1
+    }
+  ],
+  "requested_difficulty": "medium",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "add -> left shift shift=1",
+  "rule_primitives": [
+    "add",
+    "left_shift"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 2,
+    "steps": [
+      {
+        "kind": "binary",
+        "op": "add",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "left_shift",
+        "params": {
+          "shift": 1
+        }
+      }
+    ]
+  },
+  "split": "train",
+  "symbols": [],
+  "template": "add_then_left_shift"
+}

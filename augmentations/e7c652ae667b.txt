@@ -1,0 +1,46 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 5721 -> 42882
+2. 5477 -> 81902
+3. 3159 -> 62631
+4. 9617 -> 88463
+5. 2321 -> 4289
+
+Query:
+6567 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit sum -> swap digits.
+2. left shift shift=2 -> reverse digits.
+3. left shift shift=2 -> count set bits width=8.
+4. left shift shift=2 -> swap digits.
+
+Testing:
+- Candidate 1 fails: 5721 would map to 51, but the demonstration output is 42882.
+- Candidate 2 fails: 5721 would map to 48822, but the demonstration output is 42882.
+- Candidate 3 fails: 5721 would map to 3, but the demonstration output is 42882.
+- Candidate 4 checks:
+  - 5721: 5721 << 2 = 22884; swap digits(22884) = 42882; output 42882.
+  - 5477: 5477 << 2 = 21908; swap digits(21908) = 81902; output 81902.
+  - 3159: 3159 << 2 = 12636; swap digits(12636) = 62631; output 62631.
+  - Matches every demonstration.
+
+Apply:
+- 6567 << 2 = 26268.
+- swap digits(26268) = 86262.
+- Therefore 6567 maps to 86262.
+
+Verify:
+- Independent stage check: 6567 << 2 = 26268; swap digits(26268) = 86262.
+- The boxed answer is 86262.
+
+\boxed{86262}

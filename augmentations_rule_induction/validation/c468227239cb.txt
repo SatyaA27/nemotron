@@ -1,0 +1,41 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (32539, 11555) -> 75432
+2. (30853, 25250) -> 44824
+3. (47186, 23084) -> 8144
+4. (41559, 8287) -> 992
+
+Query:
+(30685, 25779) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. mod -> swap digits.
+2. mod -> left shift shift=3.
+
+Testing:
+- Candidate 1 fails: (32539, 11555) would map to 9429, but the demonstration output is 75432.
+- Candidate 2 checks:
+  - (32539, 11555): 32539 mod 11555 = 9429; 9429 << 3 = 75432; output 75432.
+  - (30853, 25250): 30853 mod 25250 = 5603; 5603 << 3 = 44824; output 44824.
+  - (47186, 23084): 47186 mod 23084 = 1018; 1018 << 3 = 8144; output 8144.
+  - Matches every demonstration.
+
+Apply:
+- 30685 mod 25779 = 4906.
+- 4906 << 3 = 39248.
+- Therefore (30685, 25779) maps to 39248.
+
+Verify:
+- Independent stage check: 30685 mod 25779 = 4906; 4906 << 3 = 39248.
+- The boxed answer is 39248.
+
+\boxed{39248}

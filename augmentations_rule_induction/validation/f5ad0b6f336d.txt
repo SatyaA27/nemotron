@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 166 -> 1308
+2. 70 -> 12
+3. 148 -> 1036
+4. 175 -> 1237
+5. 169 -> 2928
+
+Query:
+97 -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. count set bits width=8 -> square offset b=12.
+2. digit product -> square offset b=12.
+3. digit product -> count set bits width=8.
+
+Testing:
+- Candidate 1 fails: 166 would map to 28, but the demonstration output is 1308.
+- Candidate 2 checks:
+  - 166: digit product(166) = 36; 36^2 + 12 = 1308; output 1308.
+  - 70: digit product(70) = 0; 0^2 + 12 = 12; output 12.
+  - 148: digit product(148) = 32; 32^2 + 12 = 1036; output 1036.
+  - Matches every demonstration.
+- Candidate 3 fails: 166 would map to 2, but the demonstration output is 1308.
+
+Apply:
+- digit product(97) = 63.
+- 63^2 + 12 = 3981.
+- Therefore 97 maps to 3981.
+
+Verify:
+- Independent stage check: digit product(97) = 63; 63^2 + 12 = 3981.
+- The boxed answer is 3981.
+
+\boxed{3981}

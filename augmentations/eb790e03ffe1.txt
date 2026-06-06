@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (56, 31) -> 1524
+2. (58, 27) -> 1092
+3. (24, 8) -> 259
+4. (18, 3) -> 292
+5. (42, 15) -> 1372
+6. (12, 18) -> 903
+7. (27, 30) -> 28
+
+Query:
+(32, 4) -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. abs diff -> square offset b=3.
+2. xor -> square offset b=3.
+
+Testing:
+- Candidate 1 fails: (56, 31) would map to 628, but the demonstration output is 1524.
+- Candidate 2 checks:
+  - (56, 31): 56 xor 31 = 39; 39^2 + 3 = 1524; output 1524.
+  - (58, 27): 58 xor 27 = 33; 33^2 + 3 = 1092; output 1092.
+  - (24, 8): 24 xor 8 = 16; 16^2 + 3 = 259; output 259.
+  - Matches every demonstration.
+
+Apply:
+- 32 xor 4 = 36.
+- 36^2 + 3 = 1299.
+- Therefore (32, 4) maps to 1299.
+
+Verify:
+- Independent stage check: 32 xor 4 = 36; 36^2 + 3 = 1299.
+- The boxed answer is 1299.
+
+\boxed{1299}

@@ -1,0 +1,50 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 15 -> 2599
+2. 40 -> 14
+3. 2 -> 2
+4. 6 -> 34
+5. 61 -> 254
+6. 94 -> 2399
+7. 75 -> 3247
+
+Query:
+89 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. affine a=2, b=1 -> square offset b=-2.
+2. digit sum -> square offset b=-2.
+3. reverse digits -> mask bits mask=7.
+4. reverse digits -> square offset b=-2.
+5. reverse digits -> affine a=2, b=1.
+
+Testing:
+- Candidate 1 fails: 15 would map to 959, but the demonstration output is 2599.
+- Candidate 2 fails: 15 would map to 34, but the demonstration output is 2599.
+- Candidate 3 fails: 15 would map to 3, but the demonstration output is 2599.
+- Candidate 4 checks:
+  - 15: reverse digits(15) = 51; 51^2 + -2 = 2599; output 2599.
+  - 40: reverse digits(40) = 4; 4^2 + -2 = 14; output 14.
+  - 2: reverse digits(2) = 2; 2^2 + -2 = 2; output 2.
+  - Matches every demonstration.
+- Candidate 5 fails: 15 would map to 103, but the demonstration output is 2599.
+
+Apply:
+- reverse digits(89) = 98.
+- 98^2 + -2 = 9602.
+- Therefore 89 maps to 9602.
+
+Verify:
+- Independent stage check: reverse digits(89) = 98; 98^2 + -2 = 9602.
+- The boxed answer is 9602.
+
+\boxed{9602}

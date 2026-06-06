@@ -1,0 +1,47 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (61, 35) -> 3
+2. (54, 32) -> 4
+3. (37, 1) -> 0
+4. (64, 1) -> 0
+5. (23, 35) -> 7
+
+Query:
+(92, 11) -> ?
+[completion]
+Observations:
+- Outputs vary across 4 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is nonnegative then xor; otherwise mod -> digit sum.
+2. if a and b have the same digit length then xor; otherwise mod -> mask bits mask=7.
+3. if x has at least 2 digits then xor; otherwise mod -> digit sum.
+4. if a and b have the same digit length then xor; otherwise mod -> digit sum.
+
+Testing:
+- Candidate 1 fails: (61, 35) would map to <invalid>, but the demonstration output is 3.
+- Candidate 2 fails: (61, 35) would map to 6, but the demonstration output is 3.
+- Candidate 3 fails: (61, 35) would map to <invalid>, but the demonstration output is 3.
+- Candidate 4 checks:
+  - (61, 35): 61 xor 35 = 30; digit sum(30) = 3; output 3.
+  - (54, 32): 54 xor 32 = 22; digit sum(22) = 4; output 4.
+  - (37, 1): 37 mod 1 = 0; digit sum(0) = 0; output 0.
+  - Matches every demonstration.
+
+Apply:
+- (92, 11): a and b have the same digit length is True; use xor.
+- 92 xor 11 = 87.
+- digit sum(87) = 15.
+- Therefore (92, 11) maps to 15.
+
+Verify:
+- Independent stage check: 92 xor 11 = 87; digit sum(87) = 15.
+- The boxed answer is 15.
+
+\boxed{15}

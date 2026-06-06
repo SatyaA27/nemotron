@@ -1,0 +1,45 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 188 -> -365
+2. 213 -> -415
+3. 253 -> -495
+4. 137 -> -263
+5. 131 -> -251
+6. 269 -> -527
+7. 111 -> -211
+
+Query:
+176 -> ?
+[completion]
+Observations:
+- Outputs vary across 7 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. digit product.
+2. mask bits mask=7.
+3. affine a=-2, b=11.
+
+Testing:
+- Candidate 1 fails: 188 would map to 64, but the demonstration output is -365.
+- Candidate 2 fails: 188 would map to 4, but the demonstration output is -365.
+- Candidate 3 checks:
+  - 188: -2*188 + 11 = -365; output -365.
+  - 213: -2*213 + 11 = -415; output -415.
+  - 253: -2*253 + 11 = -495; output -495.
+  - Matches every demonstration.
+
+Apply:
+- -2*176 + 11 = -341.
+- Therefore 176 maps to -341.
+
+Verify:
+- Independent stage check: -2*176 + 11 = -341.
+- The boxed answer is -341.
+
+\boxed{-341}

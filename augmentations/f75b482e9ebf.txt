@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 68 -> 136
+2. 2 -> 2
+3. 50 -> 100
+4. -36 -> -72
+5. 5 -> 5
+6. -38 -> -76
+
+Query:
+63 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if a is greater than b then left shift shift=1; otherwise digit product.
+2. if x has at least 2 digits then left shift shift=1; otherwise digit product.
+
+Testing:
+- Candidate 1 fails: 68 would map to <invalid>, but the demonstration output is 136.
+- Candidate 2 checks:
+  - 68: 68: x has at least 2 digits is True; use left shift shift=1; 68 << 1 = 136; output 136.
+  - 2: 2: x has at least 2 digits is False; use digit product; digit product(2) = 2; output 2.
+  - 50: 50: x has at least 2 digits is True; use left shift shift=1; 50 << 1 = 100; output 100.
+  - Matches every demonstration.
+
+Apply:
+- 63: x has at least 2 digits is True; use left shift shift=1.
+- 63 << 1 = 126.
+- Therefore 63 maps to 126.
+
+Verify:
+- Independent stage check: 63: x has at least 2 digits is True; use left shift shift=1; 63 << 1 = 126.
+- The boxed answer is 126.
+
+\boxed{126}

@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (155, 39) -> 26
+2. (247, 111) -> 23
+3. (219, 118) -> 17
+4. (108, 75) -> 19
+5. (184, 85) -> 20
+
+Query:
+(109, 138) -> ?
+[completion]
+Observations:
+- Outputs vary across 5 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=1 -> digit sum.
+2. add -> square offset b=-8 -> digit sum.
+3. add -> square offset b=-8 -> affine a=2, b=1.
+4. or -> square offset b=-8 -> digit sum.
+5. add -> swap digits -> digit sum.
+
+Testing:
+- Candidate 1 fails: (155, 39) would map to 20, but the demonstration output is 26.
+- Candidate 2 checks:
+  - (155, 39): 194^2 + -8 = 37628; digit sum(37628) = 26; output 26.
+  - (247, 111): 358^2 + -8 = 128156; digit sum(128156) = 23; output 23.
+  - (219, 118): 337^2 + -8 = 113561; digit sum(113561) = 17; output 17.
+  - Matches every demonstration.
+- Candidate 3 fails: (155, 39) would map to 75257, but the demonstration output is 26.
+- Candidate 4 fails: (155, 39) would map to 23, but the demonstration output is 26.
+- Candidate 5 fails: (155, 39) would map to 14, but the demonstration output is 26.
+
+Apply:
+- 109 + 138 = 247.
+- 247^2 + -8 = 61001.
+- digit sum(61001) = 8.
+- Therefore (109, 138) maps to 8.
+
+Verify:
+- Independent stage check: 247^2 + -8 = 61001; digit sum(61001) = 8.
+- The boxed answer is 8.
+
+\boxed{8}

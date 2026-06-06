@@ -1,0 +1,43 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. (6, 21) -> 72
+2. (7, 14) -> 12
+3. (49, 5) -> 45
+4. (55, 12) -> 76
+5. (37, 7) -> 44
+6. (36, 23) -> 95
+
+Query:
+(44, 32) -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. add -> affine a=2, b=1.
+2. add -> reverse digits.
+
+Testing:
+- Candidate 1 fails: (6, 21) would map to 55, but the demonstration output is 72.
+- Candidate 2 checks:
+  - (6, 21): 6 + 21 = 27; reverse digits(27) = 72; output 72.
+  - (7, 14): 7 + 14 = 21; reverse digits(21) = 12; output 12.
+  - (49, 5): 49 + 5 = 54; reverse digits(54) = 45; output 45.
+  - Matches every demonstration.
+
+Apply:
+- 44 + 32 = 76.
+- reverse digits(76) = 67.
+- Therefore (44, 32) maps to 67.
+
+Verify:
+- Independent stage check: 44 + 32 = 76; reverse digits(76) = 67.
+- The boxed answer is 67.
+
+\boxed{67}

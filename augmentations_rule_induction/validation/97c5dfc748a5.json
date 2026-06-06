@@ -1,0 +1,143 @@
+{
+  "ambiguity_reason": "",
+  "answer": "91",
+  "branch_coverage_counts": {},
+  "candidate_count": 2,
+  "candidate_rule_summaries": [
+    "swap digits -> affine a=4, b=11 -> digit product",
+    "swap digits -> digit product -> affine a=4, b=11"
+  ],
+  "category": "rule_induction",
+  "correct_candidate_position": 2,
+  "demonstration_inputs": [
+    18495,
+    53914,
+    40019,
+    44471,
+    44312,
+    49134
+  ],
+  "demonstration_outputs": [
+    "5771",
+    "2171",
+    "11",
+    "1803",
+    "395",
+    "1739"
+  ],
+  "difficulty": "hard",
+  "fitting_graph_summaries": [
+    "swap digits -> digit product -> affine a=4, b=11",
+    "reverse digits -> digit product -> affine a=4, b=11"
+  ],
+  "normalized_graph_length": 3,
+  "number_of_fitting_graphs": 2,
+  "original_graph_length": 3,
+  "original_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 11
+        }
+      }
+    ]
+  },
+  "prompt_hash": "56598229460f",
+  "prompt_style": "plain",
+  "query_input": 25210,
+  "query_stage_activation": [
+    {
+      "active": true,
+      "input": "25210",
+      "output": "5212",
+      "stage": "swap digits",
+      "stage_index": 0
+    },
+    {
+      "active": true,
+      "input": "5212",
+      "output": "20",
+      "stage": "digit product",
+      "stage_index": 1
+    },
+    {
+      "active": true,
+      "input": "20",
+      "output": "91",
+      "stage": "affine a=4, b=11",
+      "stage_index": 2
+    }
+  ],
+  "requested_difficulty": "hard",
+  "rule_family": "digit_wise",
+  "rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 11
+        }
+      }
+    ]
+  },
+  "rule_graph_label": "swap digits -> digit product -> affine a=4, b=11",
+  "rule_primitives": [
+    "affine",
+    "digit_product",
+    "swap_digits"
+  ],
+  "simplification_reason": "unchanged",
+  "simplified_rule_graph": {
+    "input_arity": 1,
+    "steps": [
+      {
+        "kind": "unary",
+        "op": "swap_digits",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "digit_product",
+        "params": {}
+      },
+      {
+        "kind": "unary",
+        "op": "affine",
+        "params": {
+          "a": 4,
+          "b": 11
+        }
+      }
+    ]
+  },
+  "split": "validation",
+  "symbols": [],
+  "template": "swap_digits_then_digit_product_then_affine"
+}

@@ -1,0 +1,44 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 14 -> 218
+2. -42 -> -107
+3. -31 -> -52
+4. 134 -> 2168
+5. 45 -> 283
+6. -89 -> -477
+
+Query:
+94 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. if x is odd then reverse digits; otherwise swap digits -> digit product.
+2. if x is odd then reverse digits; otherwise swap digits -> affine a=5, b=13.
+
+Testing:
+- Candidate 1 fails: 14 would map to 4, but the demonstration output is 218.
+- Candidate 2 checks:
+  - 14: swap digits(14) = 41; 5*41 + 13 = 218; output 218.
+  - -42: swap digits(-42) = -24; 5*-24 + 13 = -107; output -107.
+  - -31: reverse digits(-31) = -13; 5*-13 + 13 = -52; output -52.
+  - Matches every demonstration.
+
+Apply:
+- 94: x is odd is False; use swap digits.
+- swap digits(94) = 49.
+- 5*49 + 13 = 258.
+- Therefore 94 maps to 258.
+
+Verify:
+- Independent stage check: swap digits(94) = 49; 5*49 + 13 = 258.
+- The boxed answer is 258.
+
+\boxed{258}

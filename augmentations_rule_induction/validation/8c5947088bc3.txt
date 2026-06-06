@@ -1,0 +1,49 @@
+[category]
+rule_induction
+[prompt]
+Infer the hidden deterministic rule from the demonstrations.
+Use the examples to propose rules, test them, reject inconsistent ones, and answer the query.
+
+Demonstrations:
+1. 132 -> -21
+2. 76 -> -39
+3. 159 -> -237
+4. 140 -> -37
+5. 94 -> -111
+6. 137 -> -133
+
+Query:
+188 -> ?
+[completion]
+Observations:
+- Outputs vary across 6 values, so a constant shortcut is not enough.
+- A rule must match every demonstration before it is used on the query.
+
+Candidate rules:
+1. reverse bits width=7 -> reverse digits.
+2. mask bits mask=7 -> affine a=-2, b=11.
+3. digit product -> affine a=-2, b=11.
+4. swap digits -> affine a=-2, b=11.
+5. reverse bits width=7 -> affine a=-2, b=11.
+
+Testing:
+- Candidate 1 fails: 132 would map to 61, but the demonstration output is -21.
+- Candidate 2 fails: 132 would map to 3, but the demonstration output is -21.
+- Candidate 3 fails: 132 would map to -1, but the demonstration output is -21.
+- Candidate 4 fails: 132 would map to -451, but the demonstration output is -21.
+- Candidate 5 checks:
+  - 132: reverse bits(132) = 16; -2*16 + 11 = -21; output -21.
+  - 76: reverse bits(76) = 25; -2*25 + 11 = -39; output -39.
+  - 159: reverse bits(159) = 124; -2*124 + 11 = -237; output -237.
+  - Matches every demonstration.
+
+Apply:
+- reverse bits(188) = 30.
+- -2*30 + 11 = -49.
+- Therefore 188 maps to -49.
+
+Verify:
+- Independent stage check: reverse bits(188) = 30; -2*30 + 11 = -49.
+- The boxed answer is -49.
+
+\boxed{-49}
