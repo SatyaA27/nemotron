@@ -677,6 +677,46 @@ Right
 none
 Best: none
 
+CH
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
+MAJ
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
 Selecting
 
 Lefts
@@ -689,6 +729,8 @@ XOR none
 AND-NOT none
 OR-NOT none
 XOR-NOT none
+CH none
+MAJ none
 
 Rights
 Identity I2 1 0: 3
@@ -700,12 +742,14 @@ XOR none
 AND-NOT none
 OR-NOT none
 XOR-NOT none
+CH none
+MAJ none
 
 Left longest: 2
 Right longest: 3
 
-Right winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no
-Left winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no
+Right winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no, CH no, MAJ no
+Left winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no, CH no, MAJ no
 
 Best right: I2 1 0: 3
 Best left: I6 7: 2
@@ -766,9 +810,9 @@ Preferred
 Matching
 0 I6
 1 I7
-2 ?05 ?50 - Identity absent, NOT absent, Constant C0, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent
-3 ?16 ?61 - Identity absent, NOT absent, Constant C0, AND absent, OR absent, XOR16, AND-NOT16, OR-NOT absent, XOR-NOT absent
-4 ?27 ?72 - Identity absent, NOT absent, Constant C0, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent
+2 ?05 ?50 - Identity absent, NOT absent, Constant C0, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+3 ?16 ?61 - Identity absent, NOT absent, Constant C0, AND absent, OR absent, XOR16, AND-NOT16, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+4 ?27 ?72 - Identity absent, NOT absent, Constant C0, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
 5 I0
 6 I1
 7 I2
@@ -783,6 +827,8 @@ XOR no
 AND-NOT no
 OR-NOT no
 XOR-NOT no
+CH no
+MAJ no
 
 Matched
 0 I6

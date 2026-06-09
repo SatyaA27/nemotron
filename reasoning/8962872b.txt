@@ -1,47 +1,60 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【]:?$)】 = 【`$])】
   input: 【]】【:】【?】【$】【)】
-  left:【]】【:】
+  left: 【]】【:】
   operator: 【?】
-  right:【$】【)】
+  right: 【$】【)】
   output: 【`】【$】【]】【)】
   concatenation: 【]】【:】【$】【)】 mismatch
   reverse concatenation: 【$】【)】【]】【:】 mismatch
-  operator: 【?】unknown
 
 【^$}%]】 = 【$^】
   input: 【^】【$】【}】【%】【]】
-  left:【^】【$】
+  left: 【^】【$】
   operator: 【}】
-  right:【%】【]】
+  right: 【%】【]】
   output: 【$】【^】
   concatenation: 【^】【$】【%】【]】 mismatch
   reverse concatenation: 【%】【]】【^】【$】 mismatch
-  operator: 【}】unknown
 
 【%)?\]】 = 【`^%)】
   input: 【%】【)】【?】【\】【]】
-  left:【%】【)】
+  left: 【%】【)】
   operator: 【?】
-  right:【\】【]】
+  right: 【\】【]】
   output: 【`】【^】【%】【)】
   concatenation: 【%】【)】【\】【]】 mismatch
   reverse concatenation: 【\】【]】【%】【)】 mismatch
-  operator: 【?】unknown
 
-Question【``?`\】
+Symbol-to-digit mapping
+  【$】 = 1
+  【%】 = 1
+  【)】 = 1
+  【:】 = 1
+  【\】 = 1
+  【]】 = 0
+  【^】 = 0
+  【`】 = 1
+
+Operator assignments
+  【?】 = rev_concat
+  【}】 = mul
+
+Verifying on examples
+  【]:?$)】 = 【`$])】  =>  rev_concat(1, 11) = 1101
+  【^$}%]】 = 【$^】  =>  1 * 10 = 10
+  【%)?\]】 = 【`^%)】  =>  rev_concat(11, 10) = 1011
+
+Question
   input: 【`】【`】【?】【`】【\】
-  left:【`】【`】
-  operator:【?】
-  right:【`】【\】
+  left: 【`】【`】
+  operator: 【?】
+  right: 【`】【\】
 
-The question operator is 【?】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【`】【`】, 【`】【\】) = 【`】【`】【`】【\】
-  output: 【```\】-> 【{```\}】
+  rev_concat(11, 11) = rev_concat(11, 11) = 1111
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{```\}
+The answer in \boxed{–} is \boxed{::::}

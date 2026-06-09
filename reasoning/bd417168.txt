@@ -650,6 +650,46 @@ Right
 51 40x
 Best: XOR-NOT15: 1
 
+CH
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
+MAJ
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
 Selecting
 
 Lefts
@@ -662,6 +702,8 @@ XOR none
 AND-NOT AND-NOT23: 1
 OR-NOT none
 XOR-NOT none
+CH none
+MAJ none
 
 Rights
 Identity none
@@ -673,12 +715,14 @@ XOR none
 AND-NOT AND-NOT16: 1
 OR-NOT none
 XOR-NOT XOR-NOT15: 1
+CH none
+MAJ none
 
 Left longest: 8
 Right longest: 8
 
-Left winner: Identity no, NOT no, Constant no, AND yes, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no
-Right winner: Identity no, NOT no, Constant no, AND yes, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no
+Left winner: Identity no, NOT no, Constant no, AND yes, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no, CH no, MAJ no
+Right winner: Identity no, NOT no, Constant no, AND yes, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no, CH no, MAJ no
 
 Best left: AND26 37 40 51 62 73 04 15: 8
 Best right: AND15 04 73 62 51 40 37 26: 8
@@ -756,6 +800,8 @@ XOR no
 AND-NOT no
 OR-NOT no
 XOR-NOT no
+CH no
+MAJ no
 
 Matched
 0 AND26

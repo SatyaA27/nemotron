@@ -1,67 +1,83 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【'){^'】 = 【#[】
   input: 【'】【)】【{】【^】【'】
-  left:【'】【)】
+  left: 【'】【)】
   operator: 【{】
-  right:【^】【'】
+  right: 【^】【'】
   output: 【#】【[】
   concatenation: 【'】【)】【^】【'】 mismatch
   reverse concatenation: 【^】【'】【'】【)】 mismatch
-  operator: 【{】unknown
 
 【"!{#^】 = 【^>】
   input: 【"】【!】【{】【#】【^】
-  left:【"】【!】
+  left: 【"】【!】
   operator: 【{】
-  right:【#】【^】
+  right: 【#】【^】
   output: 【^】【>】
   concatenation: 【"】【!】【#】【^】 mismatch
   reverse concatenation: 【#】【^】【"】【!】 mismatch
-  operator: 【{】unknown
 
 【[#}\"】 = 【#>】
   input: 【[】【#】【}】【\】【"】
-  left:【[】【#】
+  left: 【[】【#】
   operator: 【}】
-  right:【\】【"】
+  right: 【\】【"】
   output: 【#】【>】
   concatenation: 【[】【#】【\】【"】 mismatch
   reverse concatenation: 【\】【"】【[】【#】 mismatch
-  operator: 【}】unknown
 
 【!&}""】 = 【^["】
   input: 【!】【&】【}】【"】【"】
-  left:【!】【&】
+  left: 【!】【&】
   operator: 【}】
-  right:【"】【"】
+  right: 【"】【"】
   output: 【^】【[】【"】
   concatenation: 【!】【&】【"】【"】 mismatch
   reverse concatenation: 【"】【"】【!】【&】 mismatch
-  operator: 【}】unknown
 
 【#)}'\】 = 【^!>】
   input: 【#】【)】【}】【'】【\】
-  left:【#】【)】
+  left: 【#】【)】
   operator: 【}】
-  right:【'】【\】
+  right: 【'】【\】
   output: 【^】【!】【>】
   concatenation: 【#】【)】【'】【\】 mismatch
   reverse concatenation: 【'】【\】【#】【)】 mismatch
-  operator: 【}】unknown
 
-Question【!#$#^】
+Symbol-to-digit mapping
+  【!】 = 6
+  【"】 = 8
+  【#】 = 7
+  【&】 = 0
+  【'】 = 9
+  【)】 = 3
+  【>】 = 5
+  【[】 = 4
+  【\】 = 2
+  【^】 = 1
+
+Operator assignments
+  【$】 = add
+  【{】 = abs_diff
+  【}】 = add
+
+Verifying on examples
+  【'){^'】 = 【#[】  =>  |93 - 19| = 74
+  【"!{#^】 = 【^>】  =>  |86 - 71| = 15
+  【[#}\"】 = 【#>】  =>  47 + 28 = 75
+  【!&}""】 = 【^["】  =>  60 + 88 = 148
+  【#)}'\】 = 【^!>】  =>  73 + 92 = 165
+
+Question
   input: 【!】【#】【$】【#】【^】
-  left:【!】【#】
-  operator:【$】
-  right:【#】【^】
+  left: 【!】【#】
+  operator: 【$】
+  right: 【#】【^】
 
-The question operator is 【$】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【!】【#】, 【#】【^】) = 【!】【#】【#】【^】
-  output: 【!##^】-> 【{!##^}】
+  add(67, 71) = 67 + 71 = 138
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{!##^}
+The answer in \boxed{–} is \boxed{^)"}

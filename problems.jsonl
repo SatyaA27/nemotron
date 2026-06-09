@@ -1,5 +1,5 @@
 {"id": "00066667", "category": "bit_manipulation", "status": "rule_found", "submission": "10010111"}
-{"id": "000b53cf", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "00011111"}
+{"id": "000b53cf", "category": "bit_manipulation", "status": "rule_found", "submission": "01000011"}
 {"id": "00189f6a", "category": "cipher", "status": "rule_found", "submission": "cat imagines book"}
 {"id": "001b24c4", "category": "numeral", "status": "rule_found", "submission": "XXXVIII"}
 {"id": "001c63cb", "category": "cipher", "status": "rule_found", "submission": "wizard creates secret"}
@@ -19,7 +19,7 @@
 {"id": "006a46d3", "category": "unit_conversion", "status": "rule_found", "submission": "18.987"}
 {"id": "0073bcbb", "category": "gravity", "status": "rule_found", "submission": "20.326"}
 {"id": "00754598", "category": "bit_manipulation", "status": "rule_found", "submission": "11101111"}
-{"id": "00890aff", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01111100"}
+{"id": "00890aff", "category": "bit_manipulation", "status": "rule_found", "submission": "01110000"}
 {"id": "008b52fd", "category": "bit_manipulation", "status": "rule_found", "submission": "01100101"}
 {"id": "009a74b6", "category": "bit_manipulation", "status": "rule_found", "submission": "11111011"}
 {"id": "00a3fd23", "category": "cipher", "status": "rule_found", "submission": "wizard watches through library"}
@@ -50,7 +50,7 @@
 {"id": "016c474c", "category": "bit_manipulation", "status": "rule_found", "submission": "00000100"}
 {"id": "01714be2", "category": "gravity", "status": "rule_found", "submission": "140.469"}
 {"id": "017a161b", "category": "cipher", "status": "rule_found", "submission": "rabbit creates in ocean"}
-{"id": "017a871e", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "#!\"^"}
+{"id": "017a871e", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "\\!"}
 {"id": "0184a864", "category": "cipher", "status": "rule_found", "submission": "wizard reads in village"}
 {"id": "0186fc54", "category": "numeral", "status": "rule_found", "submission": "LXIV"}
 {"id": "018871ed", "category": "numeral", "status": "rule_found", "submission": "XXXIX"}
@@ -58,12 +58,12 @@
 {"id": "018d465c", "category": "numeral", "status": "rule_found", "submission": "XV"}
 {"id": "01a065bb", "category": "gravity", "status": "rule_found", "submission": "45.009"}
 {"id": "01a44deb", "category": "unit_conversion", "status": "rule_found", "submission": "23.258"}
-{"id": "01b2aa67", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|"}
+{"id": "01b2aa67", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">"}
 {"id": "01c5cb71", "category": "cipher", "status": "rule_found", "submission": "student follows book"}
 {"id": "01cd504a", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "6644"}
 {"id": "01d894fb", "category": "bit_manipulation", "status": "rule_found", "submission": "11000000"}
 {"id": "01d96398", "category": "unit_conversion", "status": "rule_found", "submission": "13.710"}
-{"id": "01e09228", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "10111001"}
+{"id": "01e09228", "category": "bit_manipulation", "status": "rule_found", "submission": "10010101"}
 {"id": "01e395d0", "category": "bit_manipulation", "status": "rule_found", "submission": "01011101"}
 {"id": "01ef1e3e", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "''`!"}
 {"id": "01f7d5de", "category": "numeral", "status": "rule_found", "submission": "LXVII"}
@@ -99,7 +99,7 @@
 {"id": "02778bd7", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "028c71d7", "category": "gravity", "status": "rule_found", "submission": "6.059"}
 {"id": "028fed0d", "category": "cipher", "status": "rule_found", "submission": "cat draws inside castle"}
-{"id": "02902eb3", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "!!$>"}
+{"id": "02902eb3", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": ">"}
 {"id": "0290f51a", "category": "bit_manipulation", "status": "rule_found", "submission": "10101111"}
 {"id": "02a04b59", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "#>]#"}
 {"id": "02a57a2f", "category": "unit_conversion", "status": "rule_found", "submission": "56.620"}
@@ -117,7 +117,7 @@
 {"id": "02fae114", "category": "numeral", "status": "rule_found", "submission": "XCI"}
 {"id": "02fb9923", "category": "cipher", "status": "rule_found", "submission": "the curious mouse imagines"}
 {"id": "030479a6", "category": "bit_manipulation", "status": "rule_found", "submission": "01000110"}
-{"id": "0311b798", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "00001100"}
+{"id": "0311b798", "category": "bit_manipulation", "status": "rule_found", "submission": "00000100"}
 {"id": "03135557", "category": "cipher", "status": "rule_found", "submission": "dragon follows the colorful book"}
 {"id": "031a5f02", "category": "unit_conversion", "status": "rule_found", "submission": "37.894"}
 {"id": "0320b87e", "category": "gravity", "status": "rule_found", "submission": "37.105"}
@@ -137,7 +137,7 @@
 {"id": "0383ca89", "category": "numeral", "status": "rule_found", "submission": "LXXX"}
 {"id": "039921f2", "category": "numeral", "status": "rule_found", "submission": "XCIX"}
 {"id": "03a04492", "category": "unit_conversion", "status": "rule_found", "submission": "10.119"}
-{"id": "03a3437f", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "'"}
+{"id": "03a3437f", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "''"}
 {"id": "03abf270", "category": "numeral", "status": "rule_found", "submission": "XV"}
 {"id": "03bf2ac0", "category": "numeral", "status": "rule_found", "submission": "XXIV"}
 {"id": "03c5783b", "category": "unit_conversion", "status": "rule_found", "submission": "58.972"}
@@ -171,7 +171,7 @@
 {"id": "04768bb8", "category": "cipher", "status": "rule_found", "submission": "knight dreams in garden"}
 {"id": "047b775b", "category": "numeral", "status": "rule_found", "submission": "XXI"}
 {"id": "047c4111", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "2596"}
-{"id": "048cc279", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01111000"}
+{"id": "048cc279", "category": "bit_manipulation", "status": "rule_found", "submission": "01010000"}
 {"id": "049be61b", "category": "cipher", "status": "rule_found", "submission": "the mysterious student imagines"}
 {"id": "049d892c", "category": "gravity", "status": "rule_found", "submission": "70.900"}
 {"id": "04b818d2", "category": "unit_conversion", "status": "rule_found", "submission": "41.676"}
@@ -221,7 +221,7 @@
 {"id": "05fc4fcb", "category": "numeral", "status": "rule_found", "submission": "XLIII"}
 {"id": "05fcec41", "category": "unit_conversion", "status": "rule_found", "submission": "16.200"}
 {"id": "06048616", "category": "numeral", "status": "rule_found", "submission": "LXXI"}
-{"id": "06083e68", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">\\:!"}
+{"id": "06083e68", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`$:!"}
 {"id": "06120e47", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "11111110"}
 {"id": "06181e6a", "category": "gravity", "status": "rule_found", "submission": "8.122"}
 {"id": "062255e8", "category": "unit_conversion", "status": "rule_found", "submission": "28.631"}
@@ -247,7 +247,7 @@
 {"id": "06a9fd5b", "category": "unit_conversion", "status": "rule_found", "submission": "36.932"}
 {"id": "06b23a36", "category": "unit_conversion", "status": "rule_found", "submission": "32.599"}
 {"id": "06b3ee9d", "category": "gravity", "status": "rule_found", "submission": "127.752"}
-{"id": "06b5da9f", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111010"}
+{"id": "06b5da9f", "category": "bit_manipulation", "status": "rule_found", "submission": "00011010"}
 {"id": "06c2734d", "category": "numeral", "status": "rule_found", "submission": "XXXI"}
 {"id": "06d1980f", "category": "numeral", "status": "rule_found", "submission": "XXX"}
 {"id": "06d682ea", "category": "cipher", "status": "rule_found", "submission": "bird discovers around cave"}
@@ -290,7 +290,7 @@
 {"id": "07d4f5a6", "category": "unit_conversion", "status": "rule_found", "submission": "46.134"}
 {"id": "07d61ec8", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "10011001"}
 {"id": "07d8149a", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
-{"id": "07e8cf66", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10011110"}
+{"id": "07e8cf66", "category": "bit_manipulation", "status": "rule_found", "submission": "10010110"}
 {"id": "07e9a377", "category": "gravity", "status": "rule_found", "submission": "15.654"}
 {"id": "07f8b9ab", "category": "unit_conversion", "status": "rule_found", "submission": "9.110"}
 {"id": "07faa7e3", "category": "cipher", "status": "rule_found", "submission": "the secret bird follows"}
@@ -430,7 +430,7 @@
 {"id": "0ba6498d", "category": "unit_conversion", "status": "rule_found", "submission": "19.654"}
 {"id": "0ba75bf1", "category": "cipher", "status": "rule_found", "submission": "rabbit studies the silver puzzle"}
 {"id": "0ba9af93", "category": "bit_manipulation", "status": "rule_found", "submission": "11110110"}
-{"id": "0babcba2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "((\\!"}
+{"id": "0babcba2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<\\)!"}
 {"id": "0bb4ba4c", "category": "numeral", "status": "rule_found", "submission": "XIII"}
 {"id": "0bb4cc45", "category": "numeral", "status": "rule_found", "submission": "XLVI"}
 {"id": "0bb591e6", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "\"$%%"}
@@ -499,7 +499,7 @@
 {"id": "0d7269a5", "category": "cipher", "status": "rule_found", "submission": "dragon chases the magical map"}
 {"id": "0d753b10", "category": "cipher", "status": "rule_found", "submission": "dragon draws inside village"}
 {"id": "0d7aacfc", "category": "bit_manipulation", "status": "rule_found", "submission": "01100001"}
-{"id": "0d90736f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "::)["}
+{"id": "0d90736f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|"}
 {"id": "0d9242cb", "category": "unit_conversion", "status": "rule_found", "submission": "13.815"}
 {"id": "0da1841f", "category": "cryptarithm_guess", "status": "rule_found", "submission": "(\\#%"}
 {"id": "0da5e774", "category": "numeral", "status": "rule_found", "submission": "LXXXIX"}
@@ -527,7 +527,7 @@
 {"id": "0e19e1bb", "category": "unit_conversion", "status": "rule_found", "submission": "48.912"}
 {"id": "0e25b790", "category": "cipher", "status": "rule_found", "submission": "the secret king follows"}
 {"id": "0e2636ae", "category": "unit_conversion", "status": "rule_found", "submission": "9.705"}
-{"id": "0e2d6796", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!)'!"}
+{"id": "0e2d6796", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'!!)"}
 {"id": "0e3307ba", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$/{|"}
 {"id": "0e3519cd", "category": "unit_conversion", "status": "rule_found", "submission": "36.995"}
 {"id": "0e375364", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
@@ -580,7 +580,7 @@
 {"id": "0f5ad104", "category": "numeral", "status": "rule_found", "submission": "XIII"}
 {"id": "0f614833", "category": "gravity", "status": "rule_found", "submission": "35.173"}
 {"id": "0f635582", "category": "unit_conversion", "status": "rule_found", "submission": "49.984"}
-{"id": "0f6436da", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "'>>$"}
+{"id": "0f6436da", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "$?"}
 {"id": "0f7337a1", "category": "unit_conversion", "status": "rule_found", "submission": "18.848"}
 {"id": "0f74fa8e", "category": "numeral", "status": "rule_found", "submission": "XXVII"}
 {"id": "0f7be6a8", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
@@ -594,12 +594,12 @@
 {"id": "0fb5ac48", "category": "numeral", "status": "rule_found", "submission": "LXXVI"}
 {"id": "0fbffd08", "category": "unit_conversion", "status": "rule_found", "submission": "43.970"}
 {"id": "0fccfb06", "category": "unit_conversion", "status": "rule_found", "submission": "17.131"}
-{"id": "0fcf912a", "category": "cryptarithm_guess", "status": "rule_found", "submission": "|#&!"}
+{"id": "0fcf912a", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "?&?"}
 {"id": "0fd289d8", "category": "gravity", "status": "rule_found", "submission": "92.002"}
 {"id": "0fd8b43e", "category": "unit_conversion", "status": "rule_found", "submission": "30.188"}
 {"id": "0fdc689e", "category": "unit_conversion", "status": "rule_found", "submission": "29.558"}
 {"id": "0fe06e8c", "category": "bit_manipulation", "status": "rule_found", "submission": "10010010"}
-{"id": "0fe53bac", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^?(|"}
+{"id": "0fe53bac", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
 {"id": "0ff02d68", "category": "unit_conversion", "status": "rule_found", "submission": "59.581"}
 {"id": "0ff70513", "category": "gravity", "status": "rule_found", "submission": "72.593"}
 {"id": "0ff72554", "category": "cipher", "status": "rule_found", "submission": "student follows the clever book"}
@@ -623,14 +623,14 @@
 {"id": "1066f978", "category": "numeral", "status": "rule_found", "submission": "XXXV"}
 {"id": "106aeb25", "category": "bit_manipulation", "status": "rule_found", "submission": "10000001"}
 {"id": "107badb0", "category": "bit_manipulation", "status": "rule_found", "submission": "10000000"}
-{"id": "108067c3", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "['<)"}
+{"id": "108067c3", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "$$`"}
 {"id": "10899bee", "category": "cipher", "status": "rule_found", "submission": "bird writes potion"}
 {"id": "108af4d3", "category": "numeral", "status": "rule_found", "submission": "XLVII"}
 {"id": "108e69ef", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111111"}
 {"id": "108f1feb", "category": "unit_conversion", "status": "rule_found", "submission": "16.286"}
 {"id": "109a6016", "category": "gravity", "status": "rule_found", "submission": "28.604"}
 {"id": "10a7cc36", "category": "cipher", "status": "rule_found", "submission": "the clever dragon draws"}
-{"id": "10a94678", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\">)\\"}
+{"id": "10a94678", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")\\\">"}
 {"id": "10b19ba1", "category": "gravity", "status": "rule_found", "submission": "62.824"}
 {"id": "10b1ffc8", "category": "unit_conversion", "status": "rule_found", "submission": "15.423"}
 {"id": "10b71e8a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]?>?"}
@@ -655,7 +655,7 @@
 {"id": "111e3b8e", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "41"}
 {"id": "111e5397", "category": "cipher", "status": "rule_found", "submission": "the golden alice discovers"}
 {"id": "112586df", "category": "gravity", "status": "rule_found", "submission": "43.772"}
-{"id": "1126e314", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01111001"}
+{"id": "1126e314", "category": "bit_manipulation", "status": "rule_found", "submission": "01001101"}
 {"id": "112bd01f", "category": "gravity", "status": "rule_found", "submission": "6.857"}
 {"id": "112f8c9a", "category": "gravity", "status": "rule_found", "submission": "66.460"}
 {"id": "11324eed", "category": "cipher", "status": "rule_found", "submission": "alice discovers above palace"}
@@ -708,7 +708,7 @@
 {"id": "126276d6", "category": "gravity", "status": "rule_found", "submission": "133.800"}
 {"id": "126caa2e", "category": "gravity", "status": "rule_found", "submission": "30.169"}
 {"id": "1271e669", "category": "cipher", "status": "rule_found", "submission": "the clever dragon creates"}
-{"id": "12734c90", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#'@]"}
+{"id": "12734c90", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "####"}
 {"id": "127b232a", "category": "gravity", "status": "rule_found", "submission": "43.059"}
 {"id": "127bf9be", "category": "gravity", "status": "rule_found", "submission": "39.442"}
 {"id": "1282c5c5", "category": "bit_manipulation", "status": "rule_found", "submission": "00001110"}
@@ -762,7 +762,7 @@
 {"id": "13db9692", "category": "cipher", "status": "rule_found", "submission": "princess writes treasure"}
 {"id": "13ee1abb", "category": "cipher", "status": "rule_found", "submission": "student draws secret"}
 {"id": "13eebd6e", "category": "gravity", "status": "rule_found", "submission": "29.863"}
-{"id": "13eebe61", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01111001"}
+{"id": "13eebe61", "category": "bit_manipulation", "status": "rule_found", "submission": "01101001"}
 {"id": "13f40f19", "category": "gravity", "status": "rule_found", "submission": "23.839"}
 {"id": "13f76716", "category": "bit_manipulation", "status": "rule_found", "submission": "01111100"}
 {"id": "1405557f", "category": "unit_conversion", "status": "rule_found", "submission": "27.074"}
@@ -803,7 +803,7 @@
 {"id": "14c7561e", "category": "cipher", "status": "rule_found", "submission": "the mysterious king found"}
 {"id": "14cca3a2", "category": "unit_conversion", "status": "rule_found", "submission": "78.562"}
 {"id": "14cfeac3", "category": "gravity", "status": "rule_found", "submission": "7.114"}
-{"id": "14d4d68e", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'/>["}
+{"id": "14d4d68e", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">['/"}
 {"id": "14d74a0b", "category": "cipher", "status": "rule_found", "submission": "dragon draws the dark book"}
 {"id": "14dc1dbb", "category": "unit_conversion", "status": "rule_found", "submission": "10.240"}
 {"id": "14df3496", "category": "cipher", "status": "rule_found", "submission": "dragon discovers inside valley"}
@@ -821,7 +821,7 @@
 {"id": "1526c35d", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "2475"}
 {"id": "1528c054", "category": "cipher", "status": "rule_found", "submission": "student found the silver crystal"}
 {"id": "15305f6a", "category": "bit_manipulation", "status": "rule_found", "submission": "11110101"}
-{"id": "1532c0d1", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01011100"}
+{"id": "1532c0d1", "category": "bit_manipulation", "status": "rule_found", "submission": "01001100"}
 {"id": "1538a909", "category": "numeral", "status": "rule_found", "submission": "LIII"}
 {"id": "1542039b", "category": "numeral", "status": "rule_found", "submission": "LIV"}
 {"id": "1545b8f1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$|$|"}
@@ -833,7 +833,7 @@
 {"id": "157f8266", "category": "cipher", "status": "rule_found", "submission": "bird watches inside island"}
 {"id": "15805129", "category": "numeral", "status": "rule_found", "submission": "LXXVIII"}
 {"id": "1580f498", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "1554"}
-{"id": "15950a46", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "<$"}
+{"id": "15950a46", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\u2013"}
 {"id": "1596356e", "category": "gravity", "status": "rule_found", "submission": "41.773"}
 {"id": "159f713c", "category": "cipher", "status": "rule_found", "submission": "dragon creates mirror"}
 {"id": "15a1d279", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "0782"}
@@ -852,7 +852,7 @@
 {"id": "161ca0ab", "category": "unit_conversion", "status": "rule_found", "submission": "30.865"}
 {"id": "161d4390", "category": "bit_manipulation", "status": "rule_found", "submission": "01101001"}
 {"id": "162f9eb3", "category": "gravity", "status": "rule_found", "submission": "142.412"}
-{"id": "162ff61a", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "?>]<"}
+{"id": "162ff61a", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "?!"}
 {"id": "163db2d8", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "851"}
 {"id": "16436182", "category": "gravity", "status": "rule_found", "submission": "199.207"}
 {"id": "164b3241", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "52"}
@@ -873,8 +873,8 @@
 {"id": "16cf827a", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "[|/`"}
 {"id": "16d0c65e", "category": "gravity", "status": "rule_found", "submission": "73.585"}
 {"id": "16d72830", "category": "gravity", "status": "rule_found", "submission": "216.152"}
-{"id": "16db2c74", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00001110"}
-{"id": "16ddcf94", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!?&!"}
+{"id": "16db2c74", "category": "bit_manipulation", "status": "rule_found", "submission": "00000110"}
+{"id": "16ddcf94", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]]"}
 {"id": "16e151ec", "category": "bit_manipulation", "status": "rule_found", "submission": "00011000"}
 {"id": "16e73f0e", "category": "bit_manipulation", "status": "rule_found", "submission": "00000001"}
 {"id": "16e7c742", "category": "numeral", "status": "rule_found", "submission": "XII"}
@@ -887,7 +887,7 @@
 {"id": "1722a63c", "category": "unit_conversion", "status": "rule_found", "submission": "32.700"}
 {"id": "1723747c", "category": "cipher", "status": "rule_found", "submission": "the strange teacher discovers"}
 {"id": "17288b98", "category": "numeral", "status": "rule_found", "submission": "LIV"}
-{"id": "172d2417", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00011000"}
+{"id": "172d2417", "category": "bit_manipulation", "status": "rule_found", "submission": "00001000"}
 {"id": "1741e260", "category": "cipher", "status": "rule_found", "submission": "turtle follows the bright forest"}
 {"id": "17479d8b", "category": "cipher", "status": "rule_found", "submission": "the silver alice explores"}
 {"id": "175345c2", "category": "cipher", "status": "rule_found", "submission": "teacher dreams the silver door"}
@@ -959,13 +959,13 @@
 {"id": "190c6205", "category": "cipher", "status": "rule_found", "submission": "the silver hatter sees"}
 {"id": "190ce176", "category": "numeral", "status": "rule_found", "submission": "LVIII"}
 {"id": "1914af14", "category": "unit_conversion", "status": "rule_found", "submission": "40.588"}
-{"id": "191ac967", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
+{"id": "191ac967", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">"}
 {"id": "191ef87e", "category": "numeral", "status": "rule_found", "submission": "XI"}
 {"id": "19291958", "category": "numeral", "status": "rule_found", "submission": "LXXXVII"}
 {"id": "192c5984", "category": "cipher", "status": "rule_found", "submission": "cat creates door"}
 {"id": "193c21d5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">|%{"}
 {"id": "193cf3fa", "category": "cipher", "status": "rule_found", "submission": "the dark wizard draws"}
-{"id": "194695e8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!\\{<"}
+{"id": "194695e8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{<"}
 {"id": "1950808e", "category": "cipher", "status": "rule_found", "submission": "turtle studies near island"}
 {"id": "1954342b", "category": "numeral", "status": "rule_found", "submission": "LV"}
 {"id": "196959f6", "category": "gravity", "status": "rule_found", "submission": "23.561"}
@@ -975,7 +975,7 @@
 {"id": "1975d976", "category": "numeral", "status": "rule_found", "submission": "LIV"}
 {"id": "197728ae", "category": "gravity", "status": "rule_found", "submission": "211.660"}
 {"id": "19968602", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&/[/"}
-{"id": "19ab8087", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\/!^"}
+{"id": "19ab8087", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]!"}
 {"id": "19c0c295", "category": "numeral", "status": "rule_found", "submission": "LXXVIII"}
 {"id": "19ce7c8e", "category": "numeral", "status": "rule_found", "submission": "LI"}
 {"id": "19d26998", "category": "cipher", "status": "rule_found", "submission": "princess chases map"}
@@ -1001,18 +1001,18 @@
 {"id": "1a6c0053", "category": "gravity", "status": "rule_found", "submission": "3.531"}
 {"id": "1a70ea7d", "category": "unit_conversion", "status": "rule_found", "submission": "28.818"}
 {"id": "1a7a041f", "category": "cipher", "status": "rule_found", "submission": "cat writes forest"}
-{"id": "1a7c8520", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01100110"}
+{"id": "1a7c8520", "category": "bit_manipulation", "status": "rule_found", "submission": "01100000"}
 {"id": "1a7f4579", "category": "cipher", "status": "rule_found", "submission": "turtle watches story"}
 {"id": "1a813172", "category": "gravity", "status": "rule_found", "submission": "55.385"}
-{"id": "1a862653", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111100"}
+{"id": "1a862653", "category": "bit_manipulation", "status": "rule_found", "submission": "00101100"}
 {"id": "1a9e3bb4", "category": "gravity", "status": "rule_found", "submission": "5.081"}
 {"id": "1a9fd84d", "category": "unit_conversion", "status": "rule_found", "submission": "47.089"}
 {"id": "1aa75658", "category": "cipher", "status": "rule_found", "submission": "hatter chases treasure"}
-{"id": "1ab54795", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(|\\|"}
+{"id": "1ab54795", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\|(|"}
 {"id": "1ab7444c", "category": "cipher", "status": "rule_found", "submission": "dragon follows under school"}
-{"id": "1abaffca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01011000"}
+{"id": "1abaffca", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
 {"id": "1ac381a3", "category": "unit_conversion", "status": "rule_found", "submission": "23.041"}
-{"id": "1ac66163", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "``[`"}
+{"id": "1ac66163", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[```"}
 {"id": "1ac84225", "category": "unit_conversion", "status": "rule_found", "submission": "24.525"}
 {"id": "1acf4fe4", "category": "numeral", "status": "rule_found", "submission": "L"}
 {"id": "1adac02d", "category": "gravity", "status": "rule_found", "submission": "31.802"}
@@ -1184,7 +1184,7 @@
 {"id": "1fa37461", "category": "cipher", "status": "rule_found", "submission": "student reads the golden treasure"}
 {"id": "1fa88224", "category": "gravity", "status": "rule_found", "submission": "10.098"}
 {"id": "1fb05006", "category": "gravity", "status": "rule_found", "submission": "100.744"}
-{"id": "1fb37a08", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$|<$"}
+{"id": "1fb37a08", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$!&"}
 {"id": "1fba92ee", "category": "gravity", "status": "rule_found", "submission": "11.780"}
 {"id": "1fbfca5d", "category": "cipher", "status": "rule_found", "submission": "bird found map"}
 {"id": "1fc44ef7", "category": "numeral", "status": "rule_found", "submission": "XXXIX"}
@@ -1232,7 +1232,7 @@
 {"id": "20cdbdb1", "category": "bit_manipulation", "status": "rule_found", "submission": "11100001"}
 {"id": "20d3e997", "category": "cipher", "status": "rule_found", "submission": "rabbit dreams the hidden map"}
 {"id": "20d62620", "category": "numeral", "status": "rule_found", "submission": "XXI"}
-{"id": "20e6b2d1", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "@`]("}
+{"id": "20e6b2d1", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "'(@"}
 {"id": "20ea1dc6", "category": "numeral", "status": "rule_found", "submission": "XC"}
 {"id": "20eecd8a", "category": "gravity", "status": "rule_found", "submission": "82.715"}
 {"id": "20f0fac9", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "65"}
@@ -1274,7 +1274,7 @@
 {"id": "21dff465", "category": "equation_numeric_guess", "status": "hypothesis_formed", "submission": "9"}
 {"id": "21e2511d", "category": "gravity", "status": "rule_found", "submission": "49.605"}
 {"id": "21e46a71", "category": "unit_conversion", "status": "rule_found", "submission": "54.770"}
-{"id": "21ee162c", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "'$/&"}
+{"id": "21ee162c", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "'&$"}
 {"id": "21fa96be", "category": "bit_manipulation", "status": "rule_found", "submission": "10010011"}
 {"id": "22045c05", "category": "cipher", "status": "rule_found", "submission": "queen found key"}
 {"id": "22097b2d", "category": "unit_conversion", "status": "rule_found", "submission": "34.148"}
@@ -1323,7 +1323,7 @@
 {"id": "234e5b9e", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")((#"}
 {"id": "2359eb76", "category": "gravity", "status": "rule_found", "submission": "38.853"}
 {"id": "236034b4", "category": "bit_manipulation", "status": "rule_found", "submission": "00100011"}
-{"id": "236a2204", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{{])"}
+{"id": "236a2204", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">"}
 {"id": "236d91be", "category": "numeral", "status": "rule_found", "submission": "XXV"}
 {"id": "2370909d", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11100001"}
 {"id": "23785b83", "category": "gravity", "status": "rule_found", "submission": "103.235"}
@@ -1421,7 +1421,7 @@
 {"id": "2613a77b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"{@!"}
 {"id": "26168be6", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "99"}
 {"id": "26183eb8", "category": "bit_manipulation", "status": "rule_found", "submission": "01011110"}
-{"id": "26258d8a", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "^&^^"}
+{"id": "26258d8a", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "^"}
 {"id": "262e9faf", "category": "bit_manipulation", "status": "rule_found", "submission": "00011111"}
 {"id": "2630aaf8", "category": "bit_manipulation", "status": "rule_found", "submission": "10111110"}
 {"id": "26410094", "category": "bit_manipulation", "status": "rule_found", "submission": "10010000"}
@@ -1435,7 +1435,7 @@
 {"id": "266b9a7e", "category": "numeral", "status": "rule_found", "submission": "LIII"}
 {"id": "2673b3cc", "category": "gravity", "status": "rule_found", "submission": "22.450"}
 {"id": "267fe2c6", "category": "numeral", "status": "rule_found", "submission": "II"}
-{"id": "26a2a1b8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(\\</"}
+{"id": "26a2a1b8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(&"}
 {"id": "26a70ae0", "category": "bit_manipulation", "status": "rule_found", "submission": "10010101"}
 {"id": "26b716ed", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "36"}
 {"id": "26c83e22", "category": "bit_manipulation", "status": "rule_found", "submission": "01011001"}
@@ -1468,7 +1468,7 @@
 {"id": "2746132c", "category": "numeral", "status": "rule_found", "submission": "XCIV"}
 {"id": "274def88", "category": "equation_numeric_deduce", "status": "hypothesis_formed", "submission": "-92"}
 {"id": "27568ac1", "category": "numeral", "status": "rule_found", "submission": "XCVI"}
-{"id": "275b0f39", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "%\"[#"}
+{"id": "275b0f39", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[#%\""}
 {"id": "275db7d4", "category": "equation_numeric_guess", "status": "hypothesis_formed", "submission": "41"}
 {"id": "2764222d", "category": "cipher", "status": "rule_found", "submission": "bird draws the wise story"}
 {"id": "27661a37", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "19"}
@@ -1486,7 +1486,7 @@
 {"id": "27b6825c", "category": "numeral", "status": "rule_found", "submission": "XXXIX"}
 {"id": "27b8d52f", "category": "numeral", "status": "rule_found", "submission": "II"}
 {"id": "27bd81c8", "category": "numeral", "status": "rule_found", "submission": "LXXIX"}
-{"id": "27c3ce54", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111110"}
+{"id": "27c3ce54", "category": "bit_manipulation", "status": "rule_found", "submission": "00100000"}
 {"id": "27ca638a", "category": "gravity", "status": "rule_found", "submission": "136.468"}
 {"id": "27cec7a9", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "3341"}
 {"id": "27d3c9e1", "category": "gravity", "status": "rule_found", "submission": "169.276"}
@@ -1509,7 +1509,7 @@
 {"id": "28827821", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!"}
 {"id": "288437a0", "category": "numeral", "status": "rule_found", "submission": "I"}
 {"id": "288ba5ad", "category": "unit_conversion", "status": "rule_found", "submission": "31.754"}
-{"id": "288c7eca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111111"}
+{"id": "288c7eca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111111"}
 {"id": "2891395e", "category": "cipher", "status": "rule_found", "submission": "teacher reads mirror"}
 {"id": "2892940e", "category": "numeral", "status": "rule_found", "submission": "XCIX"}
 {"id": "2894ae33", "category": "gravity", "status": "rule_found", "submission": "63.330"}
@@ -1542,7 +1542,7 @@
 {"id": "297c5a69", "category": "cipher", "status": "rule_found", "submission": "queen sees the strange door"}
 {"id": "29806da8", "category": "numeral", "status": "rule_found", "submission": "XXVIII"}
 {"id": "298d3618", "category": "gravity", "status": "rule_found", "submission": "24.224"}
-{"id": "2995c179", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")#>>"}
+{"id": "2995c179", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "))"}
 {"id": "299e9668", "category": "cipher", "status": "rule_found", "submission": "rabbit follows through castle"}
 {"id": "29a628b0", "category": "unit_conversion", "status": "rule_found", "submission": "47.361"}
 {"id": "29a8ac06", "category": "gravity", "status": "rule_found", "submission": "32.870"}
@@ -1657,7 +1657,7 @@
 {"id": "2ce41663", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01111111"}
 {"id": "2ce67ec9", "category": "gravity", "status": "rule_found", "submission": "73.482"}
 {"id": "2cf042b9", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|>|["}
-{"id": "2cf45d07", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111010"}
+{"id": "2cf45d07", "category": "bit_manipulation", "status": "rule_found", "submission": "10101010"}
 {"id": "2cf587f6", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "159"}
 {"id": "2cf950c9", "category": "numeral", "status": "rule_found", "submission": "XIV"}
 {"id": "2d1d1cea", "category": "gravity", "status": "rule_found", "submission": "47.808"}
@@ -1694,7 +1694,7 @@
 {"id": "2dd1bc5e", "category": "numeral", "status": "rule_found", "submission": "XXXIII"}
 {"id": "2dd26fa7", "category": "numeral", "status": "rule_found", "submission": "XXXI"}
 {"id": "2dd48cac", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "-05"}
-{"id": "2de43f9f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'["}
+{"id": "2de43f9f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'"}
 {"id": "2deaeae1", "category": "unit_conversion", "status": "rule_found", "submission": "14.596"}
 {"id": "2def3dad", "category": "unit_conversion", "status": "rule_found", "submission": "6.872"}
 {"id": "2df6dc21", "category": "unit_conversion", "status": "rule_found", "submission": "21.854"}
@@ -1717,7 +1717,7 @@
 {"id": "2e8fe403", "category": "gravity", "status": "rule_found", "submission": "63.373"}
 {"id": "2e94ea17", "category": "numeral", "status": "rule_found", "submission": "LV"}
 {"id": "2e9639de", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "3585"}
-{"id": "2e9973b7", "category": "cryptarithm_guess", "status": "rule_found", "submission": ")\\?%"}
+{"id": "2e9973b7", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\"\\"}
 {"id": "2e9b1b9d", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")>!\""}
 {"id": "2ea26a27", "category": "gravity", "status": "rule_found", "submission": "29.269"}
 {"id": "2ead53dc", "category": "bit_manipulation", "status": "rule_found", "submission": "00000101"}
@@ -1738,7 +1738,7 @@
 {"id": "2f37b967", "category": "gravity", "status": "rule_found", "submission": "54.773"}
 {"id": "2f3ebe0b", "category": "cipher", "status": "rule_found", "submission": "turtle discovers the dark key"}
 {"id": "2f3f1f09", "category": "numeral", "status": "rule_found", "submission": "LXXXI"}
-{"id": "2f46a715", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!/|["}
+{"id": "2f46a715", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|[!/"}
 {"id": "2f47fe65", "category": "cipher", "status": "rule_found", "submission": "the mysterious hatter dreams"}
 {"id": "2f485a40", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "1867"}
 {"id": "2f51362d", "category": "bit_manipulation", "status": "rule_found", "submission": "11000110"}
@@ -1786,7 +1786,7 @@
 {"id": "303d2e72", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "303d3288", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
 {"id": "303fc16b", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "(\"\\\""}
-{"id": "304cc47b", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00101110"}
+{"id": "304cc47b", "category": "bit_manipulation", "status": "rule_found", "submission": "00101010"}
 {"id": "3051bffe", "category": "cipher", "status": "rule_found", "submission": "hatter found crystal"}
 {"id": "3052d07f", "category": "numeral", "status": "rule_found", "submission": "LV"}
 {"id": "305a3436", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "'{@`"}
@@ -1822,7 +1822,7 @@
 {"id": "3131bfb3", "category": "bit_manipulation", "status": "rule_found", "submission": "11111101"}
 {"id": "314d28a0", "category": "bit_manipulation", "status": "rule_found", "submission": "00101000"}
 {"id": "31610ce5", "category": "cipher", "status": "rule_found", "submission": "bird studies the bright castle"}
-{"id": "31678582", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "#/\":"}
+{"id": "31678582", "category": "cryptarithm_guess", "status": "rule_found", "submission": "<:)"}
 {"id": "316865b5", "category": "unit_conversion", "status": "rule_found", "submission": "19.737"}
 {"id": "316f1bd1", "category": "numeral", "status": "rule_found", "submission": "XXXVI"}
 {"id": "317266c3", "category": "gravity", "status": "rule_found", "submission": "68.103"}
@@ -1864,7 +1864,7 @@
 {"id": "322196ed", "category": "cipher", "status": "rule_found", "submission": "student dreams under castle"}
 {"id": "3221d7ce", "category": "cipher", "status": "rule_found", "submission": "princess chases around palace"}
 {"id": "32261adc", "category": "numeral", "status": "rule_found", "submission": "XXXV"}
-{"id": "322c6169", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01000011"}
+{"id": "322c6169", "category": "bit_manipulation", "status": "rule_found", "submission": "01100011"}
 {"id": "323b9f56", "category": "bit_manipulation", "status": "rule_found", "submission": "01100011"}
 {"id": "324f918b", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "108"}
 {"id": "32570e3b", "category": "unit_conversion", "status": "rule_found", "submission": "80.941"}
@@ -1912,7 +1912,7 @@
 {"id": "335fa8ce", "category": "unit_conversion", "status": "rule_found", "submission": "62.611"}
 {"id": "336399f4", "category": "numeral", "status": "rule_found", "submission": "LXXIV"}
 {"id": "336953fa", "category": "gravity", "status": "rule_found", "submission": "137.290"}
-{"id": "3370302a", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "00001110"}
+{"id": "3370302a", "category": "bit_manipulation", "status": "rule_found", "submission": "00000010"}
 {"id": "337422d3", "category": "gravity", "status": "rule_found", "submission": "81.184"}
 {"id": "3376d8b7", "category": "bit_manipulation", "status": "rule_found", "submission": "00100010"}
 {"id": "337e110d", "category": "numeral", "status": "rule_found", "submission": "LII"}
@@ -1983,7 +1983,7 @@
 {"id": "354e4fb6", "category": "numeral", "status": "rule_found", "submission": "LXXXIX"}
 {"id": "35514214", "category": "numeral", "status": "rule_found", "submission": "XXXVIII"}
 {"id": "3555e175", "category": "gravity", "status": "rule_found", "submission": "39.156"}
-{"id": "3559dfc9", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"/#>"}
+{"id": "3559dfc9", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "##$"}
 {"id": "355cdcd9", "category": "cipher", "status": "rule_found", "submission": "the curious alice imagines"}
 {"id": "3564baf1", "category": "bit_manipulation", "status": "rule_found", "submission": "10101101"}
 {"id": "35658269", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[#>("}
@@ -2044,7 +2044,7 @@
 {"id": "368f20dd", "category": "bit_manipulation", "status": "rule_found", "submission": "10000101"}
 {"id": "3692975d", "category": "gravity", "status": "rule_found", "submission": "25.725"}
 {"id": "36a2e83b", "category": "unit_conversion", "status": "rule_found", "submission": "8.708"}
-{"id": "36a33623", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00000110"}
+{"id": "36a33623", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "36aee03c", "category": "bit_manipulation", "status": "rule_found", "submission": "01110011"}
 {"id": "36b5df1b", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "`'|!"}
 {"id": "36c93216", "category": "numeral", "status": "rule_found", "submission": "LXXVII"}
@@ -2113,13 +2113,13 @@
 {"id": "3878bd8b", "category": "numeral", "status": "rule_found", "submission": "XCIX"}
 {"id": "3882c5bb", "category": "cipher", "status": "rule_found", "submission": "mouse creates garden"}
 {"id": "38857bea", "category": "gravity", "status": "rule_found", "submission": "122.450"}
-{"id": "3888d45c", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01011101"}
+{"id": "3888d45c", "category": "bit_manipulation", "status": "rule_found", "submission": "01110101"}
 {"id": "388f17d6", "category": "numeral", "status": "rule_found", "submission": "XLI"}
 {"id": "3895fa75", "category": "cipher", "status": "rule_found", "submission": "turtle studies the clever book"}
 {"id": "38a49ff0", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "&"}
 {"id": "38ae6f6a", "category": "cipher", "status": "rule_found", "submission": "the curious rabbit found"}
 {"id": "38c65edb", "category": "gravity", "status": "rule_found", "submission": "32.608"}
-{"id": "38c7aca1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#{&>"}
+{"id": "38c7aca1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")&{"}
 {"id": "38cd9db1", "category": "gravity", "status": "rule_found", "submission": "68.209"}
 {"id": "38d47621", "category": "gravity", "status": "rule_found", "submission": "96.389"}
 {"id": "38d8dc87", "category": "numeral", "status": "rule_found", "submission": "XI"}
@@ -2467,7 +2467,7 @@
 {"id": "429feb7b", "category": "numeral", "status": "rule_found", "submission": "LXXIX"}
 {"id": "42a048bd", "category": "numeral", "status": "rule_found", "submission": "LXXXIX"}
 {"id": "42abd32f", "category": "numeral", "status": "rule_found", "submission": "C"}
-{"id": "42bde66c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#<#/"}
+{"id": "42bde66c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#/#<"}
 {"id": "42c48e76", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "42cb233d", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "881"}
 {"id": "42d4dcf7", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "91"}
@@ -2493,7 +2493,7 @@
 {"id": "4357f006", "category": "unit_conversion", "status": "rule_found", "submission": "20.713"}
 {"id": "4358c014", "category": "gravity", "status": "rule_found", "submission": "55.312"}
 {"id": "435cf017", "category": "gravity", "status": "rule_found", "submission": "61.968"}
-{"id": "43674aea", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&#&$"}
+{"id": "43674aea", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&$&#"}
 {"id": "436cc2ef", "category": "gravity", "status": "rule_found", "submission": "6.162"}
 {"id": "437acd17", "category": "gravity", "status": "rule_found", "submission": "15.408"}
 {"id": "43837c5b", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "4572"}
@@ -2644,7 +2644,7 @@
 {"id": "47a5c5a1", "category": "unit_conversion", "status": "rule_found", "submission": "69.102"}
 {"id": "47adbc85", "category": "cipher", "status": "rule_found", "submission": "mouse writes the dark treasure"}
 {"id": "47bf2d74", "category": "numeral", "status": "rule_found", "submission": "XC"}
-{"id": "47c1d8f5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/`%`"}
+{"id": "47c1d8f5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/"}
 {"id": "47c1df37", "category": "unit_conversion", "status": "rule_found", "submission": "31.132"}
 {"id": "47c368d8", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "851"}
 {"id": "47c7c193", "category": "cipher", "status": "rule_found", "submission": "hatter writes the bright book"}
@@ -2685,14 +2685,14 @@
 {"id": "48cd9139", "category": "cipher", "status": "rule_found", "submission": "student dreams map"}
 {"id": "48d20d0e", "category": "numeral", "status": "rule_found", "submission": "XVI"}
 {"id": "48db5ccf", "category": "bit_manipulation", "status": "rule_found", "submission": "01101110"}
-{"id": "48ded5e8", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01010101"}
+{"id": "48ded5e8", "category": "bit_manipulation", "status": "rule_found", "submission": "00000101"}
 {"id": "48eb12dd", "category": "gravity", "status": "rule_found", "submission": "138.246"}
 {"id": "48ef22ca", "category": "gravity", "status": "rule_found", "submission": "103.562"}
 {"id": "48f7eda6", "category": "cipher", "status": "rule_found", "submission": "bird reads puzzle"}
 {"id": "4902d607", "category": "numeral", "status": "rule_found", "submission": "XXXI"}
 {"id": "490884a0", "category": "cipher", "status": "rule_found", "submission": "knight follows under castle"}
 {"id": "49109864", "category": "numeral", "status": "rule_found", "submission": "VI"}
-{"id": "491b8ea5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@|]!"}
+{"id": "491b8ea5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@)"}
 {"id": "491e3793", "category": "bit_manipulation", "status": "rule_found", "submission": "10110011"}
 {"id": "4925c815", "category": "cipher", "status": "rule_found", "submission": "king creates around ocean"}
 {"id": "492bef35", "category": "numeral", "status": "rule_found", "submission": "LXXII"}
@@ -2848,7 +2848,7 @@
 {"id": "4ced75d3", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "4cf073bf", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "08"}
 {"id": "4cf5c6c2", "category": "numeral", "status": "rule_found", "submission": "XXXIV"}
-{"id": "4d04ce0c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?(["}
+{"id": "4d04ce0c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ":?"}
 {"id": "4d1ae327", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "&42"}
 {"id": "4d1c6ed4", "category": "gravity", "status": "rule_found", "submission": "66.254"}
 {"id": "4d20d5c5", "category": "bit_manipulation", "status": "rule_found", "submission": "00101001"}
@@ -3001,13 +3001,13 @@
 {"id": "50f3be00", "category": "unit_conversion", "status": "rule_found", "submission": "14.388"}
 {"id": "50f8e2c0", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "-22"}
 {"id": "50f95df5", "category": "numeral", "status": "rule_found", "submission": "LIX"}
-{"id": "51007339", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10111110"}
+{"id": "51007339", "category": "bit_manipulation", "status": "rule_found", "submission": "10001110"}
 {"id": "5110365e", "category": "numeral", "status": "rule_found", "submission": "XCIV"}
 {"id": "51125e5e", "category": "numeral", "status": "rule_found", "submission": "XIII"}
 {"id": "511560ac", "category": "gravity", "status": "rule_found", "submission": "53.906"}
 {"id": "5116e8ec", "category": "gravity", "status": "rule_found", "submission": "7.797"}
 {"id": "51174a9d", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "$|||"}
-{"id": "51181706", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/\\//"}
+{"id": "51181706", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[[[\\"}
 {"id": "5119d42d", "category": "gravity", "status": "rule_found", "submission": "24.486"}
 {"id": "511bb76a", "category": "bit_manipulation", "status": "rule_found", "submission": "10000000"}
 {"id": "511eba58", "category": "gravity", "status": "rule_found", "submission": "46.362"}
@@ -3033,7 +3033,7 @@
 {"id": "51720f99", "category": "numeral", "status": "rule_found", "submission": "XCII"}
 {"id": "517c7ec8", "category": "gravity", "status": "rule_found", "submission": "59.291"}
 {"id": "518244f1", "category": "cipher", "status": "rule_found", "submission": "cat dreams book"}
-{"id": "5186f2d7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
+{"id": "5186f2d7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!!'!"}
 {"id": "518b5063", "category": "numeral", "status": "rule_found", "submission": "XXXVII"}
 {"id": "518d8529", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "@75"}
 {"id": "518deb39", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$$<>"}
@@ -3060,7 +3060,7 @@
 {"id": "522f94ac", "category": "cipher", "status": "rule_found", "submission": "the dark dragon follows"}
 {"id": "52363caa", "category": "gravity", "status": "rule_found", "submission": "28.835"}
 {"id": "52381a0f", "category": "numeral", "status": "rule_found", "submission": "C"}
-{"id": "52395e9a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'#</"}
+{"id": "52395e9a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!\\$%"}
 {"id": "52421abf", "category": "cipher", "status": "rule_found", "submission": "knight watches mirror"}
 {"id": "524b744b", "category": "bit_manipulation", "status": "rule_found", "submission": "11111011"}
 {"id": "524cb5c6", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "$>>\\"}
@@ -3170,7 +3170,7 @@
 {"id": "54f74901", "category": "cipher", "status": "rule_found", "submission": "the secret queen watches"}
 {"id": "54fa42b9", "category": "numeral", "status": "rule_found", "submission": "LXIV"}
 {"id": "55014a7a", "category": "bit_manipulation", "status": "rule_found", "submission": "01010000"}
-{"id": "5501c054", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "!##^"}
+{"id": "5501c054", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "^)\""}
 {"id": "5509b343", "category": "unit_conversion", "status": "rule_found", "submission": "45.167"}
 {"id": "550bb9ef", "category": "cipher", "status": "rule_found", "submission": "bird follows story"}
 {"id": "550de4d8", "category": "cipher", "status": "rule_found", "submission": "king imagines around castle"}
@@ -3225,7 +3225,7 @@
 {"id": "563d22ab", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "5642802d", "category": "cipher", "status": "rule_found", "submission": "king watches the magical crystal"}
 {"id": "56465998", "category": "numeral", "status": "rule_found", "submission": "XXXII"}
-{"id": "564916b5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"!$$"}
+{"id": "564916b5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&"}
 {"id": "5657b059", "category": "gravity", "status": "rule_found", "submission": "58.696"}
 {"id": "5658dd8a", "category": "cipher", "status": "rule_found", "submission": "rabbit writes beyond forest"}
 {"id": "565bc498", "category": "gravity", "status": "rule_found", "submission": "94.705"}
@@ -3242,7 +3242,7 @@
 {"id": "56910ccb", "category": "unit_conversion", "status": "rule_found", "submission": "23.051"}
 {"id": "569144e0", "category": "numeral", "status": "rule_found", "submission": "LXII"}
 {"id": "5693d1c3", "category": "cipher", "status": "rule_found", "submission": "the wise student creates"}
-{"id": "56ac76c6", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$^^`"}
+{"id": "56ac76c6", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^`$^"}
 {"id": "56acd7ad", "category": "unit_conversion", "status": "rule_found", "submission": "30.178"}
 {"id": "56adcc74", "category": "cipher", "status": "rule_found", "submission": "the hidden student creates"}
 {"id": "56b1a67b", "category": "bit_manipulation", "status": "rule_found", "submission": "10001000"}
@@ -3279,7 +3279,7 @@
 {"id": "579b4607", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "16"}
 {"id": "579f0cea", "category": "cipher", "status": "rule_found", "submission": "mouse found castle"}
 {"id": "57b03b2b", "category": "bit_manipulation", "status": "rule_found", "submission": "10000011"}
-{"id": "57c845a6", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": ">>@`"}
+{"id": "57c845a6", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "]|"}
 {"id": "57c93b90", "category": "cipher", "status": "rule_found", "submission": "turtle dreams the bright door"}
 {"id": "57e45624", "category": "numeral", "status": "rule_found", "submission": "V"}
 {"id": "57e57b3c", "category": "bit_manipulation", "status": "rule_found", "submission": "00001000"}
@@ -3310,10 +3310,10 @@
 {"id": "58c099d2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^!#\\"}
 {"id": "58c4ced1", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "9"}
 {"id": "58c587c7", "category": "cipher", "status": "rule_found", "submission": "knight follows the golden door"}
-{"id": "58dc4bc1", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01010111"}
+{"id": "58dc4bc1", "category": "bit_manipulation", "status": "rule_found", "submission": "01110111"}
 {"id": "58e33b70", "category": "cipher", "status": "rule_found", "submission": "wizard chases the magical key"}
 {"id": "58e63752", "category": "gravity", "status": "rule_found", "submission": "35.865"}
-{"id": "58eadc55", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "@@@`"}
+{"id": "58eadc55", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "!#"}
 {"id": "58eb55b2", "category": "unit_conversion", "status": "rule_found", "submission": "29.998"}
 {"id": "58f02dad", "category": "unit_conversion", "status": "rule_found", "submission": "11.656"}
 {"id": "58f33cfb", "category": "unit_conversion", "status": "rule_found", "submission": "20.736"}
@@ -3346,7 +3346,7 @@
 {"id": "597dc93a", "category": "cipher", "status": "rule_found", "submission": "queen writes through wonderland"}
 {"id": "5980dc48", "category": "unit_conversion", "status": "rule_found", "submission": "39.605"}
 {"id": "598af975", "category": "unit_conversion", "status": "rule_found", "submission": "25.359"}
-{"id": "5998ac05", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "]<@:"}
+{"id": "5998ac05", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\\$]"}
 {"id": "599d3d6a", "category": "unit_conversion", "status": "rule_found", "submission": "50.671"}
 {"id": "599e922a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@<:{"}
 {"id": "599f7c4f", "category": "numeral", "status": "rule_found", "submission": "XLV"}
@@ -3387,7 +3387,7 @@
 {"id": "5aa83f14", "category": "cipher", "status": "rule_found", "submission": "king sees inside cave"}
 {"id": "5ab341a8", "category": "unit_conversion", "status": "rule_found", "submission": "12.031"}
 {"id": "5abb1149", "category": "cipher", "status": "rule_found", "submission": "king discovers through village"}
-{"id": "5ad26838", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/|/{"}
+{"id": "5ad26838", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ":"}
 {"id": "5ad35676", "category": "gravity", "status": "rule_found", "submission": "167.708"}
 {"id": "5ad55b3e", "category": "cipher", "status": "rule_found", "submission": "cat writes the wise secret"}
 {"id": "5adb7719", "category": "cipher", "status": "rule_found", "submission": "hatter draws the silver door"}
@@ -3422,7 +3422,7 @@
 {"id": "5b9964c7", "category": "bit_manipulation", "status": "rule_found", "submission": "00011011"}
 {"id": "5b9c5486", "category": "cipher", "status": "rule_found", "submission": "alice follows around ocean"}
 {"id": "5b9c7d54", "category": "gravity", "status": "rule_found", "submission": "213.683"}
-{"id": "5ba26f21", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01111110"}
+{"id": "5ba26f21", "category": "bit_manipulation", "status": "rule_found", "submission": "01011100"}
 {"id": "5ba5b166", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "5bb8c8a5", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "5bc9b870", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "621"}
@@ -3431,14 +3431,14 @@
 {"id": "5bd26372", "category": "bit_manipulation", "status": "rule_found", "submission": "00101000"}
 {"id": "5bd9919c", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "]']`"}
 {"id": "5be1e8e0", "category": "numeral", "status": "rule_found", "submission": "VII"}
-{"id": "5be6a3c1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[:"}
+{"id": "5be6a3c1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
 {"id": "5bf1cf73", "category": "numeral", "status": "rule_found", "submission": "LII"}
 {"id": "5c008804", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "52"}
 {"id": "5c0fa99b", "category": "numeral", "status": "rule_found", "submission": "LIII"}
 {"id": "5c102449", "category": "gravity", "status": "rule_found", "submission": "68.634"}
 {"id": "5c22d573", "category": "cipher", "status": "rule_found", "submission": "rabbit writes the ancient forest"}
 {"id": "5c2b41b7", "category": "cipher", "status": "rule_found", "submission": "knight dreams treasure"}
-{"id": "5c2ef0ae", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/&\\?"}
+{"id": "5c2ef0ae", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]("}
 {"id": "5c33b53a", "category": "unit_conversion", "status": "rule_found", "submission": "28.103"}
 {"id": "5c3be436", "category": "gravity", "status": "rule_found", "submission": "133.363"}
 {"id": "5c4e308a", "category": "bit_manipulation", "status": "rule_found", "submission": "00010010"}
@@ -3513,7 +3513,7 @@
 {"id": "5dffe751", "category": "bit_manipulation", "status": "rule_found", "submission": "01100000"}
 {"id": "5e0285fc", "category": "unit_conversion", "status": "rule_found", "submission": "14.587"}
 {"id": "5e0b85b0", "category": "bit_manipulation", "status": "rule_found", "submission": "01001111"}
-{"id": "5e0c542f", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\u2013"}
+{"id": "5e0c542f", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "'@"}
 {"id": "5e149421", "category": "bit_manipulation", "status": "rule_found", "submission": "11010010"}
 {"id": "5e1a37b1", "category": "cipher", "status": "rule_found", "submission": "mouse creates near village"}
 {"id": "5e1bad40", "category": "cipher", "status": "rule_found", "submission": "teacher writes beyond garden"}
@@ -3537,7 +3537,7 @@
 {"id": "5e710448", "category": "unit_conversion", "status": "rule_found", "submission": "14.214"}
 {"id": "5e75615e", "category": "unit_conversion", "status": "rule_found", "submission": "15.932"}
 {"id": "5e84cf1a", "category": "cipher", "status": "rule_found", "submission": "princess explores potion"}
-{"id": "5e95a417", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$]]$"}
+{"id": "5e95a417", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "||||"}
 {"id": "5e989cc5", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ">{$^"}
 {"id": "5e9c288d", "category": "cipher", "status": "rule_found", "submission": "dragon reads the silver book"}
 {"id": "5ea69df4", "category": "bit_manipulation", "status": "rule_found", "submission": "00100000"}
@@ -3605,7 +3605,7 @@
 {"id": "60902b81", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
 {"id": "609250f7", "category": "cipher", "status": "rule_found", "submission": "dragon chases the secret story"}
 {"id": "6098a712", "category": "unit_conversion", "status": "rule_found", "submission": "45.944"}
-{"id": "609c49bc", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111000"}
+{"id": "609c49bc", "category": "bit_manipulation", "status": "rule_found", "submission": "00101000"}
 {"id": "60a08b82", "category": "numeral", "status": "rule_found", "submission": "XVI"}
 {"id": "60add54e", "category": "numeral", "status": "rule_found", "submission": "LXXXVI"}
 {"id": "60be7db6", "category": "gravity", "status": "rule_found", "submission": "127.500"}
@@ -3619,7 +3619,7 @@
 {"id": "60f9cba9", "category": "gravity", "status": "rule_found", "submission": "96.850"}
 {"id": "60fba75b", "category": "gravity", "status": "rule_found", "submission": "61.359"}
 {"id": "61076abe", "category": "bit_manipulation", "status": "rule_found", "submission": "00111110"}
-{"id": "610bf536", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "#"}
+{"id": "610bf536", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "^"}
 {"id": "6114ce16", "category": "unit_conversion", "status": "rule_found", "submission": "34.527"}
 {"id": "6117f46b", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "611c3cc4", "category": "numeral", "status": "rule_found", "submission": "LII"}
@@ -3627,7 +3627,7 @@
 {"id": "613cbfc1", "category": "unit_conversion", "status": "rule_found", "submission": "75.815"}
 {"id": "614408ea", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "38"}
 {"id": "61557701", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'{{)"}
-{"id": "615a02e6", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "00111100"}
+{"id": "615a02e6", "category": "bit_manipulation", "status": "rule_found", "submission": "00110000"}
 {"id": "61620766", "category": "numeral", "status": "rule_found", "submission": "LIII"}
 {"id": "616299f2", "category": "unit_conversion", "status": "rule_found", "submission": "13.785"}
 {"id": "61715884", "category": "numeral", "status": "rule_found", "submission": "XLVI"}
@@ -3707,7 +3707,7 @@
 {"id": "635eb65b", "category": "numeral", "status": "rule_found", "submission": "LXXIX"}
 {"id": "635fd6d7", "category": "numeral", "status": "rule_found", "submission": "XXXIX"}
 {"id": "635fea7c", "category": "gravity", "status": "rule_found", "submission": "82.042"}
-{"id": "63603ee7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^[[^"}
+{"id": "63603ee7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"$"}
 {"id": "636e0dba", "category": "bit_manipulation", "status": "rule_found", "submission": "01001110"}
 {"id": "636fe37f", "category": "unit_conversion", "status": "rule_found", "submission": "7.062"}
 {"id": "6381928d", "category": "unit_conversion", "status": "rule_found", "submission": "31.082"}
@@ -3791,15 +3791,15 @@
 {"id": "656e4cb0", "category": "unit_conversion", "status": "rule_found", "submission": "7.724"}
 {"id": "6570b28c", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "65743001", "category": "numeral", "status": "rule_found", "submission": "XCIII"}
-{"id": "657bcae9", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": ">|>"}
+{"id": "657bcae9", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "'"}
 {"id": "6581842c", "category": "cipher", "status": "rule_found", "submission": "the colorful mouse reads"}
 {"id": "658e7335", "category": "numeral", "status": "rule_found", "submission": "XL"}
 {"id": "65a42d6a", "category": "gravity", "status": "rule_found", "submission": "87.618"}
-{"id": "65a61279", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]/<]"}
+{"id": "65a61279", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]]]]"}
 {"id": "65ab9661", "category": "bit_manipulation", "status": "rule_found", "submission": "00000110"}
 {"id": "65ad7211", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "65add53a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
-{"id": "65b13ba2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#@]\""}
+{"id": "65b13ba2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@@/\""}
 {"id": "65b2c4c4", "category": "numeral", "status": "rule_found", "submission": "XLVII"}
 {"id": "65c52214", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "1593"}
 {"id": "65ccc7a7", "category": "unit_conversion", "status": "rule_found", "submission": "19.545"}
@@ -3833,7 +3833,7 @@
 {"id": "66b1c512", "category": "bit_manipulation", "status": "rule_found", "submission": "11000010"}
 {"id": "66b1cf74", "category": "gravity", "status": "rule_found", "submission": "18.209"}
 {"id": "66b5002b", "category": "numeral", "status": "rule_found", "submission": "LXXXVIII"}
-{"id": "66bd639f", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00011111"}
+{"id": "66bd639f", "category": "bit_manipulation", "status": "rule_found", "submission": "00000001"}
 {"id": "66c5974c", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "80"}
 {"id": "66c64e8f", "category": "unit_conversion", "status": "rule_found", "submission": "19.288"}
 {"id": "66c7ff81", "category": "cipher", "status": "rule_found", "submission": "queen draws door"}
@@ -3841,7 +3841,7 @@
 {"id": "66d1e998", "category": "gravity", "status": "rule_found", "submission": "58.182"}
 {"id": "66df03f5", "category": "gravity", "status": "rule_found", "submission": "6.293"}
 {"id": "66e4acb6", "category": "gravity", "status": "rule_found", "submission": "25.387"}
-{"id": "66e5eb55", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10111110"}
+{"id": "66e5eb55", "category": "bit_manipulation", "status": "rule_found", "submission": "10101110"}
 {"id": "66e8ea1d", "category": "gravity", "status": "rule_found", "submission": "41.975"}
 {"id": "66e931de", "category": "gravity", "status": "rule_found", "submission": "16.486"}
 {"id": "66f26118", "category": "gravity", "status": "rule_found", "submission": "13.597"}
@@ -3881,7 +3881,7 @@
 {"id": "67ff169c", "category": "cipher", "status": "rule_found", "submission": "wizard follows above village"}
 {"id": "67ffad4c", "category": "cipher", "status": "rule_found", "submission": "turtle sees around mountain"}
 {"id": "6806d715", "category": "bit_manipulation", "status": "rule_found", "submission": "00110100"}
-{"id": "680b66f2", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "!<<\\"}
+{"id": "680b66f2", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "<\\!<"}
 {"id": "680b8642", "category": "gravity", "status": "rule_found", "submission": "13.008"}
 {"id": "680b97a2", "category": "gravity", "status": "rule_found", "submission": "127.483"}
 {"id": "680d1973", "category": "numeral", "status": "rule_found", "submission": "LXXXII"}
@@ -4005,7 +4005,7 @@
 {"id": "6bca2607", "category": "gravity", "status": "rule_found", "submission": "73.009"}
 {"id": "6bd59a1f", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "7241"}
 {"id": "6be00ae9", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "18"}
-{"id": "6beb3a1f", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "`)/["}
+{"id": "6beb3a1f", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "??"}
 {"id": "6bed646b", "category": "cipher", "status": "rule_found", "submission": "the bright cat discovers"}
 {"id": "6bef21ca", "category": "bit_manipulation", "status": "rule_found", "submission": "01111101"}
 {"id": "6bef7413", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "28"}
@@ -4036,17 +4036,17 @@
 {"id": "6ca70b35", "category": "gravity", "status": "rule_found", "submission": "18.268"}
 {"id": "6cb14232", "category": "unit_conversion", "status": "rule_found", "submission": "29.525"}
 {"id": "6cb5aff2", "category": "bit_manipulation", "status": "rule_found", "submission": "01111110"}
-{"id": "6cc5dafb", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "^&>)"}
+{"id": "6cc5dafb", "category": "cryptarithm_guess", "status": "rule_found", "submission": ")("}
 {"id": "6cc637ea", "category": "cipher", "status": "rule_found", "submission": "cat studies the strange book"}
 {"id": "6cd73bdd", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "6895"}
 {"id": "6cdc3a9f", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "3268"}
 {"id": "6cdcf6d9", "category": "gravity", "status": "rule_found", "submission": "187.285"}
 {"id": "6cec0a97", "category": "cipher", "status": "rule_found", "submission": "teacher draws the golden treasure"}
 {"id": "6cec77c9", "category": "gravity", "status": "rule_found", "submission": "13.889"}
-{"id": "6cface63", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10010110"}
+{"id": "6cface63", "category": "bit_manipulation", "status": "rule_found", "submission": "10010000"}
 {"id": "6cfb1f29", "category": "gravity", "status": "rule_found", "submission": "14.744"}
 {"id": "6cfdb3cb", "category": "numeral", "status": "rule_found", "submission": "LXII"}
-{"id": "6cfe5536", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01000110"}
+{"id": "6cfe5536", "category": "bit_manipulation", "status": "rule_found", "submission": "01000010"}
 {"id": "6d00964a", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "6d02aa5a", "category": "cipher", "status": "rule_found", "submission": "dragon creates the magical forest"}
 {"id": "6d0aa254", "category": "numeral", "status": "rule_found", "submission": "LXXIII"}
@@ -4065,7 +4065,7 @@
 {"id": "6d5ef2f4", "category": "cipher", "status": "rule_found", "submission": "mouse studies castle"}
 {"id": "6d6d0531", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/'`&"}
 {"id": "6d717b87", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
-{"id": "6d87d164", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[&"}
+{"id": "6d87d164", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
 {"id": "6d93a375", "category": "gravity", "status": "rule_found", "submission": "57.999"}
 {"id": "6d9ff2a3", "category": "bit_manipulation", "status": "rule_found", "submission": "00110010"}
 {"id": "6da9eb9a", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "2664"}
@@ -4099,7 +4099,7 @@
 {"id": "6e6c2ce8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "([#{"}
 {"id": "6e6db0ef", "category": "cipher", "status": "rule_found", "submission": "princess found near mountain"}
 {"id": "6e6f8d9c", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "951"}
-{"id": "6e714f65", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00110110"}
+{"id": "6e714f65", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "6e80733d", "category": "bit_manipulation", "status": "rule_found", "submission": "01001000"}
 {"id": "6e838251", "category": "bit_manipulation", "status": "rule_found", "submission": "01101101"}
 {"id": "6e84a668", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "</|)"}
@@ -4129,7 +4129,7 @@
 {"id": "6f6a3ae0", "category": "unit_conversion", "status": "rule_found", "submission": "10.022"}
 {"id": "6f71f388", "category": "unit_conversion", "status": "rule_found", "submission": "49.828"}
 {"id": "6f7a9048", "category": "bit_manipulation", "status": "rule_found", "submission": "00101000"}
-{"id": "6f8261d9", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "|(|("}
+{"id": "6f8261d9", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "\\"}
 {"id": "6f826f2a", "category": "cipher", "status": "rule_found", "submission": "cat sees secret"}
 {"id": "6f88e240", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "18"}
 {"id": "6f90f7c4", "category": "cipher", "status": "rule_found", "submission": "alice draws key"}
@@ -4167,9 +4167,9 @@
 {"id": "7064acac", "category": "bit_manipulation", "status": "rule_found", "submission": "01111100"}
 {"id": "7067f9b5", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "707a6d67", "category": "cipher", "status": "rule_found", "submission": "king chases the colorful mirror"}
-{"id": "707acef3", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00010001"}
+{"id": "707acef3", "category": "bit_manipulation", "status": "rule_found", "submission": "00000001"}
 {"id": "707fd23a", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "35"}
-{"id": "70851afe", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\":`@"}
+{"id": "70851afe", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "::::"}
 {"id": "70854a3a", "category": "unit_conversion", "status": "rule_found", "submission": "86.606"}
 {"id": "7086787e", "category": "unit_conversion", "status": "rule_found", "submission": "37.181"}
 {"id": "708e8ffe", "category": "numeral", "status": "rule_found", "submission": "LXIX"}
@@ -4179,7 +4179,7 @@
 {"id": "70af717d", "category": "numeral", "status": "rule_found", "submission": "LXIII"}
 {"id": "70bc42af", "category": "bit_manipulation", "status": "rule_found", "submission": "10101010"}
 {"id": "70c29179", "category": "numeral", "status": "rule_found", "submission": "LXXXIII"}
-{"id": "70df6363", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01011100"}
+{"id": "70df6363", "category": "bit_manipulation", "status": "rule_found", "submission": "01010000"}
 {"id": "70e6ddcc", "category": "unit_conversion", "status": "rule_found", "submission": "24.546"}
 {"id": "70ee60d7", "category": "cipher", "status": "rule_found", "submission": "the golden cat chases"}
 {"id": "70f08eac", "category": "bit_manipulation", "status": "rule_found", "submission": "01011000"}
@@ -4208,7 +4208,7 @@
 {"id": "7163d1f6", "category": "numeral", "status": "rule_found", "submission": "XV"}
 {"id": "716998e8", "category": "bit_manipulation", "status": "rule_found", "submission": "10010000"}
 {"id": "716d8bc9", "category": "unit_conversion", "status": "rule_found", "submission": "17.156"}
-{"id": "7192535b", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00001010"}
+{"id": "7192535b", "category": "bit_manipulation", "status": "rule_found", "submission": "00000010"}
 {"id": "7192fc55", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01100110"}
 {"id": "7195cb7b", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "68"}
 {"id": "719b314e", "category": "bit_manipulation", "status": "rule_found", "submission": "10010010"}
@@ -4346,7 +4346,7 @@
 {"id": "75644d4a", "category": "gravity", "status": "rule_found", "submission": "5.624"}
 {"id": "75645166", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "7952"}
 {"id": "75721550", "category": "unit_conversion", "status": "rule_found", "submission": "7.938"}
-{"id": "758308ea", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "<(<$"}
+{"id": "758308ea", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "("}
 {"id": "7588365a", "category": "gravity", "status": "rule_found", "submission": "94.144"}
 {"id": "75898981", "category": "bit_manipulation", "status": "rule_found", "submission": "11100010"}
 {"id": "758d3a83", "category": "gravity", "status": "rule_found", "submission": "30.927"}
@@ -4382,7 +4382,7 @@
 {"id": "7669569d", "category": "bit_manipulation", "status": "rule_found", "submission": "01100010"}
 {"id": "767174e8", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "`<</"}
 {"id": "7672adf0", "category": "cipher", "status": "rule_found", "submission": "queen discovers book"}
-{"id": "7681df4d", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "&@!!"}
+{"id": "7681df4d", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "<"}
 {"id": "7688e06e", "category": "equation_numeric_deduce", "status": "hypothesis_formed", "submission": "55"}
 {"id": "76983293", "category": "gravity", "status": "rule_found", "submission": "76.494"}
 {"id": "769d2bde", "category": "gravity", "status": "rule_found", "submission": "141.105"}
@@ -4414,7 +4414,7 @@
 {"id": "77298199", "category": "bit_manipulation", "status": "rule_found", "submission": "10011000"}
 {"id": "772f3fb2", "category": "numeral", "status": "rule_found", "submission": "LXXXIV"}
 {"id": "7730cbd4", "category": "numeral", "status": "rule_found", "submission": "XXXII"}
-{"id": "77365caf", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\\$::"}
+{"id": "77365caf", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "$$!"}
 {"id": "77393a4b", "category": "numeral", "status": "rule_found", "submission": "LIV"}
 {"id": "773ca8a9", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "83"}
 {"id": "7746546c", "category": "cipher", "status": "rule_found", "submission": "the golden student sees"}
@@ -4442,7 +4442,7 @@
 {"id": "77e60a3e", "category": "bit_manipulation", "status": "rule_found", "submission": "00010110"}
 {"id": "77f17a8f", "category": "bit_manipulation", "status": "rule_found", "submission": "00011111"}
 {"id": "77f7d1e9", "category": "gravity", "status": "rule_found", "submission": "121.044"}
-{"id": "78002bf2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{{{`"}
+{"id": "78002bf2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{"}
 {"id": "7809be22", "category": "numeral", "status": "rule_found", "submission": "XCI"}
 {"id": "780bf5c8", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "780d3ceb", "category": "gravity", "status": "rule_found", "submission": "79.354"}
@@ -4516,13 +4516,13 @@
 {"id": "7a015e53", "category": "cipher", "status": "rule_found", "submission": "hatter chases the golden mirror"}
 {"id": "7a17137f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "%>`\\"}
 {"id": "7a39cbcd", "category": "gravity", "status": "rule_found", "submission": "12.861"}
-{"id": "7a3ed1ef", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00011010"}
+{"id": "7a3ed1ef", "category": "bit_manipulation", "status": "rule_found", "submission": "00010110"}
 {"id": "7a4063e6", "category": "bit_manipulation", "status": "rule_found", "submission": "10010110"}
 {"id": "7a422e17", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#`{\""}
 {"id": "7a4744f6", "category": "gravity", "status": "rule_found", "submission": "25.722"}
 {"id": "7a5cfe3e", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&>$$"}
 {"id": "7a5d00a7", "category": "bit_manipulation", "status": "rule_found", "submission": "11110011"}
-{"id": "7a65a8eb", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "'(??"}
+{"id": "7a65a8eb", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "'("}
 {"id": "7a73d9ab", "category": "cipher", "status": "rule_found", "submission": "the clever rabbit studies"}
 {"id": "7a79ac09", "category": "bit_manipulation", "status": "rule_found", "submission": "11111111"}
 {"id": "7a803dc3", "category": "cipher", "status": "rule_found", "submission": "cat follows in ocean"}
@@ -4554,7 +4554,7 @@
 {"id": "7b252a2d", "category": "unit_conversion", "status": "rule_found", "submission": "5.012"}
 {"id": "7b26e296", "category": "bit_manipulation", "status": "rule_found", "submission": "11011100"}
 {"id": "7b2c9d36", "category": "unit_conversion", "status": "rule_found", "submission": "60.010"}
-{"id": "7b38ff97", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "00100100"}
+{"id": "7b38ff97", "category": "bit_manipulation", "status": "rule_found", "submission": "00100000"}
 {"id": "7b3b37d5", "category": "gravity", "status": "rule_found", "submission": "25.505"}
 {"id": "7b3d06f7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$[/^"}
 {"id": "7b412ac0", "category": "bit_manipulation", "status": "rule_found", "submission": "11101010"}
@@ -4600,7 +4600,7 @@
 {"id": "7c95b4ad", "category": "numeral", "status": "rule_found", "submission": "VI"}
 {"id": "7c980689", "category": "bit_manipulation", "status": "rule_found", "submission": "11000011"}
 {"id": "7c98342c", "category": "unit_conversion", "status": "rule_found", "submission": "14.873"}
-{"id": "7c99ca45", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10100100"}
+{"id": "7c99ca45", "category": "bit_manipulation", "status": "rule_found", "submission": "10100000"}
 {"id": "7cac497a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<&&\""}
 {"id": "7cb0f4c4", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$>|["}
 {"id": "7cb3089e", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "^^!$"}
@@ -4637,10 +4637,10 @@
 {"id": "7d9f6c40", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "51"}
 {"id": "7d9ff0d2", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/^<?"}
 {"id": "7db0f3ee", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "%`]%"}
-{"id": "7db5c1af", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<<("}
+{"id": "7db5c1af", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@:"}
 {"id": "7db72717", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@{&!"}
 {"id": "7dba5d8b", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111111"}
-{"id": "7dbaea4b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
+{"id": "7dbaea4b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]["}
 {"id": "7dc294d8", "category": "gravity", "status": "rule_found", "submission": "71.764"}
 {"id": "7dc2bd2d", "category": "gravity", "status": "rule_found", "submission": "6.067"}
 {"id": "7dc95459", "category": "numeral", "status": "rule_found", "submission": "LI"}
@@ -4710,7 +4710,7 @@
 {"id": "7f66805e", "category": "numeral", "status": "rule_found", "submission": "LXXXIII"}
 {"id": "7f676cdc", "category": "cipher", "status": "rule_found", "submission": "alice studies the strange map"}
 {"id": "7f693bf8", "category": "gravity", "status": "rule_found", "submission": "92.236"}
-{"id": "7f6baac7", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111000"}
+{"id": "7f6baac7", "category": "bit_manipulation", "status": "rule_found", "submission": "01001000"}
 {"id": "7f73016f", "category": "bit_manipulation", "status": "rule_found", "submission": "01010110"}
 {"id": "7f7340d6", "category": "cipher", "status": "rule_found", "submission": "turtle writes the clever forest"}
 {"id": "7f8370fa", "category": "unit_conversion", "status": "rule_found", "submission": "19.027"}
@@ -4762,7 +4762,7 @@
 {"id": "80c4ae05", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "><\">"}
 {"id": "80d1ffd0", "category": "cipher", "status": "rule_found", "submission": "knight studies through library"}
 {"id": "80d44fe3", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "72"}
-{"id": "80e2775c", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01011100"}
+{"id": "80e2775c", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
 {"id": "80fdaa17", "category": "unit_conversion", "status": "rule_found", "submission": "13.452"}
 {"id": "810028f1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#&[&"}
 {"id": "81042133", "category": "gravity", "status": "rule_found", "submission": "152.231"}
@@ -4779,7 +4779,7 @@
 {"id": "8138d35c", "category": "gravity", "status": "rule_found", "submission": "213.366"}
 {"id": "813f2402", "category": "bit_manipulation", "status": "rule_found", "submission": "00000011"}
 {"id": "814b1fef", "category": "gravity", "status": "rule_found", "submission": "5.061"}
-{"id": "81522f20", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01110010"}
+{"id": "81522f20", "category": "bit_manipulation", "status": "rule_found", "submission": "00000010"}
 {"id": "815485e9", "category": "cipher", "status": "rule_found", "submission": "bird imagines above castle"}
 {"id": "8154fbdc", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "16"}
 {"id": "815507cd", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10111111"}
@@ -4792,7 +4792,7 @@
 {"id": "8171f73c", "category": "bit_manipulation", "status": "rule_found", "submission": "00000001"}
 {"id": "8187e517", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{()#"}
 {"id": "8192dc96", "category": "cipher", "status": "rule_found", "submission": "knight imagines the bright castle"}
-{"id": "8193e7e0", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "#?&`"}
+{"id": "8193e7e0", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "??{`"}
 {"id": "819976a8", "category": "unit_conversion", "status": "rule_found", "submission": "23.681"}
 {"id": "819c48f8", "category": "gravity", "status": "rule_found", "submission": "86.357"}
 {"id": "81a1d399", "category": "bit_manipulation", "status": "rule_found", "submission": "00110011"}
@@ -4815,7 +4815,7 @@
 {"id": "82300323", "category": "unit_conversion", "status": "rule_found", "submission": "50.600"}
 {"id": "8236f7f7", "category": "unit_conversion", "status": "rule_found", "submission": "42.535"}
 {"id": "823be38e", "category": "bit_manipulation", "status": "rule_found", "submission": "01110100"}
-{"id": "823c8278", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "::{^"}
+{"id": "823c8278", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "|:"}
 {"id": "8243c91e", "category": "bit_manipulation", "status": "rule_found", "submission": "01000101"}
 {"id": "82453ed5", "category": "cipher", "status": "rule_found", "submission": "the dark hatter sees"}
 {"id": "824c9c37", "category": "gravity", "status": "rule_found", "submission": "75.583"}
@@ -4852,7 +4852,7 @@
 {"id": "83140233", "category": "cipher", "status": "rule_found", "submission": "dragon discovers around valley"}
 {"id": "8321a400", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "6915"}
 {"id": "83258e90", "category": "numeral", "status": "rule_found", "submission": "LXXVI"}
-{"id": "8326116b", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "#:#\\"}
+{"id": "8326116b", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\u2013"}
 {"id": "832732a8", "category": "gravity", "status": "rule_found", "submission": "16.112"}
 {"id": "83428303", "category": "gravity", "status": "rule_found", "submission": "35.786"}
 {"id": "8345a7d4", "category": "unit_conversion", "status": "rule_found", "submission": "49.523"}
@@ -4884,7 +4884,7 @@
 {"id": "83cd9746", "category": "unit_conversion", "status": "rule_found", "submission": "28.712"}
 {"id": "83cdf5f5", "category": "unit_conversion", "status": "rule_found", "submission": "29.570"}
 {"id": "83d0266a", "category": "unit_conversion", "status": "rule_found", "submission": "7.204"}
-{"id": "83d7dcd4", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ">{|>"}
+{"id": "83d7dcd4", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "]|!"}
 {"id": "83dcb60d", "category": "gravity", "status": "rule_found", "submission": "49.622"}
 {"id": "83e7b19c", "category": "unit_conversion", "status": "rule_found", "submission": "52.162"}
 {"id": "83f2724b", "category": "equation_numeric_guess", "status": "rule_found", "submission": "22"}
@@ -4900,7 +4900,7 @@
 {"id": "843f43c4", "category": "cipher", "status": "rule_found", "submission": "the curious princess chases"}
 {"id": "84437fac", "category": "unit_conversion", "status": "rule_found", "submission": "7.942"}
 {"id": "84443cbe", "category": "gravity", "status": "rule_found", "submission": "6.635"}
-{"id": "844f826c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`@>`"}
+{"id": "844f826c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]]"}
 {"id": "845a4a02", "category": "unit_conversion", "status": "rule_found", "submission": "44.363"}
 {"id": "845e726e", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "051"}
 {"id": "845fee60", "category": "bit_manipulation", "status": "rule_found", "submission": "01110000"}
@@ -5072,21 +5072,21 @@
 {"id": "88f6a807", "category": "cipher", "status": "rule_found", "submission": "student sees near valley"}
 {"id": "88fe5a52", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "8065"}
 {"id": "88fff090", "category": "bit_manipulation", "status": "rule_found", "submission": "01101000"}
-{"id": "8916a10d", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ":"}
+{"id": "8916a10d", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<!:"}
 {"id": "891942ba", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "03"}
 {"id": "892d73b5", "category": "bit_manipulation", "status": "rule_found", "submission": "00010101"}
 {"id": "8930d8eb", "category": "cipher", "status": "rule_found", "submission": "wizard studies in island"}
 {"id": "89372649", "category": "gravity", "status": "rule_found", "submission": "24.380"}
 {"id": "89381b04", "category": "numeral", "status": "rule_found", "submission": "LXXXVI"}
 {"id": "893908bc", "category": "numeral", "status": "rule_found", "submission": "LXXVII"}
-{"id": "893ffb06", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@``:"}
+{"id": "893ffb06", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@:"}
 {"id": "894bd189", "category": "cipher", "status": "rule_found", "submission": "rabbit explores mirror"}
-{"id": "8962872b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "```\\"}
+{"id": "8962872b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "::::"}
 {"id": "8970138c", "category": "numeral", "status": "rule_found", "submission": "IX"}
 {"id": "89780a3c", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "128"}
 {"id": "8982c48b", "category": "bit_manipulation", "status": "rule_found", "submission": "00100001"}
 {"id": "8987bfba", "category": "unit_conversion", "status": "rule_found", "submission": "17.099"}
-{"id": "898bc85a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\u2013"}
+{"id": "898bc85a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]@%"}
 {"id": "898e4973", "category": "numeral", "status": "rule_found", "submission": "XXVIII"}
 {"id": "89906f16", "category": "bit_manipulation", "status": "rule_found", "submission": "00000011"}
 {"id": "8995b70e", "category": "cipher", "status": "rule_found", "submission": "teacher follows the magical treasure"}
@@ -5117,7 +5117,7 @@
 {"id": "8a0c67a5", "category": "gravity", "status": "rule_found", "submission": "6.796"}
 {"id": "8a141b71", "category": "cipher", "status": "rule_found", "submission": "king reads above castle"}
 {"id": "8a15edaa", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#(\\!"}
-{"id": "8a1a2c31", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111010"}
+{"id": "8a1a2c31", "category": "bit_manipulation", "status": "rule_found", "submission": "00001010"}
 {"id": "8a1bdd48", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\@#["}
 {"id": "8a24aef9", "category": "gravity", "status": "rule_found", "submission": "138.442"}
 {"id": "8a2c5a6a", "category": "gravity", "status": "rule_found", "submission": "26.512"}
@@ -5134,7 +5134,7 @@
 {"id": "8a7c4c34", "category": "numeral", "status": "rule_found", "submission": "VIII"}
 {"id": "8a800607", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "2"}
 {"id": "8a8821fc", "category": "unit_conversion", "status": "rule_found", "submission": "61.778"}
-{"id": "8a89300d", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10001011"}
+{"id": "8a89300d", "category": "bit_manipulation", "status": "rule_found", "submission": "10001001"}
 {"id": "8a90b438", "category": "unit_conversion", "status": "rule_found", "submission": "44.743"}
 {"id": "8a95878c", "category": "unit_conversion", "status": "rule_found", "submission": "46.030"}
 {"id": "8a9ad640", "category": "gravity", "status": "rule_found", "submission": "140.370"}
@@ -5218,7 +5218,7 @@
 {"id": "8c9c1e2f", "category": "cipher", "status": "rule_found", "submission": "knight found castle"}
 {"id": "8c9e95a4", "category": "gravity", "status": "rule_found", "submission": "197.613"}
 {"id": "8c9fcc6b", "category": "bit_manipulation", "status": "rule_found", "submission": "11110111"}
-{"id": "8ca27f6f", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "]%#@"}
+{"id": "8ca27f6f", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "(]%/"}
 {"id": "8caa94ef", "category": "gravity", "status": "rule_found", "submission": "15.030"}
 {"id": "8caf74ff", "category": "bit_manipulation", "status": "rule_found", "submission": "00100101"}
 {"id": "8cba814f", "category": "gravity", "status": "rule_found", "submission": "41.114"}
@@ -5267,7 +5267,7 @@
 {"id": "8e306bfc", "category": "cipher", "status": "rule_found", "submission": "bird imagines beyond ocean"}
 {"id": "8e359dc8", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "031"}
 {"id": "8e3e4928", "category": "equation_numeric_guess", "status": "hypothesis_formed", "submission": "50"}
-{"id": "8e411cc7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$&&"}
+{"id": "8e411cc7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "//"}
 {"id": "8e424099", "category": "gravity", "status": "rule_found", "submission": "65.235"}
 {"id": "8e438ef9", "category": "gravity", "status": "rule_found", "submission": "97.354"}
 {"id": "8e453b3c", "category": "gravity", "status": "rule_found", "submission": "8.647"}
@@ -5276,7 +5276,7 @@
 {"id": "8e5a6d03", "category": "numeral", "status": "rule_found", "submission": "LXXXIII"}
 {"id": "8e5d6fe6", "category": "bit_manipulation", "status": "rule_found", "submission": "10000111"}
 {"id": "8e6bc995", "category": "gravity", "status": "rule_found", "submission": "80.438"}
-{"id": "8e6d01f1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^:>\""}
+{"id": "8e6d01f1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "''"}
 {"id": "8e715328", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "8e76c0d0", "category": "bit_manipulation", "status": "rule_found", "submission": "10111010"}
 {"id": "8e7952cc", "category": "bit_manipulation", "status": "rule_found", "submission": "00000100"}
@@ -5286,7 +5286,7 @@
 {"id": "8e922a3a", "category": "gravity", "status": "rule_found", "submission": "16.479"}
 {"id": "8e962ee6", "category": "unit_conversion", "status": "rule_found", "submission": "42.348"}
 {"id": "8e96d488", "category": "bit_manipulation", "status": "rule_found", "submission": "00001010"}
-{"id": "8e99c51c", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00000010"}
+{"id": "8e99c51c", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "8e9b40c5", "category": "unit_conversion", "status": "rule_found", "submission": "39.742"}
 {"id": "8ea3533c", "category": "numeral", "status": "rule_found", "submission": "LXXXIV"}
 {"id": "8eac8f69", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "885"}
@@ -5334,7 +5334,7 @@
 {"id": "8fdf7ccf", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!<$#"}
 {"id": "8fe3cb9b", "category": "numeral", "status": "rule_found", "submission": "VI"}
 {"id": "8fea2d50", "category": "gravity", "status": "rule_found", "submission": "10.954"}
-{"id": "8ff1151c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "())'"}
+{"id": "8ff1151c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")))&"}
 {"id": "8ffacd86", "category": "gravity", "status": "rule_found", "submission": "70.321"}
 {"id": "900babfc", "category": "gravity", "status": "rule_found", "submission": "44.753"}
 {"id": "9016e3d3", "category": "bit_manipulation", "status": "rule_found", "submission": "11001001"}
@@ -5372,7 +5372,7 @@
 {"id": "90e49c68", "category": "gravity", "status": "rule_found", "submission": "106.910"}
 {"id": "90e77897", "category": "unit_conversion", "status": "rule_found", "submission": "19.151"}
 {"id": "90e893ac", "category": "gravity", "status": "rule_found", "submission": "17.590"}
-{"id": "90f00d9b", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\\<({"}
+{"id": "90f00d9b", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "({\\<"}
 {"id": "90f50354", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11101111"}
 {"id": "90feb0c5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?>>>"}
 {"id": "91059046", "category": "unit_conversion", "status": "rule_found", "submission": "43.840"}
@@ -5385,7 +5385,7 @@
 {"id": "9127aef9", "category": "unit_conversion", "status": "rule_found", "submission": "27.949"}
 {"id": "912c6ea5", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "071"}
 {"id": "912d2b79", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "901"}
-{"id": "912f9786", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ":^&@"}
+{"id": "912f9786", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")["}
 {"id": "91336795", "category": "numeral", "status": "rule_found", "submission": "XLIV"}
 {"id": "913b2d7f", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "103"}
 {"id": "913fdf86", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "15"}
@@ -5425,7 +5425,7 @@
 {"id": "92367a94", "category": "cipher", "status": "rule_found", "submission": "queen found around valley"}
 {"id": "9238e8d6", "category": "bit_manipulation", "status": "rule_found", "submission": "11101010"}
 {"id": "923ac2b5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'[@@"}
-{"id": "923b3059", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10000111"}
+{"id": "923b3059", "category": "bit_manipulation", "status": "rule_found", "submission": "10000001"}
 {"id": "923e1560", "category": "unit_conversion", "status": "rule_found", "submission": "26.953"}
 {"id": "92402574", "category": "cipher", "status": "rule_found", "submission": "queen draws the curious mirror"}
 {"id": "924276a0", "category": "cipher", "status": "rule_found", "submission": "bird found crystal"}
@@ -5442,7 +5442,7 @@
 {"id": "928b4916", "category": "cipher", "status": "rule_found", "submission": "bird reads beyond forest"}
 {"id": "929bbda5", "category": "bit_manipulation", "status": "rule_found", "submission": "01111111"}
 {"id": "929eabb2", "category": "cipher", "status": "rule_found", "submission": "dragon writes the ancient book"}
-{"id": "92b8f52a", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01011100"}
+{"id": "92b8f52a", "category": "bit_manipulation", "status": "rule_found", "submission": "01010100"}
 {"id": "92c58c9a", "category": "cipher", "status": "rule_found", "submission": "the hidden king draws"}
 {"id": "92cabcca", "category": "numeral", "status": "rule_found", "submission": "XVII"}
 {"id": "92ce2e1f", "category": "bit_manipulation", "status": "rule_found", "submission": "01110000"}
@@ -5481,7 +5481,7 @@
 {"id": "93d65e58", "category": "numeral", "status": "rule_found", "submission": "LXIX"}
 {"id": "93e52b8a", "category": "numeral", "status": "rule_found", "submission": "LI"}
 {"id": "93e6acfe", "category": "unit_conversion", "status": "rule_found", "submission": "16.606"}
-{"id": "93e6d0c0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^|>^"}
+{"id": "93e6d0c0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "))^"}
 {"id": "93e6fcf8", "category": "numeral", "status": "rule_found", "submission": "XIII"}
 {"id": "93ed0fd6", "category": "numeral", "status": "rule_found", "submission": "LXII"}
 {"id": "93ef4c81", "category": "bit_manipulation", "status": "rule_found", "submission": "01001110"}
@@ -5507,7 +5507,7 @@
 {"id": "947c23f0", "category": "bit_manipulation", "status": "rule_found", "submission": "10111011"}
 {"id": "9483f712", "category": "cipher", "status": "rule_found", "submission": "student imagines the clever crystal"}
 {"id": "948ce7d7", "category": "unit_conversion", "status": "rule_found", "submission": "71.178"}
-{"id": "948e5474", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?%^%"}
+{"id": "948e5474", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^%?%"}
 {"id": "94934452", "category": "unit_conversion", "status": "rule_found", "submission": "53.791"}
 {"id": "9497f712", "category": "cipher", "status": "rule_found", "submission": "wizard creates in castle"}
 {"id": "9498b010", "category": "unit_conversion", "status": "rule_found", "submission": "37.990"}
@@ -5543,7 +5543,7 @@
 {"id": "955e8713", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11011111"}
 {"id": "956a088f", "category": "numeral", "status": "rule_found", "submission": "LXVIII"}
 {"id": "956a23da", "category": "unit_conversion", "status": "rule_found", "submission": "13.874"}
-{"id": "95771a39", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01110100"}
+{"id": "95771a39", "category": "bit_manipulation", "status": "rule_found", "submission": "00000100"}
 {"id": "957c70fd", "category": "equation_numeric_deduce", "status": "hypothesis_formed", "submission": "7"}
 {"id": "9581ceef", "category": "numeral", "status": "rule_found", "submission": "LXVII"}
 {"id": "9586ea0d", "category": "numeral", "status": "rule_found", "submission": "LXXVIII"}
@@ -5561,7 +5561,7 @@
 {"id": "95cbbfcb", "category": "cipher", "status": "rule_found", "submission": "the silver princess explores"}
 {"id": "95d8ff2c", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "651"}
 {"id": "95dd49e1", "category": "cipher", "status": "rule_found", "submission": "mouse sees the clever mirror"}
-{"id": "95def4c4", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "''&'"}
+{"id": "95def4c4", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@@"}
 {"id": "95e8326c", "category": "unit_conversion", "status": "rule_found", "submission": "16.350"}
 {"id": "95e9f927", "category": "cipher", "status": "rule_found", "submission": "alice creates the mysterious key"}
 {"id": "95f7b796", "category": "cipher", "status": "rule_found", "submission": "queen follows crystal"}
@@ -5569,7 +5569,7 @@
 {"id": "960ca5c5", "category": "cipher", "status": "rule_found", "submission": "dragon sees in cave"}
 {"id": "9610985a", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "-22"}
 {"id": "9610a42b", "category": "cipher", "status": "rule_found", "submission": "princess discovers the silver map"}
-{"id": "96115336", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "&@><"}
+{"id": "96115336", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "@!<<"}
 {"id": "96237140", "category": "gravity", "status": "rule_found", "submission": "120.927"}
 {"id": "96291987", "category": "cipher", "status": "rule_found", "submission": "mouse explores in village"}
 {"id": "9634f949", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "%\"<@"}
@@ -5586,7 +5586,7 @@
 {"id": "96837558", "category": "gravity", "status": "rule_found", "submission": "6.691"}
 {"id": "968c6cdb", "category": "cipher", "status": "rule_found", "submission": "the dark rabbit draws"}
 {"id": "969071c3", "category": "unit_conversion", "status": "rule_found", "submission": "50.655"}
-{"id": "969a6b00", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`^>?"}
+{"id": "969a6b00", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "((/("}
 {"id": "96a607cc", "category": "unit_conversion", "status": "rule_found", "submission": "22.660"}
 {"id": "96a89766", "category": "numeral", "status": "rule_found", "submission": "XLI"}
 {"id": "96aee5df", "category": "unit_conversion", "status": "rule_found", "submission": "8.696"}
@@ -5618,7 +5618,7 @@
 {"id": "97ae2c81", "category": "cipher", "status": "rule_found", "submission": "the wise rabbit creates"}
 {"id": "97b03b75", "category": "bit_manipulation", "status": "rule_found", "submission": "11000110"}
 {"id": "97b289c1", "category": "numeral", "status": "rule_found", "submission": "XVI"}
-{"id": "97c04f50", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "`&]&"}
+{"id": "97c04f50", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "`#\"&"}
 {"id": "97d07b1c", "category": "cipher", "status": "rule_found", "submission": "bird chases above garden"}
 {"id": "97d0bad8", "category": "gravity", "status": "rule_found", "submission": "198.401"}
 {"id": "97d27023", "category": "gravity", "status": "rule_found", "submission": "8.085"}
@@ -5666,14 +5666,14 @@
 {"id": "98d2dc6d", "category": "unit_conversion", "status": "rule_found", "submission": "54.732"}
 {"id": "98e1a8b4", "category": "bit_manipulation", "status": "rule_found", "submission": "01111110"}
 {"id": "98e87fe2", "category": "gravity", "status": "rule_found", "submission": "40.743"}
-{"id": "98eed496", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "^["}
+{"id": "98eed496", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "(`:"}
 {"id": "98ef38f0", "category": "cipher", "status": "rule_found", "submission": "wizard discovers inside mountain"}
 {"id": "98f24e20", "category": "unit_conversion", "status": "rule_found", "submission": "7.621"}
 {"id": "98f3c5cf", "category": "numeral", "status": "rule_found", "submission": "XLIV"}
 {"id": "9916e79d", "category": "unit_conversion", "status": "rule_found", "submission": "53.231"}
 {"id": "9925be81", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "]#^)"}
 {"id": "99267fdc", "category": "cipher", "status": "rule_found", "submission": "the curious bird draws"}
-{"id": "9935aa11", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "<`)<"}
+{"id": "9935aa11", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ")<<`"}
 {"id": "99371400", "category": "cipher", "status": "rule_found", "submission": "the bright dragon explores"}
 {"id": "993c5879", "category": "numeral", "status": "rule_found", "submission": "XXXIII"}
 {"id": "994e49e5", "category": "unit_conversion", "status": "rule_found", "submission": "56.270"}
@@ -5694,11 +5694,11 @@
 {"id": "99a29da0", "category": "gravity", "status": "rule_found", "submission": "94.563"}
 {"id": "99a5c497", "category": "unit_conversion", "status": "rule_found", "submission": "63.111"}
 {"id": "99b63ec9", "category": "unit_conversion", "status": "rule_found", "submission": "14.432"}
-{"id": "99b7018f", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "|'$'"}
+{"id": "99b7018f", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "''''"}
 {"id": "99bda3b2", "category": "bit_manipulation", "status": "rule_found", "submission": "11010010"}
 {"id": "99cc2e07", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "/92"}
 {"id": "99d345d9", "category": "cipher", "status": "rule_found", "submission": "teacher creates beyond ocean"}
-{"id": "99d6a3b5", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "(<))"}
+{"id": "99d6a3b5", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "?()<"}
 {"id": "99db27c6", "category": "gravity", "status": "rule_found", "submission": "17.172"}
 {"id": "99e18140", "category": "unit_conversion", "status": "rule_found", "submission": "35.180"}
 {"id": "99e2cf41", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "4415"}
@@ -5736,7 +5736,7 @@
 {"id": "9adfc48b", "category": "cipher", "status": "rule_found", "submission": "princess dreams the clever puzzle"}
 {"id": "9ae3b78e", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "5214"}
 {"id": "9ae663c3", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(#?"}
-{"id": "9afe43b4", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "%"}
+{"id": "9afe43b4", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "//("}
 {"id": "9b08674d", "category": "numeral", "status": "rule_found", "submission": "XXIV"}
 {"id": "9b10b67b", "category": "unit_conversion", "status": "rule_found", "submission": "50.109"}
 {"id": "9b1761fb", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00000000"}
@@ -5763,7 +5763,7 @@
 {"id": "9b9ccb27", "category": "gravity", "status": "rule_found", "submission": "11.495"}
 {"id": "9b9e024b", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "421"}
 {"id": "9bbacb75", "category": "numeral", "status": "rule_found", "submission": "XCVIII"}
-{"id": "9bbca089", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10011110"}
+{"id": "9bbca089", "category": "bit_manipulation", "status": "rule_found", "submission": "10000000"}
 {"id": "9bbe36f5", "category": "unit_conversion", "status": "rule_found", "submission": "52.260"}
 {"id": "9bc940dd", "category": "cipher", "status": "rule_found", "submission": "hatter creates the bright treasure"}
 {"id": "9bcd3eea", "category": "gravity", "status": "rule_found", "submission": "146.364"}
@@ -5776,7 +5776,7 @@
 {"id": "9be2a93a", "category": "gravity", "status": "rule_found", "submission": "97.178"}
 {"id": "9bee3f4d", "category": "gravity", "status": "rule_found", "submission": "64.195"}
 {"id": "9bfb1cc6", "category": "bit_manipulation", "status": "rule_found", "submission": "10001101"}
-{"id": "9bfca34c", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "<{>^"}
+{"id": "9bfca34c", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "|>`"}
 {"id": "9c0ae448", "category": "cipher", "status": "rule_found", "submission": "the secret princess follows"}
 {"id": "9c0f518e", "category": "gravity", "status": "rule_found", "submission": "63.364"}
 {"id": "9c1533c4", "category": "cipher", "status": "rule_found", "submission": "rabbit reads near tower"}
@@ -5814,7 +5814,7 @@
 {"id": "9cd307c7", "category": "cipher", "status": "rule_found", "submission": "rabbit draws the silver secret"}
 {"id": "9cd69c91", "category": "numeral", "status": "rule_found", "submission": "XIX"}
 {"id": "9ce3dbe4", "category": "unit_conversion", "status": "rule_found", "submission": "77.673"}
-{"id": "9ceba70a", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "((#%"}
+{"id": "9ceba70a", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "##%"}
 {"id": "9cecae80", "category": "bit_manipulation", "status": "rule_found", "submission": "11011110"}
 {"id": "9cfc388d", "category": "bit_manipulation", "status": "rule_found", "submission": "10100010"}
 {"id": "9d073610", "category": "numeral", "status": "rule_found", "submission": "VI"}
@@ -5853,7 +5853,7 @@
 {"id": "9ddcb69d", "category": "gravity", "status": "rule_found", "submission": "12.044"}
 {"id": "9de10496", "category": "gravity", "status": "rule_found", "submission": "225.079"}
 {"id": "9dfc12aa", "category": "gravity", "status": "rule_found", "submission": "137.503"}
-{"id": "9dfcd4be", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10110010"}
+{"id": "9dfcd4be", "category": "bit_manipulation", "status": "rule_found", "submission": "10101010"}
 {"id": "9dfe5ac9", "category": "cryptarithm_guess", "status": "rule_found", "submission": "'\\%\""}
 {"id": "9dfec106", "category": "cipher", "status": "rule_found", "submission": "mouse reads inside castle"}
 {"id": "9e02ebd7", "category": "numeral", "status": "rule_found", "submission": "XXXVI"}
@@ -5877,14 +5877,14 @@
 {"id": "9e7769da", "category": "numeral", "status": "rule_found", "submission": "C"}
 {"id": "9e7b59af", "category": "unit_conversion", "status": "rule_found", "submission": "73.200"}
 {"id": "9e919776", "category": "unit_conversion", "status": "rule_found", "submission": "89.080"}
-{"id": "9eaae1f1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[|/["}
+{"id": "9eaae1f1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/-::"}
 {"id": "9eac443f", "category": "bit_manipulation", "status": "rule_found", "submission": "10000000"}
 {"id": "9eacc9a2", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "[%:`"}
 {"id": "9eb96ba5", "category": "unit_conversion", "status": "rule_found", "submission": "15.369"}
 {"id": "9ebd26b4", "category": "cipher", "status": "rule_found", "submission": "bird dreams the silver treasure"}
 {"id": "9ec1c00b", "category": "numeral", "status": "rule_found", "submission": "XXXVII"}
 {"id": "9ecb7258", "category": "unit_conversion", "status": "rule_found", "submission": "57.173"}
-{"id": "9eccbafd", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "\">'`"}
+{"id": "9eccbafd", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "@>"}
 {"id": "9ee0055b", "category": "numeral", "status": "rule_found", "submission": "LXV"}
 {"id": "9ef1e506", "category": "gravity", "status": "rule_found", "submission": "18.742"}
 {"id": "9ef98294", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "64"}
@@ -5920,7 +5920,7 @@
 {"id": "9fafe218", "category": "unit_conversion", "status": "rule_found", "submission": "29.576"}
 {"id": "9fb609e7", "category": "gravity", "status": "rule_found", "submission": "124.937"}
 {"id": "9fb854c3", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "4"}
-{"id": "9fbd6a44", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$$>\\"}
+{"id": "9fbd6a44", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">\\$$"}
 {"id": "9fc0cd2f", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "9fc369fc", "category": "cipher", "status": "rule_found", "submission": "alice explores inside island"}
 {"id": "9fc651a6", "category": "unit_conversion", "status": "rule_found", "submission": "11.183"}
@@ -6081,9 +6081,9 @@
 {"id": "a350865e", "category": "gravity", "status": "rule_found", "submission": "41.360"}
 {"id": "a357557b", "category": "unit_conversion", "status": "rule_found", "submission": "26.940"}
 {"id": "a35ddce8", "category": "unit_conversion", "status": "rule_found", "submission": "5.350"}
-{"id": "a35fa1a0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'(\\\""}
+{"id": "a35fa1a0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\\"'("}
 {"id": "a361a1b7", "category": "equation_numeric_guess", "status": "hypothesis_formed", "submission": "46"}
-{"id": "a362e44a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">[\\{"}
+{"id": "a362e44a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "["}
 {"id": "a365e304", "category": "bit_manipulation", "status": "rule_found", "submission": "11011011"}
 {"id": "a36744a2", "category": "gravity", "status": "rule_found", "submission": "79.706"}
 {"id": "a36be33f", "category": "gravity", "status": "rule_found", "submission": "11.124"}
@@ -6174,14 +6174,14 @@
 {"id": "a5e35e2f", "category": "unit_conversion", "status": "rule_found", "submission": "5.153"}
 {"id": "a5ea81bb", "category": "unit_conversion", "status": "rule_found", "submission": "13.285"}
 {"id": "a5eb0bcb", "category": "numeral", "status": "rule_found", "submission": "I"}
-{"id": "a5f1991c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!?&&"}
+{"id": "a5f1991c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@"}
 {"id": "a5f23d82", "category": "cipher", "status": "rule_found", "submission": "teacher creates treasure"}
 {"id": "a5f3a1ea", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "63"}
 {"id": "a6046287", "category": "numeral", "status": "rule_found", "submission": "LXXV"}
 {"id": "a6082142", "category": "bit_manipulation", "status": "rule_found", "submission": "00010010"}
 {"id": "a60c36ec", "category": "bit_manipulation", "status": "rule_found", "submission": "11101110"}
-{"id": "a610040a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&@@{"}
-{"id": "a6192d29", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01111110"}
+{"id": "a610040a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@{&@"}
+{"id": "a6192d29", "category": "bit_manipulation", "status": "rule_found", "submission": "00001000"}
 {"id": "a6195da7", "category": "unit_conversion", "status": "rule_found", "submission": "3.540"}
 {"id": "a62417fe", "category": "bit_manipulation", "status": "rule_found", "submission": "01000110"}
 {"id": "a62934d7", "category": "gravity", "status": "rule_found", "submission": "56.427"}
@@ -6261,7 +6261,7 @@
 {"id": "a828788b", "category": "gravity", "status": "rule_found", "submission": "46.761"}
 {"id": "a82af070", "category": "unit_conversion", "status": "rule_found", "submission": "8.903"}
 {"id": "a82f6ede", "category": "numeral", "status": "rule_found", "submission": "LXIX"}
-{"id": "a8323497", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'`:\""}
+{"id": "a8323497", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/!"}
 {"id": "a8347740", "category": "unit_conversion", "status": "rule_found", "submission": "38.520"}
 {"id": "a8428568", "category": "unit_conversion", "status": "rule_found", "submission": "13.203"}
 {"id": "a84ac590", "category": "bit_manipulation", "status": "rule_found", "submission": "11111110"}
@@ -6306,7 +6306,7 @@
 {"id": "a926d5d0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!#&|"}
 {"id": "a928ad6e", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "611"}
 {"id": "a937daa1", "category": "unit_conversion", "status": "rule_found", "submission": "26.857"}
-{"id": "a94232ca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10011111"}
+{"id": "a94232ca", "category": "bit_manipulation", "status": "rule_found", "submission": "10000011"}
 {"id": "a942a8ad", "category": "numeral", "status": "rule_found", "submission": "XII"}
 {"id": "a9445539", "category": "unit_conversion", "status": "rule_found", "submission": "10.547"}
 {"id": "a945525d", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
@@ -6467,13 +6467,13 @@
 {"id": "ad794f4a", "category": "gravity", "status": "rule_found", "submission": "129.488"}
 {"id": "ad7edc85", "category": "bit_manipulation", "status": "rule_found", "submission": "11010100"}
 {"id": "ad813fbb", "category": "numeral", "status": "rule_found", "submission": "XV"}
-{"id": "ada01a20", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "10000010"}
+{"id": "ada01a20", "category": "bit_manipulation", "status": "rule_found", "submission": "10000000"}
 {"id": "adad547a", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "0091"}
 {"id": "adb23476", "category": "unit_conversion", "status": "rule_found", "submission": "36.440"}
 {"id": "adb33564", "category": "gravity", "status": "rule_found", "submission": "128.793"}
 {"id": "adbcf4bf", "category": "cipher", "status": "rule_found", "submission": "the colorful teacher discovers"}
 {"id": "adc6141f", "category": "gravity", "status": "rule_found", "submission": "88.299"}
-{"id": "adcc6292", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "@:[^"}
+{"id": "adcc6292", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "/:^"}
 {"id": "add435ca", "category": "gravity", "status": "rule_found", "submission": "100.850"}
 {"id": "add6d0aa", "category": "cipher", "status": "rule_found", "submission": "turtle writes the curious garden"}
 {"id": "addd2e88", "category": "unit_conversion", "status": "rule_found", "submission": "15.478"}
@@ -6489,7 +6489,7 @@
 {"id": "ae2e3a26", "category": "gravity", "status": "rule_found", "submission": "30.982"}
 {"id": "ae2edf41", "category": "unit_conversion", "status": "rule_found", "submission": "18.832"}
 {"id": "ae305718", "category": "numeral", "status": "rule_found", "submission": "XXXV"}
-{"id": "ae3d84e7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`]@>"}
+{"id": "ae3d84e7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<]>"}
 {"id": "ae494323", "category": "gravity", "status": "rule_found", "submission": "7.030"}
 {"id": "ae4aef23", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`|&?"}
 {"id": "ae4f74ba", "category": "gravity", "status": "rule_found", "submission": "55.900"}
@@ -6519,7 +6519,7 @@
 {"id": "aedc758a", "category": "numeral", "status": "rule_found", "submission": "XCVI"}
 {"id": "aedef8e4", "category": "bit_manipulation", "status": "rule_found", "submission": "00010000"}
 {"id": "af018681", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "\\${\""}
-{"id": "af0e4262", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\"@/$"}
+{"id": "af0e4262", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ">>>>"}
 {"id": "af0fd8f6", "category": "bit_manipulation", "status": "rule_found", "submission": "10100110"}
 {"id": "af12442b", "category": "unit_conversion", "status": "rule_found", "submission": "20.831"}
 {"id": "af260055", "category": "gravity", "status": "rule_found", "submission": "123.877"}
@@ -6600,7 +6600,7 @@
 {"id": "b13d511a", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "\\&[["}
 {"id": "b14f7be3", "category": "bit_manipulation", "status": "rule_found", "submission": "10111110"}
 {"id": "b14fb614", "category": "bit_manipulation", "status": "rule_found", "submission": "01100000"}
-{"id": "b15368e8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\{\\`"}
+{"id": "b15368e8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[("}
 {"id": "b158ab98", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "10000001"}
 {"id": "b15a1ff8", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "b163a1ab", "category": "cipher", "status": "rule_found", "submission": "the clever turtle sees"}
@@ -6643,9 +6643,9 @@
 {"id": "b2576afa", "category": "numeral", "status": "rule_found", "submission": "XVI"}
 {"id": "b25c11fe", "category": "numeral", "status": "rule_found", "submission": "LIV"}
 {"id": "b2615471", "category": "gravity", "status": "rule_found", "submission": "68.085"}
-{"id": "b265a4af", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00101100"}
+{"id": "b265a4af", "category": "bit_manipulation", "status": "rule_found", "submission": "00100100"}
 {"id": "b26d8818", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "5983"}
-{"id": "b271a61c", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "/<\\/"}
+{"id": "b271a61c", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "{/{"}
 {"id": "b2748dc4", "category": "cipher", "status": "rule_found", "submission": "the colorful teacher imagines"}
 {"id": "b275443b", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111001"}
 {"id": "b2865616", "category": "unit_conversion", "status": "rule_found", "submission": "58.660"}
@@ -6718,7 +6718,7 @@
 {"id": "b45003a6", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "10110110"}
 {"id": "b451be8a", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "20"}
 {"id": "b4549ab9", "category": "bit_manipulation", "status": "rule_found", "submission": "10110011"}
-{"id": "b47e8621", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "((<'"}
+{"id": "b47e8621", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "<'(("}
 {"id": "b4865c39", "category": "cipher", "status": "rule_found", "submission": "queen explores mirror"}
 {"id": "b487923a", "category": "bit_manipulation", "status": "rule_found", "submission": "00001011"}
 {"id": "b48ec372", "category": "gravity", "status": "rule_found", "submission": "101.591"}
@@ -6736,7 +6736,7 @@
 {"id": "b4c98aa9", "category": "cipher", "status": "rule_found", "submission": "queen chases key"}
 {"id": "b4cd34fe", "category": "cipher", "status": "rule_found", "submission": "the silver rabbit sees"}
 {"id": "b4cf2c41", "category": "numeral", "status": "rule_found", "submission": "XIII"}
-{"id": "b4ddb69d", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01101000"}
+{"id": "b4ddb69d", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "b4eab219", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\#`>"}
 {"id": "b4f701f5", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "2271"}
 {"id": "b50a79c8", "category": "cipher", "status": "rule_found", "submission": "teacher follows treasure"}
@@ -6820,7 +6820,7 @@
 {"id": "b76fd053", "category": "bit_manipulation", "status": "rule_found", "submission": "11100111"}
 {"id": "b78aeb93", "category": "numeral", "status": "rule_found", "submission": "VI"}
 {"id": "b794b844", "category": "unit_conversion", "status": "rule_found", "submission": "22.809"}
-{"id": "b79f2b10", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00100011"}
+{"id": "b79f2b10", "category": "bit_manipulation", "status": "rule_found", "submission": "00100001"}
 {"id": "b7a208c2", "category": "gravity", "status": "rule_found", "submission": "15.971"}
 {"id": "b7a94434", "category": "unit_conversion", "status": "rule_found", "submission": "59.186"}
 {"id": "b7a96254", "category": "unit_conversion", "status": "rule_found", "submission": "11.240"}
@@ -6830,7 +6830,7 @@
 {"id": "b7bc2148", "category": "unit_conversion", "status": "rule_found", "submission": "10.880"}
 {"id": "b7cd554e", "category": "cipher", "status": "rule_found", "submission": "the hidden mouse studies"}
 {"id": "b7e1a152", "category": "unit_conversion", "status": "rule_found", "submission": "17.926"}
-{"id": "b7e92a59", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"[@|"}
+{"id": "b7e92a59", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@|\"["}
 {"id": "b7ea3d8d", "category": "cipher", "status": "rule_found", "submission": "hatter dreams book"}
 {"id": "b7ebfc5a", "category": "gravity", "status": "rule_found", "submission": "166.042"}
 {"id": "b7ee7b4c", "category": "numeral", "status": "rule_found", "submission": "LXVI"}
@@ -6851,14 +6851,14 @@
 {"id": "b82f6bc4", "category": "cipher", "status": "rule_found", "submission": "knight watches the wise castle"}
 {"id": "b838101f", "category": "cipher", "status": "rule_found", "submission": "rabbit dreams the hidden map"}
 {"id": "b83b999a", "category": "cipher", "status": "rule_found", "submission": "the silver mouse draws"}
-{"id": "b8432f69", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "!{!"}
+{"id": "b8432f69", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "!"}
 {"id": "b8496b92", "category": "numeral", "status": "rule_found", "submission": "L"}
 {"id": "b84ada64", "category": "gravity", "status": "rule_found", "submission": "10.050"}
 {"id": "b84affc2", "category": "numeral", "status": "rule_found", "submission": "XII"}
 {"id": "b8560600", "category": "cipher", "status": "rule_found", "submission": "student reads under garden"}
 {"id": "b85a9b97", "category": "cipher", "status": "rule_found", "submission": "queen follows near island"}
 {"id": "b85d359c", "category": "numeral", "status": "rule_found", "submission": "XXIII"}
-{"id": "b8722d19", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11110100"}
+{"id": "b8722d19", "category": "bit_manipulation", "status": "rule_found", "submission": "00100100"}
 {"id": "b8738676", "category": "cipher", "status": "rule_found", "submission": "wizard sees inside tower"}
 {"id": "b87f3bd9", "category": "cipher", "status": "rule_found", "submission": "the mysterious dragon studies"}
 {"id": "b891fd93", "category": "unit_conversion", "status": "rule_found", "submission": "35.110"}
@@ -6910,7 +6910,7 @@
 {"id": "b99d3059", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "31"}
 {"id": "b9a748ac", "category": "cipher", "status": "rule_found", "submission": "the strange knight follows"}
 {"id": "b9af70c0", "category": "bit_manipulation", "status": "rule_found", "submission": "00000001"}
-{"id": "b9b5a2c1", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "|#`|"}
+{"id": "b9b5a2c1", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "&`"}
 {"id": "b9bde098", "category": "cipher", "status": "rule_found", "submission": "hatter dreams the clever message"}
 {"id": "b9bf883d", "category": "equation_numeric_deduce", "status": "rule_unknown", "submission": "901"}
 {"id": "b9c14cde", "category": "cipher", "status": "rule_found", "submission": "princess found above cave"}
@@ -6942,7 +6942,7 @@
 {"id": "ba7d78f8", "category": "gravity", "status": "rule_found", "submission": "146.272"}
 {"id": "ba960ba9", "category": "gravity", "status": "rule_found", "submission": "23.900"}
 {"id": "baa9e4ea", "category": "bit_manipulation", "status": "rule_found", "submission": "00100000"}
-{"id": "baab28bb", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">/\\!"}
+{"id": "baab28bb", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{:"}
 {"id": "baabcbe5", "category": "cipher", "status": "rule_found", "submission": "teacher follows near ocean"}
 {"id": "bab19053", "category": "gravity", "status": "rule_found", "submission": "40.627"}
 {"id": "bac14bcd", "category": "numeral", "status": "rule_found", "submission": "XIX"}
@@ -6981,7 +6981,7 @@
 {"id": "bb8a739b", "category": "gravity", "status": "rule_found", "submission": "61.814"}
 {"id": "bb8f5a6a", "category": "gravity", "status": "rule_found", "submission": "22.000"}
 {"id": "bb90b29d", "category": "cipher", "status": "rule_found", "submission": "rabbit creates the mysterious crystal"}
-{"id": "bb91177f", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01111111"}
+{"id": "bb91177f", "category": "bit_manipulation", "status": "rule_found", "submission": "00110111"}
 {"id": "bb9611b7", "category": "gravity", "status": "rule_found", "submission": "131.169"}
 {"id": "bb9c9d6f", "category": "numeral", "status": "rule_found", "submission": "XCIII"}
 {"id": "bb9dd0ad", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\""}
@@ -6989,7 +6989,7 @@
 {"id": "bba186c3", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "29"}
 {"id": "bbace822", "category": "gravity", "status": "rule_found", "submission": "111.592"}
 {"id": "bbb61c3a", "category": "unit_conversion", "status": "rule_found", "submission": "62.449"}
-{"id": "bbcd608d", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ")'(%"}
+{"id": "bbcd608d", "category": "cryptarithm_guess", "status": "rule_found", "submission": "''["}
 {"id": "bbcfbcca", "category": "numeral", "status": "rule_found", "submission": "XV"}
 {"id": "bbd9c6ae", "category": "cipher", "status": "rule_found", "submission": "dragon reads under library"}
 {"id": "bbdbda50", "category": "cipher", "status": "rule_found", "submission": "mouse discovers inside castle"}
@@ -7021,7 +7021,7 @@
 {"id": "bca238ee", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "bca36437", "category": "unit_conversion", "status": "rule_found", "submission": "13.831"}
 {"id": "bcacfbc9", "category": "gravity", "status": "rule_found", "submission": "7.680"}
-{"id": "bcb0993a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[(\"`"}
+{"id": "bcb0993a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ":[["}
 {"id": "bcc6b180", "category": "gravity", "status": "rule_found", "submission": "64.989"}
 {"id": "bcdf769f", "category": "numeral", "status": "rule_found", "submission": "LXXXVII"}
 {"id": "bcdf9198", "category": "bit_manipulation", "status": "rule_found", "submission": "11111111"}
@@ -7030,7 +7030,7 @@
 {"id": "bcf66e1d", "category": "unit_conversion", "status": "rule_found", "submission": "39.411"}
 {"id": "bcfa36d2", "category": "cipher", "status": "rule_found", "submission": "rabbit chases book"}
 {"id": "bcfa751d", "category": "gravity", "status": "rule_found", "submission": "139.378"}
-{"id": "bcff7dbe", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#)[#"}
+{"id": "bcff7dbe", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")&"}
 {"id": "bd01bfeb", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"#&&"}
 {"id": "bd049614", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "bd056c6b", "category": "numeral", "status": "rule_found", "submission": "XIX"}
@@ -7041,7 +7041,7 @@
 {"id": "bd2c459a", "category": "cipher", "status": "rule_found", "submission": "the ancient teacher explores"}
 {"id": "bd2ef1e9", "category": "unit_conversion", "status": "rule_found", "submission": "39.163"}
 {"id": "bd30ccbd", "category": "bit_manipulation", "status": "rule_found", "submission": "01100100"}
-{"id": "bd36a922", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<>!["}
+{"id": "bd36a922", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/<"}
 {"id": "bd3787e3", "category": "cipher", "status": "rule_found", "submission": "student creates beyond palace"}
 {"id": "bd3996eb", "category": "gravity", "status": "rule_found", "submission": "11.088"}
 {"id": "bd417168", "category": "bit_manipulation", "status": "rule_found", "submission": "00010001"}
@@ -7154,7 +7154,7 @@
 {"id": "c04634c0", "category": "gravity", "status": "rule_found", "submission": "21.510"}
 {"id": "c04961fc", "category": "unit_conversion", "status": "rule_found", "submission": "16.607"}
 {"id": "c05828eb", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")>!@"}
-{"id": "c05f5733", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111010"}
+{"id": "c05f5733", "category": "bit_manipulation", "status": "rule_found", "submission": "00101010"}
 {"id": "c0648741", "category": "unit_conversion", "status": "rule_found", "submission": "10.019"}
 {"id": "c06e61a2", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "29"}
 {"id": "c0706c91", "category": "gravity", "status": "rule_found", "submission": "13.796"}
@@ -7268,7 +7268,7 @@
 {"id": "c32681cb", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "&$)|"}
 {"id": "c328b4f0", "category": "gravity", "status": "rule_found", "submission": "30.884"}
 {"id": "c32d2c2c", "category": "cipher", "status": "rule_found", "submission": "student reads the strange book"}
-{"id": "c32e1c7b", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "\\&$`"}
+{"id": "c32e1c7b", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "[$["}
 {"id": "c33ad31a", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "c348a3ce", "category": "numeral", "status": "rule_found", "submission": "X"}
 {"id": "c35484c1", "category": "cipher", "status": "rule_found", "submission": "bird chases story"}
@@ -7285,7 +7285,7 @@
 {"id": "c39705cd", "category": "bit_manipulation", "status": "rule_found", "submission": "00000110"}
 {"id": "c398a90e", "category": "unit_conversion", "status": "rule_found", "submission": "58.098"}
 {"id": "c3a92731", "category": "numeral", "status": "rule_found", "submission": "I"}
-{"id": "c3ab014b", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00011010"}
+{"id": "c3ab014b", "category": "bit_manipulation", "status": "rule_found", "submission": "00010010"}
 {"id": "c3b430b1", "category": "cipher", "status": "rule_found", "submission": "princess found potion"}
 {"id": "c3b9b909", "category": "cipher", "status": "rule_found", "submission": "the colorful rabbit writes"}
 {"id": "c3bc4f2b", "category": "unit_conversion", "status": "rule_found", "submission": "27.789"}
@@ -7307,7 +7307,7 @@
 {"id": "c424dcd4", "category": "bit_manipulation", "status": "rule_found", "submission": "11001111"}
 {"id": "c4293a0d", "category": "cipher", "status": "rule_found", "submission": "the colorful hatter writes"}
 {"id": "c42c9066", "category": "cipher", "status": "rule_found", "submission": "teacher draws the magical story"}
-{"id": "c43b5a13", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$):$"}
+{"id": "c43b5a13", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "||"}
 {"id": "c45529cf", "category": "numeral", "status": "rule_found", "submission": "XLIII"}
 {"id": "c455f908", "category": "cipher", "status": "rule_found", "submission": "turtle creates key"}
 {"id": "c46778ec", "category": "unit_conversion", "status": "rule_found", "submission": "16.934"}
@@ -7389,7 +7389,7 @@
 {"id": "c6961082", "category": "equation_numeric_guess", "status": "hypothesis_formed", "submission": "30"}
 {"id": "c69805fe", "category": "bit_manipulation", "status": "rule_found", "submission": "11001011"}
 {"id": "c69a5a03", "category": "numeral", "status": "rule_found", "submission": "LVII"}
-{"id": "c69b17bf", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": ")^$)"}
+{"id": "c69b17bf", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "?)"}
 {"id": "c6a1ba04", "category": "bit_manipulation", "status": "rule_found", "submission": "10000001"}
 {"id": "c6a5f3f8", "category": "gravity", "status": "rule_found", "submission": "160.302"}
 {"id": "c6aa132c", "category": "unit_conversion", "status": "rule_found", "submission": "69.947"}
@@ -7398,7 +7398,7 @@
 {"id": "c6b21376", "category": "numeral", "status": "rule_found", "submission": "XXXI"}
 {"id": "c6c03357", "category": "gravity", "status": "rule_found", "submission": "15.747"}
 {"id": "c6c3376a", "category": "gravity", "status": "rule_found", "submission": "16.027"}
-{"id": "c6c75305", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`"}
+{"id": "c6c75305", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "//`"}
 {"id": "c6ccffe6", "category": "numeral", "status": "rule_found", "submission": "LXII"}
 {"id": "c6d3c9a4", "category": "gravity", "status": "rule_found", "submission": "66.770"}
 {"id": "c6da25af", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "79"}
@@ -7429,7 +7429,7 @@
 {"id": "c763054a", "category": "equation_numeric_guess", "status": "rule_found", "submission": "85"}
 {"id": "c763ba87", "category": "cipher", "status": "rule_found", "submission": "knight imagines puzzle"}
 {"id": "c7660833", "category": "bit_manipulation", "status": "rule_found", "submission": "01010000"}
-{"id": "c76fc189", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">&!!"}
+{"id": "c76fc189", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "->>"}
 {"id": "c778da87", "category": "numeral", "status": "rule_found", "submission": "LXVIII"}
 {"id": "c77b6f81", "category": "numeral", "status": "rule_found", "submission": "XCII"}
 {"id": "c7844441", "category": "cryptarithm_guess", "status": "rule_found", "submission": ":/$^"}
@@ -7478,7 +7478,7 @@
 {"id": "c8730ea5", "category": "bit_manipulation", "status": "rule_found", "submission": "00101011"}
 {"id": "c87a87ec", "category": "unit_conversion", "status": "rule_found", "submission": "28.063"}
 {"id": "c87ce9ea", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/:(/"}
-{"id": "c87d761a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?"}
+{"id": "c87d761a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "''"}
 {"id": "c885e697", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "48"}
 {"id": "c887d78e", "category": "unit_conversion", "status": "rule_found", "submission": "34.743"}
 {"id": "c88eb75e", "category": "numeral", "status": "rule_found", "submission": "V"}
@@ -7489,7 +7489,7 @@
 {"id": "c8bcb6a5", "category": "cipher", "status": "rule_found", "submission": "the strange mouse discovers"}
 {"id": "c8c3c654", "category": "gravity", "status": "rule_found", "submission": "56.692"}
 {"id": "c8c3eb99", "category": "gravity", "status": "rule_found", "submission": "90.997"}
-{"id": "c8c65001", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01111110"}
+{"id": "c8c65001", "category": "bit_manipulation", "status": "rule_found", "submission": "00010000"}
 {"id": "c8d6d308", "category": "unit_conversion", "status": "rule_found", "submission": "54.898"}
 {"id": "c8e4fac7", "category": "unit_conversion", "status": "rule_found", "submission": "32.771"}
 {"id": "c8eb3ecc", "category": "gravity", "status": "rule_found", "submission": "208.542"}
@@ -7502,7 +7502,7 @@
 {"id": "c91ba3ac", "category": "unit_conversion", "status": "rule_found", "submission": "36.581"}
 {"id": "c922dbb4", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "<&:@"}
 {"id": "c92650e9", "category": "numeral", "status": "rule_found", "submission": "XXXVIII"}
-{"id": "c934ffa1", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "#\"\"#"}
+{"id": "c934ffa1", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "||"}
 {"id": "c93a4fa1", "category": "cipher", "status": "rule_found", "submission": "mouse imagines the wise story"}
 {"id": "c93fdc3a", "category": "cipher", "status": "rule_found", "submission": "king watches door"}
 {"id": "c943ba5b", "category": "cipher", "status": "rule_found", "submission": "the secret hatter sees"}
@@ -7544,7 +7544,7 @@
 {"id": "ca7325ee", "category": "gravity", "status": "rule_found", "submission": "10.018"}
 {"id": "ca7944ee", "category": "cipher", "status": "rule_found", "submission": "king dreams through village"}
 {"id": "ca79b453", "category": "unit_conversion", "status": "rule_found", "submission": "51.686"}
-{"id": "ca85809b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&&%["}
+{"id": "ca85809b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "%%%["}
 {"id": "ca8929f5", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "49"}
 {"id": "ca8d32e6", "category": "bit_manipulation", "status": "rule_found", "submission": "10001100"}
 {"id": "ca9db731", "category": "unit_conversion", "status": "rule_found", "submission": "36.340"}
@@ -7564,7 +7564,7 @@
 {"id": "cb11a232", "category": "bit_manipulation", "status": "rule_found", "submission": "11111111"}
 {"id": "cb1a3a76", "category": "cipher", "status": "rule_found", "submission": "princess found near village"}
 {"id": "cb2035e1", "category": "cipher", "status": "rule_found", "submission": "princess reads mirror"}
-{"id": "cb239867", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10001011"}
+{"id": "cb239867", "category": "bit_manipulation", "status": "rule_found", "submission": "10000011"}
 {"id": "cb288348", "category": "unit_conversion", "status": "rule_found", "submission": "39.997"}
 {"id": "cb2d7718", "category": "numeral", "status": "rule_found", "submission": "LII"}
 {"id": "cb2fdb6b", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "54"}
@@ -7610,12 +7610,12 @@
 {"id": "cc6a45f8", "category": "unit_conversion", "status": "rule_found", "submission": "27.937"}
 {"id": "cc716361", "category": "gravity", "status": "rule_found", "submission": "24.628"}
 {"id": "cc735e46", "category": "equation_numeric_guess", "status": "hypothesis_formed", "submission": "38"}
-{"id": "cc7dd4ae", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00000111"}
+{"id": "cc7dd4ae", "category": "bit_manipulation", "status": "rule_found", "submission": "00000011"}
 {"id": "cc800930", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "131"}
 {"id": "cc812383", "category": "cipher", "status": "rule_found", "submission": "mouse dreams the wise book"}
 {"id": "cc861605", "category": "bit_manipulation", "status": "rule_found", "submission": "00000101"}
-{"id": "cc92d89f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?|\"\""}
-{"id": "cca64860", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "\"!??"}
+{"id": "cc92d89f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(^^("}
+{"id": "cca64860", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "????"}
 {"id": "cca882b8", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!{>)"}
 {"id": "cca9f6af", "category": "gravity", "status": "rule_found", "submission": "78.554"}
 {"id": "ccb53663", "category": "unit_conversion", "status": "rule_found", "submission": "27.232"}
@@ -7669,7 +7669,7 @@
 {"id": "cde9f7ba", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "81"}
 {"id": "cdec898a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">"}
 {"id": "cdfa4933", "category": "numeral", "status": "rule_found", "submission": "XIV"}
-{"id": "ce00ffe4", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11101101"}
+{"id": "ce00ffe4", "category": "bit_manipulation", "status": "rule_found", "submission": "11110001"}
 {"id": "ce017bb0", "category": "cipher", "status": "rule_found", "submission": "the ancient knight explores"}
 {"id": "ce03529d", "category": "cipher", "status": "rule_found", "submission": "cat explores story"}
 {"id": "ce064ad8", "category": "cipher", "status": "rule_found", "submission": "dragon imagines treasure"}
@@ -7708,7 +7708,7 @@
 {"id": "ceeaa3ca", "category": "cipher", "status": "rule_found", "submission": "the mysterious queen dreams"}
 {"id": "cef15a1b", "category": "cipher", "status": "rule_found", "submission": "hatter writes beyond castle"}
 {"id": "cef4c8a9", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "[{##"}
-{"id": "cef50c24", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "`<`/"}
+{"id": "cef50c24", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "?"}
 {"id": "cf06a7ce", "category": "numeral", "status": "rule_found", "submission": "LXXX"}
 {"id": "cf0f56d2", "category": "unit_conversion", "status": "rule_found", "submission": "42.940"}
 {"id": "cf1cca51", "category": "bit_manipulation", "status": "rule_found", "submission": "00000001"}
@@ -7717,7 +7717,7 @@
 {"id": "cf29b8dc", "category": "unit_conversion", "status": "rule_found", "submission": "21.199"}
 {"id": "cf2a4028", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "([&:"}
 {"id": "cf356d18", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "6"}
-{"id": "cf3629fc", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10101100"}
+{"id": "cf3629fc", "category": "bit_manipulation", "status": "rule_found", "submission": "11101000"}
 {"id": "cf447906", "category": "bit_manipulation", "status": "rule_found", "submission": "10000111"}
 {"id": "cf463245", "category": "numeral", "status": "rule_found", "submission": "LVI"}
 {"id": "cf49ae7a", "category": "numeral", "status": "rule_found", "submission": "XCVII"}
@@ -7730,7 +7730,7 @@
 {"id": "cf5b4ab4", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01101100"}
 {"id": "cf684dbe", "category": "gravity", "status": "rule_found", "submission": "68.872"}
 {"id": "cf6dcfce", "category": "numeral", "status": "rule_found", "submission": "LI"}
-{"id": "cf79c10e", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": ">]#>"}
+{"id": "cf79c10e", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "?("}
 {"id": "cf7a503e", "category": "gravity", "status": "rule_found", "submission": "28.157"}
 {"id": "cf821623", "category": "cipher", "status": "rule_found", "submission": "turtle writes door"}
 {"id": "cf8405a9", "category": "unit_conversion", "status": "rule_found", "submission": "19.086"}
@@ -7745,7 +7745,7 @@
 {"id": "cfbef74c", "category": "cipher", "status": "rule_found", "submission": "knight draws castle"}
 {"id": "cfc594f6", "category": "unit_conversion", "status": "rule_found", "submission": "56.137"}
 {"id": "cfc7103b", "category": "unit_conversion", "status": "rule_found", "submission": "29.118"}
-{"id": "cfd312b1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?({?"}
+{"id": "cfd312b1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{&&&"}
 {"id": "cfe3c50f", "category": "numeral", "status": "rule_found", "submission": "LXVIII"}
 {"id": "cfe840b0", "category": "gravity", "status": "rule_found", "submission": "80.385"}
 {"id": "cfe89737", "category": "numeral", "status": "rule_found", "submission": "XCI"}
@@ -7761,7 +7761,7 @@
 {"id": "d01aeeda", "category": "bit_manipulation", "status": "rule_found", "submission": "01101111"}
 {"id": "d01b69aa", "category": "cipher", "status": "rule_found", "submission": "queen studies potion"}
 {"id": "d030b265", "category": "bit_manipulation", "status": "rule_found", "submission": "11000000"}
-{"id": "d03223ca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00011110"}
+{"id": "d03223ca", "category": "bit_manipulation", "status": "rule_found", "submission": "00011100"}
 {"id": "d033513f", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "93"}
 {"id": "d035c02e", "category": "unit_conversion", "status": "rule_found", "submission": "13.665"}
 {"id": "d04a6603", "category": "numeral", "status": "rule_found", "submission": "XXXIV"}
@@ -7804,7 +7804,7 @@
 {"id": "d117113e", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "d129b085", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!>`\""}
 {"id": "d12ac19d", "category": "cipher", "status": "rule_found", "submission": "queen watches above forest"}
-{"id": "d13302ca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111101"}
+{"id": "d13302ca", "category": "bit_manipulation", "status": "rule_found", "submission": "11110101"}
 {"id": "d137bdb0", "category": "cipher", "status": "rule_found", "submission": "knight studies the wise book"}
 {"id": "d13e92ec", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@^!["}
 {"id": "d14923e2", "category": "gravity", "status": "rule_found", "submission": "139.675"}
@@ -7822,7 +7822,7 @@
 {"id": "d1b8c81c", "category": "gravity", "status": "rule_found", "submission": "3.345"}
 {"id": "d1bd7478", "category": "equation_numeric_deduce", "status": "rule_unknown", "submission": "3"}
 {"id": "d1c3ed77", "category": "bit_manipulation", "status": "rule_found", "submission": "11111110"}
-{"id": "d1c6beb0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\\\%'"}
+{"id": "d1c6beb0", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\"}
 {"id": "d1c8d740", "category": "cipher", "status": "rule_found", "submission": "hatter writes the mysterious map"}
 {"id": "d1d0211f", "category": "numeral", "status": "rule_found", "submission": "LXVI"}
 {"id": "d1e79ef8", "category": "cipher", "status": "rule_found", "submission": "the colorful student reads"}
@@ -7877,7 +7877,7 @@
 {"id": "d3461858", "category": "numeral", "status": "rule_found", "submission": "XXIII"}
 {"id": "d3492ebf", "category": "gravity", "status": "rule_found", "submission": "106.100"}
 {"id": "d34ac20d", "category": "unit_conversion", "status": "rule_found", "submission": "15.312"}
-{"id": "d350828e", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "/{\"|"}
+{"id": "d350828e", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "\u2013"}
 {"id": "d352064b", "category": "unit_conversion", "status": "rule_found", "submission": "46.321"}
 {"id": "d3552bf9", "category": "gravity", "status": "rule_found", "submission": "11.020"}
 {"id": "d35b279d", "category": "gravity", "status": "rule_found", "submission": "24.683"}
@@ -7889,7 +7889,7 @@
 {"id": "d3c2eac5", "category": "gravity", "status": "rule_found", "submission": "140.803"}
 {"id": "d3c6596e", "category": "bit_manipulation", "status": "rule_found", "submission": "10111010"}
 {"id": "d3c6f8e4", "category": "cipher", "status": "rule_found", "submission": "alice writes around wonderland"}
-{"id": "d3d30b86", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!?!$"}
+{"id": "d3d30b86", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$$$?"}
 {"id": "d3d630b9", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "d3d82844", "category": "unit_conversion", "status": "rule_found", "submission": "14.787"}
 {"id": "d3daee34", "category": "unit_conversion", "status": "rule_found", "submission": "2.735"}
@@ -7914,7 +7914,7 @@
 {"id": "d4612468", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "d46a570b", "category": "numeral", "status": "rule_found", "submission": "XIV"}
 {"id": "d46df3b0", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "3955"}
-{"id": "d46f3a25", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00011100"}
+{"id": "d46f3a25", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "d480fabc", "category": "numeral", "status": "rule_found", "submission": "XIII"}
 {"id": "d48fd9b2", "category": "numeral", "status": "rule_found", "submission": "XXXIII"}
 {"id": "d490911e", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "139"}
@@ -7999,7 +7999,7 @@
 {"id": "d6e5cd59", "category": "bit_manipulation", "status": "rule_found", "submission": "01101111"}
 {"id": "d6e6f8b5", "category": "bit_manipulation", "status": "rule_found", "submission": "11100001"}
 {"id": "d6ecc2c7", "category": "cipher", "status": "rule_found", "submission": "king found the hidden key"}
-{"id": "d6f18fc8", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "![&"}
+{"id": "d6f18fc8", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "[[[["}
 {"id": "d6f4e854", "category": "bit_manipulation", "status": "rule_found", "submission": "00101110"}
 {"id": "d7032308", "category": "gravity", "status": "rule_found", "submission": "186.395"}
 {"id": "d70beb33", "category": "cipher", "status": "rule_found", "submission": "princess imagines door"}
@@ -8032,15 +8032,15 @@
 {"id": "d7b7fe29", "category": "gravity", "status": "rule_found", "submission": "89.880"}
 {"id": "d7b97d83", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "d7ba9244", "category": "numeral", "status": "rule_found", "submission": "XXI"}
-{"id": "d7bcb4a6", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "\">>|"}
+{"id": "d7bcb4a6", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "\u2013"}
 {"id": "d7c58753", "category": "cipher", "status": "rule_found", "submission": "the hidden dragon follows"}
 {"id": "d7c5be92", "category": "numeral", "status": "rule_found", "submission": "LXIX"}
 {"id": "d7cd3375", "category": "bit_manipulation", "status": "rule_found", "submission": "01101111"}
 {"id": "d7d12d51", "category": "cipher", "status": "rule_found", "submission": "king explores key"}
 {"id": "d7d182c5", "category": "cipher", "status": "rule_found", "submission": "alice sees the hidden story"}
 {"id": "d7d21615", "category": "numeral", "status": "rule_found", "submission": "XIII"}
-{"id": "d7dea2ba", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00000100"}
-{"id": "d7e5414c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#[@["}
+{"id": "d7dea2ba", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
+{"id": "d7e5414c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#[#["}
 {"id": "d7eb5139", "category": "numeral", "status": "rule_found", "submission": "XXV"}
 {"id": "d7ec900e", "category": "gravity", "status": "rule_found", "submission": "28.758"}
 {"id": "d7f56a8c", "category": "cipher", "status": "rule_found", "submission": "king found above castle"}
@@ -8081,7 +8081,7 @@
 {"id": "d8bc44b3", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "31"}
 {"id": "d8cb40ce", "category": "unit_conversion", "status": "rule_found", "submission": "22.784"}
 {"id": "d8d3648f", "category": "bit_manipulation", "status": "rule_found", "submission": "01100100"}
-{"id": "d8d87a89", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#<'?"}
+{"id": "d8d87a89", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!{"}
 {"id": "d8d91d01", "category": "cipher", "status": "rule_found", "submission": "knight creates in mountain"}
 {"id": "d8e070fa", "category": "bit_manipulation", "status": "rule_found", "submission": "11111011"}
 {"id": "d8e57ee5", "category": "numeral", "status": "rule_found", "submission": "XLII"}
@@ -8128,7 +8128,7 @@
 {"id": "d9ce7d0d", "category": "bit_manipulation", "status": "rule_unknown", "submission": "10110111"}
 {"id": "d9d764f9", "category": "gravity", "status": "rule_found", "submission": "11.782"}
 {"id": "d9d85c78", "category": "unit_conversion", "status": "rule_found", "submission": "92.16"}
-{"id": "d9da2a54", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01011001"}
+{"id": "d9da2a54", "category": "bit_manipulation", "status": "rule_found", "submission": "00011001"}
 {"id": "d9e00612", "category": "cipher", "status": "rule_found", "submission": "bird found the bright garden"}
 {"id": "d9e76e9e", "category": "gravity", "status": "rule_found", "submission": "60.651"}
 {"id": "d9f1416e", "category": "cipher", "status": "rule_found", "submission": "dragon follows treasure"}
@@ -8141,7 +8141,7 @@
 {"id": "da13ee5e", "category": "unit_conversion", "status": "rule_found", "submission": "20.456"}
 {"id": "da164301", "category": "unit_conversion", "status": "rule_found", "submission": "26.688"}
 {"id": "da1754e3", "category": "cipher", "status": "rule_found", "submission": "princess draws inside mountain"}
-{"id": "da2998b6", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<(<#"}
+{"id": "da2998b6", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "#"}
 {"id": "da353dee", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|@\"&"}
 {"id": "da38592d", "category": "bit_manipulation", "status": "rule_found", "submission": "01001110"}
 {"id": "da3f727d", "category": "equation_numeric_deduce", "status": "rule_unknown", "submission": "85"}
@@ -8164,7 +8164,7 @@
 {"id": "dabffb8a", "category": "numeral", "status": "rule_found", "submission": "XXX"}
 {"id": "dac75343", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "#@@`"}
 {"id": "dad2fa6c", "category": "gravity", "status": "rule_found", "submission": "166.521"}
-{"id": "dad3bf21", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "`&$["}
+{"id": "dad3bf21", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "????"}
 {"id": "dad73c21", "category": "numeral", "status": "rule_found", "submission": "XLV"}
 {"id": "dadc24d7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[<{"}
 {"id": "dadcd2c7", "category": "numeral", "status": "rule_found", "submission": "V"}
@@ -8172,7 +8172,7 @@
 {"id": "dae576ce", "category": "bit_manipulation", "status": "rule_found", "submission": "01000100"}
 {"id": "dae6dea8", "category": "unit_conversion", "status": "rule_found", "submission": "63.146"}
 {"id": "daf021c5", "category": "gravity", "status": "rule_found", "submission": "9.681"}
-{"id": "daf04fee", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "11111111"}
+{"id": "daf04fee", "category": "bit_manipulation", "status": "rule_found", "submission": "11110101"}
 {"id": "daf87b91", "category": "numeral", "status": "rule_found", "submission": "XXXVI"}
 {"id": "dafd11de", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "??:'"}
 {"id": "dafea26e", "category": "numeral", "status": "rule_found", "submission": "LXVI"}
@@ -8211,7 +8211,7 @@
 {"id": "dbd0e3c9", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "5631"}
 {"id": "dbd0ee35", "category": "numeral", "status": "rule_found", "submission": "LVIII"}
 {"id": "dbd2be34", "category": "cipher", "status": "rule_found", "submission": "bird sees secret"}
-{"id": "dbdbbaa3", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ">#(>"}
+{"id": "dbdbbaa3", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(>>#"}
 {"id": "dbde4396", "category": "gravity", "status": "rule_found", "submission": "95.472"}
 {"id": "dbf2b40f", "category": "bit_manipulation", "status": "rule_found", "submission": "10001101"}
 {"id": "dbf6fb13", "category": "unit_conversion", "status": "rule_found", "submission": "12.380"}
@@ -8221,7 +8221,7 @@
 {"id": "dc10ca9b", "category": "cipher", "status": "rule_found", "submission": "student reads inside garden"}
 {"id": "dc178d1c", "category": "equation_numeric_guess", "status": "rule_found", "submission": "4"}
 {"id": "dc1e89c9", "category": "unit_conversion", "status": "rule_found", "submission": "30.077"}
-{"id": "dc240ebd", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": ">|"}
+{"id": "dc240ebd", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "`"}
 {"id": "dc4632cf", "category": "numeral", "status": "rule_found", "submission": "XLII"}
 {"id": "dc583bdb", "category": "bit_manipulation", "status": "rule_found", "submission": "11101101"}
 {"id": "dc593799", "category": "bit_manipulation", "status": "rule_found", "submission": "10001010"}
@@ -8335,7 +8335,7 @@
 {"id": "dfecf5f5", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{?>{"}
 {"id": "dff2a315", "category": "bit_manipulation", "status": "rule_found", "submission": "10111110"}
 {"id": "dffa1522", "category": "cipher", "status": "rule_found", "submission": "the secret turtle draws"}
-{"id": "e00abbbb", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00000110"}
+{"id": "e00abbbb", "category": "bit_manipulation", "status": "rule_found", "submission": "00000010"}
 {"id": "e01c7e3a", "category": "gravity", "status": "rule_found", "submission": "30.035"}
 {"id": "e01f7a71", "category": "gravity", "status": "rule_found", "submission": "155.899"}
 {"id": "e02a19fe", "category": "unit_conversion", "status": "rule_found", "submission": "10.525"}
@@ -8445,7 +8445,7 @@
 {"id": "e36a0065", "category": "bit_manipulation", "status": "rule_found", "submission": "01110110"}
 {"id": "e36ceeaa", "category": "cipher", "status": "rule_found", "submission": "dragon draws under school"}
 {"id": "e379414c", "category": "cipher", "status": "rule_found", "submission": "bird found the bright map"}
-{"id": "e3890bf7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(^{@"}
+{"id": "e3890bf7", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "(^#^"}
 {"id": "e38c423b", "category": "cryptarithm_guess", "status": "rule_found", "submission": "\"(@\""}
 {"id": "e38d2718", "category": "gravity", "status": "rule_found", "submission": "50.892"}
 {"id": "e38e6518", "category": "cipher", "status": "rule_found", "submission": "king found key"}
@@ -8454,7 +8454,7 @@
 {"id": "e3a17aee", "category": "numeral", "status": "rule_found", "submission": "XLI"}
 {"id": "e3a5f597", "category": "cipher", "status": "rule_found", "submission": "bird chases story"}
 {"id": "e3adf639", "category": "numeral", "status": "rule_found", "submission": "XV"}
-{"id": "e3b06854", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`:`!"}
+{"id": "e3b06854", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "/!:"}
 {"id": "e3b3573a", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "7265"}
 {"id": "e3b511d6", "category": "numeral", "status": "rule_found", "submission": "XLIX"}
 {"id": "e3b5373a", "category": "numeral", "status": "rule_found", "submission": "L"}
@@ -8467,7 +8467,7 @@
 {"id": "e3e70e8e", "category": "gravity", "status": "rule_found", "submission": "60.563"}
 {"id": "e3fbc768", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{%??"}
 {"id": "e3ff3a78", "category": "unit_conversion", "status": "rule_found", "submission": "74.056"}
-{"id": "e401ee4f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[<\">"}
+{"id": "e401ee4f", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "[<>"}
 {"id": "e40635a7", "category": "bit_manipulation", "status": "rule_found", "submission": "10101111"}
 {"id": "e406f8e6", "category": "gravity", "status": "rule_found", "submission": "36.281"}
 {"id": "e4105227", "category": "numeral", "status": "rule_found", "submission": "LXIX"}
@@ -8485,11 +8485,11 @@
 {"id": "e45a4109", "category": "cipher", "status": "rule_found", "submission": "the secret student writes"}
 {"id": "e477385c", "category": "numeral", "status": "rule_found", "submission": "VII"}
 {"id": "e4835530", "category": "bit_manipulation", "status": "rule_found", "submission": "01001010"}
-{"id": "e483e127", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": ":]#:"}
+{"id": "e483e127", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "#''>"}
 {"id": "e48bc40f", "category": "gravity", "status": "rule_found", "submission": "68.482"}
 {"id": "e495b8e7", "category": "bit_manipulation", "status": "rule_found", "submission": "01000111"}
 {"id": "e4ac1777", "category": "cipher", "status": "rule_found", "submission": "the colorful hatter studies"}
-{"id": "e4aeed67", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'\"'{"}
+{"id": "e4aeed67", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "("}
 {"id": "e4af1185", "category": "numeral", "status": "rule_found", "submission": "XCVII"}
 {"id": "e4b61718", "category": "cipher", "status": "rule_found", "submission": "wizard found the silver potion"}
 {"id": "e4b6ce82", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "669"}
@@ -8533,11 +8533,11 @@
 {"id": "e5956ffa", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "821"}
 {"id": "e598c0ba", "category": "numeral", "status": "rule_found", "submission": "LXXXV"}
 {"id": "e5a54a53", "category": "cipher", "status": "rule_found", "submission": "rabbit dreams beyond school"}
-{"id": "e5a5fdef", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01111111"}
+{"id": "e5a5fdef", "category": "bit_manipulation", "status": "rule_found", "submission": "11001011"}
 {"id": "e5ae10ea", "category": "unit_conversion", "status": "rule_found", "submission": "30.704"}
 {"id": "e5ae7b47", "category": "bit_manipulation", "status": "rule_found", "submission": "00000000"}
 {"id": "e5b3f73b", "category": "bit_manipulation", "status": "rule_found", "submission": "10111011"}
-{"id": "e5b65a4c", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "|%#)"}
+{"id": "e5b65a4c", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "``#"}
 {"id": "e5bb9b26", "category": "bit_manipulation", "status": "rule_found", "submission": "11110001"}
 {"id": "e5bebe50", "category": "gravity", "status": "rule_found", "submission": "19.593"}
 {"id": "e5d0d497", "category": "bit_manipulation", "status": "rule_found", "submission": "01101101"}
@@ -8555,7 +8555,7 @@
 {"id": "e61c8872", "category": "unit_conversion", "status": "rule_found", "submission": "16.133"}
 {"id": "e62041e4", "category": "gravity", "status": "rule_found", "submission": "32.739"}
 {"id": "e620b293", "category": "gravity", "status": "rule_found", "submission": "9.223"}
-{"id": "e625f5a7", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "01010101"}
+{"id": "e625f5a7", "category": "bit_manipulation", "status": "rule_found", "submission": "00100101"}
 {"id": "e62b6ae9", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`!^<"}
 {"id": "e634344a", "category": "gravity", "status": "rule_found", "submission": "45.518"}
 {"id": "e641791f", "category": "bit_manipulation", "status": "rule_found", "submission": "00010001"}
@@ -8569,7 +8569,7 @@
 {"id": "e676b5ed", "category": "cipher", "status": "rule_found", "submission": "turtle reads around island"}
 {"id": "e67cbe88", "category": "bit_manipulation", "status": "rule_found", "submission": "11010111"}
 {"id": "e6a0585e", "category": "numeral", "status": "rule_found", "submission": "LXXVI"}
-{"id": "e6af1658", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ")]]["}
+{"id": "e6af1658", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "/)"}
 {"id": "e6af1a6e", "category": "numeral", "status": "rule_found", "submission": "XVII"}
 {"id": "e6af8e6f", "category": "bit_manipulation", "status": "rule_found", "submission": "00010001"}
 {"id": "e6b04620", "category": "numeral", "status": "rule_found", "submission": "LXX"}
@@ -8600,7 +8600,7 @@
 {"id": "e7c4366c", "category": "numeral", "status": "rule_found", "submission": "XCVIII"}
 {"id": "e7c4abdb", "category": "unit_conversion", "status": "rule_found", "submission": "6.544"}
 {"id": "e7c7010f", "category": "cipher", "status": "rule_found", "submission": "student writes story"}
-{"id": "e7c7486e", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11100111"}
+{"id": "e7c7486e", "category": "bit_manipulation", "status": "rule_found", "submission": "10000111"}
 {"id": "e7c970eb", "category": "gravity", "status": "rule_found", "submission": "38.291"}
 {"id": "e7cf0394", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "9783"}
 {"id": "e7ddff5c", "category": "unit_conversion", "status": "rule_found", "submission": "13.272"}
@@ -8611,7 +8611,7 @@
 {"id": "e80d8872", "category": "bit_manipulation", "status": "rule_found", "submission": "00000111"}
 {"id": "e810591c", "category": "bit_manipulation", "status": "rule_found", "submission": "01110110"}
 {"id": "e818def8", "category": "bit_manipulation", "status": "rule_found", "submission": "10101010"}
-{"id": "e8218e9d", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11110001"}
+{"id": "e8218e9d", "category": "bit_manipulation", "status": "rule_found", "submission": "01000001"}
 {"id": "e821a3ca", "category": "bit_manipulation", "status": "rule_unknown", "submission": "00111111"}
 {"id": "e821b39e", "category": "numeral", "status": "rule_found", "submission": "XLVIII"}
 {"id": "e82ed6be", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$\"$/"}
@@ -8671,7 +8671,7 @@
 {"id": "e9a84dd6", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "771"}
 {"id": "e9a9b51f", "category": "bit_manipulation", "status": "rule_found", "submission": "00110001"}
 {"id": "e9a9f047", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<<)\\"}
-{"id": "e9aece37", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\"\"(("}
+{"id": "e9aece37", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?(?#"}
 {"id": "e9afa4a0", "category": "equation_numeric_deduce", "status": "rule_unknown", "submission": "\u2013"}
 {"id": "e9b69bf8", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "15"}
 {"id": "e9d0e60e", "category": "cipher", "status": "rule_found", "submission": "dragon imagines the golden treasure"}
@@ -8683,11 +8683,11 @@
 {"id": "e9ed78f7", "category": "gravity", "status": "rule_found", "submission": "16.391"}
 {"id": "e9f338b7", "category": "gravity", "status": "rule_found", "submission": "36.514"}
 {"id": "e9f53408", "category": "bit_manipulation", "status": "rule_found", "submission": "11111111"}
-{"id": "e9f8559a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!'!\""}
+{"id": "e9f8559a", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!{!{"}
 {"id": "e9fc1822", "category": "numeral", "status": "rule_found", "submission": "LVIII"}
 {"id": "ea04ed35", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "||$&"}
 {"id": "ea0deb13", "category": "bit_manipulation", "status": "rule_found", "submission": "01110100"}
-{"id": "ea10e59c", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01101010"}
+{"id": "ea10e59c", "category": "bit_manipulation", "status": "rule_found", "submission": "00101010"}
 {"id": "ea1c5fd9", "category": "gravity", "status": "rule_found", "submission": "16.445"}
 {"id": "ea23402d", "category": "numeral", "status": "rule_found", "submission": "LXVIII"}
 {"id": "ea279733", "category": "gravity", "status": "rule_found", "submission": "9.316"}
@@ -8791,7 +8791,7 @@
 {"id": "ec897854", "category": "unit_conversion", "status": "rule_found", "submission": "13.553"}
 {"id": "ec8b4875", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|@<!"}
 {"id": "ec8e6754", "category": "gravity", "status": "rule_found", "submission": "95.781"}
-{"id": "ec92f091", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "![/["}
+{"id": "ec92f091", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "</"}
 {"id": "ec95e6e7", "category": "cipher", "status": "rule_found", "submission": "hatter imagines treasure"}
 {"id": "ec9ccba4", "category": "numeral", "status": "rule_found", "submission": "XCIX"}
 {"id": "eca3925a", "category": "gravity", "status": "rule_found", "submission": "44.066"}
@@ -8988,7 +8988,7 @@
 {"id": "f278c735", "category": "unit_conversion", "status": "rule_found", "submission": "56.627"}
 {"id": "f28681ad", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "4314"}
 {"id": "f290228c", "category": "bit_manipulation", "status": "rule_found", "submission": "11110100"}
-{"id": "f29193ea", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\>\"^"}
+{"id": "f29193ea", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "@@\"@"}
 {"id": "f297547e", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")))^"}
 {"id": "f299569f", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "7992"}
 {"id": "f2a167e5", "category": "bit_manipulation", "status": "rule_found", "submission": "10101110"}
@@ -9038,7 +9038,7 @@
 {"id": "f3c73290", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "!&[>"}
 {"id": "f3ca35e2", "category": "unit_conversion", "status": "rule_found", "submission": "18.212"}
 {"id": "f3cb45f3", "category": "cipher", "status": "rule_found", "submission": "knight writes the ancient message"}
-{"id": "f3cc989a", "category": "bit_manipulation", "status": "rule_unknown", "submission": "01100000"}
+{"id": "f3cc989a", "category": "bit_manipulation", "status": "rule_found", "submission": "01000000"}
 {"id": "f3cdeb29", "category": "bit_manipulation", "status": "rule_found", "submission": "01101110"}
 {"id": "f3ce6fa4", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'<\"\""}
 {"id": "f3cecf2f", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "031"}
@@ -9091,8 +9091,8 @@
 {"id": "f507b7f1", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "11011100"}
 {"id": "f5082693", "category": "bit_manipulation", "status": "rule_found", "submission": "11110011"}
 {"id": "f508886a", "category": "numeral", "status": "rule_found", "submission": "II"}
-{"id": "f5126d48", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "/@$:"}
-{"id": "f519ace9", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "\"'\"("}
+{"id": "f5126d48", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "((:"}
+{"id": "f519ace9", "category": "cryptarithm_guess", "status": "hypothesis_formed", "submission": "%)("}
 {"id": "f52edbc1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "'?"}
 {"id": "f53719ce", "category": "unit_conversion", "status": "rule_found", "submission": "27.371"}
 {"id": "f557284b", "category": "bit_manipulation", "status": "rule_found", "submission": "10101111"}
@@ -9125,7 +9125,7 @@
 {"id": "f611045a", "category": "gravity", "status": "rule_found", "submission": "22.377"}
 {"id": "f61f3d46", "category": "gravity", "status": "rule_found", "submission": "63.218"}
 {"id": "f622a8c3", "category": "unit_conversion", "status": "rule_found", "submission": "46.632"}
-{"id": "f624f57c", "category": "cryptarithm_deduce", "status": "hypothesis_formed", "submission": "$@$("}
+{"id": "f624f57c", "category": "cryptarithm_deduce", "status": "rule_found", "submission": "["}
 {"id": "f62bea45", "category": "numeral", "status": "rule_found", "submission": "III"}
 {"id": "f62c1fa3", "category": "bit_manipulation", "status": "rule_found", "submission": "00110110"}
 {"id": "f639a4f1", "category": "unit_conversion", "status": "rule_found", "submission": "62.688"}
@@ -9178,7 +9178,7 @@
 {"id": "f75f4753", "category": "unit_conversion", "status": "rule_found", "submission": "25.653"}
 {"id": "f77a4bde", "category": "cipher", "status": "rule_found", "submission": "the hidden alice explores"}
 {"id": "f78227f1", "category": "gravity", "status": "rule_found", "submission": "5.548"}
-{"id": "f7828fc1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$\"{/"}
+{"id": "f7828fc1", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`^@^"}
 {"id": "f79f80f8", "category": "numeral", "status": "rule_found", "submission": "XCII"}
 {"id": "f7a5cacd", "category": "cipher", "status": "rule_found", "submission": "hatter sees in village"}
 {"id": "f7a78457", "category": "numeral", "status": "rule_found", "submission": "III"}
@@ -9225,7 +9225,7 @@
 {"id": "f8f4c3b4", "category": "bit_manipulation", "status": "hypothesis_formed", "submission": "10101101"}
 {"id": "f8f50a29", "category": "gravity", "status": "rule_found", "submission": "51.168"}
 {"id": "f8fc43d2", "category": "bit_manipulation", "status": "rule_found", "submission": "11100100"}
-{"id": "f901d1cc", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "&#\"`"}
+{"id": "f901d1cc", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "`"}
 {"id": "f907b099", "category": "gravity", "status": "rule_found", "submission": "41.522"}
 {"id": "f90aff89", "category": "unit_conversion", "status": "rule_found", "submission": "18.115"}
 {"id": "f9103e02", "category": "unit_conversion", "status": "rule_found", "submission": "52.519"}
@@ -9244,7 +9244,7 @@
 {"id": "f964eb0e", "category": "numeral", "status": "rule_found", "submission": "XXIII"}
 {"id": "f96e1e6e", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "041"}
 {"id": "f971f8dd", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "54"}
-{"id": "f9799a68", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": ":^?\\"}
+{"id": "f9799a68", "category": "cryptarithm_guess", "status": "rule_unknown", "submission": "?\\:^"}
 {"id": "f97bfcd3", "category": "numeral", "status": "rule_found", "submission": "LXXXV"}
 {"id": "f98554f8", "category": "unit_conversion", "status": "rule_found", "submission": "43.563"}
 {"id": "f987326d", "category": "gravity", "status": "rule_found", "submission": "41.017"}
@@ -9282,7 +9282,7 @@
 {"id": "fa67da07", "category": "bit_manipulation", "status": "rule_found", "submission": "11101011"}
 {"id": "fa6bd888", "category": "unit_conversion", "status": "rule_found", "submission": "27.869"}
 {"id": "fa6df7a1", "category": "cipher", "status": "rule_found", "submission": "knight follows in garden"}
-{"id": "fa6f754d", "category": "bit_manipulation", "status": "rule_unknown", "submission": "11111000"}
+{"id": "fa6f754d", "category": "bit_manipulation", "status": "rule_found", "submission": "11000000"}
 {"id": "fa714b83", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^{#{"}
 {"id": "fa7426d3", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "65"}
 {"id": "fa75d325", "category": "numeral", "status": "rule_found", "submission": "LXXXIV"}
@@ -9306,7 +9306,7 @@
 {"id": "fae0c63b", "category": "numeral", "status": "rule_found", "submission": "LXXXVII"}
 {"id": "fae0f471", "category": "cipher", "status": "rule_found", "submission": "the bright rabbit reads"}
 {"id": "fae24ad1", "category": "unit_conversion", "status": "rule_found", "submission": "64.061"}
-{"id": "fae3ee40", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "<#&|"}
+{"id": "fae3ee40", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|/'"}
 {"id": "faf1121c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\")@["}
 {"id": "faf4865b", "category": "numeral", "status": "rule_found", "submission": "LXVII"}
 {"id": "faf60df9", "category": "unit_conversion", "status": "rule_found", "submission": "23.262"}
@@ -9319,7 +9319,7 @@
 {"id": "fb23edcb", "category": "numeral", "status": "rule_found", "submission": "LXIX"}
 {"id": "fb37f51d", "category": "gravity", "status": "rule_found", "submission": "54.211"}
 {"id": "fb3f7b77", "category": "equation_numeric_deduce", "status": "rule_unknown", "submission": "-62"}
-{"id": "fb440865", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{`<{"}
+{"id": "fb440865", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "^\""}
 {"id": "fb4bc935", "category": "equation_numeric_guess", "status": "rule_unknown", "submission": "39"}
 {"id": "fb5a7b9e", "category": "bit_manipulation", "status": "rule_found", "submission": "11111010"}
 {"id": "fb5b3034", "category": "unit_conversion", "status": "rule_found", "submission": "25.157"}
@@ -9360,7 +9360,7 @@
 {"id": "fc759a1a", "category": "equation_numeric_deduce", "status": "rule_unknown", "submission": "181"}
 {"id": "fc799f0a", "category": "equation_numeric_deduce", "status": "rule_found", "submission": "021"}
 {"id": "fc7d8708", "category": "cipher", "status": "rule_found", "submission": "the mysterious mouse creates"}
-{"id": "fc7e4f9b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "$#)^"}
+{"id": "fc7e4f9b", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": ")$"}
 {"id": "fc7e53c7", "category": "equation_numeric_deduce", "status": "hypothesis_formed", "submission": "-42"}
 {"id": "fc800721", "category": "numeral", "status": "rule_found", "submission": "XLVII"}
 {"id": "fc83f7b4", "category": "numeral", "status": "rule_found", "submission": "VII"}
@@ -9413,7 +9413,7 @@
 {"id": "fdada8cd", "category": "numeral", "status": "rule_found", "submission": "XXIII"}
 {"id": "fdae34f8", "category": "gravity", "status": "rule_found", "submission": "189.737"}
 {"id": "fdb8ef71", "category": "unit_conversion", "status": "rule_found", "submission": "86.814"}
-{"id": "fdbdf50c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "|\\?|"}
+{"id": "fdbdf50c", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "?%"}
 {"id": "fdc2741a", "category": "numeral", "status": "rule_found", "submission": "LXXXVIII"}
 {"id": "fdc51c5c", "category": "gravity", "status": "rule_found", "submission": "21.956"}
 {"id": "fdcf8451", "category": "gravity", "status": "rule_found", "submission": "131.781"}
@@ -9432,7 +9432,7 @@
 {"id": "fe6c17ab", "category": "numeral", "status": "rule_found", "submission": "XCV"}
 {"id": "fe6d24f4", "category": "gravity", "status": "rule_found", "submission": "14.010"}
 {"id": "fe6d3aa3", "category": "bit_manipulation", "status": "rule_found", "submission": "10100010"}
-{"id": "fe6da79d", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "{"}
+{"id": "fe6da79d", "category": "cryptarithm_deduce", "status": "rule_unknown", "submission": "\\:{"}
 {"id": "fe6eaa3e", "category": "gravity", "status": "rule_found", "submission": "61.383"}
 {"id": "fe6fb7b4", "category": "unit_conversion", "status": "rule_found", "submission": "88.565"}
 {"id": "fe74312a", "category": "numeral", "status": "rule_found", "submission": "XC"}

@@ -1,67 +1,83 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【?>#">】 = 【{|】
   input: 【?】【>】【#】【"】【>】
-  left:【?】【>】
+  left: 【?】【>】
   operator: 【#】
-  right:【"】【>】
+  right: 【"】【>】
   output: 【{】【|】
   concatenation: 【?】【>】【"】【>】 mismatch
   reverse concatenation: 【"】【>】【?】【>】 mismatch
-  operator: 【#】unknown
 
 【/|#(|】 = 【"|】
   input: 【/】【|】【#】【(】【|】
-  left:【/】【|】
+  left: 【/】【|】
   operator: 【#】
-  right:【(】【|】
+  right: 【(】【|】
   output: 【"】【|】
   concatenation: 【/】【|】【(】【|】 mismatch
   reverse concatenation: 【(】【|】【/】【|】 mismatch
-  operator: 【#】unknown
 
 【<"[}!】 = 【((>】
   input: 【<】【"】【[】【}】【!】
-  left:【<】【"】
+  left: 【<】【"】
   operator: 【[】
-  right:【}】【!】
+  right: 【}】【!】
   output: 【(】【(】【>】
   concatenation: 【<】【"】【}】【!】 mismatch
   reverse concatenation: 【}】【!】【<】【"】 mismatch
-  operator: 【[】unknown
 
 【}":>/】 = 【!//|】
   input: 【}】【"】【:】【>】【/】
-  left:【}】【"】
+  left: 【}】【"】
   operator: 【:】
-  right:【>】【/】
+  right: 【>】【/】
   output: 【!】【/】【/】【|】
   concatenation: 【}】【"】【>】【/】 mismatch
   reverse concatenation: 【>】【/】【}】【"】 mismatch
-  operator: 【:】unknown
 
 【!>["|】 = 【>>】
   input: 【!】【>】【[】【"】【|】
-  left:【!】【>】
+  left: 【!】【>】
   operator: 【[】
-  right:【"】【|】
+  right: 【"】【|】
   output: 【>】【>】
   concatenation: 【!】【>】【"】【|】 mismatch
   reverse concatenation: 【"】【|】【!】【>】 mismatch
-  operator: 【[】unknown
 
-Question【/{:"|】
+Symbol-to-digit mapping
+  【!】 = 2
+  【"】 = 5
+  【(】 = 1
+  【/】 = 6
+  【<】 = 8
+  【>】 = 7
+  【?】 = 9
+  【{】 = 4
+  【|】 = 0
+  【}】 = 3
+
+Operator assignments
+  【#】 = abs_diff
+  【:】 = mul
+  【[】 = add
+
+Verifying on examples
+  【?>#">】 = 【{|】  =>  |97 - 57| = 40
+  【/|#(|】 = 【"|】  =>  |60 - 10| = 50
+  【<"[}!】 = 【((>】  =>  85 + 32 = 117
+  【}":>/】 = 【!//|】  =>  35 * 76 = 2660
+  【!>["|】 = 【>>】  =>  27 + 50 = 77
+
+Question
   input: 【/】【{】【:】【"】【|】
-  left:【/】【{】
-  operator:【:】
-  right:【"】【|】
+  left: 【/】【{】
+  operator: 【:】
+  right: 【"】【|】
 
-The question operator is 【:】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【/】【{】, 【"】【|】) = 【/】【{】【"】【|】
-  output: 【/{"|】-> 【{/{"|}】
+  mul(64, 50) = 64 * 50 = 3200
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{/{"|}
+The answer in \boxed{–} is \boxed{}!||}

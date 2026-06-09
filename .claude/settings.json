@@ -1,109 +1,13 @@
 {
-    "env": {"BASH_MAX_OUTPUT_LENGTH": "100000", "BASH_DEFAULT_TIMEOUT_MS": "2000000", "CLAUDE_CODE_NOTIFY": "simple"},
-    "includeCoAuthoredBy": false,
-    "permissions": {
-        "allow": [
-            "Read(//tmp/claude/tasks/**)",
-            "mcp__puppeteer__puppeteer_navigate",
-            "mcp__puppeteer__puppeteer_screenshot",
-            "mcp__puppeteer__puppeteer_click",
-            "mcp__puppeteer__puppeteer_fill",
-            "mcp__puppeteer__puppeteer_evaluate",
-            "mcp__puppeteer__puppeteer_select",
-            "mcp__puppeteer__puppeteer_hover",
-            "WebFetch",
-            "Bash(find:*)",
-            "Bash(grep:*)",
-            "Bash(rg:*)",
-            "Bash(ls:*)",
-            "Bash(cat:*)",
-            "Bash(lsof:*)",
-            "Bash(curl:*)"
-        ],
-        "deny": []
-    },
-    "enableAllProjectMcpServers": true,
-    "enabledMcpjsonServers": ["puppeteer"],
-    "hooks": {
-        "UserPromptSubmit": [
-            {
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            }
-        ],
-        "PreToolUse": [
-            {
-                "matcher": "WebFetch",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            },
-            {
-                "matcher": "Bash",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            }
-        ],
-        "PostToolUse": [
-            {
-                "matcher": "Bash",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            },
-            {
-                "matcher": "Edit",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            },
-            {
-                "matcher": "Write",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            }
-        ],
-        "Notification": [
-            {
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py",
-                        "async": true
-                    }
-                ]
-            }
-        ],
-        "Stop": [
-            {
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "python3 $CLAUDE_PROJECT_DIR/.claude/hooks/process_hooks.py"
-                    }
-                ]
-            }
-        ]
-    }
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://api.minimax.io/anthropic",
+    "ANTHROPIC_AUTH_TOKEN": "sk-cp-Msq1egdNwYCfmYAYIvxHLA2sNuPMvR0a0QzPnhxh17X6wxPt6IxpFCZ23lzr7gLWdAJ8T_XxFaFz-YQ1qM4jJznC62smAA-34Ea1P1bZ6HSEBqsgFKNtlX8",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": 1,
+    "ANTHROPIC_MODEL": "MiniMax-M3",
+    "ANTHROPIC_SMALL_FAST_MODEL": "MiniMax-M3",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "MiniMax-M3",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "MiniMax-M3",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "MiniMax-M3"
+  }
 }

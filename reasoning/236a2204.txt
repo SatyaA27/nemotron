@@ -1,57 +1,73 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【&)'%&】 = 【%<]`】
   input: 【&】【)】【'】【%】【&】
-  left:【&】【)】
+  left: 【&】【)】
   operator: 【'】
-  right:【%】【&】
+  right: 【%】【&】
   output: 【%】【<】【]】【`】
   concatenation: 【&】【)】【%】【&】 mismatch
   reverse concatenation: 【%】【&】【&】【)】 mismatch
-  operator: 【'】unknown
 
 【|>*^<】 = 【]>】
   input: 【|】【>】【*】【^】【<】
-  left:【|】【>】
+  left: 【|】【>】
   operator: 【*】
-  right:【^】【<】
+  right: 【^】【<】
   output: 【]】【>】
   concatenation: 【|】【>】【^】【<】 mismatch
   reverse concatenation: 【^】【<】【|】【>】 mismatch
-  operator: 【*】unknown
 
 【%)*{<】 = 【))】
   input: 【%】【)】【*】【{】【<】
-  left:【%】【)】
+  left: 【%】【)】
   operator: 【*】
-  right:【{】【<】
+  right: 【{】【<】
   output: 【)】【)】
   concatenation: 【%】【)】【{】【<】 mismatch
   reverse concatenation: 【{】【<】【%】【)】 mismatch
-  operator: 【*】unknown
 
 【|&"^>】 = 【^】
   input: 【|】【&】【"】【^】【>】
-  left:【|】【&】
+  left: 【|】【&】
   operator: 【"】
-  right:【^】【>】
+  right: 【^】【>】
   output: 【^】
   concatenation: 【|】【&】【^】【>】 mismatch
   reverse concatenation: 【^】【>】【|】【&】 mismatch
-  operator: 【"】unknown
 
-Question【{{*])】
+Symbol-to-digit mapping
+  【%】 = 1
+  【&】 = 1
+  【)】 = 1
+  【<】 = 1
+  【>】 = 0
+  【]】 = 1
+  【^】 = 0
+  【`】 = 1
+  【{】 = 0
+  【|】 = 1
+
+Operator assignments
+  【"】 = mul
+  【'】 = concat
+  【*】 = mul
+
+Verifying on examples
+  【&)'%&】 = 【%<]`】  =>  concat(11, 11) = 1111
+  【|>*^<】 = 【]>】  =>  10 * 1 = 10
+  【%)*{<】 = 【))】  =>  11 * 1 = 11
+  【|&"^>】 = 【^】  =>  11 * 0 = 0
+
+Question
   input: 【{】【{】【*】【]】【)】
-  left:【{】【{】
-  operator:【*】
-  right:【]】【)】
+  left: 【{】【{】
+  operator: 【*】
+  right: 【]】【)】
 
-The question operator is 【*】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【{】【{】, 【]】【)】) = 【{】【{】【]】【)】
-  output: 【{{])】-> 【{{{])}】
+  mul(0, 11) = 0 * 11 = 0
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{{{])}
+The answer in \boxed{–} is \boxed{>}

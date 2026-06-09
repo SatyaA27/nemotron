@@ -1,67 +1,81 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【^]-))】 = 【@】
   input: 【^】【]】【-】【)】【)】
-  left:【^】【]】
+  left: 【^】【]】
   operator: 【-】
-  right:【)】【)】
+  right: 【)】【)】
   output: 【@】
   concatenation: 【^】【]】【)】【)】 mismatch
   reverse concatenation: 【)】【)】【^】【]】 mismatch
-  operator: 【-】unknown
 
 【]>+]&】 = 【^>&】
   input: 【]】【>】【+】【]】【&】
-  left:【]】【>】
+  left: 【]】【>】
   operator: 【+】
-  right:【]】【&】
+  right: 【]】【&】
   output: 【^】【>】【&】
   concatenation: 【]】【>】【]】【&】 mismatch
   reverse concatenation: 【]】【&】【]】【>】 mismatch
-  operator: 【+】unknown
 
 【##-&:】 = 【[^】
   input: 【#】【#】【-】【&】【:】
-  left:【#】【#】
+  left: 【#】【#】
   operator: 【-】
-  right:【&】【:】
+  right: 【&】【:】
   output: 【[】【^】
   concatenation: 【#】【#】【&】【:】 mismatch
   reverse concatenation: 【&】【:】【#】【#】 mismatch
-  operator: 【-】unknown
 
 【^#+:^】 = 【^>>】
   input: 【^】【#】【+】【:】【^】
-  left:【^】【#】
+  left: 【^】【#】
   operator: 【+】
-  right:【:】【^】
+  right: 【:】【^】
   output: 【^】【>】【>】
   concatenation: 【^】【#】【:】【^】 mismatch
   reverse concatenation: 【:】【^】【^】【#】 mismatch
-  operator: 【+】unknown
 
 【#:+[@】 = 【^[]】
   input: 【#】【:】【+】【[】【@】
-  left:【#】【:】
+  left: 【#】【:】
   operator: 【+】
-  right:【[】【@】
+  right: 【[】【@】
   output: 【^】【[】【]】
   concatenation: 【#】【:】【[】【@】 mismatch
   reverse concatenation: 【[】【@】【#】【:】 mismatch
-  operator: 【+】unknown
 
-Question【:^-&@】
+Symbol-to-digit mapping
+  【#】 = 9
+  【&】 = 5
+  【)】 = 2
+  【:】 = 8
+  【>】 = 0
+  【@】 = 7
+  【[】 = 4
+  【]】 = 5
+  【^】 = 1
+
+Operator assignments
+  【+】 = add
+  【-】 = abs_diff
+
+Verifying on examples
+  【^]-))】 = 【@】  =>  |15 - 22| = 7
+  【]>+]&】 = 【^>&】  =>  50 + 55 = 105
+  【##-&:】 = 【[^】  =>  |99 - 58| = 41
+  【^#+:^】 = 【^>>】  =>  19 + 81 = 100
+  【#:+[@】 = 【^[]】  =>  98 + 47 = 145
+
+Question
   input: 【:】【^】【-】【&】【@】
-  left:【:】【^】
-  operator:【-】
-  right:【&】【@】
+  left: 【:】【^】
+  operator: 【-】
+  right: 【&】【@】
 
-The question operator is 【-】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【:】【^】, 【&】【@】) = 【:】【^】【&】【@】
-  output: 【:^&@】-> 【{:^&@}】
+  abs_diff(81, 57) = |81 - 57| = 24
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{:^&@}
+The answer in \boxed{–} is \boxed{)[}

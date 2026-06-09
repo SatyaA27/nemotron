@@ -1,57 +1,71 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【<<-}}】 = 【::】
   input: 【<】【<】【-】【}】【}】
-  left:【<】【<】
+  left: 【<】【<】
   operator: 【-】
-  right:【}】【}】
+  right: 【}】【}】
   output: 【:】【:】
   concatenation: 【<】【<】【}】【}】 mismatch
   reverse concatenation: 【}】【}】【<】【<】 mismatch
-  operator: 【-】unknown
 
 【#@-}#】 = 【{#】
   input: 【#】【@】【-】【}】【#】
-  left:【#】【@】
+  left: 【#】【@】
   operator: 【-】
-  right:【}】【#】
+  right: 【}】【#】
   output: 【{】【#】
   concatenation: 【#】【@】【}】【#】 mismatch
   reverse concatenation: 【}】【#】【#】【@】 mismatch
-  operator: 【-】unknown
 
 【{:-##】 = 【}\】
   input: 【{】【:】【-】【#】【#】
-  left:【{】【:】
+  left: 【{】【:】
   operator: 【-】
-  right:【#】【#】
+  right: 【#】【#】
   output: 【}】【\】
   concatenation: 【{】【:】【#】【#】 mismatch
   reverse concatenation: 【#】【#】【{】【:】 mismatch
-  operator: 【-】unknown
 
 【\"-<^】 = 【^:】
   input: 【\】【"】【-】【<】【^】
-  left:【\】【"】
+  left: 【\】【"】
   operator: 【-】
-  right:【<】【^】
+  right: 【<】【^】
   output: 【^】【:】
   concatenation: 【\】【"】【<】【^】 mismatch
   reverse concatenation: 【<】【^】【\】【"】 mismatch
-  operator: 【-】unknown
 
-Question【#:*#\】
+Symbol-to-digit mapping
+  【"】 = 8
+  【#】 = 5
+  【:】 = 6
+  【<】 = 7
+  【@】 = 0
+  【\】 = 9
+  【^】 = 2
+  【{】 = 3
+  【}】 = 1
+
+Operator assignments
+  【*】 = add
+  【-】 = abs_diff
+
+Verifying on examples
+  【<<-}}】 = 【::】  =>  |77 - 11| = 66
+  【#@-}#】 = 【{#】  =>  |50 - 15| = 35
+  【{:-##】 = 【}\】  =>  |36 - 55| = 19
+  【\"-<^】 = 【^:】  =>  |98 - 72| = 26
+
+Question
   input: 【#】【:】【*】【#】【\】
-  left:【#】【:】
-  operator:【*】
-  right:【#】【\】
+  left: 【#】【:】
+  operator: 【*】
+  right: 【#】【\】
 
-The question operator is 【*】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【#】【:】, 【#】【\】) = 【#】【:】【#】【\】
-  output: 【#:#\】-> 【{#:#\}】
+  add(56, 59) = 56 + 59 = 115
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{#:#\}
+The answer in \boxed{–} is \boxed{}}#}

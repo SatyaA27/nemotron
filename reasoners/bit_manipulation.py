@@ -16,6 +16,7 @@ N_BITS = 8
 SYM_FAMILIES = ("XOR", "OR", "AND")
 ASYM_FAMILIES = ("AND-NOT", "XOR-NOT", "OR-NOT")
 PAIR_FAMILIES = SYM_FAMILIES + ASYM_FAMILIES
+TERNARY_FAMILIES = ("CH", "MAJ")
 UNARY_FAMILIES = ("I", "NOT")
 CONSTANT_FAMILIES = ("0", "1")
 DEFAULT_FAMILY: RuleFamily = "DEFAULT"
@@ -29,6 +30,8 @@ SECTION_ORDER = (
     "AND-NOT",
     "OR-NOT",
     "XOR-NOT",
+    "CH",
+    "MAJ",
 )
 
 # Map section names to their constituent family codes.
@@ -56,6 +59,8 @@ RuleFamily = Literal[
     "AND-NOT",
     "XOR-NOT",
     "OR-NOT",
+    "CH",
+    "MAJ",
     "DEFAULT",
 ]
 
@@ -124,6 +129,17 @@ def _evaluate_binary(a: str, b: str, family: str) -> str:
     raise ValueError(f"Unsupported family {family}")
 
 
+def _evaluate_ternary(a: str, b: str, c: str, family: str) -> str:
+    if family == "CH":
+        # choice(a, b, c) = (a & b) | (~a & c) — pick b where a is 1, else c
+        return b if a == "1" else c
+    if family == "MAJ":
+        # majority(a, b, c) = 1 if at least two of three are 1
+        cnt = (1 if a == "1" else 0) + (1 if b == "1" else 0) + (1 if c == "1" else 0)
+        return "1" if cnt >= 2 else "0"
+    raise ValueError(f"Unsupported ternary family {family}")
+
+
 def _apply_family(
     a_bits: str, b_bits: str, family: str, invert_second: bool = False
 ) -> str:
@@ -131,6 +147,13 @@ def _apply_family(
     out = []
     for x, y in zip(a_bits, b_eff):
         out.append(_evaluate_binary(x, y, family))
+    return "".join(out)
+
+
+def _apply_ternary(a_bits: str, b_bits: str, c_bits: str, family: str) -> str:
+    out = []
+    for i in range(N_BITS):
+        out.append(_evaluate_ternary(a_bits[i], b_bits[i], c_bits[i], family))
     return "".join(out)
 
 
@@ -254,8 +277,12 @@ def _lr_from_matches(
     """
     all_left_runs = _find_all_left_runs(all_matches)
     all_right_runs = _find_all_right_runs(all_matches)
-    left_run = max(all_left_runs, key=lambda t: len(t[0])) if all_left_runs else ([], None)
-    right_run = max(all_right_runs, key=lambda t: len(t[0])) if all_right_runs else ([], None)
+    left_run = (
+        max(all_left_runs, key=lambda t: len(t[0])) if all_left_runs else ([], None)
+    )
+    right_run = (
+        max(all_right_runs, key=lambda t: len(t[0])) if all_right_runs else ([], None)
+    )
 
     left_lines = (
         [_format_list(chain, failed=failed) for chain, failed in all_left_runs]
@@ -379,6 +406,316 @@ def _emit_apply(
     lines.append("")
     lines.append("I will now return the answer in \\boxed{}")
     lines.append(f"The answer in \\boxed{{–}} is \\boxed{{{''.join(answer_bits)}}}")
+
+
+def _bits_str_to_int(bits: str) -> int:
+    return int(bits, 2)
+
+
+def _int_to_bits_str(val: int) -> str:
+    return format(val & 0xFF, "08b")
+
+
+def _apply_transform(val: int, transform_id: int) -> int:
+    """Apply transform 0..21 to an 8-bit value."""
+    if transform_id == 0:
+        return val & 0xFF
+    if 1 <= transform_id <= 7:
+        k = transform_id
+        return (val << k) & 0xFF
+    if 8 <= transform_id <= 14:
+        k = transform_id - 7
+        return (val >> k) & 0xFF
+    # 15..21: ROL(k) for k=1..7
+    k = transform_id - 14
+    return ((val << k) | (val >> (8 - k))) & 0xFF
+
+
+def _transform_label(transform_id: int) -> str:
+    if transform_id == 0:
+        return "x"
+    if 1 <= transform_id <= 7:
+        return f"SHL({transform_id})"
+    if 8 <= transform_id <= 14:
+        return f"SHR({transform_id - 7})"
+    return f"ROL({transform_id - 14})"
+
+
+def _composite_apply_byte(
+    family: str, transformed_values: Tuple[int, ...]
+) -> Optional[int]:
+    """Apply a composite family op to a tuple of transformed 8-bit values.
+
+    Returns the resulting byte, or None if the family/op combo is unsupported.
+    """
+    if family == "I":
+        if len(transformed_values) != 1:
+            return None
+        return transformed_values[0]
+    if family == "NOT":
+        if len(transformed_values) != 1:
+            return None
+        return transformed_values[0] ^ 0xFF
+    if family == "0":
+        return 0
+    if family == "1":
+        return 0xFF
+    if family in SYM_FAMILIES and len(transformed_values) == 2:
+        a, b = transformed_values
+        if family == "AND":
+            return a & b
+        if family == "OR":
+            return a | b
+        if family == "XOR":
+            return a ^ b
+    if family in ASYM_FAMILIES and len(transformed_values) == 2:
+        a, b = transformed_values
+        nb = b ^ 0xFF
+        if family == "AND-NOT":
+            return a & nb
+        if family == "OR-NOT":
+            return a | nb
+        if family == "XOR-NOT":
+            return a ^ nb
+    if family == "CH" and len(transformed_values) == 3:
+        a, b, c = transformed_values
+        return (a & b) | ((a ^ 0xFF) & c)
+    if family == "MAJ" and len(transformed_values) == 3:
+        a, b, c = transformed_values
+        return (a & b) | (a & c) | (b & c)
+    return None
+
+
+def _try_composite_rule(
+    inputs_int: List[int], outputs_int: List[int]
+) -> Optional[Tuple[str, Tuple[int, ...]]]:
+    """Search for a composite rule (family + transform combo) that fits all examples.
+
+    Returns (family, transforms) or None if no rule found.
+    Uses bit-parallel verification.
+    """
+    # Special case: constant 0 and constant 1
+    if outputs_int and all(o == 0 for o in outputs_int):
+        return ("0", ())
+    if outputs_int and all(o == 0xFF for o in outputs_int):
+        return ("1", ())
+
+    # Precompute the transformed input lists for each transform id
+    pre = [[_apply_transform(i, t) for i in inputs_int] for t in range(22)]
+
+    # Search 1-input (transform only) for I and NOT
+    for t in range(22):
+        # I: check all examples
+        ok_i = True
+        ok_not = True
+        for a, b in zip(pre[t], outputs_int):
+            if a != b:
+                ok_i = False
+            if (a ^ 0xFF) != b:
+                ok_not = False
+            if not ok_i and not ok_not:
+                break
+        if ok_i:
+            return ("I", (t,))
+        if ok_not:
+            return ("NOT", (t,))
+
+    # Search 2-input
+    for t1 in range(22):
+        tv1 = pre[t1]
+        for t2 in range(22):
+            tv2 = pre[t2]
+            ok_and = ok_or = ok_xor = True
+            ok_and_not = ok_or_not = ok_xor_not = True
+            for a, b, o in zip(tv1, tv2, outputs_int):
+                if (a & b) != o:
+                    ok_and = False
+                if (a | b) != o:
+                    ok_or = False
+                if (a ^ b) != o:
+                    ok_xor = False
+                if (a & (b ^ 0xFF)) != o:
+                    ok_and_not = False
+                if (a | (b ^ 0xFF)) != o:
+                    ok_or_not = False
+                if (a ^ (b ^ 0xFF)) != o:
+                    ok_xor_not = False
+                if not (
+                    ok_and or ok_or or ok_xor or ok_and_not or ok_or_not or ok_xor_not
+                ):
+                    break
+            if ok_and:
+                return ("AND", (t1, t2))
+            if ok_or:
+                return ("OR", (t1, t2))
+            if ok_xor:
+                return ("XOR", (t1, t2))
+            if ok_and_not:
+                return ("AND-NOT", (t1, t2))
+            if ok_or_not:
+                return ("OR-NOT", (t1, t2))
+            if ok_xor_not:
+                return ("XOR-NOT", (t1, t2))
+
+    # Search 3-input (CH, MAJ) — heavier, do last
+    for t1 in range(22):
+        tv1 = pre[t1]
+        for t2 in range(22):
+            tv2 = pre[t2]
+            for t3 in range(22):
+                tv3 = pre[t3]
+                ok_ch = ok_maj = True
+                for a, b, c, o in zip(tv1, tv2, tv3, outputs_int):
+                    # ch(a, b, c) = (a & b) | (~a & c)
+                    if ((a & b) | ((a ^ 0xFF) & c)) != o:
+                        ok_ch = False
+                    # maj(a, b, c) = (a & b) | (a & c) | (b & c)
+                    if ((a & b) | (a & c) | (b & c)) != o:
+                        ok_maj = False
+                    if not ok_ch and not ok_maj:
+                        break
+                if ok_ch:
+                    return ("CH", (t1, t2, t3))
+                if ok_maj:
+                    return ("MAJ", (t1, t2, t3))
+    return None
+
+
+def _emit_composite_apply(
+    lines: List[str],
+    question_bits: str,
+    family: str,
+    transforms: Tuple[int, ...],
+) -> str:
+    """Emit the application of a composite rule to the question. Returns the answer bits."""
+    x_int = _bits_str_to_int(question_bits)
+    tv = [_apply_transform(x_int, t) for t in transforms]
+    tv_bits = [_int_to_bits_str(v) for v in tv]
+
+    if family == "I":
+        result_bits = tv_bits[0]
+        lines.append(
+            f"Applying {family} with {_transform_label(transforms[0])} of {question_bits} = {result_bits}"
+        )
+    elif family == "NOT":
+        result_bits = _invert(tv_bits[0])
+        lines.append(
+            f"Applying {family} with {_transform_label(transforms[0])} of {question_bits} = {result_bits}"
+        )
+    elif family in ("0", "1"):
+        result_bits = family
+        lines.append(f"Applying constant {family}")
+    elif family in PAIR_FAMILIES:
+        a_bits, b_bits = tv_bits[0], tv_bits[1]
+        if "-NOT" in family:
+            b_eff_bits = _invert(b_bits)
+            base = family.split("-")[0]
+            result_bits = _apply_family(a_bits, b_eff_bits, base)
+            lines.append(
+                f"Applying {family}: {base}({_transform_label(transforms[0])}, NOT({_transform_label(transforms[1])}))"
+            )
+            lines.append(
+                f"  {_transform_label(transforms[0])} of {question_bits} = {a_bits}"
+            )
+            lines.append(
+                f"  NOT({_transform_label(transforms[1])}) of {question_bits} = {b_eff_bits}"
+            )
+            lines.append(f"  {base}({a_bits}, {b_eff_bits}) = {result_bits}")
+        else:
+            result_bits = _apply_family(a_bits, b_bits, family)
+            lines.append(
+                f"Applying {family}({_transform_label(transforms[0])}, {_transform_label(transforms[1])})"
+            )
+            lines.append(
+                f"  {_transform_label(transforms[0])} of {question_bits} = {a_bits}"
+            )
+            lines.append(
+                f"  {_transform_label(transforms[1])} of {question_bits} = {b_bits}"
+            )
+            lines.append(f"  {family}({a_bits}, {b_bits}) = {result_bits}")
+    elif family in TERNARY_FAMILIES:
+        a_bits, b_bits, c_bits = tv_bits[0], tv_bits[1], tv_bits[2]
+        result_bits = _apply_ternary(a_bits, b_bits, c_bits, family)
+        op_label = "choice" if family == "CH" else "majority"
+        lines.append(
+            f"Applying {op_label}({_transform_label(transforms[0])}, {_transform_label(transforms[1])}, {_transform_label(transforms[2])})"
+        )
+        lines.append(
+            f"  {_transform_label(transforms[0])} of {question_bits} = {a_bits}"
+        )
+        lines.append(
+            f"  {_transform_label(transforms[1])} of {question_bits} = {b_bits}"
+        )
+        lines.append(
+            f"  {_transform_label(transforms[2])} of {question_bits} = {c_bits}"
+        )
+        if family == "CH":
+            lines.append(f"  CH({a_bits}, {b_bits}, {c_bits}) = {result_bits}")
+        else:
+            lines.append(f"  MAJ({a_bits}, {b_bits}, {c_bits}) = {result_bits}")
+    else:
+        result_bits = ""
+    return result_bits
+
+
+def _generate_composite_trace(
+    problem: Problem,
+    inputs: List[str],
+    outputs: List[str],
+    question_bits: str,
+    family: str,
+    transforms: Tuple[int, ...],
+) -> str:
+    """Generate a clean trace for a composite rule."""
+    lines: List[str] = []
+    lines.append(
+        "We need to deduce the transformation by matching the example outputs."
+    )
+    lines.append("I will put my final answer inside \\boxed{}.")
+    lines.append("")
+
+    # Show examples
+    lines.append("Output examples")
+    for inp, out in zip(inputs, outputs):
+        lines.append(f"  {inp} -> {out}")
+    lines.append("")
+
+    # Try the family
+    lines.append(f"Trying composite rule: {family}")
+    if family in PAIR_FAMILIES:
+        lines.append(
+            f"  {family}({_transform_label(transforms[0])}(x), {_transform_label(transforms[1])}(x))"
+        )
+    elif family in TERNARY_FAMILIES:
+        op_label = "choice" if family == "CH" else "majority"
+        lines.append(
+            f"  {op_label}({_transform_label(transforms[0])}(x), {_transform_label(transforms[1])}(x), {_transform_label(transforms[2])}(x))"
+        )
+    elif family in ("I", "NOT"):
+        lines.append(f"  {family}({_transform_label(transforms[0])}(x))")
+    else:
+        lines.append(f"  constant {family}")
+    lines.append("")
+
+    # Verify on examples
+    lines.append("Verifying on examples")
+    for inp, out in zip(inputs, outputs):
+        x_int = _bits_str_to_int(inp)
+        tv = [_apply_transform(x_int, t) for t in transforms]
+        result_int = _composite_apply_byte(family, tuple(tv))
+        pred = _int_to_bits_str(result_int) if result_int is not None else "?"
+        match = pred == out
+        lines.append(
+            f"  {inp} -> predicted {pred} vs actual {out}  {'match' if match else 'mismatch'}"
+        )
+    lines.append("")
+
+    # Apply to question
+    result = _emit_composite_apply(lines, question_bits, family, transforms)
+    lines.append("")
+    lines.append("I will now return the answer in \\boxed{}")
+    lines.append(f"The answer in \\boxed{{–}} is \\boxed{{{result}}}")
+    return "\n".join(lines)
 
 
 def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
@@ -715,7 +1052,9 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
     trunc_left = f"Truncated left: {_format_list(left_run, with_count=True)}"
     if left_was_truncated:
         trunc_left += " truncated"
-    trunc_right = f"Truncated right: {_format_list(list(reversed(right_run)), with_count=True)}"
+    trunc_right = (
+        f"Truncated right: {_format_list(list(reversed(right_run)), with_count=True)}"
+    )
     if right_was_truncated:
         trunc_right += " truncated"
     if right_winner_count > left_winner_count:
@@ -839,9 +1178,7 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
             elif i >= right_start_final and right_run:
                 preferred.append(right_run[i - right_start_final].expr)
             elif left_is_binary or left_is_unary:
-                preferred.append(
-                    _extrap_from(left_run, i, 0, "left") or "pending"
-                )
+                preferred.append(_extrap_from(left_run, i, 0, "left") or "pending")
             else:
                 preferred.append("pending")
 
@@ -854,7 +1191,9 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
         for i in range(N_BITS):
             if preferred[i] == "pending":
                 if right_is_binary or right_is_unary:
-                    preferred[i] = _extrap_from(right_run, i, right_start_final, "right") or "?"
+                    preferred[i] = (
+                        _extrap_from(right_run, i, right_start_final, "right") or "?"
+                    )
                 else:
                     preferred[i] = "?"
             elif "?" in preferred[i][1:] and right_is_unary:
@@ -875,7 +1214,12 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
 
     lines.append("Preferred")
     for i, pref in enumerate(preferred):
-        if pref.startswith("?") and len(pref) == 3 and pref[1] != "?" and pref[2] != "?":
+        if (
+            pref.startswith("?")
+            and len(pref) == 3
+            and pref[1] != "?"
+            and pref[2] != "?"
+        ):
             lines.append(f"{i} {pref} ?{pref[2]}{pref[1]}")
         else:
             lines.append(f"{i} {pref}")
@@ -935,7 +1279,9 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
                     orderings.append((want_s, want_p))
                 for wp, ws in orderings:
                     for c in cands:
-                        if (wp is None or c.primary == wp) and (ws is None or c.secondary == ws):
+                        if (wp is None or c.primary == wp) and (
+                            ws is None or c.secondary == ws
+                        ):
                             found_c = c
                             break
                     if found_c is not None:
@@ -945,7 +1291,12 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
                     per_bit_cat[section_name][i] = [found_c]
                 else:
                     checks.append(f"{section_name} absent")
-        if pref.startswith("?") and len(pref) == 3 and pref[1] != "?" and pref[2] != "?":
+        if (
+            pref.startswith("?")
+            and len(pref) == 3
+            and pref[1] != "?"
+            and pref[2] != "?"
+        ):
             pref_display = f"{pref} ?{pref[2]}{pref[1]}"
         else:
             pref_display = pref
@@ -993,6 +1344,23 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
     # Check if we have any non-default rules
     if all(r.is_default for r in best):
         return None
+
+    # Composite rule fallback: if the per-bit matcher found any defaults
+    # (i.e., the rule is composite like a shift/rotation-based op that the
+    # per-bit matcher cannot express), try the composite-rule search. If
+    # found, return a clean trace for it. This keeps existing well-matched
+    # per-bit traces byte-stable (no defaults -> unchanged).
+    n_defaults = sum(1 for r in best if r.is_default)
+    if n_defaults >= 1:
+        inputs_int = [_bits_str_to_int(bits) for bits in inputs]
+        outputs_int = [_bits_str_to_int(bits) for bits in outputs]
+        composite = _try_composite_rule(inputs_int, outputs_int)
+        if composite is not None:
+            family, transforms = composite
+            trace = _generate_composite_trace(
+                problem, inputs, outputs, question_bits, family, transforms
+            )
+            return trace
 
     lines.append("Selected")
     for i, rule in enumerate(best):

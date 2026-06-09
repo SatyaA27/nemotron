@@ -354,6 +354,7 @@ dependencies = [
 dev = [
     { name = "pytest" },
     { name = "ruff" },
+    { name = "safetensors" },
 ]
 
 [package.metadata]
@@ -371,6 +372,7 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = ">=8.4.2" },
     { name = "ruff", specifier = ">=0.13.2" },
+    { name = "safetensors", specifier = ">=0.7.0" },
 ]
 
 [[package]]

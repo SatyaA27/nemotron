@@ -673,6 +673,46 @@ Right
 none
 Best: none
 
+CH
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
+MAJ
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
 Selecting
 
 Lefts
@@ -685,6 +725,8 @@ XOR none
 AND-NOT none
 OR-NOT none
 XOR-NOT none
+CH none
+MAJ none
 
 Rights
 Identity I6 5 4: 3
@@ -696,12 +738,14 @@ XOR none
 AND-NOT AND-NOT60: 1
 OR-NOT OR-NOT64: 1
 XOR-NOT none
+CH none
+MAJ none
 
 Left longest: 1
 Right longest: 3
 
-Right winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no
-Left winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no
+Right winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no, CH no, MAJ no
+Left winner: Identity yes, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT no, XOR-NOT no, CH no, MAJ no
 
 Best right: I6 5 4: 3
 Best left: I3: 1
@@ -761,10 +805,10 @@ Preferred
 
 Matching
 0 I3
-1 ?40 ?04 - Identity absent, NOT absent, Constant absent, AND absent, OR absent, XOR40, AND-NOT40, OR-NOT absent, XOR-NOT absent
-2 ?51 ?15 - Identity absent, NOT absent, Constant absent, AND absent, OR51, XOR51, AND-NOT absent, OR-NOT absent, XOR-NOT absent
-3 ?62 ?26 - Identity absent, NOT absent, Constant absent, AND absent, OR absent, XOR62, AND-NOT absent, OR-NOT absent, XOR-NOT absent
-4 ?73 ?37 - Identity absent, NOT absent, Constant absent, AND absent, OR absent, XOR73, AND-NOT absent, OR-NOT absent, XOR-NOT absent
+1 ?40 ?04 - Identity absent, NOT absent, Constant absent, AND absent, OR absent, XOR40, AND-NOT40, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+2 ?51 ?15 - Identity absent, NOT absent, Constant absent, AND absent, OR51, XOR51, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+3 ?62 ?26 - Identity absent, NOT absent, Constant absent, AND absent, OR absent, XOR62, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+4 ?73 ?37 - Identity absent, NOT absent, Constant absent, AND absent, OR absent, XOR73, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
 5 I4
 6 I5
 7 I6
@@ -779,6 +823,8 @@ XOR yes
 AND-NOT no
 OR-NOT no
 XOR-NOT no
+CH no
+MAJ no
 
 Matched
 0 I3

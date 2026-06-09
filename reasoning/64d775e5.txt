@@ -1,56 +1,61 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【<$+@<】 = 【@<<$】
   input: 【<】【$】【+】【@】【<】
-  left:【<】【$】
+  left: 【<】【$】
   operator: 【+】
-  right:【@】【<】
+  right: 【@】【<】
   output: 【@】【<】【<】【$】
   concatenation: 【<】【$】【@】【<】 mismatch
   reverse concatenation: 【@】【<】【<】【$】 match
-  operator: 【+】reverse concatenation
 
 【$`*`%】 = 【/$%$】
   input: 【$】【`】【*】【`】【%】
-  left:【$】【`】
+  left: 【$】【`】
   operator: 【*】
-  right:【`】【%】
+  right: 【`】【%】
   output: 【/】【$】【%】【$】
   concatenation: 【$】【`】【`】【%】 mismatch
   reverse concatenation: 【`】【%】【$】【`】 mismatch
-  operator: 【*】unknown
 
 【&$+<%】 = 【<%&$】
   input: 【&】【$】【+】【<】【%】
-  left:【&】【$】
+  left: 【&】【$】
   operator: 【+】
-  right:【<】【%】
+  right: 【<】【%】
   output: 【<】【%】【&】【$】
   concatenation: 【&】【$】【<】【%】 mismatch
   reverse concatenation: 【<】【%】【&】【$】 match
-  operator: 【+】reverse concatenation
 
 【&`*/!】 = 【&$@/】
   input: 【&】【`】【*】【/】【!】
-  left:【&】【`】
+  left: 【&】【`】
   operator: 【*】
-  right:【/】【!】
+  right: 【/】【!】
   output: 【&】【$】【@】【/】
   concatenation: 【&】【`】【/】【!】 mismatch
   reverse concatenation: 【/】【!】【&】【`】 mismatch
-  operator: 【*】unknown
 
-Question【)<+$&】
+Symbol-to-digit mapping
+  (no mapping required for concat/rev_concat)
+
+Operator assignments
+  【+】 = rev_concat
+
+Verifying on examples
+  【<$+@<】 = 【@<<$】
+  【$`*`%】 = 【/$%$】
+  【&$+<%】 = 【<%&$】
+  【&`*/!】 = 【&$@/】
+
+Question
   input: 【)】【<】【+】【$】【&】
-  left:【)】【<】
-  operator:【+】
-  right:【$】【&】
+  left: 【)】【<】
+  operator: 【+】
+  right: 【$】【&】
 
-The question operator is 【+】, which is reverse concatenation.
-
-  reverse concatenation(【)】【<】, 【$】【&】) = 【$】【&】【)】【<】
-  output: 【$&)<】-> 【{$&)<}】
 
 I will now return the answer in \boxed{}
 The answer in \boxed{–} is \boxed{$&)<}

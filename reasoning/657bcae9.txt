@@ -1,67 +1,82 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【[(#](】 = 【'"&】
   input: 【[】【(】【#】【]】【(】
-  left:【[】【(】
+  left: 【[】【(】
   operator: 【#】
-  right:【]】【(】
+  right: 【]】【(】
   output: 【'】【"】【&】
   concatenation: 【[】【(】【]】【(】 mismatch
   reverse concatenation: 【]】【(】【[】【(】 mismatch
-  operator: 【#】unknown
 
 【($^"}】 = 【>}$】
   input: 【(】【$】【^】【"】【}】
-  left:【(】【$】
+  left: 【(】【$】
   operator: 【^】
-  right:【"】【}】
+  right: 【"】【}】
   output: 【>】【}】【$】
   concatenation: 【(】【$】【"】【}】 mismatch
   reverse concatenation: 【"】【}】【(】【$】 mismatch
-  operator: 【^】unknown
 
 【}}^&|】 = 【(>|}】
   input: 【}】【}】【^】【&】【|】
-  left:【}】【}】
+  left: 【}】【}】
   operator: 【^】
-  right:【&】【|】
+  right: 【&】【|】
   output: 【(】【>】【|】【}】
   concatenation: 【}】【}】【&】【|】 mismatch
   reverse concatenation: 【&】【|】【}】【}】 mismatch
-  operator: 【^】unknown
 
 【'|#['】 = 【&$】
   input: 【'】【|】【#】【[】【'】
-  left:【'】【|】
+  left: 【'】【|】
   operator: 【#】
-  right:【[】【'】
+  right: 【[】【'】
   output: 【&】【$】
   concatenation: 【'】【|】【[】【'】 mismatch
   reverse concatenation: 【[】【'】【'】【|】 mismatch
-  operator: 【#】unknown
 
 【>(#([】 = 【'$>】
   input: 【>】【(】【#】【(】【[】
-  left:【>】【(】
+  left: 【>】【(】
   operator: 【#】
-  right:【(】【[】
+  right: 【(】【[】
   output: 【'】【$】【>】
   concatenation: 【>】【(】【(】【[】 mismatch
   reverse concatenation: 【(】【[】【>】【(】 mismatch
-  operator: 【#】unknown
 
-Question【>|#>}】
+Symbol-to-digit mapping
+  【"】 = 2
+  【$】 = 0
+  【&】 = 6
+  【'】 = 1
+  【(】 = 3
+  【>】 = 7
+  【[】 = 4
+  【]】 = 8
+  【|】 = 9
+  【}】 = 5
+
+Operator assignments
+  【#】 = add
+  【^】 = mul
+
+Verifying on examples
+  【[(#](】 = 【'"&】  =>  43 + 83 = 126
+  【($^"}】 = 【>}$】  =>  30 * 25 = 750
+  【}}^&|】 = 【(>|}】  =>  55 * 69 = 3795
+  【'|#['】 = 【&$】  =>  19 + 41 = 60
+  【>(#([】 = 【'$>】  =>  73 + 34 = 107
+
+Question
   input: 【>】【|】【#】【>】【}】
-  left:【>】【|】
-  operator:【#】
-  right:【>】【}】
+  left: 【>】【|】
+  operator: 【#】
+  right: 【>】【}】
 
-The question operator is 【#】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【>】【|】, 【>】【}】) = 【>】【|】【>】【}】
-  output: 【>|>}】-> 【{>|>}}】
+  add(79, 75) = 79 + 75 = 154
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{>|>}}
+The answer in \boxed{–} is \boxed{'}[}

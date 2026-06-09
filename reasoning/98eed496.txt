@@ -1,67 +1,83 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【](<^}】 = 【``】
   input: 【]】【(】【<】【^】【}】
-  left:【]】【(】
+  left: 【]】【(】
   operator: 【<】
-  right:【^】【}】
+  right: 【^】【}】
   output: 【`】【`】
   concatenation: 【]】【(】【^】【}】 mismatch
   reverse concatenation: 【^】【}】【]】【(】 mismatch
-  operator: 【<】unknown
 
 【:^{[[】 = 【((]】
   input: 【:】【^】【{】【[】【[】
-  left:【:】【^】
+  left: 【:】【^】
   operator: 【{】
-  right:【[】【[】
+  right: 【[】【[】
   output: 【(】【(】【]】
   concatenation: 【:】【^】【[】【[】 mismatch
   reverse concatenation: 【[】【[】【:】【^】 mismatch
-  operator: 【{】unknown
 
 【]}{}[】 = 【(}#】
   input: 【]】【}】【{】【}】【[】
-  left:【]】【}】
+  left: 【]】【}】
   operator: 【{】
-  right:【}】【[】
+  right: 【}】【[】
   output: 【(】【}】【#】
   concatenation: 【]】【}】【}】【[】 mismatch
   reverse concatenation: 【}】【[】【]】【}】 mismatch
-  operator: 【{】unknown
 
 【]:{:?】 = 【(%:】
   input: 【]】【:】【{】【:】【?】
-  left:【]】【:】
+  left: 【]】【:】
   operator: 【{】
-  right:【:】【?】
+  right: 【:】【?】
   output: 【(】【%】【:】
   concatenation: 【]】【:】【:】【?】 mismatch
   reverse concatenation: 【:】【?】【]】【:】 mismatch
-  operator: 【{】unknown
 
 【#}{}`】 = 【(((】
   input: 【#】【}】【{】【}】【`】
-  left:【#】【}】
+  left: 【#】【}】
   operator: 【{】
-  right:【}】【`】
+  right: 【}】【`】
   output: 【(】【(】【(】
   concatenation: 【#】【}】【}】【`】 mismatch
   reverse concatenation: 【}】【`】【#】【}】 mismatch
-  operator: 【{】unknown
 
-Question【^[>}`】
+Symbol-to-digit mapping
+  【#】 = 2
+  【%】 = 6
+  【(】 = 1
+  【:】 = 7
+  【?】 = 0
+  【[】 = 4
+  【]】 = 9
+  【^】 = 5
+  【`】 = 3
+  【}】 = 8
+
+Operator assignments
+  【<】 = abs_diff
+  【>】 = add
+  【{】 = add
+
+Verifying on examples
+  【](<^}】 = 【``】  =>  |91 - 58| = 33
+  【:^{[[】 = 【((]】  =>  75 + 44 = 119
+  【]}{}[】 = 【(}#】  =>  98 + 84 = 182
+  【]:{:?】 = 【(%:】  =>  97 + 70 = 167
+  【#}{}`】 = 【(((】  =>  28 + 83 = 111
+
+Question
   input: 【^】【[】【>】【}】【`】
-  left:【^】【[】
-  operator:【>】
-  right:【}】【`】
+  left: 【^】【[】
+  operator: 【>】
+  right: 【}】【`】
 
-The question operator is 【>】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【^】【[】, 【}】【`】) = 【^】【[】【}】【`】
-  output: 【^[}`】-> 【{^[}`}】
+  add(54, 83) = 54 + 83 = 137
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{^[}`}
+The answer in \boxed{–} is \boxed{(`:}

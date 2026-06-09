@@ -1,57 +1,73 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【'(#?`】 = 【'(`{】
   input: 【'】【(】【#】【?】【`】
-  left:【'】【(】
+  left: 【'】【(】
   operator: 【#】
-  right:【?】【`】
+  right: 【?】【`】
   output: 【'】【(】【`】【{】
   concatenation: 【'】【(】【?】【`】 mismatch
   reverse concatenation: 【?】【`】【'】【(】 mismatch
-  operator: 【#】unknown
 
 【`':}"】 = 【(}】
   input: 【`】【'】【:】【}】【"】
-  left:【`】【'】
+  left: 【`】【'】
   operator: 【:】
-  right:【}】【"】
+  right: 【}】【"】
   output: 【(】【}】
   concatenation: 【`】【'】【}】【"】 mismatch
   reverse concatenation: 【}】【"】【`】【'】 mismatch
-  operator: 【:】unknown
 
 【@{:{`】 = 【{')】
   input: 【@】【{】【:】【{】【`】
-  left:【@】【{】
+  left: 【@】【{】
   operator: 【:】
-  right:【{】【`】
+  right: 【{】【`】
   output: 【{】【'】【)】
   concatenation: 【@】【{】【{】【`】 mismatch
   reverse concatenation: 【{】【`】【@】【{】 mismatch
-  operator: 【:】unknown
 
 【({^)&】 = 【{"】
   input: 【(】【{】【^】【)】【&】
-  left:【(】【{】
+  left: 【(】【{】
   operator: 【^】
-  right:【)】【&】
+  right: 【)】【&】
   output: 【{】【"】
   concatenation: 【(】【{】【)】【&】 mismatch
   reverse concatenation: 【)】【&】【(】【{】 mismatch
-  operator: 【^】unknown
 
-Question【'":'{】
+Symbol-to-digit mapping
+  【"】 = 0
+  【&】 = 1
+  【'】 = 0
+  【(】 = 1
+  【)】 = 2
+  【?】 = 1
+  【@】 = 9
+  【`】 = 1
+  【{】 = 1
+  【}】 = 0
+
+Operator assignments
+  【#】 = concat
+  【:】 = add
+  【^】 = abs_diff
+
+Verifying on examples
+  【'(#?`】 = 【'(`{】  =>  concat(1, 11) = 111
+  【`':}"】 = 【(}】  =>  10 + 0 = 10
+  【@{:{`】 = 【{')】  =>  91 + 11 = 102
+  【({^)&】 = 【{"】  =>  |11 - 21| = 10
+
+Question
   input: 【'】【"】【:】【'】【{】
-  left:【'】【"】
-  operator:【:】
-  right:【'】【{】
+  left: 【'】【"】
+  operator: 【:】
+  right: 【'】【{】
 
-The question operator is 【:】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【'】【"】, 【'】【{】) = 【'】【"】【'】【{】
-  output: 【'"'{】-> 【{'"'{}】
+  add(0, 1) = 0 + 1 = 1
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{'"'{}
+The answer in \boxed{–} is \boxed{(}

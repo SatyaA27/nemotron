@@ -1,57 +1,72 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【&'})(】 = 【%(】
   input: 【&】【'】【}】【)】【(】
-  left:【&】【'】
+  left: 【&】【'】
   operator: 【}】
-  right:【)】【(】
+  right: 【)】【(】
   output: 【%】【(】
   concatenation: 【&】【'】【)】【(】 mismatch
   reverse concatenation: 【)】【(】【&】【'】 mismatch
-  operator: 【}】unknown
 
 【^@}%>】 = 【@(】
   input: 【^】【@】【}】【%】【>】
-  left:【^】【@】
+  left: 【^】【@】
   operator: 【}】
-  right:【%】【>】
+  right: 【%】【>】
   output: 【@】【(】
   concatenation: 【^】【@】【%】【>】 mismatch
   reverse concatenation: 【%】【>】【^】【@】 mismatch
-  operator: 【}】unknown
 
 【>&|{)】 = 【(&'%】
   input: 【>】【&】【|】【{】【)】
-  left:【>】【&】
+  left: 【>】【&】
   operator: 【|】
-  right:【{】【)】
+  right: 【{】【)】
   output: 【(】【&】【'】【%】
   concatenation: 【>】【&】【{】【)】 mismatch
   reverse concatenation: 【{】【)】【>】【&】 mismatch
-  operator: 【|】unknown
 
 【{^})@】 = 【""】
   input: 【{】【^】【}】【)】【@】
-  left:【{】【^】
+  left: 【{】【^】
   operator: 【}】
-  right:【)】【@】
+  right: 【)】【@】
   output: 【"】【"】
   concatenation: 【{】【^】【)】【@】 mismatch
   reverse concatenation: 【)】【@】【{】【^】 mismatch
-  operator: 【}】unknown
 
-Question【()|)'】
+Symbol-to-digit mapping
+  【"】 = 1
+  【%】 = 1
+  【&】 = 2
+  【'】 = 2
+  【(】 = 1
+  【)】 = 1
+  【>】 = 1
+  【@】 = 2
+  【^】 = 3
+  【{】 = 2
+
+Operator assignments
+  【|】 = concat
+  【}】 = abs_diff
+
+Verifying on examples
+  【&'})(】 = 【%(】  =>  |22 - 11| = 11
+  【^@}%>】 = 【@(】  =>  |32 - 11| = 21
+  【>&|{)】 = 【(&'%】  =>  concat(12, 21) = 1221
+  【{^})@】 = 【""】  =>  |23 - 12| = 11
+
+Question
   input: 【(】【)】【|】【)】【'】
-  left:【(】【)】
-  operator:【|】
-  right:【)】【'】
+  left: 【(】【)】
+  operator: 【|】
+  right: 【)】【'】
 
-The question operator is 【|】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【(】【)】, 【)】【'】) = 【(】【)】【)】【'】
-  output: 【())'】-> 【{())'}】
+  concat(11, 12) = concat(11, 12) = 1112
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{())'}
+The answer in \boxed{–} is \boxed{)))&}

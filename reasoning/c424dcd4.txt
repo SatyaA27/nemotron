@@ -656,6 +656,46 @@ Right
 none
 Best: none
 
+CH
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
+MAJ
+
+Matching output
+0 absent
+1 absent
+2 absent
+3 absent
+4 absent
+5 absent
+6 absent
+7 absent
+
+Left
+none
+Best: none
+
+Right
+none
+Best: none
+
 Selecting
 
 Lefts
@@ -668,6 +708,8 @@ XOR none
 AND-NOT none
 OR-NOT OR-NOT67: 1
 XOR-NOT XOR-NOT67: 1
+CH none
+MAJ none
 
 Rights
 Identity none
@@ -679,12 +721,14 @@ XOR none
 AND-NOT none
 OR-NOT OR-NOT35 24 13 02: 4
 XOR-NOT none
+CH none
+MAJ none
 
 Left longest: 1
 Right longest: 4
 
-Right winner: Identity no, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT yes, XOR-NOT no
-Left winner: Identity no, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT yes, XOR-NOT no
+Right winner: Identity no, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT yes, XOR-NOT no, CH no, MAJ no
+Left winner: Identity no, NOT no, Constant no, AND no, OR no, XOR no, AND-NOT no, OR-NOT yes, XOR-NOT no, CH no, MAJ no
 
 Best right: OR-NOT35 24 13 02: 4
 Best left: OR-NOT67: 1
@@ -744,9 +788,9 @@ Preferred
 
 Matching
 0 OR-NOT67
-1 ?57 ?75 - Identity absent, NOT NOT7, Constant absent, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent
-2 ?60 ?06 - Identity absent, NOT NOT0, Constant absent, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent
-3 ?71 ?17 - Identity absent, NOT NOT1, Constant absent, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent
+1 ?57 ?75 - Identity absent, NOT NOT7, Constant absent, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+2 ?60 ?06 - Identity absent, NOT NOT0, Constant absent, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
+3 ?71 ?17 - Identity absent, NOT NOT1, Constant absent, AND absent, OR absent, XOR absent, AND-NOT absent, OR-NOT absent, XOR-NOT absent, CH absent, MAJ absent
 4 OR-NOT02
 5 OR-NOT13
 6 OR-NOT24
@@ -762,6 +806,8 @@ XOR no
 AND-NOT no
 OR-NOT no
 XOR-NOT no
+CH no
+MAJ no
 
 Matched
 0 OR-NOT67

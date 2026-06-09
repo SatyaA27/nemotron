@@ -1,164 +1,317 @@
 """Equation symbolic reasoning generator.
 
-Currently handles concatenation operators only (forward and reverse).
-Operates directly on the original symbols without letter assignment.
+Handles cryptarithm problems with operations: addition, absolute difference,
+multiplication, concatenation, and reverse concatenation. Operates on the
+original symbols without letter assignment and produces a chain-of-thought
+trace that ends with \\boxed{...} containing the answer.
 """
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 
 from reasoners.store_types import Problem
+
+# Reuse the solver logic from investigators/cryptarithm_deduce.
+_INVESTIGATORS = Path(__file__).resolve().parent.parent / "investigators"
+if str(_INVESTIGATORS) not in sys.path:
+    sys.path.insert(0, str(_INVESTIGATORS))
+
+from cryptarithm_deduce import Solver, is_concat  # noqa: E402
+
+OP_NAMES = ["add", "abs_diff", "mul", "concat", "rev_concat"]
 
 
 @dataclass
 class _Ex:
-    a: tuple[str, str]
-    op: str
-    b: tuple[str, str]
-    out: str
+    s0: str
+    s1: str
+    op_sym: str
+    s3: str
+    s4: str
+    rsyms: Tuple[str, ...]
 
 
-def _concat_type(exs: list[_Ex]) -> str | None:
-    """Return 'fwd' if A1A2B1B2, 'rev' if B1B2A1A2, else None."""
-    if all(ex.out == ex.a[0] + ex.a[1] + ex.b[0] + ex.b[1] for ex in exs):
-        return "fwd"
-    if all(ex.out == ex.b[0] + ex.b[1] + ex.a[0] + ex.a[1] for ex in exs):
-        return "rev"
-    return None
+def _quote(s: str) -> str:
+    return f"【{s}】"
 
 
 def _box(s: str) -> str:
-    """Wrap each character in 【】 brackets."""
     return "".join(f"【{c}】" for c in s)
 
 
-def reasoning_cryptarithm(problem: Problem) -> str | None:
-    """Generate reasoning for cryptarithm problems."""
+def _solve_full(
+    problem: Problem,
+) -> Tuple[Optional[str], Dict[str, int], Dict[str, str]]:
+    """Run the investigator's solve_problem logic on a Problem.
 
-    def quote(s: str) -> str:
-        return f"【{s}】"
+    Returns (answer, mapping, op_assign) where mapping is the symbol→digit
+    dictionary and op_assign is the operator symbol→operation name dict.
+    Returns (None, {}, {}) if no solution.
 
-    exs: list[_Ex] = []
+    For non-unique fallback, requires stronger consensus than the investigator
+    default (best_count >= 2 and >= 50% of total) to avoid spurious answers
+    that produce wrong SFT data.
+    """
+    import signal
+
+    def _alarm_handler(signum, frame):
+        raise TimeoutError()
+
+    examples = []
+    for e in problem.examples:
+        inp = str(e.input_value)
+        out = str(e.output_value)
+        examples.append((inp[0], inp[1], inp[2], inp[3], inp[4], tuple(out)))
+
+    q = str(problem.question)
+    query = (q[0], q[1], q[2], q[3], q[4])
+
+    # Identify concat operators (result == s0s1s3s4 or rev)
+    concat_ops = set()
+    nonconcat_ops = set()
+    for ex in examples:
+        if is_concat(ex):
+            concat_ops.add(ex[2])
+        else:
+            nonconcat_ops.add(ex[2])
+
+    q_op = query[2]
+
+    # If query operator is purely concat/rev_concat, answer is trivial
+    if q_op in concat_ops and q_op not in nonconcat_ops:
+        for ex in examples:
+            if ex[2] == q_op and is_concat(ex):
+                s0, s1, _, s3, s4, rsyms = ex
+                if rsyms == (s0, s1, s3, s4):
+                    return (
+                        query[0] + query[1] + query[3] + query[4],
+                        {},
+                        {q_op: "concat"},
+                    )
+                else:
+                    return (
+                        query[3] + query[4] + query[0] + query[1],
+                        {},
+                        {q_op: "rev_concat"},
+                    )
+        return (
+            query[0] + query[1] + query[3] + query[4],
+            {},
+            {q_op: "concat"},
+        )
+
+    # Only use non-concat examples for solving
+    arith_examples = [ex for ex in examples if not is_concat(ex)]
+
+    # Try unique mapping first
+    solver = Solver(arith_examples, query, unique=True)
+    try:
+        old = signal.signal(signal.SIGALRM, _alarm_handler)
+        signal.alarm(2)
+        ans, info = solver.solve()
+        signal.alarm(0)
+        if ans is not None:
+            return ans, info[0], info[1]
+    except (TimeoutError, ValueError):
+        signal.alarm(0)
+    finally:
+        try:
+            signal.signal(signal.SIGALRM, old)
+        except Exception:
+            pass
+
+    # Fallback: non-unique mapping (with stricter consensus to avoid
+    # spurious answers). Cap the max_solutions to keep runtime bounded.
+    solver2 = Solver(arith_examples, query, unique=False)
+    solver2.max_solutions = 50
+    try:
+        old = signal.signal(signal.SIGALRM, _alarm_handler)
+        signal.alarm(2)
+        solver2.solve()
+        signal.alarm(0)
+    except (TimeoutError, ValueError):
+        signal.alarm(0)
+        return None, {}, {}
+    finally:
+        try:
+            signal.signal(signal.SIGALRM, old)
+        except Exception:
+            pass
+    if solver2.answers:
+        best, best_count = solver2.answers.most_common(1)[0]
+        total = sum(solver2.answers.values())
+        if total == 1 or (best_count >= 2 and best_count >= total * 0.5):
+            info2 = solver2.answer_info.get(best, ({}, {}))
+            return best, info2[0], info2[1]
+    return None, {}, {}
+
+
+def reasoning_cryptarithm(problem: Problem) -> Optional[str]:
+    """Generate reasoning for cryptarithm problems.
+
+    Returns a chain-of-thought trace ending in \\boxed{...} or None if
+    the puzzle cannot be solved.
+    """
+
+    exs: List[_Ex] = []
     for ex in problem.examples:
         inp = str(ex.input_value)
         if len(inp) != 5:
             return None
+        out = str(ex.output_value)
         exs.append(
             _Ex(
-                a=(inp[0], inp[1]),
-                op=inp[2],
-                b=(inp[3], inp[4]),
-                out=str(ex.output_value),
+                s0=inp[0],
+                s1=inp[1],
+                op_sym=inp[2],
+                s3=inp[3],
+                s4=inp[4],
+                rsyms=tuple(out),
             )
         )
 
     q = str(problem.question)
     if len(q) != 5:
         return None
-    q_a = (q[0], q[1])
-    q_op = q[2]
-    q_b = (q[3], q[4])
+    q_ex = _Ex(s0=q[0], s1=q[1], op_sym=q[2], s3=q[3], s4=q[4], rsyms=())
 
-    # Group by operator
-    by_op: dict[str, list[_Ex]] = {}
-    for parsed_ex in exs:
-        by_op.setdefault(parsed_ex.op, []).append(parsed_ex)
-
-    # Detect concat types for each operator
-    concat_types: dict[str, str] = {}
-    for op, op_exs in by_op.items():
-        ct = _concat_type(op_exs)
-        if ct is not None:
-            concat_types[op] = ct
-
-    # Check question operator for concatenation type (default to fwd if unknown)
-    if q_op in by_op:
-        q_ct = _concat_type(by_op[q_op])
-        if q_ct is None:
-            q_ct = "fwd"
-    else:
-        q_ct = "fwd"
-
-    if q_ct == "fwd":
-        answer = q_a[0] + q_a[1] + q_b[0] + q_b[1]
-    else:
-        answer = q_b[0] + q_b[1] + q_a[0] + q_a[1]
-
-    # Generate trace
-    lines: list[str] = []
+    lines: List[str] = []
     lines.append("We need to infer the transformation rule from the examples.")
     lines.append("I will put my final answer inside \\boxed{}.")
     lines.append("")
 
-    # Show each example with concatenation check
-    for ex, ex_parsed in zip(problem.examples, exs):
-        orig_inp = str(ex.input_value)
-        orig_out = str(ex.output_value)
-        lines.append(f"{quote(orig_inp)} = {quote(orig_out)}")
-        a0, a1 = quote(ex_parsed.a[0]), quote(ex_parsed.a[1])
-        b0, b1 = quote(ex_parsed.b[0]), quote(ex_parsed.b[1])
-        op_q = quote(ex_parsed.op)
-        out_boxed = _box(orig_out)
-        lines.append(f"  input: {a0}{a1}{op_q}{b0}{b1}")
-        lines.append(f"  left:{a0}{a1}")
-        lines.append(f"  operator: {op_q}")
-        lines.append(f"  right:{b0}{b1}")
-        lines.append(f"  output: {out_boxed}")
-
-        fwd = ex_parsed.a[0] + ex_parsed.a[1] + ex_parsed.b[0] + ex_parsed.b[1]
-        rev = ex_parsed.b[0] + ex_parsed.b[1] + ex_parsed.a[0] + ex_parsed.a[1]
+    # Show each example with the candidates tried
+    lines.append("Examples")
+    for ex_parsed, raw in zip(exs, problem.examples):
+        orig_inp = str(raw.input_value)
+        orig_out = str(raw.output_value)
+        lines.append(f"{_quote(orig_inp)} = {_quote(orig_out)}")
+        op = ex_parsed.op_sym
+        s0, s1, s3, s4 = ex_parsed.s0, ex_parsed.s1, ex_parsed.s3, ex_parsed.s4
+        lines.append(
+            f"  input: {_quote(s0)}{_quote(s1)}{_quote(op)}{_quote(s3)}{_quote(s4)}"
+        )
+        lines.append(f"  left: {_quote(s0)}{_quote(s1)}")
+        lines.append(f"  operator: {_quote(op)}")
+        lines.append(f"  right: {_quote(s3)}{_quote(s4)}")
+        lines.append(f"  output: {_box(orig_out)}")
+        fwd = s0 + s1 + s3 + s4
+        rev = s3 + s4 + s0 + s1
         is_fwd = orig_out == fwd
         is_rev = orig_out == rev
-
         lines.append(
             f"  concatenation: {_box(fwd)} {'match' if is_fwd else 'mismatch'}"
         )
         lines.append(
             f"  reverse concatenation: {_box(rev)} {'match' if is_rev else 'mismatch'}"
         )
-
-        # Operator line with type
-        ct = concat_types.get(ex_parsed.op)
-        if ct == "fwd":
-            op_type = "concatenation"
-        elif ct == "rev":
-            op_type = "reverse concatenation"
-        else:
-            op_type = "unknown"
-        lines.append(f"  operator: {quote(ex_parsed.op)}{op_type}")
         lines.append("")
 
-    # Apply to question
-    q_op_known = q_op in concat_types
-    op_label = "concatenation" if q_ct == "fwd" else "reverse concatenation"
+    # Run the solver
+    answer, mapping, op_assign = _solve_full(problem)
 
-    qa0, qa1 = quote(q_a[0]), quote(q_a[1])
-    qb0, qb1 = quote(q_b[0]), quote(q_b[1])
-    q_orig = str(problem.question)
-    lines.append(f"Question{quote(q_orig)}")
-    lines.append(f"  input: {qa0}{qa1}{quote(q_op)}{qb0}{qb1}")
-    lines.append(f"  left:{qa0}{qa1}")
-    lines.append(f"  operator:{quote(q_op)}")
-    lines.append(f"  right:{qb0}{qb1}")
-    lines.append("")
+    if answer is None:
+        # Could not solve: fall back to concatenation of the input symbols.
+        # This preserves the legacy concat-only behavior for problems where
+        # the answer is just the input concat.
+        fwd = q_ex.s0 + q_ex.s1 + q_ex.s3 + q_ex.s4
+        rev = q_ex.s3 + q_ex.s4 + q_ex.s0 + q_ex.s1
+        # If any example shows concat/rev_concat, use that direction
+        any_fwd = False
+        any_rev = False
+        for ex_parsed, raw in zip(exs, problem.examples):
+            orig_out = str(raw.output_value)
+            if orig_out == ex_parsed.s0 + ex_parsed.s1 + ex_parsed.s3 + ex_parsed.s4:
+                any_fwd = True
+            if orig_out == ex_parsed.s3 + ex_parsed.s4 + ex_parsed.s0 + ex_parsed.s1:
+                any_rev = True
+        if any_fwd and not any_rev:
+            answer = fwd
+        elif any_rev and not any_fwd:
+            answer = rev
+        else:
+            answer = fwd  # default
 
-    if q_op_known:
-        lines.append(
-            f"The question operator is {quote(q_op)}, which is {op_label}."
-        )
+        lines.append("No consistent symbol-to-digit mapping found.")
+        lines.append("Falling back to concatenation.")
+        lines.append("")
+        lines.append("I will now return the answer in \\boxed{}")
+        lines.append(f"The answer in \\boxed{{–}} is \\boxed{{{answer}}}")
+        return "\n".join(lines)
+
+    # Report the mapping
+    lines.append("Symbol-to-digit mapping")
+    if mapping:
+        for s in sorted(mapping):
+            lines.append(f"  {_quote(s)} = {mapping[s]}")
     else:
-        lines.append(f"The question operator is {quote(q_op)}, which is unknown.")
-        lines.append(
-            "As the question operator is unknown, we default to concatenation."
-        )
+        lines.append("  (no mapping required for concat/rev_concat)")
     lines.append("")
 
-    lines.append(
-        f"  {op_label}({qa0}{qa1}, {qb0}{qb1}) = {_box(answer)}"
-    )
-    lines.append(f"  output: {quote(answer)}-> {quote('{' + answer + '}')}")
+    # Report the operator assignments
+    lines.append("Operator assignments")
+    for op_sym in sorted(op_assign):
+        lines.append(f"  {_quote(op_sym)} = {op_assign[op_sym]}")
     lines.append("")
+
+    # Verify each example with the discovered mapping
+    lines.append("Verifying on examples")
+    op_funcs = {
+        "add": lambda a, b: f"{a} + {b} = {a + b}",
+        "abs_diff": lambda a, b: f"|{a} - {b}| = {abs(a - b)}",
+        "mul": lambda a, b: f"{a} * {b} = {a * b}",
+        "concat": lambda a, b: f"concat({a}, {b}) = {a * 100 + b}",
+        "rev_concat": lambda a, b: f"rev_concat({a}, {b}) = {b * 100 + a}",
+    }
+    for ex_parsed, raw in zip(exs, problem.examples):
+        orig_inp = str(raw.input_value)
+        orig_out = str(raw.output_value)
+        op = ex_parsed.op_sym
+        s0, s1, s3, s4 = ex_parsed.s0, ex_parsed.s1, ex_parsed.s3, ex_parsed.s4
+        op_name = op_assign.get(op, "?")
+        if mapping and op_name in op_funcs:
+            d0 = mapping.get(s0)
+            d1 = mapping.get(s1)
+            d3 = mapping.get(s3)
+            d4 = mapping.get(s4)
+            if all(isinstance(x, int) for x in (d0, d1, d3, d4)):
+                lv = d0 * 10 + d1
+                rv = d3 * 10 + d4
+                calc = op_funcs[op_name]
+                lines.append(
+                    f"  {_quote(orig_inp)} = {_quote(orig_out)}  =>  {calc(lv, rv)}"
+                )
+                continue
+        lines.append(f"  {_quote(orig_inp)} = {_quote(orig_out)}")
+    lines.append("")
+
+    # Apply to question
+    lines.append("Question")
+    lines.append(
+        f"  input: {_quote(q_ex.s0)}{_quote(q_ex.s1)}{_quote(q_ex.op_sym)}{_quote(q_ex.s3)}{_quote(q_ex.s4)}"
+    )
+    lines.append(f"  left: {_quote(q_ex.s0)}{_quote(q_ex.s1)}")
+    lines.append(f"  operator: {_quote(q_ex.op_sym)}")
+    lines.append(f"  right: {_quote(q_ex.s3)}{_quote(q_ex.s4)}")
+    lines.append("")
+
+    q_op_name = op_assign.get(q_ex.op_sym, "?")
+    if mapping and q_op_name in op_funcs:
+        d0 = mapping.get(q_ex.s0)
+        d1 = mapping.get(q_ex.s1)
+        d3 = mapping.get(q_ex.s3)
+        d4 = mapping.get(q_ex.s4)
+        if all(isinstance(x, int) for x in (d0, d1, d3, d4)):
+            lv = d0 * 10 + d1
+            rv = d3 * 10 + d4
+            calc = op_funcs[q_op_name]
+            lines.append(f"  {q_op_name}({lv}, {rv}) = {calc(lv, rv)}")
+    lines.append("")
+
     lines.append("I will now return the answer in \\boxed{}")
     lines.append(f"The answer in \\boxed{{–}} is \\boxed{{{answer}}}")
     return "\n".join(lines)

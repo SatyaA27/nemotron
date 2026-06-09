@@ -1,57 +1,72 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【>:@":】 = 【{"}%】
   input: 【>】【:】【@】【"】【:】
-  left:【>】【:】
+  left: 【>】【:】
   operator: 【@】
-  right:【"】【:】
+  right: 【"】【:】
   output: 【{】【"】【}】【%】
   concatenation: 【>】【:】【"】【:】 mismatch
   reverse concatenation: 【"】【:】【>】【:】 mismatch
-  operator: 【@】unknown
 
 【/"+]}】 = 【|>】
   input: 【/】【"】【+】【]】【}】
-  left:【/】【"】
+  left: 【/】【"】
   operator: 【+】
-  right:【]】【}】
+  right: 【]】【}】
   output: 【|】【>】
   concatenation: 【/】【"】【]】【}】 mismatch
   reverse concatenation: 【]】【}】【/】【"】 mismatch
-  operator: 【+】unknown
 
 【}>@/}】 = 【|#%}】
   input: 【}】【>】【@】【/】【}】
-  left:【}】【>】
+  left: 【}】【>】
   operator: 【@】
-  right:【/】【}】
+  right: 【/】【}】
   output: 【|】【#】【%】【}】
   concatenation: 【}】【>】【/】【}】 mismatch
   reverse concatenation: 【/】【}】【}】【>】 mismatch
-  operator: 【@】unknown
 
 【|/(|]】 = 【|/|]】
   input: 【|】【/】【(】【|】【]】
-  left:【|】【/】
+  left: 【|】【/】
   operator: 【(】
-  right:【|】【]】
+  right: 【|】【]】
   output: 【|】【/】【|】【]】
   concatenation: 【|】【/】【|】【]】 match
   reverse concatenation: 【|】【]】【|】【/】 mismatch
-  operator: 【(】concatenation
 
-Question【">+>|】
+Symbol-to-digit mapping
+  【"】 = 8
+  【#】 = 0
+  【%】 = 9
+  【/】 = 4
+  【:】 = 7
+  【>】 = 6
+  【]】 = 3
+  【{】 = 5
+  【|】 = 1
+  【}】 = 2
+
+Operator assignments
+  【+】 = abs_diff
+  【@】 = mul
+
+Verifying on examples
+  【>:@":】 = 【{"}%】  =>  67 * 87 = 5829
+  【/"+]}】 = 【|>】  =>  |48 - 32| = 16
+  【}>@/}】 = 【|#%}】  =>  26 * 42 = 1092
+  【|/(|]】 = 【|/|]】
+
+Question
   input: 【"】【>】【+】【>】【|】
-  left:【"】【>】
-  operator:【+】
-  right:【>】【|】
+  left: 【"】【>】
+  operator: 【+】
+  right: 【>】【|】
 
-The question operator is 【+】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【"】【>】, 【>】【|】) = 【"】【>】【>】【|】
-  output: 【">>|】-> 【{">>|}】
+  abs_diff(86, 61) = |86 - 61| = 25
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{">>|}
+The answer in \boxed{–} is \boxed{}{}

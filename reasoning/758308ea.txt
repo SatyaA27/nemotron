@@ -1,67 +1,83 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【<$@(}】 = 【/'】
   input: 【<】【$】【@】【(】【}】
-  left:【<】【$】
+  left: 【<】【$】
   operator: 【@】
-  right:【(】【}】
+  right: 【(】【}】
   output: 【/】【'】
   concatenation: 【<】【$】【(】【}】 mismatch
   reverse concatenation: 【(】【}】【<】【$】 mismatch
-  operator: 【@】unknown
 
 【?(\}:】 = 【(%'<】
   input: 【?】【(】【\】【}】【:】
-  left:【?】【(】
+  left: 【?】【(】
   operator: 【\】
-  right:【}】【:】
+  right: 【}】【:】
   output: 【(】【%】【'】【<】
   concatenation: 【?】【(】【}】【:】 mismatch
   reverse concatenation: 【}】【:】【?】【(】 mismatch
-  operator: 【\】unknown
 
 【:<#%(】 = 【[[】
   input: 【:】【<】【#】【%】【(】
-  left:【:】【<】
+  left: 【:】【<】
   operator: 【#】
-  right:【%】【(】
+  right: 【%】【(】
   output: 【[】【[】
   concatenation: 【:】【<】【%】【(】 mismatch
   reverse concatenation: 【%】【(】【:】【<】 mismatch
-  operator: 【#】unknown
 
 【}$#%'】 = 【}}】
   input: 【}】【$】【#】【%】【'】
-  left:【}】【$】
+  left: 【}】【$】
   operator: 【#】
-  right:【%】【'】
+  right: 【%】【'】
   output: 【}】【}】
   concatenation: 【}】【$】【%】【'】 mismatch
   reverse concatenation: 【%】【'】【}】【$】 mismatch
-  operator: 【#】unknown
 
 【:}@<%】 = 【%(】
   input: 【:】【}】【@】【<】【%】
-  left:【:】【}】
+  left: 【:】【}】
   operator: 【@】
-  right:【<】【%】
+  right: 【<】【%】
   output: 【%】【(】
   concatenation: 【:】【}】【<】【%】 mismatch
   reverse concatenation: 【<】【%】【:】【}】 mismatch
-  operator: 【@】unknown
 
-Question【<(#<$】
+Symbol-to-digit mapping
+  【$】 = 6
+  【%】 = 9
+  【'】 = 0
+  【(】 = 3
+  【/】 = 5
+  【:】 = 7
+  【<】 = 1
+  【?】 = 8
+  【[】 = 2
+  【}】 = 4
+
+Operator assignments
+  【#】 = abs_diff
+  【@】 = add
+  【\】 = mul
+
+Verifying on examples
+  【<$@(}】 = 【/'】  =>  16 + 34 = 50
+  【?(\}:】 = 【(%'<】  =>  83 * 47 = 3901
+  【:<#%(】 = 【[[】  =>  |71 - 93| = 22
+  【}$#%'】 = 【}}】  =>  |46 - 90| = 44
+  【:}@<%】 = 【%(】  =>  74 + 19 = 93
+
+Question
   input: 【<】【(】【#】【<】【$】
-  left:【<】【(】
-  operator:【#】
-  right:【<】【$】
+  left: 【<】【(】
+  operator: 【#】
+  right: 【<】【$】
 
-The question operator is 【#】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【<】【(】, 【<】【$】) = 【<】【(】【<】【$】
-  output: 【<(<$】-> 【{<(<$}】
+  abs_diff(13, 16) = |13 - 16| = 3
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{<(<$}
+The answer in \boxed{–} is \boxed{(}

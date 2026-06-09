@@ -1,47 +1,60 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【`)<#`】 = 【?%)】
   input: 【`】【)】【<】【#】【`】
-  left:【`】【)】
+  left: 【`】【)】
   operator: 【<】
-  right:【#】【`】
+  right: 【#】【`】
   output: 【?】【%】【)】
   concatenation: 【`】【)】【#】【`】 mismatch
   reverse concatenation: 【#】【`】【`】【)】 mismatch
-  operator: 【<】unknown
 
 【%^@?`】 = 【|%】
   input: 【%】【^】【@】【?】【`】
-  left:【%】【^】
+  left: 【%】【^】
   operator: 【@】
-  right:【?】【`】
+  right: 【?】【`】
   output: 【|】【%】
   concatenation: 【%】【^】【?】【`】 mismatch
   reverse concatenation: 【?】【`】【%】【^】 mismatch
-  operator: 【@】unknown
 
 【)!@%?】 = 【`?#】
   input: 【)】【!】【@】【%】【?】
-  left:【)】【!】
+  left: 【)】【!】
   operator: 【@】
-  right:【%】【?】
+  right: 【%】【?】
   output: 【`】【?】【#】
   concatenation: 【)】【!】【%】【?】 mismatch
   reverse concatenation: 【%】【?】【)】【!】 mismatch
-  operator: 【@】unknown
 
-Question【|%@#)】
+Symbol-to-digit mapping
+  【!】 = 9
+  【#】 = 2
+  【%】 = 5
+  【)】 = 7
+  【?】 = 3
+  【^】 = 4
+  【`】 = 1
+  【|】 = 8
+
+Operator assignments
+  【<】 = mul
+  【@】 = add
+
+Verifying on examples
+  【`)<#`】 = 【?%)】  =>  17 * 21 = 357
+  【%^@?`】 = 【|%】  =>  54 + 31 = 85
+  【)!@%?】 = 【`?#】  =>  79 + 53 = 132
+
+Question
   input: 【|】【%】【@】【#】【)】
-  left:【|】【%】
-  operator:【@】
-  right:【#】【)】
+  left: 【|】【%】
+  operator: 【@】
+  right: 【#】【)】
 
-The question operator is 【@】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【|】【%】, 【#】【)】) = 【|】【%】【#】【)】
-  output: 【|%#)】-> 【{|%#)}】
+  add(85, 27) = 85 + 27 = 112
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{|%#)}
+The answer in \boxed{–} is \boxed{``#}

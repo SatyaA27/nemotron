@@ -1,67 +1,79 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【`{*'}】 = 【`{'}】
   input: 【`】【{】【*】【'】【}】
-  left:【`】【{】
+  left: 【`】【{】
   operator: 【*】
-  right:【'】【}】
+  right: 【'】【}】
   output: 【`】【{】【'】【}】
   concatenation: 【`】【{】【'】【}】 match
   reverse concatenation: 【'】【}】【`】【{】 mismatch
-  operator: 【*】concatenation
 
 【``*:'】 = 【``:'】
   input: 【`】【`】【*】【:】【'】
-  left:【`】【`】
+  left: 【`】【`】
   operator: 【*】
-  right:【:】【'】
+  right: 【:】【'】
   output: 【`】【`】【:】【'】
   concatenation: 【`】【`】【:】【'】 match
   reverse concatenation: 【:】【'】【`】【`】 mismatch
-  operator: 【*】concatenation
 
 【:(+'`】 = 【`/】
   input: 【:】【(】【+】【'】【`】
-  left:【:】【(】
+  left: 【:】【(】
   operator: 【+】
-  right:【'】【`】
+  right: 【'】【`】
   output: 【`】【/】
   concatenation: 【:】【(】【'】【`】 mismatch
   reverse concatenation: 【'】【`】【:】【(】 mismatch
-  operator: 【+】unknown
 
 【/\*[/】 = 【/\[/】
   input: 【/】【\】【*】【[】【/】
-  left:【/】【\】
+  left: 【/】【\】
   operator: 【*】
-  right:【[】【/】
+  right: 【[】【/】
   output: 【/】【\】【[】【/】
   concatenation: 【/】【\】【[】【/】 match
   reverse concatenation: 【[】【/】【/】【\】 mismatch
-  operator: 【*】concatenation
 
 【:[+({】 = 【:{[】
   input: 【:】【[】【+】【(】【{】
-  left:【:】【[】
+  left: 【:】【[】
   operator: 【+】
-  right:【(】【{】
+  right: 【(】【{】
   output: 【:】【{】【[】
   concatenation: 【:】【[】【(】【{】 mismatch
   reverse concatenation: 【(】【{】【:】【[】 mismatch
-  operator: 【+】unknown
 
-Question【[{-((】
+Symbol-to-digit mapping
+  【'】 = 2
+  【(】 = 9
+  【/】 = 3
+  【:】 = 1
+  【[】 = 5
+  【`】 = 4
+  【{】 = 0
+
+Operator assignments
+  【+】 = add
+  【-】 = concat
+
+Verifying on examples
+  【`{*'}】 = 【`{'}】
+  【``*:'】 = 【``:'】
+  【:(+'`】 = 【`/】  =>  19 + 24 = 43
+  【/\*[/】 = 【/\[/】
+  【:[+({】 = 【:{[】  =>  15 + 90 = 105
+
+Question
   input: 【[】【{】【-】【(】【(】
-  left:【[】【{】
-  operator:【-】
-  right:【(】【(】
+  left: 【[】【{】
+  operator: 【-】
+  right: 【(】【(】
 
-The question operator is 【-】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【[】【{】, 【(】【(】) = 【[】【{】【(】【(】
-  output: 【[{((】-> 【{[{((}】
+  concat(50, 99) = concat(50, 99) = 5099
 
 I will now return the answer in \boxed{}
 The answer in \boxed{–} is \boxed{[{((}

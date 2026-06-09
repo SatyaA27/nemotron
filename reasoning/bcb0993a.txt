@@ -1,47 +1,63 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【{(-{"】 = 【:(!】
   input: 【{】【(】【-】【{】【"】
-  left:【{】【(】
+  left: 【{】【(】
   operator: 【-】
-  right:【{】【"】
+  right: 【{】【"】
   output: 【:】【(】【!】
   concatenation: 【{】【(】【{】【"】 mismatch
   reverse concatenation: 【{】【"】【{】【(】 mismatch
-  operator: 【-】unknown
 
 【||'[{】 = 【[(\(】
   input: 【|】【|】【'】【[】【{】
-  left:【|】【|】
+  left: 【|】【|】
   operator: 【'】
-  right:【[】【{】
+  right: 【[】【{】
   output: 【[】【(】【\】【(】
   concatenation: 【|】【|】【[】【{】 mismatch
   reverse concatenation: 【[】【{】【|】【|】 mismatch
-  operator: 【'】unknown
 
 【|\+{`】 = 【+"[】
   input: 【|】【\】【+】【{】【`】
-  left:【|】【\】
+  left: 【|】【\】
   operator: 【+】
-  right:【{】【`】
+  right: 【{】【`】
   output: 【+】【"】【[】
   concatenation: 【|】【\】【{】【`】 mismatch
   reverse concatenation: 【{】【`】【|】【\】 mismatch
-  operator: 【+】unknown
 
-Question【[(-"`】
+Symbol-to-digit mapping
+  【!】 = 8
+  【"】 = 9
+  【(】 = 9
+  【+】 = 1
+  【:】 = 1
+  【[】 = 0
+  【\】 = 9
+  【`】 = 1
+  【{】 = 9
+  【|】 = 9
+
+Operator assignments
+  【'】 = rev_concat
+  【+】 = add
+  【-】 = add
+
+Verifying on examples
+  【{(-{"】 = 【:(!】  =>  99 + 99 = 198
+  【||'[{】 = 【[(\(】  =>  rev_concat(99, 9) = 999
+  【|\+{`】 = 【+"[】  =>  99 + 91 = 190
+
+Question
   input: 【[】【(】【-】【"】【`】
-  left:【[】【(】
-  operator:【-】
-  right:【"】【`】
+  left: 【[】【(】
+  operator: 【-】
+  right: 【"】【`】
 
-The question operator is 【-】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【[】【(】, 【"】【`】) = 【[】【(】【"】【`】
-  output: 【[("`】-> 【{[("`}】
+  add(9, 91) = 9 + 91 = 100
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{[("`}
+The answer in \boxed{–} is \boxed{:[[}

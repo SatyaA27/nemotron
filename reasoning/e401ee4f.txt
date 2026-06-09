@@ -1,47 +1,63 @@
 We need to infer the transformation rule from the examples.
 I will put my final answer inside \boxed{}.
 
+Examples
 【^?*/"】 = 【}}<?】
   input: 【^】【?】【*】【/】【"】
-  left:【^】【?】
+  left: 【^】【?】
   operator: 【*】
-  right:【/】【"】
+  right: 【/】【"】
   output: 【}】【}】【<】【?】
   concatenation: 【^】【?】【/】【"】 mismatch
   reverse concatenation: 【/】【"】【^】【?】 mismatch
-  operator: 【*】unknown
 
 【>^-}@】 = 【/}】
   input: 【>】【^】【-】【}】【@】
-  left:【>】【^】
+  left: 【>】【^】
   operator: 【-】
-  right:【}】【@】
+  right: 【}】【@】
   output: 【/】【}】
   concatenation: 【>】【^】【}】【@】 mismatch
   reverse concatenation: 【}】【@】【>】【^】 mismatch
-  operator: 【-】unknown
 
 【}@+}&】 = 【[/】
   input: 【}】【@】【+】【}】【&】
-  left:【}】【@】
+  left: 【}】【@】
   operator: 【+】
-  right:【}】【&】
+  right: 【}】【&】
   output: 【[】【/】
   concatenation: 【}】【@】【}】【&】 mismatch
   reverse concatenation: 【}】【&】【}】【@】 mismatch
-  operator: 【+】unknown
 
-Question【[<*">】
+Symbol-to-digit mapping
+  【"】 = 1
+  【&】 = 9
+  【/】 = 4
+  【<】 = 6
+  【>】 = 0
+  【?】 = 2
+  【@】 = 5
+  【[】 = 7
+  【^】 = 8
+  【}】 = 3
+
+Operator assignments
+  【*】 = mul
+  【+】 = add
+  【-】 = add
+
+Verifying on examples
+  【^?*/"】 = 【}}<?】  =>  82 * 41 = 3362
+  【>^-}@】 = 【/}】  =>  8 + 35 = 43
+  【}@+}&】 = 【[/】  =>  35 + 39 = 74
+
+Question
   input: 【[】【<】【*】【"】【>】
-  left:【[】【<】
-  operator:【*】
-  right:【"】【>】
+  left: 【[】【<】
+  operator: 【*】
+  right: 【"】【>】
 
-The question operator is 【*】, which is unknown.
-As the question operator is unknown, we default to concatenation.
-
-  concatenation(【[】【<】, 【"】【>】) = 【[】【<】【"】【>】
-  output: 【[<">】-> 【{[<">}】
+  mul(76, 10) = 76 * 10 = 760
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{[<">}
+The answer in \boxed{–} is \boxed{[<>}
