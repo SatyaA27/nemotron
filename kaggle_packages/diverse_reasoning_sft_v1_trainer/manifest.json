@@ -1,0 +1,81 @@
+{
+  "trainer": "diverse_reasoning_sft_v1",
+  "selection_seed": 20260611,
+  "total_rows": 1600,
+  "row_counts": {
+    "bit_manipulation": 160,
+    "cryptarithm_guess": 320,
+    "cryptarithm_deduce": 320,
+    "replay_other": 800
+  },
+  "row_fractions": {
+    "bit_manipulation": 0.1,
+    "cryptarithm_guess": 0.2,
+    "cryptarithm_deduce": 0.2,
+    "replay_other": 0.5
+  },
+  "token_counts": {
+    "bit_manipulation": 1140869,
+    "cryptarithm_guess": 170883,
+    "cryptarithm_deduce": 182271,
+    "replay_other": 2203980
+  },
+  "token_fractions": {
+    "bit_manipulation": 0.308509,
+    "cryptarithm_guess": 0.04621,
+    "cryptarithm_deduce": 0.049289,
+    "replay_other": 0.595992
+  },
+  "supervised_token_counts": {
+    "bit_manipulation": 1097301,
+    "cryptarithm_guess": 138745,
+    "cryptarithm_deduce": 149386,
+    "replay_other": 2096025
+  },
+  "supervised_token_fractions": {
+    "bit_manipulation": 0.315184,
+    "cryptarithm_guess": 0.039853,
+    "cryptarithm_deduce": 0.042909,
+    "replay_other": 0.602054
+  },
+  "max_sequence_length": 7747,
+  "max_sequence_length_by_bucket": {
+    "bit_manipulation": 7747,
+    "cryptarithm_guess": 639,
+    "cryptarithm_deduce": 640,
+    "replay_other": 6643
+  },
+  "rows_exceeding_token_limit": 0,
+  "token_limit": 8192,
+  "replay_category_breakdown": {
+    "cipher": 183,
+    "equation_numeric_deduce": 62,
+    "equation_numeric_guess": 2,
+    "gravity": 185,
+    "numeral": 183,
+    "unit_conversion": 185
+  },
+  "materialization": {
+    "copied_committed_segments": 566,
+    "regenerated_from_reasoning": 234,
+    "tokenized_new_rows": 800,
+    "recipe": "prompt: chat template + boxed suffix (corpus.py tokenize_prompt); completion: reasoning + '\\n</think>\\n\\\\boxed{answer}<|im_end|>' via tokenizer.json"
+  },
+  "source": {
+    "safe_mix_preview": "data_candidate_pools/diverse_reasoning_v1/safe_mix_preview/selected_rows.jsonl",
+    "selected_rows_sha256": "573f867f73580263b10609c0330fa5a39a5bebdc3429b8366cb75c54245b1bb4",
+    "preview_manifest_sha256": "573f867f73580263b10609c0330fa5a39a5bebdc3429b8366cb75c54245b1bb4",
+    "preview_token_fractions": {
+      "bit_manipulation": 0.309401,
+      "cryptarithm_guess": 0.042616,
+      "cryptarithm_deduce": 0.045706,
+      "replay_other": 0.602276
+    },
+    "source_commit_hashes": {
+      "safe_mix_repo": "c3214bcae032b7eefcba1165d641fba66524471d",
+      "target_pool_rows": [
+        "c3214bcae032b7eefcba1165d641fba66524471d"
+      ]
+    }
+  }
+}
