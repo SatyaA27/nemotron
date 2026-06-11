@@ -24,7 +24,10 @@ from pathlib import Path
 from reasoners.bit_manipulation import reasoning_bit_manipulation
 from reasoners.cipher import reasoning_cipher
 from reasoners.equation_numeric import reasoning_equation_numeric
-from reasoners.cryptarithm import reasoning_cryptarithm
+from reasoners.cryptarithm import (
+    reasoning_cryptarithm,
+    set_cryptarithm_reasoner_backend,
+)
 from reasoners.gravity import reasoning_gravity
 from reasoners.numeral import reasoning_numeral
 from reasoners.store_types import Problem
@@ -117,7 +120,14 @@ def main() -> None:
         action="store_true",
         help="Delete investigation files when answer is correct",
     )
+    parser.add_argument(
+        "--cryptarithm-reasoner",
+        choices=("v1", "v2", "v2-with-v1-fallback"),
+        default="v2-with-v1-fallback",
+        help="Cryptarithm backend used for cryptarithm_deduce and cryptarithm_guess.",
+    )
     args = parser.parse_args()
+    set_cryptarithm_reasoner_backend(args.cryptarithm_reasoner)
 
     if not PROBLEMS_INDEX.exists():
         print(f"No {PROBLEMS_INDEX} found.")

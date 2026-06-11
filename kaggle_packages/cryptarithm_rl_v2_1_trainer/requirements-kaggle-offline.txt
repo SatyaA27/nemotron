@@ -1,0 +1,11 @@
+# Install only from:
+# /kaggle/input/datasets/satyasrinivasanandh/nemotron-vllm-wheelhouse/vllm_wheelhouse
+#
+# These pins match the Kaggle RTX environment observed in the v1 smoke report.
+torch==2.11.0+cu129
+vllm==0.22.1
+peft==0.19.1
+bitsandbytes==0.49.2
+safetensors==0.8.0
+transformers==5.10.2
+accelerate==1.13.0

@@ -5,6 +5,7 @@ env.json
 .pytest_cache/
 .ruff_cache/
 *.pyc
+kaggle_packages/nemotron_vllm_mamba_wheelhouse.zip
 !train.csv
 !augmented.csv
 raw/

@@ -1,0 +1,80 @@
+{
+  "cryptarithm_sft_rows": 1600,
+  "duplicate_or_conflicting_examples_removed": {
+    "conflicting_prompt_answers": 0,
+    "duplicate_problem_ids": 0,
+    "duplicate_prompt_same_answer": 0
+  },
+  "generated_pool": {
+    "acceptance_rate": 0.7572172266919073,
+    "accepted": 1600,
+    "category_counts": {
+      "cryptarithm_deduce": 799,
+      "cryptarithm_guess": 801
+    },
+    "conflicting_prompts_removed": 0,
+    "duplicate_prompts_removed": 0,
+    "generated_candidates": 2113,
+    "operator_counts": {
+      "mul": 392,
+      "mul+1": 581,
+      "mul-1": 627
+    },
+    "preprocess_counts": {
+      "none": 1449,
+      "swap": 151
+    },
+    "status_counts": {
+      "ambiguous": 10,
+      "solved": 1600,
+      "unsolved": 502
+    },
+    "unique_generated_problems": 1600
+  },
+  "name": "cryptarithm_specialist_v1_trainer",
+  "notes": [
+    "Generated target rows are accepted only when solve_v2 returns a unique verified answer.",
+    "Replay rows are copied from the previous package for non-cryptarithm categories."
+  ],
+  "preset": "cryptarithm_specialist_v1",
+  "public_pool": {
+    "accepted": 0,
+    "category_counts": {},
+    "scanned": 0,
+    "status_counts": {}
+  },
+  "replay_breakdown": {
+    "bit_manipulation": 118,
+    "cipher": 116,
+    "equation_numeric_deduce": 44,
+    "equation_numeric_guess": 10,
+    "gravity": 118,
+    "numeral": 116,
+    "unit_conversion": 118
+  },
+  "replay_length_policy": "fit_only",
+  "replay_quota_mode": "available_proportional_non_crypt",
+  "replay_quotas": {
+    "bit_manipulation": 118,
+    "cipher": 116,
+    "equation_numeric_deduce": 44,
+    "equation_numeric_guess": 10,
+    "gravity": 118,
+    "numeral": 116,
+    "unit_conversion": 118
+  },
+  "replay_rows": 640,
+  "selection_seed": 20260610,
+  "source": "verified cryptarithm v2 SFT rebuild",
+  "target_breakdown": {
+    "cryptarithm_deduce": 799,
+    "cryptarithm_guess": 801
+  },
+  "target_categories": [
+    "cryptarithm_deduce",
+    "cryptarithm_guess"
+  ],
+  "target_rows": 1600,
+  "total_rows": 2240,
+  "unique_problems": 2240
+}

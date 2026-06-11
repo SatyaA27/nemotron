@@ -1,0 +1,40 @@
+We need to infer the encrypted arithmetic rule from the examples.
+I will put my final answer inside \boxed{}.
+
+Operator narrowing
+  branch=none:fact0: 109 candidate assignments
+  branch=none:fact1: 672 candidate assignments
+  branch=none:fact2: 264 candidate assignments
+  branch=none:fact3: 5352 candidate assignments
+  branch=none:fact4: 618 candidate assignments
+  branch=swap:fact0: 86 candidate assignments
+  branch=swap:fact1: 672 candidate assignments
+  branch=swap:fact2: 252 candidate assignments
+  branch=swap:fact3: 5352 candidate assignments
+  branch=swap:fact4: 618 candidate assignments
+
+preprocess branch = none
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 195
+
+verified unique solution
+  【"】 = 9
+  【&】 = 8
+  【'】 = 4
+  【/】 = 0
+  【?】 = 7
+  【@】 = 2
+  【[】 = 1
+  【]】 = 3
+  【}】 = 6
+
+operator assignments
+  【*】 = mul+1
+  【+】 = add
+  【-】 = neg_abs
+
+official verifier: passed
+
+I will now return the answer in \boxed{}
+The answer in \boxed{-} is \boxed{]&'[}

@@ -207,31 +207,10 @@ def build_submission(args: argparse.Namespace) -> None:
     if n_keys > 0:
         logger.info(f"adapter_model.safetensors has {n_keys} tensors")
 
-    # Align target_modules order (cosmetic; reference is sorted).
-    aligned = align_target_modules(config)
-    if aligned["target_modules"] != config["target_modules"]:
-        logger.info(
-            f"Reordering target_modules: {config['target_modules']} -> "
-            f"{aligned['target_modules']}"
-        )
-
-    # Write the aligned config to a temp path so the zip has the right shape.
-    import tempfile
-
     output_zip.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmpd:
-        tmp = Path(tmpd)
-        with open(tmp / "adapter_config.json", "w") as f:
-            json.dump(aligned, f, indent=2)
-        # Copy the safetensors over (move would be unsafe).
-        import shutil
-
-        shutil.copy(weights_path, tmp / "adapter_model.safetensors")
-        # Also copy any other files the user might want (tokenizer, etc.).
-        # But the contest evaluator only needs the two files above.
-        with zipfile.ZipFile(output_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-            for fname in ("adapter_config.json", "adapter_model.safetensors"):
-                zf.write(tmp / fname, arcname=fname)
+    with zipfile.ZipFile(output_zip, "w", zipfile.ZIP_DEFLATED) as zf:
+        for fname in ("adapter_config.json", "adapter_model.safetensors"):
+            zf.write(adapter_dir / fname, arcname=fname)
     logger.info(f"Wrote {output_zip} ({output_zip.stat().st_size:,} bytes)")
 
 

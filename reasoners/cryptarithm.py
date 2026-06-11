@@ -8,12 +8,19 @@ trace that ends with \\boxed{...} containing the answer.
 
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from reasoners.store_types import Problem
+from reasoners.cryptarithm_v2 import (
+    SolveResult,
+    official_verify,
+    render_trace as render_v2_trace,
+    solve_v2,
+)
 
 # Reuse the solver logic from investigators/cryptarithm_deduce.
 _INVESTIGATORS = Path(__file__).resolve().parent.parent / "investigators"
@@ -23,6 +30,7 @@ if str(_INVESTIGATORS) not in sys.path:
 from cryptarithm_deduce import Solver, is_concat  # noqa: E402
 
 OP_NAMES = ["add", "abs_diff", "mul", "concat", "rev_concat"]
+CRYPTARITHM_REASONER_BACKEND = "v2-with-v1-fallback"
 
 
 @dataclass
@@ -150,7 +158,21 @@ def _solve_full(
     return None, {}, {}
 
 
-def reasoning_cryptarithm(problem: Problem) -> Optional[str]:
+def set_cryptarithm_reasoner_backend(backend: str) -> None:
+    allowed = {"v1", "v2", "v2-with-v1-fallback"}
+    if backend not in allowed:
+        raise ValueError(f"unknown cryptarithm reasoner backend: {backend}")
+    global CRYPTARITHM_REASONER_BACKEND
+    CRYPTARITHM_REASONER_BACKEND = backend
+
+
+def _extract_answer(reasoning_text: str) -> str:
+    matches = re.findall(r"\\boxed\{([^}]*)(?:\}|$)", reasoning_text)
+    non_empty = [match.strip() for match in matches if match.strip()]
+    return non_empty[-1] if non_empty else (matches[-1].strip() if matches else "")
+
+
+def reasoning_cryptarithm_v1(problem: Problem) -> Optional[str]:
     """Generate reasoning for cryptarithm problems.
 
     Returns a chain-of-thought trace ending in \\boxed{...} or None if
@@ -315,3 +337,35 @@ def reasoning_cryptarithm(problem: Problem) -> Optional[str]:
     lines.append("I will now return the answer in \\boxed{}")
     lines.append(f"The answer in \\boxed{{–}} is \\boxed{{{answer}}}")
     return "\n".join(lines)
+
+
+def reasoning_cryptarithm_v2(problem: Problem) -> Optional[str]:
+    result = solve_v2(problem, expected_answer=problem.answer)
+    if result.status != "solved":
+        return None
+    return render_v2_trace(result, style="compact")
+
+
+def solve_cryptarithm_v2(problem: Problem) -> SolveResult:
+    return solve_v2(problem, expected_answer=problem.answer)
+
+
+def reasoning_cryptarithm(problem: Problem) -> Optional[str]:
+    """Generate reasoning for cryptarithm problems with selectable backends."""
+    if CRYPTARITHM_REASONER_BACKEND == "v1":
+        return reasoning_cryptarithm_v1(problem)
+
+    if CRYPTARITHM_REASONER_BACKEND == "v2":
+        return reasoning_cryptarithm_v2(problem)
+
+    result = solve_v2(problem, expected_answer=problem.answer)
+    if result.status == "solved":
+        return render_v2_trace(result, style="compact")
+
+    v1_text = reasoning_cryptarithm_v1(problem)
+    if v1_text is None:
+        return None
+    v1_answer = _extract_answer(v1_text)
+    if official_verify(problem.answer, v1_answer):
+        return v1_text
+    return None

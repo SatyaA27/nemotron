@@ -1,0 +1,43 @@
+{
+  "cryptarithm_deduce": {
+    "ambiguous_multi_solution_abstentions": 180,
+    "disagreements": 0,
+    "newly_solved_by_v2": 43,
+    "solved_by_v1_but_missed_by_v2": 78,
+    "timeouts": 11,
+    "total": 659,
+    "v1_percent": 14.264036418816389,
+    "v1_runtime": {
+      "avg_ms": 122.10198987237116,
+      "p95_ms": 798.1789159966866
+    },
+    "v1_solved": 94,
+    "v2_percent": 8.952959028831563,
+    "v2_runtime": {
+      "avg_ms": 120.20281224917605,
+      "p95_ms": 294.8245000006864
+    },
+    "v2_solved": 59,
+    "v2_with_v1_fallback_percent": 20.789074355083457,
+    "v2_with_v1_fallback_solved": 137,
+    "verifier_failures": 11
+  },
+  "equation_numeric_deduce": {
+    "after_percent": 90.60402684563759,
+    "after_solved": 540,
+    "avg_ms": 0.5210046391028227,
+    "before_percent": 90.60402684563759,
+    "before_solved": 540,
+    "p95_ms": 0.5987080076010898,
+    "total": 596
+  },
+  "equation_numeric_guess": {
+    "after_percent": 15.441176470588236,
+    "after_solved": 21,
+    "avg_ms": 0.5266491402033032,
+    "before_percent": 15.441176470588236,
+    "before_solved": 21,
+    "p95_ms": 0.5662090115947649,
+    "total": 136
+  }
+}

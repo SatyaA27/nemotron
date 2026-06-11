@@ -1,0 +1,29 @@
+{
+  "excluded_replay_length_count": 0,
+  "excluded_replay_supervised_count": 0,
+  "name": "cryptarithm_rl_v2_5_trainer",
+  "preset": "cryptarithm_rl_v2_5",
+  "replay_count_requested": 640,
+  "replay_length_policy": "fit_only",
+  "replay_quota_mode": "available_proportional_non_crypt",
+  "replay_quotas": {
+    "bit_manipulation": 118,
+    "cipher": 116,
+    "cryptarithm_deduce": 0,
+    "cryptarithm_guess": 0,
+    "equation_numeric_deduce": 44,
+    "equation_numeric_guess": 10,
+    "gravity": 118,
+    "numeral": 116,
+    "unit_conversion": 118
+  },
+  "replay_rows": 640,
+  "selection_seed": 20260607,
+  "source_commit": "e5d02ff537",
+  "target_categories": [
+    "cryptarithm_deduce",
+    "cryptarithm_guess"
+  ],
+  "target_rows": 823,
+  "total_rows": 1463
+}
