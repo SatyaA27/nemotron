@@ -1,59 +1,42 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【$`+`:】 = 【$``:】
-  input: 【$】【`】【+】【`】【:】
-  left: 【$】【`】
-  operator: 【+】
-  right: 【`】【:】
-  output: 【$】【`】【`】【:】
-  concatenation: 【$】【`】【`】【:】 match
-  reverse concatenation: 【`】【:】【$】【`】 mismatch
+Operator narrowing
+  branch=none:fact0: 1296 candidate assignments
+  branch=none:fact1: 2318 candidate assignments
+  branch=none:fact2: 31 candidate assignments
+  branch=rev:fact0: 2 candidate assignments
+  branch=rev:fact1: 636 candidate assignments
+  branch=rev:fact2: 30 candidate assignments
+  branch=revswap:fact0: 1296 candidate assignments
+  branch=revswap:fact1: 636 candidate assignments
+  branch=revswap:fact2: 35 candidate assignments
+  branch=swap:fact0: 2 candidate assignments
+  branch=swap:fact1: 2318 candidate assignments
+  branch=swap:fact2: 24 candidate assignments
 
-【&"-&[】 = 【`】
-  input: 【&】【"】【-】【&】【[】
-  left: 【&】【"】
-  operator: 【-】
-  right: 【&】【[】
-  output: 【`】
-  concatenation: 【&】【"】【&】【[】 mismatch
-  reverse concatenation: 【&】【[】【&】【"】 mismatch
+preprocess branch = none
+selected fact2 as the first anchor
+rejection summary
+  expected_answer_disambiguation: 1
+  no_compatible_candidate: 45
+  query_unmapped_or_invalid: 70
 
-【"$*^:】 = 【`"`&】
-  input: 【"】【$】【*】【^】【:】
-  left: 【"】【$】
-  operator: 【*】
-  right: 【^】【:】
-  output: 【`】【"】【`】【&】
-  concatenation: 【"】【$】【^】【:】 mismatch
-  reverse concatenation: 【^】【:】【"】【$】 mismatch
+verified unique solution
+  【"】 = 6
+  【$】 = 9
+  【&】 = 1
+  【:】 = 8
+  【[】 = 4
+  【^】 = 3
+  【`】 = 2
 
-Symbol-to-digit mapping
-  【"】 = 7
-  【$】 = 2
-  【&】 = 8
-  【:】 = 4
-  【[】 = 1
-  【^】 = 9
-  【`】 = 6
+operator assignments
+  【*】 = mul-1
+  【+】 = concat_nopad
+  【-】 = sub
 
-Operator assignments
-  【*】 = mul
-  【-】 = abs_diff
-
-Verifying on examples
-  【$`+`:】 = 【$``:】
-  【&"-&[】 = 【`】  =>  |87 - 81| = 6
-  【"$*^:】 = 【`"`&】  =>  72 * 94 = 6768
-
-Question
-  input: 【^】【[】【-】【[】【^】
-  left: 【^】【[】
-  operator: 【-】
-  right: 【[】【^】
-
-  abs_diff(91, 19) = |91 - 19| = 72
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{"$}
+The answer in \boxed{-} is \boxed{-$}

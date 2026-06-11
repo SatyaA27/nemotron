@@ -1,70 +1,49 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【))+}:】 = 【))}:】
-  input: 【)】【)】【+】【}】【:】
-  left: 【)】【)】
-  operator: 【+】
-  right: 【}】【:】
-  output: 【)】【)】【}】【:】
-  concatenation: 【)】【)】【}】【:】 match
-  reverse concatenation: 【}】【:】【)】【)】 mismatch
+Operator narrowing
+  branch=none:fact0: 1296 candidate assignments
+  branch=none:fact1: 624 candidate assignments
+  branch=none:fact2: 9072 candidate assignments
+  branch=none:fact3: 7 candidate assignments
+  branch=rev:fact0: 0 candidate assignments
+  branch=rev:fact1: 572 candidate assignments
+  branch=rev:fact2: 0 candidate assignments
+  branch=rev:fact3: 0 candidate assignments
+  branch=revswap:fact0: 1296 candidate assignments
+  branch=revswap:fact1: 636 candidate assignments
+  branch=revswap:fact2: 9072 candidate assignments
+  branch=revswap:fact3: 0 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 560 candidate assignments
+  branch=swap:fact2: 0 candidate assignments
+  branch=swap:fact3: 7 candidate assignments
 
-【{@-'!】 = 【-{`】
-  input: 【{】【@】【-】【'】【!】
-  left: 【{】【@】
-  operator: 【-】
-  right: 【'】【!】
-  output: 【-】【{】【`】
-  concatenation: 【{】【@】【'】【!】 mismatch
-  reverse concatenation: 【'】【!】【{】【@】 mismatch
+preprocess branch = none
+selected fact3 as the first anchor
+rejection summary
+  expected_answer_disambiguation: 1
+  no_compatible_candidate: 13
+  query_unmapped_or_invalid: 8
+  zero_candidate_fact: 3
 
-【'}+@|】 = 【'}@|】
-  input: 【'】【}】【+】【@】【|】
-  left: 【'】【}】
-  operator: 【+】
-  right: 【@】【|】
-  output: 【'】【}】【@】【|】
-  concatenation: 【'】【}】【@】【|】 match
-  reverse concatenation: 【@】【|】【'】【}】 mismatch
-
-【::*:'】 = 【{||{】
-  input: 【:】【:】【*】【:】【'】
-  left: 【:】【:】
-  operator: 【*】
-  right: 【:】【'】
-  output: 【{】【|】【|】【{】
-  concatenation: 【:】【:】【:】【'】 mismatch
-  reverse concatenation: 【:】【'】【:】【:】 mismatch
-
-Symbol-to-digit mapping
-  【!】 = 8
+verified unique solution
+  【!】 = 0
   【'】 = 9
-  【-】 = 1
+  【)】 = 2
   【:】 = 6
-  【@】 = 2
-  【`】 = 0
+  【@】 = 3
+  【`】 = 7
   【{】 = 4
   【|】 = 5
+  【}】 = 1
 
-Operator assignments
+operator assignments
   【*】 = mul
-  【-】 = add
+  【+】 = concat_nopad
+  【-】 = sub
 
-Verifying on examples
-  【))+}:】 = 【))}:】
-  【{@-'!】 = 【-{`】  =>  42 + 98 = 140
-  【'}+@|】 = 【'}@|】
-  【::*:'】 = 【{||{】  =>  66 * 69 = 4554
-
-Question
-  input: 【@】【`】【-】【`】【:】
-  left: 【@】【`】
-  operator: 【-】
-  right: 【`】【:】
-
-  add(20, 6) = 20 + 6 = 26
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{@:}
+The answer in \boxed{-} is \boxed{-@'}

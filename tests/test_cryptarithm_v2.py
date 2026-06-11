@@ -9,8 +9,10 @@ from reasoners.cryptarithm import (
 from reasoners.cryptarithm_v2 import (
     MUL_FAMILY,
     OP_NAMES,
+    TERNARY_OPS,
     Fact,
     apply_preprocess,
+    build_fact_candidates,
     canonicalize_fact,
     direct_output_match,
     enumerate_fact_candidates,
@@ -46,13 +48,14 @@ def _encode_number(value: int | str, branch: str = "none") -> str:
     return sign + "".join(DIGIT_TO_SYM[int(ch)] for ch in digits)
 
 
-def _fact_for(op_name: str, a: int, b: int, branch: str = "none") -> Fact:
+def _fact_for(op_name: str, a: int, b: int, branch: str = "none") -> Fact | None:
     left = f"{a:02d}"
     right = f"{b:02d}"
     left_syms = "".join(DIGIT_TO_SYM[int(ch)] for ch in left)
     right_syms = "".join(DIGIT_TO_SYM[int(ch)] for ch in right)
     raw = eval_operator(op_name, a, b)  # type: ignore[arg-type]
-    assert raw is not None
+    if raw is None:
+        return None
     return Fact(left_syms, "*", right_syms, _encode_number(raw, branch), 0)
 
 
@@ -162,7 +165,8 @@ def test_concat_direct_match_respects_preprocess_branch() -> None:
 
 def test_safe_pruning_matches_exhaustive_candidates_randomized() -> None:
     rng = random.Random(7)
-    ops = list(OP_NAMES)
+    # Ternary ops need the op symbol's digit; they have their own test below.
+    ops = [op for op in OP_NAMES if op not in TERNARY_OPS]
     for idx in range(80):
         op_name = rng.choice(ops)
         a = rng.randrange(0, 100)
@@ -171,9 +175,29 @@ def test_safe_pruning_matches_exhaustive_candidates_randomized() -> None:
             b = 1
         branch = "swap" if idx % 5 == 0 else "none"
         fact = _fact_for(op_name, a, b, branch=branch)
+        if fact is None:
+            continue
         safe = narrow_operator_candidates(fact, mode="safe", branch=branch)
         exhaustive = exhaustive_operator_candidates(fact, branch=branch)
         assert safe == exhaustive
+
+
+def test_tag_absdiff_candidates_bind_op_symbol_digit() -> None:
+    # output = op digit followed by |a-b|: a=41, b=38, c=7 -> "73"
+    # 4='E', 1='B', 3='D', 8='I', 7='H'; op symbol K carries digit 7.
+    fact = Fact("EB", "K", "DI", "KD", 0)
+    candidates = [
+        c
+        for c in build_fact_candidates(fact, "none")
+        if c.op_name == "tag_absdiff"
+    ]
+    assert candidates, "tag_absdiff should explain this fact"
+    assert any(dict(c.mapping).get("K") is not None for c in candidates)
+    target = {"E": 4, "B": 1, "D": 3, "I": 8, "K": 7}
+    assert any(
+        all(dict(c.mapping).get(s) == d for s, d in target.items())
+        for c in candidates
+    )
 
 
 def test_multiplication_canonicalization_stability() -> None:
@@ -215,10 +239,17 @@ def test_unique_solution_and_verifier_confirmation() -> None:
     assert result.final_answer == "GA"
 
 
-def test_multiple_solution_abstention() -> None:
+def test_answer_level_uniqueness_resolves_same_answer_solutions() -> None:
+    # Multiple digit/operator assignments all reproduce ABCD on the identical
+    # query, so answer-level uniqueness treats this as solved (the old
+    # structure-level check abstained here).
     problem = _problem([("AB!CD", "ABCD")], "AB!CD", "ABCD")
+    unverified = solve_v2(problem)
+    assert unverified.status == "solved"
+    assert unverified.final_answer == "ABCD"
     result = solve_v2(problem, expected_answer="ABCD")
-    assert result.status == "ambiguous"
+    assert result.status == "solved"
+    assert result.final_answer == "ABCD"
 
 
 def test_guess_expected_answer_disambiguates_reachable_candidate() -> None:

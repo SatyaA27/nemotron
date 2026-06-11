@@ -1,51 +1,43 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【`$+%/】 = 【`$%/】
-  input: 【`】【$】【+】【%】【/】
-  left: 【`】【$】
-  operator: 【+】
-  right: 【%】【/】
-  output: 【`】【$】【%】【/】
-  concatenation: 【`】【$】【%】【/】 match
-  reverse concatenation: 【%】【/】【`】【$】 mismatch
+Operator narrowing
+  branch=none:fact0: 9072 candidate assignments
+  branch=none:fact1: 4 candidate assignments
+  branch=none:fact2: 572 candidate assignments
+  branch=rev:fact0: 0 candidate assignments
+  branch=rev:fact1: 9 candidate assignments
+  branch=rev:fact2: 624 candidate assignments
+  branch=revswap:fact0: 9072 candidate assignments
+  branch=revswap:fact1: 11 candidate assignments
+  branch=revswap:fact2: 560 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 0 candidate assignments
+  branch=swap:fact2: 636 candidate assignments
 
-【!$*"%】 = 【\\!"】
-  input: 【!】【$】【*】【"】【%】
-  left: 【!】【$】
-  operator: 【*】
-  right: 【"】【%】
-  output: 【\】【\】【!】【"】
-  concatenation: 【!】【$】【"】【%】 mismatch
-  reverse concatenation: 【"】【%】【!】【$】 mismatch
+preprocess branch = none
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 7
+  zero_candidate_fact: 2
 
-【%`-\[】 = 【-`>】
-  input: 【%】【`】【-】【\】【[】
-  left: 【%】【`】
-  operator: 【-】
-  right: 【\】【[】
-  output: 【-】【`】【>】
-  concatenation: 【%】【`】【\】【[】 mismatch
-  reverse concatenation: 【\】【[】【%】【`】 mismatch
+verified unique solution
+  【!】 = 6
+  【"】 = 8
+  【$】 = 4
+  【%】 = 7
+  【/】 = 0
+  【>】 = 9
+  【[】 = 2
+  【\】 = 5
+  【`】 = 1
 
-Symbol-to-digit mapping
-  (no mapping required for concat/rev_concat)
+operator assignments
+  【*】 = mul
+  【+】 = concat_nopad
+  【-】 = rsub
 
-Operator assignments
-  【+】 = concat
-
-Verifying on examples
-  【`$+%/】 = 【`$%/】
-  【!$*"%】 = 【\\!"】
-  【%`-\[】 = 【-`>】
-
-Question
-  input: 【>】【$】【+】【$】【>】
-  left: 【>】【$】
-  operator: 【+】
-  right: 【$】【>】
-
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{>$$>}
+The answer in \boxed{-} is \boxed{>$$>}

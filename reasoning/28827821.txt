@@ -1,54 +1,51 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【|@*](】 = 【^]]^】
-  input: 【|】【@】【*】【]】【(】
-  left: 【|】【@】
-  operator: 【*】
-  right: 【]】【(】
-  output: 【^】【]】【]】【^】
-  concatenation: 【|】【@】【]】【(】 mismatch
-  reverse concatenation: 【]】【(】【|】【@】 mismatch
+Operator narrowing
+  branch=none:fact0: 6 candidate assignments
+  branch=none:fact1: 1 candidate assignments
+  branch=none:fact2: 3 candidate assignments
+  branch=none:fact3: 56 candidate assignments
+  branch=none:fact4: 108 candidate assignments
+  branch=rev:fact0: 3 candidate assignments
+  branch=rev:fact1: 0 candidate assignments
+  branch=rev:fact2: 0 candidate assignments
+  branch=rev:fact3: 112 candidate assignments
+  branch=rev:fact4: 108 candidate assignments
+  branch=revswap:fact0: 3 candidate assignments
+  branch=revswap:fact1: 12 candidate assignments
+  branch=revswap:fact2: 6 candidate assignments
+  branch=revswap:fact3: 112 candidate assignments
+  branch=revswap:fact4: 124 candidate assignments
+  branch=swap:fact0: 6 candidate assignments
+  branch=swap:fact1: 10 candidate assignments
+  branch=swap:fact2: 7 candidate assignments
+  branch=swap:fact3: 56 candidate assignments
+  branch=swap:fact4: 124 candidate assignments
 
-【(/+!/】 = 【/(^】
-  input: 【(】【/】【+】【!】【/】
-  left: 【(】【/】
-  operator: 【+】
-  right: 【!】【/】
-  output: 【/】【(】【^】
-  concatenation: 【(】【/】【!】【/】 mismatch
-  reverse concatenation: 【!】【/】【(】【/】 mismatch
+preprocess branch = revswap
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 9
+  zero_candidate_fact: 1
 
-【}|*}@】 = 【|@)^】
-  input: 【}】【|】【*】【}】【@】
-  left: 【}】【|】
-  operator: 【*】
-  right: 【}】【@】
-  output: 【|】【@】【)】【^】
-  concatenation: 【}】【|】【}】【@】 mismatch
-  reverse concatenation: 【}】【@】【}】【|】 mismatch
+verified unique solution
+  【!】 = 3
+  【(】 = 4
+  【)】 = 6
+  【/】 = 7
+  【@】 = 2
+  【]】 = 0
+  【^】 = 1
+  【|】 = 5
+  【}】 = 8
 
-【}!-^(】 = 【-!】
-  input: 【}】【!】【-】【^】【(】
-  left: 【}】【!】
-  operator: 【-】
-  right: 【^】【(】
-  output: 【-】【!】
-  concatenation: 【}】【!】【^】【(】 mismatch
-  reverse concatenation: 【^】【(】【}】【!】 mismatch
+operator assignments
+  【*】 = mul+1
+  【+】 = add
+  【-】 = sub
 
-【()*]}】 = 【^@^|】
-  input: 【(】【)】【*】【]】【}】
-  left: 【(】【)】
-  operator: 【*】
-  right: 【]】【}】
-  output: 【^】【@】【^】【|】
-  concatenation: 【(】【)】【]】【}】 mismatch
-  reverse concatenation: 【]】【}】【(】【)】 mismatch
-
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{!}|/}
+The answer in \boxed{-} is \boxed{}|^}

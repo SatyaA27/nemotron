@@ -1,73 +1,48 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【]^*^]】 = 【$<%/】
-  input: 【]】【^】【*】【^】【]】
-  left: 【]】【^】
-  operator: 【*】
-  right: 【^】【]】
-  output: 【$】【<】【%】【/】
-  concatenation: 【]】【^】【^】【]】 mismatch
-  reverse concatenation: 【^】【]】【]】【^】 mismatch
+Operator narrowing
+  branch=none:fact0: 18 candidate assignments
+  branch=none:fact1: 12 candidate assignments
+  branch=none:fact2: 1324 candidate assignments
+  branch=none:fact3: 55 candidate assignments
+  branch=rev:fact0: 18 candidate assignments
+  branch=rev:fact1: 0 candidate assignments
+  branch=rev:fact2: 1324 candidate assignments
+  branch=rev:fact3: 55 candidate assignments
+  branch=revswap:fact0: 18 candidate assignments
+  branch=revswap:fact1: 18 candidate assignments
+  branch=revswap:fact2: 1324 candidate assignments
+  branch=revswap:fact3: 55 candidate assignments
+  branch=swap:fact0: 18 candidate assignments
+  branch=swap:fact1: 6 candidate assignments
+  branch=swap:fact2: 1324 candidate assignments
+  branch=swap:fact3: 55 candidate assignments
 
-【}/*^^】 = 【%%//】
-  input: 【}】【/】【*】【^】【^】
-  left: 【}】【/】
-  operator: 【*】
-  right: 【^】【^】
-  output: 【%】【%】【/】【/】
-  concatenation: 【}】【/】【^】【^】 mismatch
-  reverse concatenation: 【^】【^】【}】【/】 mismatch
+preprocess branch = none
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 35
+  zero_candidate_fact: 1
 
-【?"-"<】 = 【{$】
-  input: 【?】【"】【-】【"】【<】
-  left: 【?】【"】
-  operator: 【-】
-  right: 【"】【<】
-  output: 【{】【$】
-  concatenation: 【?】【"】【"】【<】 mismatch
-  reverse concatenation: 【"】【<】【?】【"】 mismatch
-
-【""+^}】 = 【??】
-  input: 【"】【"】【+】【^】【}】
-  left: 【"】【"】
-  operator: 【+】
-  right: 【^】【}】
-  output: 【?】【?】
-  concatenation: 【"】【"】【^】【}】 mismatch
-  reverse concatenation: 【^】【}】【"】【"】 mismatch
-
-Symbol-to-digit mapping
-  【"】 = 0
-  【$】 = 1
-  【%】 = 1
-  【/】 = 1
-  【<】 = 1
-  【?】 = 1
-  【]】 = 1
-  【^】 = 1
+verified unique solution
+  【"】 = 2
+  【$】 = 4
+  【%】 = 3
+  【/】 = 0
+  【<】 = 9
+  【?】 = 7
+  【]】 = 8
+  【^】 = 5
   【{】 = 1
-  【}】 = 1
+  【}】 = 6
 
-Operator assignments
-  【*】 = concat
-  【+】 = add
-  【-】 = add
+operator assignments
+  【*】 = mul
+  【+】 = add-1
+  【-】 = maxmod
 
-Verifying on examples
-  【]^*^]】 = 【$<%/】  =>  concat(11, 11) = 1111
-  【}/*^^】 = 【%%//】  =>  concat(11, 11) = 1111
-  【?"-"<】 = 【{$】  =>  10 + 1 = 11
-  【""+^}】 = 【??】  =>  0 + 11 = 11
-
-Question
-  input: 【]】【/】【*】【<】【]】
-  left: 【]】【/】
-  operator: 【*】
-  right: 【<】【]】
-
-  concat(11, 11) = concat(11, 11) = 1111
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{]]]]}
+The answer in \boxed{-} is \boxed{?]$/}

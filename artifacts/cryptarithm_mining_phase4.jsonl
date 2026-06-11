@@ -1,0 +1,170 @@
+{"id": "01ef1e3e", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "mul-1": 2, "add-1": 2, "abs_sub+0": 1}}
+{"id": "022c4d73", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "02664ad5", "status": "explained", "n_solutions": 4, "ops": {"sub+2": 1, "add+0": 4, "abs_sub+2": 1, "sub+0": 1, "abs_sub+0": 1}}
+{"id": "035c4c40", "status": "explained", "n_solutions": 1, "ops": {"sub+0": 1, "mul+1": 1}}
+{"id": "0454705a", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "05109055", "status": "explained", "n_solutions": 1, "ops": {"add+1": 1, "mul+0": 1}}
+{"id": "05c36467", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "07b440f0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "0a2b9109", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "mul+1": 2, "add+0": 2, "neg_abs": 1}}
+{"id": "0cf301cf", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "0d2e94ff", "status": "explained", "n_solutions": 8, "ops": {"add+0": 8, "rsub-2": 2, "mul+0": 4, "abs_sub-2": 2, "sub+0": 2, "neg_abs": 2, "lcm": 4}}
+{"id": "0d542478", "status": "explained", "n_solutions": 40, "ops": {"mul+2": 2, "abs_sub-1": 2, "bdiva": 2, "maxdivmin": 2, "add+0": 13, "rsub+0": 6, "mul+0": 15, "addmod100": 13, "digit_add": 10, "abs_sub+0": 6, "maxmod": 8, "bmoda": 6, "gcd": 8, "lcm": 15, "mul+3": 2, "add-1": 2, "mul-1": 6, "amodb": 2}}
+{"id": "0dce4039", "status": "explained", "n_solutions": 11, "ops": {"sub+2": 2, "concat": 4, "mul+0": 7, "concat_nopad": 3, "sub+0": 2, "rsub+2": 2, "sub-2": 1, "a+2b": 2, "sub+1": 2, "rconcat": 2, "rconcat_nopad": 2, "2(a+b)": 2, "rsub+1": 2}}
+{"id": "0e3307ba", "status": "explained", "n_solutions": 4, "ops": {"abs_sub+0": 2, "add+0": 4, "mul+0": 2, "maxmod": 2, "lcm": 2}}
+{"id": "0e375364", "status": "explained", "n_solutions": 12, "ops": {"add+0": 4, "rsub+0": 3, "mul+0": 12, "addmod100": 4, "digit_add": 4, "abs_sub+0": 3, "maxmod": 3, "bmoda": 3}}
+{"id": "0f01cece", "status": "explained", "n_solutions": 8, "ops": {"concat": 4, "add-1": 8, "concat_nopad": 4}}
+{"id": "1520013c", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "16ddcf94", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "17fe003b", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "18bce168", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "196ff375", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "1a112a8f", "status": "explained", "n_solutions": 4, "ops": {"add+1": 4, "sub+0": 2, "mul+0": 2, "abs_sub+0": 2, "lcm": 2}}
+{"id": "1c2e9814", "status": "explained", "n_solutions": 2, "ops": {"abs_sub+0": 1, "add+0": 2, "maxmod": 1}}
+{"id": "208d7838", "status": "explained", "n_solutions": 4, "ops": {"sub+0": 1, "mul-1": 4, "add+0": 4, "abs_sub+0": 1, "maxmod": 1, "amodb": 1}}
+{"id": "239771fb", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "23c59364", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "26e48e98", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "271a867c", "status": "explained", "n_solutions": 2, "ops": {"abs_sub+0": 1, "mul-1": 2, "add+0": 2, "maxmod": 1}}
+{"id": "27fdca03", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "289602f1", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "294453b5", "status": "explained", "n_solutions": 3, "ops": {"maxmod": 1, "mul-1": 2, "amodb": 1, "mul+3": 1, "mulmod100": 1}}
+{"id": "2a5e45a4", "status": "explained", "n_solutions": 8, "ops": {"sub+0": 2, "mul+0": 4, "add+0": 8, "lcm": 4, "abs_sub+0": 2, "maxmod": 2, "amodb": 2}}
+{"id": "2ba4b99f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "2bca5e57", "status": "explained", "n_solutions": 1, "ops": {"add+0": 1, "mul+0": 1}}
+{"id": "2d3547af", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "2d7edafd", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "2e1b9d84", "status": "explained", "n_solutions": 7, "ops": {"add+0": 7, "sub+0": 1, "mul+0": 5, "abs_sub+0": 1, "maxmod": 1, "amodb": 1, "gcd": 2, "lcm": 2, "and": 1}}
+{"id": "2e550436", "status": "explained", "n_solutions": 2, "ops": {"a+2b": 1, "neg_abs-1": 1, "add+0": 1, "neg_abs": 1}}
+{"id": "303c84ea", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "35658269", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "3cf0f8cc", "status": "explained", "n_solutions": 1, "ops": {"maxmod": 1, "add+0": 1}}
+{"id": "3f67321d", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "3f8d5299", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "434ca68a", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "465a990c", "status": "explained", "n_solutions": 8, "ops": {"rsub+0": 2, "a+2b": 1, "mul+3": 1, "mul-3": 1, "2(a+b)": 1, "add+1": 6, "sub+0": 6, "mul+0": 2, "mul+2": 1, "lcm": 2, "mul+1": 1}}
+{"id": "47c1d8f5", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "48817fa0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "49f6ba46", "status": "explained", "n_solutions": 16, "ops": {"2a+b": 4, "concat": 8, "concat_nopad": 8, "add+0": 12}}
+{"id": "4dcd1b40", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "4e7d1773", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "528b694b", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "52f499f4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "54e8c553", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "55bc449c", "status": "explained", "n_solutions": 4, "ops": {"rsub+0": 2, "add+0": 4, "mul+0": 2, "neg_abs": 2, "lcm": 2}}
+{"id": "56efc838", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "57f6878e", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5a3eaf6f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5b673564", "status": "explained", "n_solutions": 1, "ops": {"add+0": 1, "mul+0": 1, "maxmod": 1}}
+{"id": "5c2ef0ae", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5ce7c6b4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5e989cc5", "status": "explained", "n_solutions": 8, "ops": {"sub+0": 4, "mul+1": 8, "add+0": 2, "neg_abs": 4, "addmod100": 2, "digit_add": 2, "add-3": 2}}
+{"id": "5f4b89b7", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "mul+1": 2, "abs_sub+0": 1}}
+{"id": "60d928d0", "status": "explained", "n_solutions": 1, "ops": {"add+0": 1, "mul+0": 1}}
+{"id": "6183bab7", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "add+0": 2, "abs_sub+0": 1}}
+{"id": "62896e95", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "6296c317", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "64553a64", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "65add53a", "status": "explained", "n_solutions": 1, "ops": {"mul+1": 1, "add+0": 1}}
+{"id": "67995540", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "685be3a7", "status": "explained", "n_solutions": 2, "ops": {"add+1": 2, "mul+0": 1, "lcm": 1}}
+{"id": "6c7231ac", "status": "explained", "n_solutions": 1, "ops": {"add+0": 1}}
+{"id": "6dacf247", "status": "explained", "n_solutions": 12, "ops": {"add+0": 4, "sub+0": 3, "mul+0": 12, "abs_sub+0": 3, "maxmod": 3, "amodb": 3, "xor": 4, "or": 4}}
+{"id": "6ec54946", "status": "explained", "n_solutions": 1, "ops": {"mul+1": 1, "add+0": 1}}
+{"id": "71310176", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "71d91445", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7660ac93", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "767174e8", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "76c48f67", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7933172a", "status": "explained", "n_solutions": 4, "ops": {"add+0": 4, "sub+0": 1, "mul+0": 4, "abs_sub+0": 1, "maxmod": 1, "amodb": 1}}
+{"id": "7b3d06f7", "status": "explained", "n_solutions": 4, "ops": {"sub+0": 2, "add-1": 4, "abs_sub+0": 2}}
+{"id": "7d9ff0d2", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7db72717", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7edceb37", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7f4fc924", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7f5758a8", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 2, "concat": 1, "add-1": 2, "concat_nopad": 1}}
+{"id": "80082389", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "80c4ae05", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "82baf39f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "8395d060", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 2, "mul+0": 1, "lcm": 1}}
+{"id": "8494aad3", "status": "explained", "n_solutions": 2, "ops": {"concat": 1, "mul+1": 2, "concat_nopad": 1}}
+{"id": "86088a1b", "status": "explained", "n_solutions": 6, "ops": {"maxmod": 2, "mul+0": 3, "add+1": 6, "bmoda": 2, "gcd": 2, "lcm": 3}}
+{"id": "8a15edaa", "status": "explained", "n_solutions": 2, "ops": {"maxmod": 1, "mul+0": 2, "add+1": 2, "bmoda": 1}}
+{"id": "8b7c2ea4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "8fdf7ccf", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9081e954", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "948e5474", "status": "explained", "n_solutions": 102, "ops": {"sub+0": 35, "concat": 52, "mul+0": 32, "concat_nopad": 50, "lcm": 20, "mul-2": 12, "sub+2": 24, "rsub+2": 11, "mul+3": 12, "abs_sub-2": 8, "mul+2": 22, "sub-2": 4, "sumsq": 4, "sub+1": 20}}
+{"id": "94a8fe23", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "95353c23", "status": "explained", "n_solutions": 2, "ops": {"concat": 1, "mul+0": 2, "concat_nopad": 1}}
+{"id": "9634f949", "status": "explained", "n_solutions": 4, "ops": {"rsub+0": 1, "add+0": 4, "mul+0": 4, "abs_sub+0": 1, "maxmod": 1, "bmoda": 1}}
+{"id": "969a6b00", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "96e8be73", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "979071a0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "97abca56", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9c697047", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9d71fece", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9dae880f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9f9b0251", "status": "explained", "n_solutions": 2, "ops": {"maxmod": 1, "mul+0": 2, "add-1": 2, "bmoda": 1}}
+{"id": "a021ca5d", "status": "explained", "n_solutions": 4, "ops": {"sub+0": 2, "concat": 2, "mul+0": 4, "concat_nopad": 2, "abs_sub+0": 2}}
+{"id": "a34467bf", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "a35fa1a0", "status": "explained", "n_solutions": 8, "ops": {"sub+0": 4, "concat": 4, "mul+0": 4, "concat_nopad": 4, "neg_abs": 4, "lcm": 4}}
+{"id": "a3da3c48", "status": "explained", "n_solutions": 2, "ops": {"add+0": 2, "mul+0": 1, "lcm": 1}}
+{"id": "a77be9fa", "status": "explained", "n_solutions": 8, "ops": {"sub+0": 1, "mul+1": 4, "add+0": 5, "abs_sub+0": 1, "maxmod": 1, "amodb": 1, "and": 1, "mul+2": 1, "mul+3": 1, "abs_sub+2": 3, "2(a+b)": 3, "xor": 1, "or": 1}}
+{"id": "a7836586", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "a926d5d0", "status": "explained", "n_solutions": 1, "ops": {"abs_sub+0": 1, "add+0": 1, "mul+0": 1}}
+{"id": "a98d4d53", "status": "explained", "n_solutions": 22, "ops": {"a+2b": 4, "concat": 9, "sub-1": 2, "concat_nopad": 9, "neg_abs-1": 4, "neg_abs": 4, "mul+0": 2, "lcm": 2, "sub+1": 4, "add+2": 8, "neg_abs+1": 4, "sub+2": 2, "add+3": 2, "rsub-1": 2, "2(a+b)": 4, "rconcat": 2, "rconcat_nopad": 2}}
+{"id": "abe83078", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "afa9a53b", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "afca7259", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "afdb7326", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "b2a8384e", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 2, "concat": 1, "mul+1": 2, "concat_nopad": 1}}
+{"id": "b3745e98", "status": "explained", "n_solutions": 1, "ops": {"sub+0": 1, "mul+0": 1, "add-1": 1}}
+{"id": "b47e8621", "status": "explained", "n_solutions": 42, "ops": {"sub+2": 2, "2(a+b)": 2, "rconcat": 16, "rsub-1": 12, "add-3": 4, "rconcat_nopad": 14, "rsub-2": 4, "add+0": 16, "add-1": 4, "rsub+0": 4, "add+2": 8, "rsub+2": 4, "add+3": 8, "rsub+1": 4, "sub-2": 4, "concat": 6, "concat_nopad": 6, "sub+0": 8}}
+{"id": "b8955624", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "b9f1d959", "status": "explained", "n_solutions": 1, "ops": {"sub+0": 1, "add+0": 1}}
+{"id": "ba76c1d2", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "bcb0993a", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "be0a10de", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "be7101dc", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c01cebb4", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "mul+1": 2, "add+0": 2, "neg_abs": 1}}
+{"id": "c24074a8", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c7844441", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c8b57f1d", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c922dbb4", "status": "explained", "n_solutions": 28, "ops": {"rsub-2": 2, "concat": 18, "mul+0": 14, "abs_sub-2": 2, "rsub-1": 2, "abs_sub-1": 2, "rsub+0": 4, "abs_sub+0": 4, "concat_nopad": 10, "digit_mul": 4, "addmod100": 4, "digit_add": 4, "lcm": 14}}
+{"id": "ca109b5e", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "ca43107b", "status": "explained", "n_solutions": 15, "ops": {"sub+0": 3, "mul-1": 15, "add+0": 5, "abs_sub+0": 3, "maxmod": 3, "amodb": 3, "xor": 7, "or": 5}}
+{"id": "ca5db1c0", "status": "explained", "n_solutions": 5, "ops": {"sub+0": 1, "mul+0": 5, "abs_sub+0": 1, "maxmod": 1, "amodb": 1, "xor": 1}}
+{"id": "cad4b9a7", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "mul-1": 2, "neg_abs": 1}}
+{"id": "cb7bd3d2", "status": "explained", "n_solutions": 2, "ops": {"rsub+0": 1, "add+0": 2, "mul+0": 2, "neg_abs": 1}}
+{"id": "d1c6beb0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d23f4166", "status": "explained", "n_solutions": 4, "ops": {"abs_sub+0": 2, "mul+0": 2, "maxmod": 2, "lcm": 2}}
+{"id": "d250fcc5", "status": "explained", "n_solutions": 2, "ops": {"sub+0": 1, "mul+0": 2, "abs_sub+0": 1}}
+{"id": "d29e19a4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d56a1b4c", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d5a03a2e", "status": "explained", "n_solutions": 4, "ops": {"sub+0": 1, "mul+1": 4, "add+0": 4, "abs_sub+0": 1, "maxmod": 1, "amodb": 1}}
+{"id": "d600988d", "status": "explained", "n_solutions": 1, "ops": {"neg_abs": 1, "mul-1": 1, "add+0": 1}}
+{"id": "d911e8e1", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d9575f79", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "da062350", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "da10a947", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "da51295d", "status": "explained", "n_solutions": 8, "ops": {"sub+0": 2, "mul+0": 4, "add+0": 8, "abs_sub+0": 2, "maxmod": 2, "amodb": 2, "lcm": 4}}
+{"id": "db1e0603", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "db66c42c", "status": "explained", "n_solutions": 2, "ops": {"add+1": 2, "sub+0": 2, "mul+0": 1, "lcm": 1}}
+{"id": "dc6c0d49", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "de3ea27c", "status": "explained", "n_solutions": 1, "ops": {"mul-1": 1, "add-1": 1}}
+{"id": "deed3497", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e2361a00", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e2c069ae", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e582df31", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e82ed6be", "status": "explained", "n_solutions": 8, "ops": {"rsub+0": 2, "mul+0": 4, "add+0": 8, "abs_sub+0": 2, "maxmod": 2, "bmoda": 2, "lcm": 4}}
+{"id": "eb354353", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "efc95486", "status": "explained", "n_solutions": 2, "ops": {"maxmod": 2, "mul+0": 1, "lcm": 1}}
+{"id": "f2209ca5", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f29193ea", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f2a25cf9", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f7e8ca63", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f8731f21", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f9a33aa1", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "fba40625", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "fd1c8f66", "status": "explained", "n_solutions": 1, "ops": {"sub+0": 1, "mul+1": 1}}
+{"id": "ff121f08", "status": "still_unexplained", "n_solutions": 0, "ops": {}}

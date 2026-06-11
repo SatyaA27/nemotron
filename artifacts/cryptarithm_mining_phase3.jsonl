@@ -1,0 +1,240 @@
+{"id": "d98d85c0", "mode": "rev_global", "status": "no_solution"}
+{"id": "64b2cbb6", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "c5bf415c", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "e5e29014", "mode": "rev_global", "status": "no_solution"}
+{"id": "6dacf247", "mode": "rev_global", "status": "no_solution"}
+{"id": "07b440f0", "mode": "rev_global", "status": "no_solution"}
+{"id": "3f67321d", "mode": "rev_global", "status": "no_solution"}
+{"id": "f9a33aa1", "mode": "rev_global", "status": "no_solution"}
+{"id": "8494aad3", "mode": "rev_global", "status": "no_solution"}
+{"id": "7f21620f", "mode": "rev_global", "status": "no_solution"}
+{"id": "685be3a7", "mode": "rev_global", "status": "no_solution"}
+{"id": "edb43422", "mode": "rev_global", "status": "no_solution"}
+{"id": "cb7bd3d2", "mode": "rev_global", "status": "no_solution"}
+{"id": "d600988d", "mode": "rev_global", "status": "no_solution"}
+{"id": "4e8982d6", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "7d9ff0d2", "mode": "rev_global", "status": "no_solution"}
+{"id": "5e4393fc", "mode": "rev_global", "status": "no_solution"}
+{"id": "97abca56", "mode": "rev_global", "status": "no_solution"}
+{"id": "e62b6ae9", "mode": "rev_global", "status": "no_solution"}
+{"id": "eb0dcb97", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "2fc5ef5b", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "82baf39f", "mode": "rev_global", "status": "no_solution"}
+{"id": "1f7cf3b9", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "47c1d8f5", "mode": "rev_global", "status": "no_solution"}
+{"id": "f3959455", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 10, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.2, "unique": false, "unique_correct": false}
+{"id": "c32681cb", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 10, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.23076923076923078, "unique": false, "unique_correct": false}
+{"id": "1545b8f1", "mode": "rev_global", "status": "no_solution"}
+{"id": "9fbd6a44", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "cf4c04c0", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "3cf0f8cc", "mode": "rev_global", "status": "no_solution"}
+{"id": "eb1a62f7", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 11, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.15384615384615385, "unique": false, "unique_correct": false}
+{"id": "8962872b", "mode": "rev_global", "status": "no_solution"}
+{"id": "b391ffe1", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "d25a49a0", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 3, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "9d20c8a7", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "ea04ed35", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "226cbdf8", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "51181706", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "162ff61a", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "ba76c1d2", "mode": "rev_global", "status": "no_solution"}
+{"id": "0e2d6796", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.75, "unique": false, "unique_correct": false}
+{"id": "e9f8559a", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "da353dee", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "af7ec090", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "55bc449c", "mode": "rev_global", "status": "no_solution"}
+{"id": "7cb0f4c4", "mode": "rev_global", "status": "no_solution"}
+{"id": "91e9dc52", "mode": "rev_global", "status": "no_solution"}
+{"id": "16cf827a", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "5ce7c6b4", "mode": "rev_global", "status": "no_solution"}
+{"id": "7138d71a", "mode": "rev_global", "status": "no_solution"}
+{"id": "5186f2d7", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "9eacc9a2", "mode": "rev_global", "status": "no_solution"}
+{"id": "a2ca3aae", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "2d89386e", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "90f00d9b", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 103, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.07692307692307693, "unique": false, "unique_correct": false}
+{"id": "f7d26b8d", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "73e0994b", "mode": "rev_global", "status": "no_solution"}
+{"id": "dbdbbaa3", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 3, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.3333333333333333, "unique": false, "unique_correct": false}
+{"id": "861cb0b2", "mode": "rev_global", "status": "no_solution"}
+{"id": "3f8d5299", "mode": "rev_global", "status": "no_solution"}
+{"id": "0d2e94ff", "mode": "rev_global", "status": "no_solution"}
+{"id": "d23f4166", "mode": "rev_global", "status": "no_solution"}
+{"id": "8fdf7ccf", "mode": "rev_global", "status": "no_solution"}
+{"id": "02664ad5", "mode": "rev_global", "status": "no_solution"}
+{"id": "1520013c", "mode": "rev_global", "status": "no_solution"}
+{"id": "b69d2e78", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "d911e8e1", "mode": "rev_global", "status": "no_solution"}
+{"id": "680b66f2", "mode": "rev_global", "status": "no_solution"}
+{"id": "b4b73143", "mode": "rev_global", "status": "no_solution"}
+{"id": "d56a1b4c", "mode": "rev_global", "status": "no_solution"}
+{"id": "f8bbabab", "mode": "rev_global", "status": "no_solution"}
+{"id": "a98d4d53", "mode": "rev_global", "status": "no_solution"}
+{"id": "a11311a4", "mode": "rev_global", "status": "no_solution"}
+{"id": "00c032a8", "mode": "rev_global", "status": "no_solution"}
+{"id": "9f1015a1", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 9, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.2222222222222222, "unique": false, "unique_correct": false}
+{"id": "8043a9d2", "mode": "rev_global", "status": "no_solution"}
+{"id": "d5a03a2e", "mode": "rev_global", "status": "no_solution"}
+{"id": "564916b5", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "39a1f5e9", "mode": "rev_global", "status": "no_solution"}
+{"id": "efc9691d", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 11, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.15384615384615385, "unique": false, "unique_correct": false}
+{"id": "544f0433", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "b3745e98", "mode": "rev_global", "status": "no_solution"}
+{"id": "0d542478", "mode": "rev_global", "status": "no_solution"}
+{"id": "2bca5e57", "mode": "rev_global", "status": "no_solution"}
+{"id": "94a8fe23", "mode": "rev_global", "status": "no_solution"}
+{"id": "303c84ea", "mode": "rev_global", "status": "no_solution"}
+{"id": "38a49ff0", "mode": "rev_global", "status": "no_solution"}
+{"id": "d129b085", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "208d7838", "mode": "rev_global", "status": "no_solution"}
+{"id": "d3c1d2fb", "mode": "rev_global", "status": "no_solution"}
+{"id": "8bd4b4c8", "mode": "rev_global", "status": "no_solution"}
+{"id": "7660ac93", "mode": "rev_global", "status": "no_solution"}
+{"id": "141a881e", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "0fe53bac", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "528b694b", "mode": "rev_global", "status": "no_solution"}
+{"id": "8395d060", "mode": "rev_global", "status": "no_solution"}
+{"id": "80082389", "mode": "rev_global", "status": "no_solution"}
+{"id": "17d62f7a", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "4e7d1773", "mode": "rev_global", "status": "no_solution"}
+{"id": "e126a1e3", "mode": "rev_global", "status": "no_solution"}
+{"id": "4b7c076e", "mode": "rev_global", "status": "no_solution"}
+{"id": "efa7edc3", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "1a28140b", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "db66c42c", "mode": "rev_global", "status": "no_solution"}
+{"id": "d72d8c1c", "mode": "rev_global", "status": "no_solution"}
+{"id": "8b1af00e", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "e2361a00", "mode": "rev_global", "status": "no_solution"}
+{"id": "f9799a68", "mode": "rev_global", "status": "no_solution"}
+{"id": "da10a947", "mode": "rev_global", "status": "no_solution"}
+{"id": "9925be81", "mode": "rev_global", "status": "no_solution"}
+{"id": "49f6ba46", "mode": "rev_global", "status": "no_solution"}
+{"id": "750adc0c", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "deed3497", "mode": "rev_global", "status": "no_solution"}
+{"id": "9b4cffb2", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "ff121f08", "mode": "rev_global", "status": "no_solution"}
+{"id": "52395e9a", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "9634f949", "mode": "rev_global", "status": "no_solution"}
+{"id": "398478f6", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 15, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.13043478260869565, "unique": false, "unique_correct": false}
+{"id": "4a02017f", "mode": "rev_global", "status": "no_solution"}
+{"id": "2b1a109a", "mode": "rev_global", "status": "solutions", "n_distinct_answers": 1, "verified_reachable": true, "consensus_correct": true, "consensus_share": 1.0, "unique": true, "unique_correct": true}
+{"id": "d98d85c0", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "64b2cbb6", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "c5bf415c", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 6, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "e5e29014", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "6dacf247", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "07b440f0", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "3f67321d", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "f9a33aa1", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "8494aad3", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "7f21620f", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "685be3a7", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "edb43422", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "cb7bd3d2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d600988d", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "4e8982d6", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "7d9ff0d2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "5e4393fc", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "97abca56", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "e62b6ae9", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "eb0dcb97", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 6, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "2fc5ef5b", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "82baf39f", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "1f7cf3b9", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "47c1d8f5", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "f3959455", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 39, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.08571428571428572, "unique": false, "unique_correct": false}
+{"id": "c32681cb", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 63, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.04807692307692308, "unique": false, "unique_correct": false}
+{"id": "1545b8f1", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "9fbd6a44", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 6, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "cf4c04c0", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 6, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "3cf0f8cc", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "eb1a62f7", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 115, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.042735042735042736, "unique": false, "unique_correct": false}
+{"id": "8962872b", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "b391ffe1", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "d25a49a0", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 9, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.21428571428571427, "unique": false, "unique_correct": false}
+{"id": "9d20c8a7", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "ea04ed35", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "226cbdf8", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "51181706", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "162ff61a", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 3, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.45, "unique": false, "unique_correct": false}
+{"id": "ba76c1d2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "0e2d6796", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 12, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.16666666666666666, "unique": false, "unique_correct": false}
+{"id": "e9f8559a", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "da353dee", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "af7ec090", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 8, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.16666666666666666, "unique": false, "unique_correct": false}
+{"id": "55bc449c", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "7cb0f4c4", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "91e9dc52", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "16cf827a", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "5ce7c6b4", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "7138d71a", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "5186f2d7", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "9eacc9a2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "a2ca3aae", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 8, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.125, "unique": false, "unique_correct": false}
+{"id": "2d89386e", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 3, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "90f00d9b", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 632, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.038461538461538464, "unique": false, "unique_correct": false}
+{"id": "f7d26b8d", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "73e0994b", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "dbdbbaa3", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 15, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.1, "unique": false, "unique_correct": false}
+{"id": "861cb0b2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "3f8d5299", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "0d2e94ff", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d23f4166", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "8fdf7ccf", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "02664ad5", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "1520013c", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "b69d2e78", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 6, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.2, "unique": false, "unique_correct": false}
+{"id": "d911e8e1", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "680b66f2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "b4b73143", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d56a1b4c", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "f8bbabab", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "a98d4d53", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "a11311a4", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "00c032a8", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "9f1015a1", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 37, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.07142857142857142, "unique": false, "unique_correct": false}
+{"id": "8043a9d2", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d5a03a2e", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "564916b5", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "39a1f5e9", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "efc9691d", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 26, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.09615384615384616, "unique": false, "unique_correct": false}
+{"id": "544f0433", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "b3745e98", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "0d542478", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "2bca5e57", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "94a8fe23", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "303c84ea", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "38a49ff0", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d129b085", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "208d7838", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d3c1d2fb", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "8bd4b4c8", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 24, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.2608695652173913, "unique": false, "unique_correct": false}
+{"id": "7660ac93", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "141a881e", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "0fe53bac", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}
+{"id": "528b694b", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "8395d060", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "80082389", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "17d62f7a", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "4e7d1773", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "e126a1e3", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "4b7c076e", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "efa7edc3", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "1a28140b", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "db66c42c", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "d72d8c1c", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "8b1af00e", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "e2361a00", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "f9799a68", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "da10a947", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "9925be81", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "49f6ba46", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "750adc0c", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": false, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "deed3497", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "9b4cffb2", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "ff121f08", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "52395e9a", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 4, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.25, "unique": false, "unique_correct": false}
+{"id": "9634f949", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "398478f6", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 39, "verified_reachable": true, "consensus_correct": false, "consensus_share": 0.07142857142857142, "unique": false, "unique_correct": false}
+{"id": "4a02017f", "mode": "rev_perfact", "status": "no_solution"}
+{"id": "2b1a109a", "mode": "rev_perfact", "status": "solutions", "n_distinct_answers": 2, "verified_reachable": true, "consensus_correct": true, "consensus_share": 0.5, "unique": false, "unique_correct": false}

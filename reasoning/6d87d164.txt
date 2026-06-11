@@ -1,54 +1,52 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【]}*\(】 = 【\(]}】
-  input: 【]】【}】【*】【\】【(】
-  left: 【]】【}】
-  operator: 【*】
-  right: 【\】【(】
-  output: 【\】【(】【]】【}】
-  concatenation: 【]】【}】【\】【(】 mismatch
-  reverse concatenation: 【\】【(】【]】【}】 match
+Operator narrowing
+  branch=none:fact0: 9072 candidate assignments
+  branch=none:fact1: 70 candidate assignments
+  branch=none:fact2: 1296 candidate assignments
+  branch=none:fact3: 1472 candidate assignments
+  branch=none:fact4: 1296 candidate assignments
+  branch=rev:fact0: 0 candidate assignments
+  branch=rev:fact1: 286 candidate assignments
+  branch=rev:fact2: 0 candidate assignments
+  branch=rev:fact3: 1398 candidate assignments
+  branch=rev:fact4: 0 candidate assignments
+  branch=revswap:fact0: 9072 candidate assignments
+  branch=revswap:fact1: 286 candidate assignments
+  branch=revswap:fact2: 1296 candidate assignments
+  branch=revswap:fact3: 1606 candidate assignments
+  branch=revswap:fact4: 1296 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 70 candidate assignments
+  branch=swap:fact2: 0 candidate assignments
+  branch=swap:fact3: 1431 candidate assignments
+  branch=swap:fact4: 0 candidate assignments
 
-【']+''】 = 【}&】
-  input: 【'】【]】【+】【'】【'】
-  left: 【'】【]】
-  operator: 【+】
-  right: 【'】【'】
-  output: 【}】【&】
-  concatenation: 【'】【]】【'】【'】 mismatch
-  reverse concatenation: 【'】【'】【'】【]】 mismatch
+preprocess branch = revswap
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 13
+  query_unmapped_or_invalid: 370
+  zero_candidate_fact: 2
 
-【[\*]]】 = 【]][\】
-  input: 【[】【\】【*】【]】【]】
-  left: 【[】【\】
-  operator: 【*】
-  right: 【]】【]】
-  output: 【]】【]】【[】【\】
-  concatenation: 【[】【\】【]】【]】 mismatch
-  reverse concatenation: 【]】【]】【[】【\】 match
+verified unique solution
+  【%】 = 6
+  【&】 = 4
+  【'】 = 1
+  【(】 = 7
+  【[】 = 9
+  【\】 = 5
+  【]】 = 3
+  【`】 = 0
+  【}】 = 2
 
-【(&-`'】 = 【(]】
-  input: 【(】【&】【-】【`】【'】
-  left: 【(】【&】
-  operator: 【-】
-  right: 【`】【'】
-  output: 【(】【]】
-  concatenation: 【(】【&】【`】【'】 mismatch
-  reverse concatenation: 【`】【'】【(】【&】 mismatch
+operator assignments
+  【*】 = concat_nopad
+  【+】 = add
+  【-】 = sub
 
-【\\*'%】 = 【'%\\】
-  input: 【\】【\】【*】【'】【%】
-  left: 【\】【\】
-  operator: 【*】
-  right: 【'】【%】
-  output: 【'】【%】【\】【\】
-  concatenation: 【\】【\】【'】【%】 mismatch
-  reverse concatenation: 【'】【%】【\】【\】 match
-
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{}&[&}
+The answer in \boxed{-} is \boxed{'[}

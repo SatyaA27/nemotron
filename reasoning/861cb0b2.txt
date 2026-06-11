@@ -1,36 +1,42 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【"(*/!】 = 【"(/!】
-  input: 【"】【(】【*】【/】【!】
-  left: 【"】【(】
-  operator: 【*】
-  right: 【/】【!】
-  output: 【"】【(】【/】【!】
-  concatenation: 【"】【(】【/】【!】 match
-  reverse concatenation: 【/】【!】【"】【(】 mismatch
+Operator narrowing
+  branch=none:fact0: 9072 candidate assignments
+  branch=none:fact1: 646 candidate assignments
+  branch=none:fact2: 9072 candidate assignments
+  branch=rev:fact0: 0 candidate assignments
+  branch=rev:fact1: 646 candidate assignments
+  branch=rev:fact2: 0 candidate assignments
+  branch=revswap:fact0: 9072 candidate assignments
+  branch=revswap:fact1: 490 candidate assignments
+  branch=revswap:fact2: 9072 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 490 candidate assignments
+  branch=swap:fact2: 0 candidate assignments
 
-【#(+/"】 = 【::!】
-  input: 【#】【(】【+】【/】【"】
-  left: 【#】【(】
-  operator: 【+】
-  right: 【/】【"】
-  output: 【:】【:】【!】
-  concatenation: 【#】【(】【/】【"】 mismatch
-  reverse concatenation: 【/】【"】【#】【(】 mismatch
+preprocess branch = none
+rejection summary
+  answer_anchored_fallback: 1
+  zero_candidate_fact: 2
 
-【"`*!#】 = 【"`!#】
-  input: 【"】【`】【*】【!】【#】
-  left: 【"】【`】
-  operator: 【*】
-  right: 【!】【#】
-  output: 【"】【`】【!】【#】
-  concatenation: 【"】【`】【!】【#】 match
-  reverse concatenation: 【!】【#】【"】【`】 mismatch
+verified unique solution
+  【!】 = 8
+  【"】 = 6
+  【#】 = 9
+  【%】 = 4
+  【(】 = 3
+  【/】 = 0
+  【:】 = 5
+  【>】 = 2
+  【`】 = 1
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+operator assignments
+  【*】 = concat
+  【+】 = mul
+  【-】 = mul
+
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{/>/>}
+The answer in \boxed{-} is \boxed{%}

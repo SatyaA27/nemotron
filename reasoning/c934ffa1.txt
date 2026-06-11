@@ -1,35 +1,27 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【"#?))】 = 【#|)"】
-  input: 【"】【#】【?】【)】【)】
-  left: 【"】【#】
-  operator: 【?】
-  right: 【)】【)】
-  output: 【#】【|】【)】【"】
-  concatenation: 【"】【#】【)】【)】 mismatch
-  reverse concatenation: 【)】【)】【"】【#】 mismatch
+Operator narrowing
+  branch=none:fact0: 2 candidate assignments
+  branch=none:fact1: 245 candidate assignments
+  branch=none:fact2: 97 candidate assignments
+  branch=rev:fact0: 0 candidate assignments
+  branch=rev:fact1: 254 candidate assignments
+  branch=rev:fact2: 98 candidate assignments
+  branch=revswap:fact0: 1 candidate assignments
+  branch=revswap:fact1: 124 candidate assignments
+  branch=revswap:fact2: 238 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 251 candidate assignments
+  branch=swap:fact2: 77 candidate assignments
 
-【#&+\#】 = 【\!】
-  input: 【#】【&】【+】【\】【#】
-  left: 【#】【&】
-  operator: 【+】
-  right: 【\】【#】
-  output: 【\】【!】
-  concatenation: 【#】【&】【\】【#】 mismatch
-  reverse concatenation: 【\】【#】【#】【&】 mismatch
+preprocess branch = none
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 5
+  zero_candidate_fact: 2
 
-【\"@\$】 = 【&"】
-  input: 【\】【"】【@】【\】【$】
-  left: 【\】【"】
-  operator: 【@】
-  right: 【\】【$】
-  output: 【&】【"】
-  concatenation: 【\】【"】【\】【$】 mismatch
-  reverse concatenation: 【\】【$】【\】【"】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【!】 = 9
   【"】 = 4
   【#】 = 3
@@ -39,23 +31,12 @@ Symbol-to-digit mapping
   【\】 = 1
   【|】 = 7
 
-Operator assignments
-  【+】 = abs_diff
+operator assignments
+  【+】 = sub
   【?】 = mul
   【@】 = add
 
-Verifying on examples
-  【"#?))】 = 【#|)"】  =>  43 * 88 = 3784
-  【#&+\#】 = 【\!】  =>  |32 - 13| = 19
-  【\"@\$】 = 【&"】  =>  14 + 10 = 24
-
-Question
-  input: 【#】【"】【@】【"】【#】
-  left: 【#】【"】
-  operator: 【@】
-  right: 【"】【#】
-
-  add(34, 43) = 34 + 43 = 77
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{||}
+The answer in \boxed{-} is \boxed{||}

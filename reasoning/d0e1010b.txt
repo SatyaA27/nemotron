@@ -1,45 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【''+^>】 = 【!^&】
-  input: 【'】【'】【+】【^】【>】
-  left: 【'】【'】
-  operator: 【+】
-  right: 【^】【>】
-  output: 【!】【^】【&】
-  concatenation: 【'】【'】【^】【>】 mismatch
-  reverse concatenation: 【^】【>】【'】【'】 mismatch
+Operator narrowing
+  branch=none:fact0: 103 candidate assignments
+  branch=none:fact1: 36 candidate assignments
+  branch=none:fact2: 262 candidate assignments
+  branch=none:fact3: 99 candidate assignments
+  branch=rev:fact0: 100 candidate assignments
+  branch=rev:fact1: 10 candidate assignments
+  branch=rev:fact2: 95 candidate assignments
+  branch=rev:fact3: 109 candidate assignments
+  branch=revswap:fact0: 100 candidate assignments
+  branch=revswap:fact1: 10 candidate assignments
+  branch=revswap:fact2: 213 candidate assignments
+  branch=revswap:fact3: 83 candidate assignments
+  branch=swap:fact0: 103 candidate assignments
+  branch=swap:fact1: 36 candidate assignments
+  branch=swap:fact2: 125 candidate assignments
+  branch=swap:fact3: 128 candidate assignments
 
-【>^+>!】 = 【!%^】
-  input: 【>】【^】【+】【>】【!】
-  left: 【>】【^】
-  operator: 【+】
-  right: 【>】【!】
-  output: 【!】【%】【^】
-  concatenation: 【>】【^】【>】【!】 mismatch
-  reverse concatenation: 【>】【!】【>】【^】 mismatch
+preprocess branch = none
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 91
 
-【'#*>|】 = 【>}&$】
-  input: 【'】【#】【*】【>】【|】
-  left: 【'】【#】
-  operator: 【*】
-  right: 【>】【|】
-  output: 【>】【}】【&】【$】
-  concatenation: 【'】【#】【>】【|】 mismatch
-  reverse concatenation: 【>】【|】【'】【#】 mismatch
+verified unique solution
+  【!】 = 1
+  【#】 = 8
+  【$】 = 6
+  【%】 = 4
+  【&】 = 5
+  【'】 = 9
+  【>】 = 7
+  【^】 = 3
+  【|】 = 2
+  【}】 = 0
 
-【^'*%|】 = 【!$^#】
-  input: 【^】【'】【*】【%】【|】
-  left: 【^】【'】
-  operator: 【*】
-  right: 【%】【|】
-  output: 【!】【$】【^】【#】
-  concatenation: 【^】【'】【%】【|】 mismatch
-  reverse concatenation: 【%】【|】【^】【'】 mismatch
+operator assignments
+  【*】 = mul
+  【+】 = add-1
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{|&$|}
+The answer in \boxed{-} is \boxed{!&&}}

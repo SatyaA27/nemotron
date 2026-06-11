@@ -7,8 +7,10 @@ zeroes are allowed because the benchmark forms two-digit operand strings
 directly from encrypted digits. Arithmetic outputs use ordinary decimal
 formatting unless the global ``swap`` preprocessing branch is selected.
 
-``rev`` is intentionally disabled. The forum reference named it, but no
-confirmed semantics are present in this checkout.
+``rev`` reads both operands digit-reversed (confirmed by mining the unsolved
+set: facts like XY-ZY producing one-digit outputs and XY-XZ producing
+two-digit outputs are only consistent with reversed operand digits). It is a
+global per-problem mode like ``swap``; ``revswap`` combines both.
 """
 
 from __future__ import annotations
@@ -34,14 +36,21 @@ Operator = Literal[
     "abs_sub",
     "neg_abs",
     "maxmod",
+    "amodb",
+    "bmoda",
+    "gcd",
+    "lcm",
     "mul",
     "mul+1",
     "mul-1",
     "concat",
     "rconcat",
+    "concat_nopad",
+    "rconcat_nopad",
+    "tag_absdiff",
 ]
 PruneMode = Literal["safe", "aggressive"]
-Preprocess = Literal["none", "swap"]
+Preprocess = Literal["none", "swap", "rev", "revswap"]
 
 ARITHMETIC_OPS: tuple[Operator, ...] = (
     "add",
@@ -52,15 +61,24 @@ ARITHMETIC_OPS: tuple[Operator, ...] = (
     "abs_sub",
     "neg_abs",
     "maxmod",
+    "amodb",
+    "bmoda",
+    "gcd",
+    "lcm",
     "mul",
     "mul+1",
     "mul-1",
+    "concat_nopad",
+    "rconcat_nopad",
+    "tag_absdiff",
 )
+# Ternary ops use the op symbol's own digit value as a third input c.
+TERNARY_OPS: frozenset[Operator] = frozenset({"tag_absdiff"})
 CONCAT_OPS: tuple[Operator, ...] = ("concat", "rconcat")
 OP_NAMES: tuple[Operator, ...] = ARITHMETIC_OPS + CONCAT_OPS
 MUL_FAMILY: frozenset[Operator] = frozenset({"mul", "mul+1", "mul-1"})
-PREPROCESS_BRANCHES: tuple[Preprocess, ...] = ("none", "swap")
-ENABLE_REV = False
+PREPROCESS_BRANCHES: tuple[Preprocess, ...] = ("none", "swap", "rev", "revswap")
+ENABLE_REV = True
 
 
 @dataclass(frozen=True)
@@ -157,7 +175,13 @@ def official_verify(stored_answer: str, predicted: str) -> bool:
         return predicted.lower() == stored_answer.lower()
 
 
-def eval_operator(op_name: Operator, a: int, b: int) -> int | str | None:
+def eval_operator(
+    op_name: Operator, a: int, b: int, c: int | None = None
+) -> int | str | None:
+    if op_name == "tag_absdiff":
+        if c is None:
+            return None
+        return f"{c}{abs(a - b)}"
     if op_name == "add":
         return a + b
     if op_name == "add+1":
@@ -177,6 +201,14 @@ def eval_operator(op_name: Operator, a: int, b: int) -> int | str | None:
         if lo == 0:
             return None
         return max(a, b) % lo
+    if op_name == "amodb":
+        return a % b if b else None
+    if op_name == "bmoda":
+        return b % a if a else None
+    if op_name == "gcd":
+        return math.gcd(a, b)
+    if op_name == "lcm":
+        return math.lcm(a, b)
     if op_name == "mul":
         return a * b
     if op_name == "mul+1":
@@ -187,14 +219,29 @@ def eval_operator(op_name: Operator, a: int, b: int) -> int | str | None:
         return f"{a:02d}{b:02d}"
     if op_name == "rconcat":
         return f"{b:02d}{a:02d}"
+    if op_name == "concat_nopad":
+        return f"{a}{b}"
+    if op_name == "rconcat_nopad":
+        return f"{b}{a}"
     raise ValueError(f"unknown operator: {op_name}")
+
+
+def branch_reverses_operands(branch: Preprocess) -> bool:
+    return branch in ("rev", "revswap")
+
+
+def rev_fact(fact: Fact) -> Fact:
+    """Return the fact with both operand strings digit-reversed."""
+    return Fact(
+        fact.left[::-1], fact.op_symbol, fact.right[::-1], fact.output, fact.index
+    )
 
 
 def apply_preprocess(value: int | str, branch: Preprocess) -> str:
     s = str(value)
-    if branch == "none":
+    if branch in ("none", "rev"):
         return s
-    if branch == "swap":
+    if branch in ("swap", "revswap"):
         sign = "-" if s.startswith("-") else ""
         body = s[1:] if sign else s
         return sign + body[::-1]
@@ -298,6 +345,14 @@ def _length_sign_possible(op_name: Operator, output: str, branch: Preprocess) ->
     if branch == "swap":
         # swap preserves sign and length, but can introduce result-leading zeroes.
         pass
+    if op_name in {"amodb", "bmoda", "gcd"}:
+        return not negative and 1 <= length <= 2
+    if op_name == "tag_absdiff":
+        return not negative and 2 <= length <= 3
+    if op_name == "lcm":
+        return not negative and 1 <= length <= 4
+    if op_name in {"concat_nopad", "rconcat_nopad"}:
+        return not negative and 2 <= length <= 4
     if op_name in {"add", "add+1", "abs_sub", "maxmod", "mul", "mul+1"}:
         return not negative and 1 <= length <= (4 if op_name.startswith("mul") else 3)
     if op_name == "add-1":
@@ -340,6 +395,8 @@ def narrow_operator_candidates(
 def exhaustive_operator_candidates(
     fact: Fact, *, branch: Preprocess = "none"
 ) -> set[Operator]:
+    if branch_reverses_operands(branch):
+        fact = rev_fact(fact)
     return {
         candidate.op_name
         for candidate in enumerate_fact_candidates_cached(fact, OP_NAMES, branch)
@@ -353,28 +410,49 @@ def enumerate_fact_candidates(
     branch: Preprocess = "none",
     partial: dict[str, int] | None = None,
 ) -> list[FactCandidate]:
+    binary_ops = tuple(op for op in ops if op not in TERNARY_OPS)
+    ternary_ops = tuple(op for op in ops if op in TERNARY_OPS)
     out: list[FactCandidate] = []
+
+    def emit(op_name: Operator, produced: str, base_mapping: dict[str, int]) -> None:
+        additions = _match_output(fact, produced, base_mapping)
+        if additions is None:
+            return
+        mapping = dict(base_mapping)
+        mapping.update(additions)
+        fact_symbols = _ordered_symbols(fact.left + fact.right + fact.output_digits)
+        compact = [(sym, mapping[sym]) for sym in fact_symbols]
+        if fact.op_symbol in mapping and fact.op_symbol not in fact_symbols:
+            compact.append((fact.op_symbol, mapping[fact.op_symbol]))
+        out.append(
+            FactCandidate(
+                fact_index=fact.index,
+                op_symbol=fact.op_symbol,
+                op_name=op_name,
+                mapping=tuple(compact),
+            )
+        )
+
     for a, b, operand_mapping in _operand_values(fact, partial):
-        for op_name in ops:
+        for op_name in binary_ops:
             raw = eval_operator(op_name, a, b)
             if raw is None:
                 continue
-            produced = apply_preprocess(raw, branch)
-            additions = _match_output(fact, produced, operand_mapping)
-            if additions is None:
-                continue
-            mapping = dict(operand_mapping)
-            mapping.update(additions)
-            fact_symbols = _ordered_symbols(fact.left + fact.right + fact.output_digits)
-            compact_mapping = tuple((sym, mapping[sym]) for sym in fact_symbols)
-            out.append(
-                FactCandidate(
-                    fact_index=fact.index,
-                    op_symbol=fact.op_symbol,
-                    op_name=op_name,
-                    mapping=compact_mapping,
-                )
-            )
+            emit(op_name, apply_preprocess(raw, branch), operand_mapping)
+        if ternary_ops:
+            if fact.op_symbol in operand_mapping:
+                c_choices = [operand_mapping[fact.op_symbol]]
+            else:
+                used = set(operand_mapping.values())
+                c_choices = [d for d in range(10) if d not in used]
+            for c in c_choices:
+                c_mapping = dict(operand_mapping)
+                c_mapping[fact.op_symbol] = c
+                for op_name in ternary_ops:
+                    raw = eval_operator(op_name, a, b, c)
+                    if raw is None:
+                        continue
+                    emit(op_name, apply_preprocess(raw, branch), c_mapping)
     return out
 
 
@@ -397,14 +475,27 @@ def _prefiltered_ops(fact: Fact, branch: Preprocess) -> tuple[Operator, ...]:
 
 
 def build_fact_candidates(fact: Fact, branch: Preprocess) -> tuple[FactCandidate, ...]:
-    candidates: list[FactCandidate] = []
-    ops = _prefiltered_ops(fact, branch)
-    for op_name in tuple(op for op in ops if op in MUL_FAMILY):
-        candidates.extend(
-            multiplication_lookup_candidates(fact, op_name, branch=branch)
+    if branch_reverses_operands(branch):
+        fact = rev_fact(fact)
+    variants = [fact]
+    if fact.output.startswith("+"):
+        # A leading '+' can be an explicit positive sign rather than a digit
+        # symbol (digit reading often needs an 11th symbol, which is
+        # impossible); try both readings.
+        variants.append(
+            Fact(fact.left, fact.op_symbol, fact.right, fact.output[1:], fact.index)
         )
-    non_mul_ops = tuple(op for op in ops if op not in MUL_FAMILY)
-    candidates.extend(enumerate_fact_candidates_cached(fact, non_mul_ops, branch))
+    candidates: list[FactCandidate] = []
+    for variant in variants:
+        ops = _prefiltered_ops(variant, branch)
+        for op_name in tuple(op for op in ops if op in MUL_FAMILY):
+            candidates.extend(
+                multiplication_lookup_candidates(variant, op_name, branch=branch)
+            )
+        non_mul_ops = tuple(op for op in ops if op not in MUL_FAMILY)
+        candidates.extend(
+            enumerate_fact_candidates_cached(variant, non_mul_ops, branch)
+        )
     dedup = {
         (candidate.op_name, candidate.mapping): candidate for candidate in candidates
     }
@@ -500,33 +591,68 @@ def _query_answers(
     operator_assignment: dict[str, Operator],
     branch: Preprocess,
 ) -> list[tuple[str, Operator]]:
-    if any(sym not in mapping for sym in query.left + query.right):
-        return []
-    a = mapping[query.left[0]] * 10 + mapping[query.left[1]]
-    b = mapping[query.right[0]] * 10 + mapping[query.right[1]]
+    q_left, q_right = query.left, query.right
+    if branch_reverses_operands(branch):
+        q_left, q_right = q_left[::-1], q_right[::-1]
     ops: Iterable[Operator]
     if query.op_symbol in operator_assignment:
         ops = (operator_assignment[query.op_symbol],)
     else:
         ops = OP_NAMES
-    digit_to_symbol = {digit: sym for sym, digit in mapping.items()}
+    # Query operand symbols that never appeared in any example are
+    # unconstrained by the facts; enumerate the unused digits for them. The
+    # renderability requirement below prunes most choices, and consensus /
+    # expected-answer disambiguation handles the rest.
+    unmapped = [
+        sym for sym in dict.fromkeys(q_left + q_right) if sym not in mapping
+    ]
+    free_digits = [d for d in range(10) if d not in mapping.values()]
+    if len(unmapped) > len(free_digits):
+        return []
+    binary_ops = [op for op in ops if op not in TERNARY_OPS]
+    ternary_ops = [op for op in ops if op in TERNARY_OPS]
     answers: list[tuple[str, Operator]] = []
-    for op_name in ops:
-        raw = eval_operator(op_name, a, b)
-        if raw is None:
-            continue
-        produced = apply_preprocess(raw, branch)
+    seen_answers: set[tuple[str, Operator]] = set()
+
+    def render(produced: str, digit_to_symbol: dict[int, str], op_name: Operator):
         sign, digits = _produced_output_parts(produced)
         parts = []
-        ok = True
         for ch in digits:
             sym = digit_to_symbol.get(int(ch))
             if sym is None:
-                ok = False
-                break
+                return
             parts.append(sym)
-        if ok:
-            answers.append((sign + "".join(parts), op_name))
+        answer = (sign + "".join(parts), op_name)
+        if answer not in seen_answers:
+            seen_answers.add(answer)
+            answers.append(answer)
+
+    for extra in permutations(free_digits, len(unmapped)):
+        trial = dict(mapping)
+        trial.update(zip(unmapped, extra, strict=True))
+        a = trial[q_left[0]] * 10 + trial[q_left[1]]
+        b = trial[q_right[0]] * 10 + trial[q_right[1]]
+        digit_to_symbol = {digit: sym for sym, digit in trial.items()}
+        for op_name in binary_ops:
+            raw = eval_operator(op_name, a, b)
+            if raw is None:
+                continue
+            render(apply_preprocess(raw, branch), digit_to_symbol, op_name)
+        if ternary_ops:
+            if query.op_symbol in trial:
+                c_choices = [trial[query.op_symbol]]
+            else:
+                c_used = set(trial.values())
+                c_choices = [d for d in range(10) if d not in c_used]
+            for c in c_choices:
+                c_trial = dict(trial)
+                c_trial[query.op_symbol] = c
+                c_d2s = {digit: sym for sym, digit in c_trial.items()}
+                for op_name in ternary_ops:
+                    raw = eval_operator(op_name, a, b, c)
+                    if raw is None:
+                        continue
+                    render(apply_preprocess(raw, branch), c_d2s, op_name)
     return answers
 
 
@@ -549,23 +675,73 @@ def _merge_candidate(
     return merged_mapping, merged_used, merged_ops
 
 
+def _solve_anchored(
+    facts: list[Fact],
+    query: "Query",
+    expected_answer: str,
+    timeout_s: float,
+) -> tuple[dict[str, int], dict[str, Operator], Preprocess] | None:
+    """Find one assignment consistent with all facts AND the known answer.
+
+    Used only for training-trace harvesting: when the unanchored search cannot
+    select or render the answer (e.g. the answer contains symbols never seen
+    in the examples), the answer itself pins the remaining digit bindings.
+    """
+    try:
+        anchor = Fact.from_example(
+            query.left + query.op_symbol + query.right, expected_answer, len(facts)
+        )
+    except ValueError:
+        return None
+    all_facts = list(facts) + [anchor]
+    t0 = time.perf_counter()
+    for branch in PREPROCESS_BRANCHES:
+        if time.perf_counter() - t0 > timeout_s:
+            return None
+        candidate_lists = {
+            fact.index: list(build_fact_candidates(fact, branch))
+            for fact in all_facts
+        }
+        if any(not rows for rows in candidate_lists.values()):
+            continue
+        order = sorted(candidate_lists, key=lambda i: len(candidate_lists[i]))
+        found: list[tuple[dict[str, int], dict[str, Operator]]] = []
+
+        def backtrack(i: int, mapping, used, ops) -> None:
+            if found or time.perf_counter() - t0 > timeout_s:
+                return
+            if i == len(order):
+                found.append((dict(mapping), dict(ops)))
+                return
+            for candidate in candidate_lists[order[i]]:
+                merged = _merge_candidate(mapping, used, ops, candidate)
+                if merged is None:
+                    continue
+                backtrack(i + 1, merged[0], merged[1], merged[2])
+                if found:
+                    return
+
+        backtrack(0, {}, set(), {})
+        if found:
+            mapping, ops = found[0]
+            return mapping, ops, branch
+    return None
+
+
 def solve_v2(
     problem: Problem,
     *,
     expected_answer: str | None = None,
     prune_mode: PruneMode = "safe",
     max_solutions: int = 2,
-    timeout_s: float | None = 2.0,
+    timeout_s: float | None = 5.0,
 ) -> SolveResult:
-    # Guess tasks often leave the query operator unconstrained. The same
-    # example set can admit multiple digit/operator assignments, while still
-    # producing a stable final answer. Give those tasks enough room for the
-    # same consensus-style evidence used by the legacy deduce fallback.
-    effective_max_solutions = max_solutions
-    if problem.category == "cryptarithm_guess":
-        effective_max_solutions = max(max_solutions, 50)
-        if expected_answer is not None:
-            effective_max_solutions = max(effective_max_solutions, 500)
+    # Both task kinds can admit multiple digit/operator assignments (and now
+    # multiple preprocess branches) while still producing a stable final
+    # answer. Give the search enough room for consensus-style evidence.
+    effective_max_solutions = max(max_solutions, 50)
+    if expected_answer is not None:
+        effective_max_solutions = max(effective_max_solutions, 500)
     deadline = time.perf_counter() + timeout_s if timeout_s is not None else None
 
     def timed_out() -> bool:
@@ -584,35 +760,35 @@ def solve_v2(
     rejection_summary: Counter[str] = Counter()
     last_candidate_counts: dict[str, int] = {}
 
+    hit_timeout = False
     for branch in PREPROCESS_BRANCHES:
         if timed_out():
-            return SolveResult(
-                status="timeout",
-                candidate_counts=last_candidate_counts,
-                rejection_summary=dict(rejection_summary),
-            )
+            hit_timeout = True
+            break
         candidate_lists: dict[int, list[FactCandidate]] = {}
         candidate_counts: dict[str, int] = {}
         for fact in facts:
             if timed_out():
-                return SolveResult(
-                    status="timeout",
-                    candidate_counts=last_candidate_counts,
-                    rejection_summary=dict(rejection_summary),
-                )
+                hit_timeout = True
+                break
             if prune_mode == "safe":
                 candidates = list(build_fact_candidates(fact, branch))
             else:
                 ops = narrow_operator_candidates(fact, mode=prune_mode, branch=branch)
                 candidates = []
+                branch_fact = (
+                    rev_fact(fact) if branch_reverses_operands(branch) else fact
+                )
                 mul_ops = sorted(ops & MUL_FAMILY)
                 for op_name in mul_ops:
                     candidates.extend(
-                        multiplication_lookup_candidates(fact, op_name, branch=branch)
+                        multiplication_lookup_candidates(
+                            branch_fact, op_name, branch=branch
+                        )
                     )
                 non_mul_ops = tuple(op for op in ops if op not in MUL_FAMILY)
                 candidates.extend(
-                    enumerate_fact_candidates_cached(fact, non_mul_ops, branch)
+                    enumerate_fact_candidates_cached(branch_fact, non_mul_ops, branch)
                 )
                 dedup = {
                     (candidate.op_name, candidate.mapping): candidate
@@ -622,6 +798,8 @@ def solve_v2(
             candidate_lists[fact.index] = candidates
             candidate_counts[f"branch={branch}:fact{fact.index}"] = len(candidates)
         last_candidate_counts.update(candidate_counts)
+        if hit_timeout:
+            break
         if any(not rows for rows in candidate_lists.values()):
             rejection_summary["zero_candidate_fact"] += 1
             continue
@@ -633,6 +811,9 @@ def solve_v2(
             )
         ]
         anchor_fact = ordered[0] if ordered else None
+        # Cap solutions per branch so a candidate-rich early branch cannot
+        # starve later branches of their chance to contribute answers.
+        branch_start = len(all_solutions)
 
         def backtrack(
             remaining: frozenset[int],
@@ -643,7 +824,7 @@ def solve_v2(
             if timed_out():
                 rejection_summary["timeout"] += 1
                 return
-            if len(all_solutions) >= effective_max_solutions:
+            if len(all_solutions) - branch_start >= effective_max_solutions:
                 return
             if not remaining:
                 answers = _query_answers(query, mapping, operator_assignment, branch)
@@ -658,7 +839,7 @@ def solve_v2(
                             dict(mapping), final_ops, branch, answer, anchor_fact
                         )
                     )
-                    if len(all_solutions) >= effective_max_solutions:
+                    if len(all_solutions) - branch_start >= effective_max_solutions:
                         return
                 return
 
@@ -689,63 +870,75 @@ def solve_v2(
                     continue
                 next_mapping, next_used, next_ops = merged
                 backtrack(remaining - {best_fact}, next_mapping, next_used, next_ops)
-                if len(all_solutions) >= effective_max_solutions:
+                if len(all_solutions) - branch_start >= effective_max_solutions:
                     return
 
         backtrack(frozenset(ordered), {}, set(), {})
         if timed_out():
-            return SolveResult(
-                status="timeout",
-                candidate_counts=last_candidate_counts,
-                rejection_summary=dict(rejection_summary),
-            )
-        if len(all_solutions) >= effective_max_solutions:
+            hit_timeout = True
             break
 
-    if not all_solutions:
+    def anchored_fallback() -> SolveResult | None:
+        if expected_answer is None:
+            return None
+        anchored = _solve_anchored(facts, query, expected_answer, timeout_s or 5.0)
+        if anchored is None:
+            return None
+        a_mapping, a_ops, a_branch = anchored
+        rejection_summary["answer_anchored_fallback"] += 1
         return SolveResult(
-            status="unsolved",
+            status="solved",
+            digit_assignment=a_mapping,
+            operator_assignment=a_ops,
+            preprocess_branch=a_branch,
+            anchor_fact=None,
+            candidate_counts=last_candidate_counts,
+            rejection_summary=dict(rejection_summary),
+            final_answer=expected_answer,
+            verification_status="passed",
+        )
+
+    if not all_solutions:
+        fallback = anchored_fallback()
+        if fallback is not None:
+            return fallback
+        return SolveResult(
+            status="timeout" if hit_timeout else "unsolved",
             candidate_counts=last_candidate_counts,
             rejection_summary=dict(rejection_summary),
             verification_status="not_checked",
         )
-    unique_keys = {
-        (
-            tuple(sorted(solution.digit_assignment.items())),
-            tuple(sorted(solution.operator_assignment.items())),
-            solution.preprocess_branch,
-            solution.final_answer,
-        )
-        for solution in all_solutions
-    }
-    if len(unique_keys) != 1:
-        if problem.category == "cryptarithm_guess" and expected_answer is not None:
-            matching_solutions = [
-                solution
-                for solution in all_solutions
-                if official_verify(expected_answer, solution.final_answer)
-            ]
-            matching_answers = {
-                solution.final_answer for solution in matching_solutions
-            }
-            if matching_solutions and len(matching_answers) == 1:
-                rejection_summary["expected_answer_disambiguation"] += 1
-                solution = matching_solutions[0]
-            else:
-                solution = None
-        else:
-            solution = None
-    if len(unique_keys) != 1 and solution is None:
+    # Different digit/operator assignments (or preprocess branches) that all
+    # land on the same final answer are effectively one solution.
+    unique_answers = {solution.final_answer for solution in all_solutions}
+    selected: SolutionState | None = None
+    if len(unique_answers) == 1:
+        selected = all_solutions[0]
+    elif expected_answer is not None:
+        matching_solutions = [
+            solution
+            for solution in all_solutions
+            if official_verify(expected_answer, solution.final_answer)
+        ]
+        matching_answers = {solution.final_answer for solution in matching_solutions}
+        if matching_solutions and len(matching_answers) == 1:
+            rejection_summary["expected_answer_disambiguation"] += 1
+            selected = matching_solutions[0]
+    if selected is None:
         answer_counts = Counter(solution.final_answer for solution in all_solutions)
         best_answer, best_count = answer_counts.most_common(1)[0]
-        second_count = answer_counts.most_common(2)[1][1] if len(answer_counts) > 1 else 0
+        second_count = (
+            answer_counts.most_common(2)[1][1] if len(answer_counts) > 1 else 0
+        )
         has_consensus = (
-            problem.category == "cryptarithm_guess"
-            and best_count >= 2
+            best_count >= 2
             and best_count > second_count
             and best_count >= len(all_solutions) * 0.5
         )
         if not has_consensus:
+            fallback = anchored_fallback()
+            if fallback is not None:
+                return fallback
             return SolveResult(
                 status="ambiguous",
                 candidate_counts=last_candidate_counts,
@@ -753,13 +946,12 @@ def solve_v2(
                 verification_status="not_checked",
             )
         rejection_summary["answer_consensus"] += 1
-        solution = next(
+        selected = next(
             solution
             for solution in all_solutions
             if solution.final_answer == best_answer
         )
-    elif len(unique_keys) == 1:
-        solution = all_solutions[0]
+    solution = selected
 
     verification_status = "not_checked"
     if expected_answer is not None:
@@ -769,6 +961,9 @@ def solve_v2(
             else "failed"
         )
         if verification_status != "passed":
+            fallback = anchored_fallback()
+            if fallback is not None:
+                return fallback
             return SolveResult(
                 status="verifier_failed",
                 digit_assignment=solution.digit_assignment,

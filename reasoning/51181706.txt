@@ -1,61 +1,41 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【[|*|)】 = 【?'[[】
-  input: 【[】【|】【*】【|】【)】
-  left: 【[】【|】
-  operator: 【*】
-  right: 【|】【)】
-  output: 【?】【'】【[】【[】
-  concatenation: 【[】【|】【|】【)】 mismatch
-  reverse concatenation: 【|】【)】【[】【|】 mismatch
+Operator narrowing
+  branch=none:fact0: 5 candidate assignments
+  branch=none:fact1: 312 candidate assignments
+  branch=none:fact2: 262 candidate assignments
+  branch=rev:fact0: 3 candidate assignments
+  branch=rev:fact1: 287 candidate assignments
+  branch=rev:fact2: 95 candidate assignments
+  branch=revswap:fact0: 9 candidate assignments
+  branch=revswap:fact1: 287 candidate assignments
+  branch=revswap:fact2: 213 candidate assignments
+  branch=swap:fact0: 18 candidate assignments
+  branch=swap:fact1: 312 candidate assignments
+  branch=swap:fact2: 125 candidate assignments
 
-【?\->'】 = 【??】
-  input: 【?】【\】【-】【>】【'】
-  left: 【?】【\】
-  operator: 【-】
-  right: 【>】【'】
-  output: 【?】【?】
-  concatenation: 【?】【\】【>】【'】 mismatch
-  reverse concatenation: 【>】【'】【?】【\】 mismatch
+preprocess branch = revswap
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 34
 
-【[$*>|】 = 【>?/\】
-  input: 【[】【$】【*】【>】【|】
-  left: 【[】【$】
-  operator: 【*】
-  right: 【>】【|】
-  output: 【>】【?】【/】【\】
-  concatenation: 【[】【$】【>】【|】 mismatch
-  reverse concatenation: 【>】【|】【[】【$】 mismatch
+verified unique solution
+  【$】 = 5
+  【'】 = 1
+  【)】 = 8
+  【/】 = 9
+  【>】 = 0
+  【?】 = 2
+  【[】 = 6
+  【\】 = 3
+  【|】 = 7
 
-Symbol-to-digit mapping
-  【$】 = 9
-  【'】 = 0
-  【)】 = 0
-  【/】 = 1
-  【>】 = 3
-  【?】 = 1
-  【[】 = 1
-  【\】 = 9
-  【|】 = 1
+operator assignments
+  【*】 = mul
+  【-】 = sub
 
-Operator assignments
-  【*】 = rev_concat
-  【-】 = abs_diff
-
-Verifying on examples
-  【[|*|)】 = 【?'[[】  =>  rev_concat(11, 10) = 1011
-  【?\->'】 = 【??】  =>  |19 - 30| = 11
-  【[$*>|】 = 【>?/\】  =>  rev_concat(19, 31) = 3119
-
-Question
-  input: 【/】【\】【*】【/】【/】
-  left: 【/】【\】
-  operator: 【*】
-  right: 【/】【/】
-
-  rev_concat(19, 11) = rev_concat(19, 11) = 1119
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{[[[\}
+The answer in \boxed{-} is \boxed{'[)\}

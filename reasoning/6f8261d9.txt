@@ -1,53 +1,34 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【/(-|\】 = 【|】
-  input: 【/】【(】【-】【|】【\】
-  left: 【/】【(】
-  operator: 【-】
-  right: 【|】【\】
-  output: 【|】
-  concatenation: 【/】【(】【|】【\】 mismatch
-  reverse concatenation: 【|】【\】【/】【(】 mismatch
+Operator narrowing
+  branch=none:fact0: 1188 candidate assignments
+  branch=none:fact1: 1606 candidate assignments
+  branch=none:fact2: 252 candidate assignments
+  branch=none:fact3: 1606 candidate assignments
+  branch=none:fact4: 586 candidate assignments
+  branch=rev:fact0: 1859 candidate assignments
+  branch=rev:fact1: 1431 candidate assignments
+  branch=rev:fact2: 252 candidate assignments
+  branch=rev:fact3: 1431 candidate assignments
+  branch=rev:fact4: 152 candidate assignments
+  branch=revswap:fact0: 1859 candidate assignments
+  branch=revswap:fact1: 1472 candidate assignments
+  branch=revswap:fact2: 274 candidate assignments
+  branch=revswap:fact3: 1472 candidate assignments
+  branch=revswap:fact4: 152 candidate assignments
+  branch=swap:fact0: 1188 candidate assignments
+  branch=swap:fact1: 1398 candidate assignments
+  branch=swap:fact2: 274 candidate assignments
+  branch=swap:fact3: 1398 candidate assignments
+  branch=swap:fact4: 586 candidate assignments
 
-【(\-^%】 = 【&%】
-  input: 【(】【\】【-】【^】【%】
-  left: 【(】【\】
-  operator: 【-】
-  right: 【^】【%】
-  output: 【&】【%】
-  concatenation: 【(】【\】【^】【%】 mismatch
-  reverse concatenation: 【^】【%】【(】【\】 mismatch
+preprocess branch = none
+selected fact2 as the first anchor
+rejection summary
+  no_compatible_candidate: 835
 
-【^(-||】 = 【|&】
-  input: 【^】【(】【-】【|】【|】
-  left: 【^】【(】
-  operator: 【-】
-  right: 【|】【|】
-  output: 【|】【&】
-  concatenation: 【^】【(】【|】【|】 mismatch
-  reverse concatenation: 【|】【|】【^】【(】 mismatch
-
-【)^-{\】 = 【&^】
-  input: 【)】【^】【-】【{】【\】
-  left: 【)】【^】
-  operator: 【-】
-  right: 【{】【\】
-  output: 【&】【^】
-  concatenation: 【)】【^】【{】【\】 mismatch
-  reverse concatenation: 【{】【\】【)】【^】 mismatch
-
-【|)-|\】 = 【)】
-  input: 【|】【)】【-】【|】【\】
-  left: 【|】【)】
-  operator: 【-】
-  right: 【|】【\】
-  output: 【)】
-  concatenation: 【|】【)】【|】【\】 mismatch
-  reverse concatenation: 【|】【\】【|】【)】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【%】 = 1
   【&】 = 2
   【(】 = 6
@@ -58,23 +39,10 @@ Symbol-to-digit mapping
   【{】 = 5
   【|】 = 4
 
-Operator assignments
-  【-】 = abs_diff
+operator assignments
+  【-】 = abs_sub
 
-Verifying on examples
-  【/(-|\】 = 【|】  =>  |36 - 40| = 4
-  【(\-^%】 = 【&%】  =>  |60 - 81| = 21
-  【^(-||】 = 【|&】  =>  |86 - 44| = 42
-  【)^-{\】 = 【&^】  =>  |78 - 50| = 28
-  【|)-|\】 = 【)】  =>  |47 - 40| = 7
-
-Question
-  input: 【|】【(】【-】【|】【(】
-  left: 【|】【(】
-  operator: 【-】
-  right: 【|】【(】
-
-  abs_diff(46, 46) = |46 - 46| = 0
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{\}
+The answer in \boxed{-} is \boxed{\}

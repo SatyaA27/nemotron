@@ -1,44 +1,30 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【`:@/:】 = 【`{!!】
-  input: 【`】【:】【@】【/】【:】
-  left: 【`】【:】
-  operator: 【@】
-  right: 【/】【:】
-  output: 【`】【{】【!】【!】
-  concatenation: 【`】【:】【/】【:】 mismatch
-  reverse concatenation: 【/】【:】【`】【:】 mismatch
+Operator narrowing
+  branch=none:fact0: 11 candidate assignments
+  branch=none:fact1: 1538 candidate assignments
+  branch=none:fact2: 1472 candidate assignments
+  branch=none:fact3: 6 candidate assignments
+  branch=rev:fact0: 9 candidate assignments
+  branch=rev:fact1: 1538 candidate assignments
+  branch=rev:fact2: 1398 candidate assignments
+  branch=rev:fact3: 14 candidate assignments
+  branch=revswap:fact0: 25 candidate assignments
+  branch=revswap:fact1: 1538 candidate assignments
+  branch=revswap:fact2: 1606 candidate assignments
+  branch=revswap:fact3: 8 candidate assignments
+  branch=swap:fact0: 6 candidate assignments
+  branch=swap:fact1: 1538 candidate assignments
+  branch=swap:fact2: 1431 candidate assignments
+  branch=swap:fact3: 13 candidate assignments
 
-【!{<]\】 = 【||】
-  input: 【!】【{】【<】【]】【\】
-  left: 【!】【{】
-  operator: 【<】
-  right: 【]】【\】
-  output: 【|】【|】
-  concatenation: 【!】【{】【]】【\】 mismatch
-  reverse concatenation: 【]】【\】【!】【{】 mismatch
+preprocess branch = none
+selected fact3 as the first anchor
+rejection summary
+  no_compatible_candidate: 28
 
-【>]<`/】 = 【`!】
-  input: 【>】【]】【<】【`】【/】
-  left: 【>】【]】
-  operator: 【<】
-  right: 【`】【/】
-  output: 【`】【!】
-  concatenation: 【>】【]】【`】【/】 mismatch
-  reverse concatenation: 【`】【/】【>】【]】 mismatch
-
-【\]@\!】 = 【!^]`】
-  input: 【\】【]】【@】【\】【!】
-  left: 【\】【]】
-  operator: 【@】
-  right: 【\】【!】
-  output: 【!】【^】【]】【`】
-  concatenation: 【\】【]】【\】【!】 mismatch
-  reverse concatenation: 【\】【!】【\】【]】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【!】 = 4
   【/】 = 9
   【:】 = 8
@@ -50,23 +36,11 @@ Symbol-to-digit mapping
   【{】 = 7
   【|】 = 1
 
-Operator assignments
-  【<】 = abs_diff
+operator assignments
+  【<】 = sub
   【@】 = mul
 
-Verifying on examples
-  【`:@/:】 = 【`{!!】  =>  28 * 98 = 2744
-  【!{<]\】 = 【||】  =>  |47 - 36| = 11
-  【>]<`/】 = 【`!】  =>  |53 - 29| = 24
-  【\]@\!】 = 【!^]`】  =>  63 * 64 = 4032
-
-Question
-  input: 【:】【:】【<】【{】【^】
-  left: 【:】【:】
-  operator: 【<】
-  right: 【{】【^】
-
-  abs_diff(88, 70) = |88 - 70| = 18
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{|:}
+The answer in \boxed{-} is \boxed{|:}

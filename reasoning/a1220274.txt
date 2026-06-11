@@ -1,45 +1,48 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【''-:[】 = 【-&`】
-  input: 【'】【'】【-】【:】【[】
-  left: 【'】【'】
-  operator: 【-】
-  right: 【:】【[】
-  output: 【-】【&】【`】
-  concatenation: 【'】【'】【:】【[】 mismatch
-  reverse concatenation: 【:】【[】【'】【'】 mismatch
+Operator narrowing
+  branch=none:fact0: 618 candidate assignments
+  branch=none:fact1: 118 candidate assignments
+  branch=none:fact2: 3 candidate assignments
+  branch=none:fact3: 2 candidate assignments
+  branch=rev:fact0: 618 candidate assignments
+  branch=rev:fact1: 118 candidate assignments
+  branch=rev:fact2: 2 candidate assignments
+  branch=rev:fact3: 3 candidate assignments
+  branch=revswap:fact0: 618 candidate assignments
+  branch=revswap:fact1: 118 candidate assignments
+  branch=revswap:fact2: 6 candidate assignments
+  branch=revswap:fact3: 5 candidate assignments
+  branch=swap:fact0: 618 candidate assignments
+  branch=swap:fact1: 118 candidate assignments
+  branch=swap:fact2: 1 candidate assignments
+  branch=swap:fact3: 0 candidate assignments
 
-【{:-<&】 = 【-<<】
-  input: 【{】【:】【-】【<】【&】
-  left: 【{】【:】
-  operator: 【-】
-  right: 【<】【&】
-  output: 【-】【<】【<】
-  concatenation: 【{】【:】【<】【&】 mismatch
-  reverse concatenation: 【<】【&】【{】【:】 mismatch
+preprocess branch = revswap
+rejection summary
+  answer_anchored_fallback: 1
+  answer_consensus: 1
+  no_compatible_candidate: 8
+  zero_candidate_fact: 1
 
-【:`*``】 = 【`}{:】
-  input: 【:】【`】【*】【`】【`】
-  left: 【:】【`】
-  operator: 【*】
-  right: 【`】【`】
-  output: 【`】【}】【{】【:】
-  concatenation: 【:】【`】【`】【`】 mismatch
-  reverse concatenation: 【`】【`】【:】【`】 mismatch
+verified unique solution
+  【&】 = 7
+  【'】 = 4
+  【)】 = 9
+  【:】 = 1
+  【<】 = 6
+  【[】 = 8
+  【^】 = 5
+  【`】 = 3
+  【{】 = 0
+  【}】 = 2
 
-【`<*:}】 = 【`}`:】
-  input: 【`】【<】【*】【:】【}】
-  left: 【`】【<】
-  operator: 【*】
-  right: 【:】【}】
-  output: 【`】【}】【`】【:】
-  concatenation: 【`】【<】【:】【}】 mismatch
-  reverse concatenation: 【:】【}】【`】【<】 mismatch
+operator assignments
+  【*】 = mul
+  【-】 = sub
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{`&)<}
+The answer in \boxed{-} is \boxed{&`{^}
