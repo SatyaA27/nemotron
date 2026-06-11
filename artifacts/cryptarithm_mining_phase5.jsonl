@@ -1,0 +1,100 @@
+{"id": "022c4d73", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "0454705a", "status": "explained", "n_solutions": 30, "ops": {"mul": 15, "add": 10, "sub": 6, "abs_sub": 6, "maxmod": 6, "amodb": 6, "digit_absdiff": 6, "xor": 10, "or": 10, "lcm": 15}, "plus_sign_solutions": 30}
+{"id": "05c36467", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "07b440f0", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "0cf301cf", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "1520013c", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "16ddcf94", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "17fe003b", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "18bce168", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "196ff375", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "239771fb", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "23c59364", "status": "explained", "n_solutions": 5, "ops": {"mul": 5, "add": 5, "sub": 1, "abs_sub": 1, "maxmod": 1, "amodb": 1, "digit_absdiff": 1}, "plus_sign_solutions": 5}
+{"id": "26e48e98", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "27fdca03", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "289602f1", "status": "explained", "n_solutions": 3, "ops": {"abs_sub": 3, "add": 1, "xor": 1, "or": 1}, "plus_sign_solutions": 0}
+{"id": "2ba4b99f", "status": "explained", "n_solutions": 6, "ops": {"mul": 3, "abs_sub": 6, "add": 2, "xor": 2, "or": 2, "lcm": 3}, "plus_sign_solutions": 6}
+{"id": "2d3547af", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "2d7edafd", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "303c84ea", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "35658269", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "3f67321d", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "3f8d5299", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "434ca68a", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "47c1d8f5", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "48817fa0", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "4dcd1b40", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "4e7d1773", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "528b694b", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "52f499f4", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "54e8c553", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "56efc838", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "57f6878e", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "5a3eaf6f", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "5c2ef0ae", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "5ce7c6b4", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "62896e95", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "6296c317", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "64553a64", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "67995540", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "6d6d0531", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "71310176", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "71d91445", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "7660ac93", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "767174e8", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "76c48f67", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "7d9ff0d2", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "7db72717", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "7edceb37", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "7f4fc924", "status": "explained", "n_solutions": 6, "ops": {"add+2": 1, "mul+3": 3, "abs_sub-1": 2, "rsub-1": 1, "add-1": 2, "mul": 3, "add": 3, "rsub": 1, "abs_sub": 1, "digit_absdiff": 1}, "plus_sign_solutions": 6}
+{"id": "80082389", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "80c4ae05", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "82baf39f", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "8b7c2ea4", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "8fdf7ccf", "status": "explained", "n_solutions": 4, "ops": {"mul": 4, "add": 4, "sub": 1, "abs_sub": 1, "xor": 1, "digit_absdiff": 1}, "plus_sign_solutions": 4}
+{"id": "9081e954", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "94a8fe23", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "969a6b00", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "96e8be73", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "979071a0", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "97abca56", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "9c697047", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "9d71fece", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "9dae880f", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "a34467bf", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "a7836586", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "abe83078", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "afa9a53b", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "afca7259", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "afdb7326", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "b8955624", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "ba76c1d2", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "bcb0993a", "status": "explained", "n_solutions": 4, "ops": {"mul": 4, "add": 4, "rsub": 1, "abs_sub": 1, "maxmod": 1, "bmoda": 1}, "plus_sign_solutions": 4}
+{"id": "be0a10de", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "be7101dc", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "c24074a8", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "c7844441", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "c8b57f1d", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "ca109b5e", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "d1c6beb0", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "d29e19a4", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "d56a1b4c", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "d911e8e1", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "d9575f79", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "da062350", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "da10a947", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "db1e0603", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "dc6c0d49", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "deed3497", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "e2361a00", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "e2c069ae", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "e582df31", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "eb354353", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "f2209ca5", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "f29193ea", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "f2a25cf9", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "f7e8ca63", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "f8731f21", "status": "explained", "n_solutions": 6, "ops": {"mul+1": 6, "abs_sub": 3, "add": 2, "digit_add": 2, "addmod100": 2, "maxmod": 3}, "plus_sign_solutions": 6}
+{"id": "f9a33aa1", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "fba40625", "status": "still_unexplained", "n_solutions": 0, "ops": {}, "plus_sign_solutions": 0}
+{"id": "ff121f08", "status": "explained", "n_solutions": 4, "ops": {"mul": 2, "add+1": 4, "abs_sub": 2, "maxmod": 2, "lcm": 2}, "plus_sign_solutions": 4}

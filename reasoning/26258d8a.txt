@@ -1,53 +1,34 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【@^*}?】 = 【\@$@】
-  input: 【@】【^】【*】【}】【?】
-  left: 【@】【^】
-  operator: 【*】
-  right: 【}】【?】
-  output: 【\】【@】【$】【@】
-  concatenation: 【@】【^】【}】【?】 mismatch
-  reverse concatenation: 【}】【?】【@】【^】 mismatch
+Operator narrowing
+  branch=none:fact0: 26 candidate assignments
+  branch=none:fact1: 380 candidate assignments
+  branch=none:fact2: 88 candidate assignments
+  branch=none:fact3: 238 candidate assignments
+  branch=none:fact4: 241 candidate assignments
+  branch=rev:fact0: 41 candidate assignments
+  branch=rev:fact1: 430 candidate assignments
+  branch=rev:fact2: 38 candidate assignments
+  branch=rev:fact3: 77 candidate assignments
+  branch=rev:fact4: 241 candidate assignments
+  branch=revswap:fact0: 25 candidate assignments
+  branch=revswap:fact1: 430 candidate assignments
+  branch=revswap:fact2: 46 candidate assignments
+  branch=revswap:fact3: 97 candidate assignments
+  branch=revswap:fact4: 241 candidate assignments
+  branch=swap:fact0: 65 candidate assignments
+  branch=swap:fact1: 380 candidate assignments
+  branch=swap:fact2: 57 candidate assignments
+  branch=swap:fact3: 98 candidate assignments
+  branch=swap:fact4: 241 candidate assignments
 
-【}@*}^】 = 【[$?】
-  input: 【}】【@】【*】【}】【^】
-  left: 【}】【@】
-  operator: 【*】
-  right: 【}】【^】
-  output: 【[】【$】【?】
-  concatenation: 【}】【@】【}】【^】 mismatch
-  reverse concatenation: 【}】【^】【}】【@】 mismatch
+preprocess branch = none
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 146
 
-【\@*?(】 = 【[@(】
-  input: 【\】【@】【*】【?】【(】
-  left: 【\】【@】
-  operator: 【*】
-  right: 【?】【(】
-  output: 【[】【@】【(】
-  concatenation: 【\】【@】【?】【(】 mismatch
-  reverse concatenation: 【?】【(】【\】【@】 mismatch
-
-【?@-}@】 = 【}&】
-  input: 【?】【@】【-】【}】【@】
-  left: 【?】【@】
-  operator: 【-】
-  right: 【}】【@】
-  output: 【}】【&】
-  concatenation: 【?】【@】【}】【@】 mismatch
-  reverse concatenation: 【}】【@】【?】【@】 mismatch
-
-【}$-$(】 = 【<<】
-  input: 【}】【$】【-】【$】【(】
-  left: 【}】【$】
-  operator: 【-】
-  right: 【$】【(】
-  output: 【<】【<】
-  concatenation: 【}】【$】【$】【(】 mismatch
-  reverse concatenation: 【$】【(】【}】【$】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【$】 = 5
   【&】 = 0
   【(】 = 8
@@ -59,24 +40,11 @@ Symbol-to-digit mapping
   【^】 = 9
   【}】 = 2
 
-Operator assignments
+operator assignments
   【*】 = mul
-  【-】 = abs_diff
+  【-】 = abs_sub
 
-Verifying on examples
-  【@^*}?】 = 【\@$@】  =>  69 * 24 = 1656
-  【}@*}^】 = 【[$?】  =>  26 * 29 = 754
-  【\@*?(】 = 【[@(】  =>  16 * 48 = 768
-  【?@-}@】 = 【}&】  =>  |46 - 26| = 20
-  【}$-$(】 = 【<<】  =>  |25 - 58| = 33
-
-Question
-  input: 【^】【&】【-】【^】【^】
-  left: 【^】【&】
-  operator: 【-】
-  right: 【^】【^】
-
-  abs_diff(90, 99) = |90 - 99| = 9
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{^}
+The answer in \boxed{-} is \boxed{^}

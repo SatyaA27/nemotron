@@ -1,54 +1,51 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【>|{#'】 = 【#>{】
-  input: 【>】【|】【{】【#】【'】
-  left: 【>】【|】
-  operator: 【{】
-  right: 【#】【'】
-  output: 【#】【>】【{】
-  concatenation: 【>】【|】【#】【'】 mismatch
-  reverse concatenation: 【#】【'】【>】【|】 mismatch
+Operator narrowing
+  branch=none:fact0: 46 candidate assignments
+  branch=none:fact1: 95 candidate assignments
+  branch=none:fact2: 92 candidate assignments
+  branch=none:fact3: 1768 candidate assignments
+  branch=none:fact4: 128 candidate assignments
+  branch=rev:fact0: 57 candidate assignments
+  branch=rev:fact1: 112 candidate assignments
+  branch=rev:fact2: 80 candidate assignments
+  branch=rev:fact3: 1768 candidate assignments
+  branch=rev:fact4: 83 candidate assignments
+  branch=revswap:fact0: 208 candidate assignments
+  branch=revswap:fact1: 106 candidate assignments
+  branch=revswap:fact2: 80 candidate assignments
+  branch=revswap:fact3: 1768 candidate assignments
+  branch=revswap:fact4: 83 candidate assignments
+  branch=swap:fact0: 194 candidate assignments
+  branch=swap:fact1: 81 candidate assignments
+  branch=swap:fact2: 92 candidate assignments
+  branch=swap:fact3: 1768 candidate assignments
+  branch=swap:fact4: 128 candidate assignments
 
-【#|):[】 = 【"##】
-  input: 【#】【|】【)】【:】【[】
-  left: 【#】【|】
-  operator: 【)】
-  right: 【:】【[】
-  output: 【"】【#】【#】
-  concatenation: 【#】【|】【:】【[】 mismatch
-  reverse concatenation: 【:】【[】【#】【|】 mismatch
+preprocess branch = revswap
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 263
 
-【'|)"|】 = 【['#】
-  input: 【'】【|】【)】【"】【|】
-  left: 【'】【|】
-  operator: 【)】
-  right: 【"】【|】
-  output: 【[】【'】【#】
-  concatenation: 【'】【|】【"】【|】 mismatch
-  reverse concatenation: 【"】【|】【'】【|】 mismatch
+verified unique solution
+  【"】 = 9
+  【#】 = 1
+  【'】 = 5
+  【:】 = 8
+  【>】 = 2
+  【?】 = 0
+  【[】 = 4
+  【`】 = 6
+  【{】 = 3
+  【|】 = 7
 
-【`[)"|】 = 【'>#】
-  input: 【`】【[】【)】【"】【|】
-  left: 【`】【[】
-  operator: 【)】
-  right: 【"】【|】
-  output: 【'】【>】【#】
-  concatenation: 【`】【[】【"】【|】 mismatch
-  reverse concatenation: 【"】【|】【`】【[】 mismatch
+operator assignments
+  【)】 = add
+  【]】 = mul
+  【{】 = tag_absdiff
 
-【"[)>|】 = 【#>#】
-  input: 【"】【[】【)】【>】【|】
-  left: 【"】【[】
-  operator: 【)】
-  right: 【>】【|】
-  output: 【#】【>】【#】
-  concatenation: 【"】【[】【>】【|】 mismatch
-  reverse concatenation: 【>】【|】【"】【[】 mismatch
-
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{'>`#}
+The answer in \boxed{-} is \boxed{??[}

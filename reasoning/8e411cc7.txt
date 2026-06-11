@@ -1,73 +1,47 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【^}-]]】 = 【(&$】
-  input: 【^】【}】【-】【]】【]】
-  left: 【^】【}】
-  operator: 【-】
-  right: 【]】【]】
-  output: 【(】【&】【$】
-  concatenation: 【^】【}】【]】【]】 mismatch
-  reverse concatenation: 【]】【]】【^】【}】 mismatch
+Operator narrowing
+  branch=none:fact0: 377 candidate assignments
+  branch=none:fact1: 124 candidate assignments
+  branch=none:fact2: 178 candidate assignments
+  branch=none:fact3: 646 candidate assignments
+  branch=rev:fact0: 377 candidate assignments
+  branch=rev:fact1: 251 candidate assignments
+  branch=rev:fact2: 135 candidate assignments
+  branch=rev:fact3: 646 candidate assignments
+  branch=revswap:fact0: 377 candidate assignments
+  branch=revswap:fact1: 245 candidate assignments
+  branch=revswap:fact2: 177 candidate assignments
+  branch=revswap:fact3: 490 candidate assignments
+  branch=swap:fact0: 377 candidate assignments
+  branch=swap:fact1: 254 candidate assignments
+  branch=swap:fact2: 222 candidate assignments
+  branch=swap:fact3: 490 candidate assignments
 
-【}:#:$】 = 【&$】
-  input: 【}】【:】【#】【:】【$】
-  left: 【}】【:】
-  operator: 【#】
-  right: 【:】【$】
-  output: 【&】【$】
-  concatenation: 【}】【:】【:】【$】 mismatch
-  reverse concatenation: 【:】【$】【}】【:】 mismatch
+preprocess branch = none
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 654
 
-【]:!$$】 = 【/]】
-  input: 【]】【:】【!】【$】【$】
-  left: 【]】【:】
-  operator: 【!】
-  right: 【$】【$】
-  output: 【/】【]】
-  concatenation: 【]】【:】【$】【$】 mismatch
-  reverse concatenation: 【$】【$】【]】【:】 mismatch
-
-【:}!("】 = 【]]<】
-  input: 【:】【}】【!】【(】【"】
-  left: 【:】【}】
-  operator: 【!】
-  right: 【(】【"】
-  output: 【]】【]】【<】
-  concatenation: 【:】【}】【(】【"】 mismatch
-  reverse concatenation: 【(】【"】【:】【}】 mismatch
-
-Symbol-to-digit mapping
-  【"】 = 3
+verified unique solution
+  【"】 = 2
   【$】 = 7
-  【&】 = 2
+  【&】 = 3
   【(】 = 6
   【/】 = 9
   【:】 = 4
   【<】 = 0
   【]】 = 1
   【^】 = 5
-  【}】 = 7
+  【}】 = 8
 
-Operator assignments
+operator assignments
   【!】 = add
-  【#】 = abs_diff
-  【-】 = mul
+  【#】 = sub
+  【-】 = mul-1
 
-Verifying on examples
-  【^}-]]】 = 【(&$】  =>  57 * 11 = 627
-  【}:#:$】 = 【&$】  =>  |74 - 47| = 27
-  【]:!$$】 = 【/]】  =>  14 + 77 = 91
-  【:}!("】 = 【]]<】  =>  47 + 63 = 110
-
-Question
-  input: 【$】【&】【!】【&】【}】
-  left: 【$】【&】
-  operator: 【!】
-  right: 【&】【}】
-
-  add(72, 27) = 72 + 27 = 99
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{//}
+The answer in \boxed{-} is \boxed{]]]}

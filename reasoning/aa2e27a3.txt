@@ -1,79 +1,52 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【`{*'}】 = 【`{'}】
-  input: 【`】【{】【*】【'】【}】
-  left: 【`】【{】
-  operator: 【*】
-  right: 【'】【}】
-  output: 【`】【{】【'】【}】
-  concatenation: 【`】【{】【'】【}】 match
-  reverse concatenation: 【'】【}】【`】【{】 mismatch
+Operator narrowing
+  branch=none:fact0: 9072 candidate assignments
+  branch=none:fact1: 1296 candidate assignments
+  branch=none:fact2: 1398 candidate assignments
+  branch=none:fact3: 1296 candidate assignments
+  branch=none:fact4: 9 candidate assignments
+  branch=rev:fact0: 0 candidate assignments
+  branch=rev:fact1: 0 candidate assignments
+  branch=rev:fact2: 1472 candidate assignments
+  branch=rev:fact3: 0 candidate assignments
+  branch=rev:fact4: 6 candidate assignments
+  branch=revswap:fact0: 9072 candidate assignments
+  branch=revswap:fact1: 1296 candidate assignments
+  branch=revswap:fact2: 1431 candidate assignments
+  branch=revswap:fact3: 1296 candidate assignments
+  branch=revswap:fact4: 9 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 0 candidate assignments
+  branch=swap:fact2: 1606 candidate assignments
+  branch=swap:fact3: 0 candidate assignments
+  branch=swap:fact4: 15 candidate assignments
 
-【``*:'】 = 【``:'】
-  input: 【`】【`】【*】【:】【'】
-  left: 【`】【`】
-  operator: 【*】
-  right: 【:】【'】
-  output: 【`】【`】【:】【'】
-  concatenation: 【`】【`】【:】【'】 match
-  reverse concatenation: 【:】【'】【`】【`】 mismatch
+preprocess branch = none
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 10
+  zero_candidate_fact: 2
 
-【:(+'`】 = 【`/】
-  input: 【:】【(】【+】【'】【`】
-  left: 【:】【(】
-  operator: 【+】
-  right: 【'】【`】
-  output: 【`】【/】
-  concatenation: 【:】【(】【'】【`】 mismatch
-  reverse concatenation: 【'】【`】【:】【(】 mismatch
-
-【/\*[/】 = 【/\[/】
-  input: 【/】【\】【*】【[】【/】
-  left: 【/】【\】
-  operator: 【*】
-  right: 【[】【/】
-  output: 【/】【\】【[】【/】
-  concatenation: 【/】【\】【[】【/】 match
-  reverse concatenation: 【[】【/】【/】【\】 mismatch
-
-【:[+({】 = 【:{[】
-  input: 【:】【[】【+】【(】【{】
-  left: 【:】【[】
-  operator: 【+】
-  right: 【(】【{】
-  output: 【:】【{】【[】
-  concatenation: 【:】【[】【(】【{】 mismatch
-  reverse concatenation: 【(】【{】【:】【[】 mismatch
-
-Symbol-to-digit mapping
-  【'】 = 2
+verified unique solution
+  【$】 = 7
+  【'】 = 3
   【(】 = 9
-  【/】 = 3
+  【/】 = 4
   【:】 = 1
-  【[】 = 5
-  【`】 = 4
+  【[】 = 2
+  【\】 = 6
+  【`】 = 5
   【{】 = 0
+  【}】 = 8
 
-Operator assignments
+operator assignments
+  【*】 = concat_nopad
   【+】 = add
-  【-】 = concat
+  【-】 = rsub
 
-Verifying on examples
-  【`{*'}】 = 【`{'}】
-  【``*:'】 = 【``:'】
-  【:(+'`】 = 【`/】  =>  19 + 24 = 43
-  【/\*[/】 = 【/\[/】
-  【:[+({】 = 【:{[】  =>  15 + 90 = 105
-
-Question
-  input: 【[】【{】【-】【(】【(】
-  left: 【[】【{】
-  operator: 【-】
-  right: 【(】【(】
-
-  concat(50, 99) = concat(50, 99) = 5099
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{[{((}
+The answer in \boxed{-} is \boxed{$(}

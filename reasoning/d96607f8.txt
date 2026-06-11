@@ -1,71 +1,51 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【!<#"?】 = 【?>】
-  input: 【!】【<】【#】【"】【?】
-  left: 【!】【<】
-  operator: 【#】
-  right: 【"】【?】
-  output: 【?】【>】
-  concatenation: 【!】【<】【"】【?】 mismatch
-  reverse concatenation: 【"】【?】【!】【<】 mismatch
+Operator narrowing
+  branch=none:fact0: 1398 candidate assignments
+  branch=none:fact1: 1296 candidate assignments
+  branch=none:fact2: 1398 candidate assignments
+  branch=none:fact3: 274 candidate assignments
+  branch=none:fact4: 1686 candidate assignments
+  branch=rev:fact0: 1472 candidate assignments
+  branch=rev:fact1: 0 candidate assignments
+  branch=rev:fact2: 1472 candidate assignments
+  branch=rev:fact3: 274 candidate assignments
+  branch=rev:fact4: 590 candidate assignments
+  branch=revswap:fact0: 1431 candidate assignments
+  branch=revswap:fact1: 1296 candidate assignments
+  branch=revswap:fact2: 1431 candidate assignments
+  branch=revswap:fact3: 252 candidate assignments
+  branch=revswap:fact4: 590 candidate assignments
+  branch=swap:fact0: 1606 candidate assignments
+  branch=swap:fact1: 0 candidate assignments
+  branch=swap:fact2: 1606 candidate assignments
+  branch=swap:fact3: 252 candidate assignments
+  branch=swap:fact4: 1686 candidate assignments
 
-【<?*{{】 = 【<?{{】
-  input: 【<】【?】【*】【{】【{】
-  left: 【<】【?】
-  operator: 【*】
-  right: 【{】【{】
-  output: 【<】【?】【{】【{】
-  concatenation: 【<】【?】【{】【{】 match
-  reverse concatenation: 【{】【{】【<】【?】 mismatch
+preprocess branch = none
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 537
+  zero_candidate_fact: 2
 
-【'!#^"】 = 【"?】
-  input: 【'】【!】【#】【^】【"】
-  left: 【'】【!】
-  operator: 【#】
-  right: 【^】【"】
-  output: 【"】【?】
-  concatenation: 【'】【!】【^】【"】 mismatch
-  reverse concatenation: 【^】【"】【'】【!】 mismatch
+verified unique solution
+  【!】 = 5
+  【"】 = 2
+  【'】 = 9
+  【:】 = 0
+  【<】 = 4
+  【>】 = 1
+  【?】 = 3
+  【^】 = 7
+  【{】 = 8
+  【}】 = 6
 
-【}{#<<】 = 【"<】
-  input: 【}】【{】【#】【<】【<】
-  left: 【}】【{】
-  operator: 【#】
-  right: 【<】【<】
-  output: 【"】【<】
-  concatenation: 【}】【{】【<】【<】 mismatch
-  reverse concatenation: 【<】【<】【}】【{】 mismatch
+operator assignments
+  【#】 = sub
+  【*】 = concat_nopad
 
-【^!#<!】 = 【?:】
-  input: 【^】【!】【#】【<】【!】
-  left: 【^】【!】
-  operator: 【#】
-  right: 【<】【!】
-  output: 【?】【:】
-  concatenation: 【^】【!】【<】【!】 mismatch
-  reverse concatenation: 【<】【!】【^】【!】 mismatch
-
-Symbol-to-digit mapping
-  (no mapping required for concat/rev_concat)
-
-Operator assignments
-  【*】 = concat
-
-Verifying on examples
-  【!<#"?】 = 【?>】
-  【<?*{{】 = 【<?{{】
-  【'!#^"】 = 【"?】
-  【}{#<<】 = 【"<】
-  【^!#<!】 = 【?:】
-
-Question
-  input: 【"】【!】【*】【<】【}】
-  left: 【"】【!】
-  operator: 【*】
-  right: 【<】【}】
-
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{"!<}}
+The answer in \boxed{-} is \boxed{"!<}}

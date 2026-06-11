@@ -1,0 +1,91 @@
+{"id": "022c4d73", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "05c36467", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "07b440f0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "0cf301cf", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "1520013c", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "16ddcf94", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "17fe003b", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "18bce168", "status": "explained", "n_solutions": 2, "ops": {"concat(c,|a-b|)": 2, "mul": 1, "add": 2, "lcm": 1}}
+{"id": "196ff375", "status": "explained", "n_solutions": 2, "ops": {"concat(c,|a-b|)": 2, "add": 2}}
+{"id": "239771fb", "status": "explained", "n_solutions": 2, "ops": {"concat(c,|a-b|)": 2, "mul": 1, "add": 2, "lcm": 1}}
+{"id": "26e48e98", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "27fdca03", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "2d3547af", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "2d7edafd", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "303c84ea", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "35658269", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "3f67321d", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "3f8d5299", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "434ca68a", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "47c1d8f5", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "48817fa0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "4dcd1b40", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "4e7d1773", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "528b694b", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "52f499f4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "54e8c553", "status": "explained", "n_solutions": 1, "ops": {"concat(c,|a-b|)": 1, "mul": 1, "add": 1}}
+{"id": "56efc838", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "57f6878e", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5a3eaf6f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5c2ef0ae", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "5ce7c6b4", "status": "explained", "n_solutions": 1, "ops": {"concat(c,|a-b|)": 1, "mul": 1, "add-1": 1}}
+{"id": "62896e95", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "6296c317", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "64553a64", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "67995540", "status": "explained", "n_solutions": 1, "ops": {"concat(c,|a-b|)": 1, "add": 1, "mul-1": 1}}
+{"id": "6d6d0531", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "71310176", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "71d91445", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7660ac93", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "767174e8", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "76c48f67", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7d9ff0d2", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "7db72717", "status": "explained", "n_solutions": 2, "ops": {"concat(c,|a-b|)": 2, "mul": 1, "add-1": 2, "lcm": 1}}
+{"id": "7edceb37", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "80082389", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "80c4ae05", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "82baf39f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "8b7c2ea4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9081e954", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "94a8fe23", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "969a6b00", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "96e8be73", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "979071a0", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "97abca56", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9c697047", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9d71fece", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "9dae880f", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "a34467bf", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "a7836586", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "abe83078", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "afa9a53b", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "afca7259", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "afdb7326", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "b8955624", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "ba76c1d2", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "be0a10de", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "be7101dc", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c24074a8", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c7844441", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "c8b57f1d", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "ca109b5e", "status": "explained", "n_solutions": 1, "ops": {"concat(c,|a-b|)": 1, "mul": 1, "add": 1}}
+{"id": "d1c6beb0", "status": "explained", "n_solutions": 2, "ops": {"add": 2, "concat(c,a*b)": 1, "mul-1": 2, "concat(c,|a-b|)": 1}}
+{"id": "d29e19a4", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d56a1b4c", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d911e8e1", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "d9575f79", "status": "explained", "n_solutions": 4, "ops": {"concat(c,|a-b|)": 4, "mul": 4, "concat": 2, "concat_nopad": 2}}
+{"id": "da062350", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "da10a947", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "db1e0603", "status": "explained", "n_solutions": 1, "ops": {"concat(c,|a-b|)": 1, "mul": 1}}
+{"id": "dc6c0d49", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "deed3497", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e2361a00", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e2c069ae", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "e582df31", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "eb354353", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f2209ca5", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f29193ea", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f2a25cf9", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f7e8ca63", "status": "still_unexplained", "n_solutions": 0, "ops": {}}
+{"id": "f9a33aa1", "status": "explained", "n_solutions": 1, "ops": {"concat(c,|a-b|)": 1, "mul": 1}}
+{"id": "fba40625", "status": "still_unexplained", "n_solutions": 0, "ops": {}}

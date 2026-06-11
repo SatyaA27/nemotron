@@ -1,72 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【&'})(】 = 【%(】
-  input: 【&】【'】【}】【)】【(】
-  left: 【&】【'】
-  operator: 【}】
-  right: 【)】【(】
-  output: 【%】【(】
-  concatenation: 【&】【'】【)】【(】 mismatch
-  reverse concatenation: 【)】【(】【&】【'】 mismatch
+Operator narrowing
+  branch=none:fact0: 1606 candidate assignments
+  branch=none:fact1: 1398 candidate assignments
+  branch=none:fact2: 83 candidate assignments
+  branch=none:fact3: 1538 candidate assignments
+  branch=rev:fact0: 1431 candidate assignments
+  branch=rev:fact1: 1472 candidate assignments
+  branch=rev:fact2: 128 candidate assignments
+  branch=rev:fact3: 1538 candidate assignments
+  branch=revswap:fact0: 1472 candidate assignments
+  branch=revswap:fact1: 1431 candidate assignments
+  branch=revswap:fact2: 99 candidate assignments
+  branch=revswap:fact3: 1538 candidate assignments
+  branch=swap:fact0: 1398 candidate assignments
+  branch=swap:fact1: 1606 candidate assignments
+  branch=swap:fact2: 109 candidate assignments
+  branch=swap:fact3: 1538 candidate assignments
 
-【^@}%>】 = 【@(】
-  input: 【^】【@】【}】【%】【>】
-  left: 【^】【@】
-  operator: 【}】
-  right: 【%】【>】
-  output: 【@】【(】
-  concatenation: 【^】【@】【%】【>】 mismatch
-  reverse concatenation: 【%】【>】【^】【@】 mismatch
+preprocess branch = none
+selected fact2 as the first anchor
+rejection summary
+  no_compatible_candidate: 418
 
-【>&|{)】 = 【(&'%】
-  input: 【>】【&】【|】【{】【)】
-  left: 【>】【&】
-  operator: 【|】
-  right: 【{】【)】
-  output: 【(】【&】【'】【%】
-  concatenation: 【>】【&】【{】【)】 mismatch
-  reverse concatenation: 【{】【)】【>】【&】 mismatch
+verified unique solution
+  【"】 = 9
+  【%】 = 4
+  【&】 = 1
+  【'】 = 0
+  【(】 = 5
+  【)】 = 3
+  【>】 = 8
+  【@】 = 7
+  【^】 = 2
+  【{】 = 6
 
-【{^})@】 = 【""】
-  input: 【{】【^】【}】【)】【@】
-  left: 【{】【^】
-  operator: 【}】
-  right: 【)】【@】
-  output: 【"】【"】
-  concatenation: 【{】【^】【)】【@】 mismatch
-  reverse concatenation: 【)】【@】【{】【^】 mismatch
+operator assignments
+  【|】 = mul+1
+  【}】 = add
 
-Symbol-to-digit mapping
-  【"】 = 1
-  【%】 = 1
-  【&】 = 2
-  【'】 = 2
-  【(】 = 1
-  【)】 = 1
-  【>】 = 1
-  【@】 = 2
-  【^】 = 3
-  【{】 = 2
-
-Operator assignments
-  【|】 = concat
-  【}】 = abs_diff
-
-Verifying on examples
-  【&'})(】 = 【%(】  =>  |22 - 11| = 11
-  【^@}%>】 = 【@(】  =>  |32 - 11| = 21
-  【>&|{)】 = 【(&'%】  =>  concat(12, 21) = 1221
-  【{^})@】 = 【""】  =>  |23 - 12| = 11
-
-Question
-  input: 【(】【)】【|】【)】【'】
-  left: 【(】【)】
-  operator: 【|】
-  right: 【)】【'】
-
-  concat(11, 12) = concat(11, 12) = 1112
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{)))&}
+The answer in \boxed{-} is \boxed{&("&}

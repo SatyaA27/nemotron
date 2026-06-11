@@ -1,44 +1,30 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【)}-]>】 = 【&?】
-  input: 【)】【}】【-】【]】【>】
-  left: 【)】【}】
-  operator: 【-】
-  right: 【]】【>】
-  output: 【&】【?】
-  concatenation: 【)】【}】【]】【>】 mismatch
-  reverse concatenation: 【]】【>】【)】【}】 mismatch
+Operator narrowing
+  branch=none:fact0: 6066 candidate assignments
+  branch=none:fact1: 1686 candidate assignments
+  branch=none:fact2: 118 candidate assignments
+  branch=none:fact3: 1400 candidate assignments
+  branch=rev:fact0: 6066 candidate assignments
+  branch=rev:fact1: 590 candidate assignments
+  branch=rev:fact2: 118 candidate assignments
+  branch=rev:fact3: 1400 candidate assignments
+  branch=revswap:fact0: 6066 candidate assignments
+  branch=revswap:fact1: 590 candidate assignments
+  branch=revswap:fact2: 118 candidate assignments
+  branch=revswap:fact3: 1400 candidate assignments
+  branch=swap:fact0: 6066 candidate assignments
+  branch=swap:fact1: 1686 candidate assignments
+  branch=swap:fact2: 118 candidate assignments
+  branch=swap:fact3: 1400 candidate assignments
 
-【()-<)】 = 【&{】
-  input: 【(】【)】【-】【<】【)】
-  left: 【(】【)】
-  operator: 【-】
-  right: 【<】【)】
-  output: 【&】【{】
-  concatenation: 【(】【)】【<】【)】 mismatch
-  reverse concatenation: 【<】【)】【(】【)】 mismatch
+preprocess branch = none
+selected fact2 as the first anchor
+rejection summary
+  no_compatible_candidate: 480
 
-【]}\)>】 = 【(<<&】
-  input: 【]】【}】【\】【)】【>】
-  left: 【]】【}】
-  operator: 【\】
-  right: 【)】【>】
-  output: 【(】【<】【<】【&】
-  concatenation: 【]】【}】【)】【>】 mismatch
-  reverse concatenation: 【)】【>】【]】【}】 mismatch
-
-【??[}<】 = 【#)】
-  input: 【?】【?】【[】【}】【<】
-  left: 【?】【?】
-  operator: 【[】
-  right: 【}】【<】
-  output: 【#】【)】
-  concatenation: 【?】【?】【}】【<】 mismatch
-  reverse concatenation: 【}】【<】【?】【?】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【#】 = 5
   【&】 = 2
   【(】 = 6
@@ -50,24 +36,12 @@ Symbol-to-digit mapping
   【{】 = 0
   【}】 = 4
 
-Operator assignments
-  【-】 = abs_diff
+operator assignments
+  【-】 = abs_sub
   【[】 = add
   【\】 = mul
 
-Verifying on examples
-  【)}-]>】 = 【&?】  =>  |94 - 73| = 21
-  【()-<)】 = 【&{】  =>  |69 - 89| = 20
-  【]}\)>】 = 【(<<&】  =>  74 * 93 = 6882
-  【??[}<】 = 【#)】  =>  11 + 48 = 59
-
-Question
-  input: 【>】【]】【-】【#】【>】
-  left: 【>】【]】
-  operator: 【-】
-  right: 【#】【>】
-
-  abs_diff(37, 53) = |37 - 53| = 16
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{?(}
+The answer in \boxed{-} is \boxed{?(}

@@ -1,45 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【@%$)/】 = 【/>@】
-  input: 【@】【%】【$】【)】【/】
-  left: 【@】【%】
-  operator: 【$】
-  right: 【)】【/】
-  output: 【/】【>】【@】
-  concatenation: 【@】【%】【)】【/】 mismatch
-  reverse concatenation: 【)】【/】【@】【%】 mismatch
+Operator narrowing
+  branch=none:fact0: 67 candidate assignments
+  branch=none:fact1: 63 candidate assignments
+  branch=none:fact2: 490 candidate assignments
+  branch=none:fact3: 122 candidate assignments
+  branch=rev:fact0: 10 candidate assignments
+  branch=rev:fact1: 30 candidate assignments
+  branch=rev:fact2: 490 candidate assignments
+  branch=rev:fact3: 86 candidate assignments
+  branch=revswap:fact0: 67 candidate assignments
+  branch=revswap:fact1: 63 candidate assignments
+  branch=revswap:fact2: 646 candidate assignments
+  branch=revswap:fact3: 86 candidate assignments
+  branch=swap:fact0: 10 candidate assignments
+  branch=swap:fact1: 30 candidate assignments
+  branch=swap:fact2: 646 candidate assignments
+  branch=swap:fact3: 122 candidate assignments
 
-【%[]>'】 = 【>/@[】
-  input: 【%】【[】【]】【>】【'】
-  left: 【%】【[】
-  operator: 【]】
-  right: 【>】【'】
-  output: 【>】【/】【@】【[】
-  concatenation: 【%】【[】【>】【'】 mismatch
-  reverse concatenation: 【>】【'】【%】【[】 mismatch
+preprocess branch = revswap
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 146
 
-【"/$<%】 = 【>@@】
-  input: 【"】【/】【$】【<】【%】
-  left: 【"】【/】
-  operator: 【$】
-  right: 【<】【%】
-  output: 【>】【@】【@】
-  concatenation: 【"】【/】【<】【%】 mismatch
-  reverse concatenation: 【<】【%】【"】【/】 mismatch
+verified unique solution
+  【"】 = 4
+  【%】 = 7
+  【'】 = 9
+  【)】 = 2
+  【/】 = 3
+  【<】 = 6
+  【>】 = 0
+  【@】 = 1
+  【[】 = 5
 
-【<)\"@】 = 【)@】
-  input: 【<】【)】【\】【"】【@】
-  left: 【<】【)】
-  operator: 【\】
-  right: 【"】【@】
-  output: 【)】【@】
-  concatenation: 【<】【)】【"】【@】 mismatch
-  reverse concatenation: 【"】【@】【<】【)】 mismatch
+operator assignments
+  【$】 = add
+  【\】 = sub
+  【]】 = mul
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{?'['}
+The answer in \boxed{-} is \boxed{/}

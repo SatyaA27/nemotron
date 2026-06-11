@@ -1,45 +1,45 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【#[!}}】 = 【>#】
-  input: 【#】【[】【!】【}】【}】
-  left: 【#】【[】
-  operator: 【!】
-  right: 【}】【}】
-  output: 【>】【#】
-  concatenation: 【#】【[】【}】【}】 mismatch
-  reverse concatenation: 【}】【}】【#】【[】 mismatch
+Operator narrowing
+  branch=none:fact0: 178 candidate assignments
+  branch=none:fact1: 69 candidate assignments
+  branch=none:fact2: 294 candidate assignments
+  branch=none:fact3: 2 candidate assignments
+  branch=rev:fact0: 135 candidate assignments
+  branch=rev:fact1: 69 candidate assignments
+  branch=rev:fact2: 294 candidate assignments
+  branch=rev:fact3: 6 candidate assignments
+  branch=revswap:fact0: 177 candidate assignments
+  branch=revswap:fact1: 24 candidate assignments
+  branch=revswap:fact2: 294 candidate assignments
+  branch=revswap:fact3: 2 candidate assignments
+  branch=swap:fact0: 222 candidate assignments
+  branch=swap:fact1: 24 candidate assignments
+  branch=swap:fact2: 294 candidate assignments
+  branch=swap:fact3: 6 candidate assignments
 
-【]]-?<】 = 【>"]】
-  input: 【]】【]】【-】【?】【<】
-  left: 【]】【]】
-  operator: 【-】
-  right: 【?】【<】
-  output: 【>】【"】【]】
-  concatenation: 【]】【]】【?】【<】 mismatch
-  reverse concatenation: 【?】【<】【]】【]】 mismatch
+preprocess branch = none
+selected fact3 as the first anchor
+rejection summary
+  no_compatible_candidate: 15
 
-【]](>>】 = 【<<】
-  input: 【]】【]】【(】【>】【>】
-  left: 【]】【]】
-  operator: 【(】
-  right: 【>】【>】
-  output: 【<】【<】
-  concatenation: 【]】【]】【>】【>】 mismatch
-  reverse concatenation: 【>】【>】【]】【]】 mismatch
+verified unique solution
+  【"】 = 0
+  【#】 = 3
+  【<】 = 1
+  【>】 = 9
+  【?】 = 4
+  【[】 = 7
+  【]】 = 2
+  【}】 = 5
 
-【>#-<}】 = 【<#>}】
-  input: 【>】【#】【-】【<】【}】
-  left: 【>】【#】
-  operator: 【-】
-  right: 【<】【}】
-  output: 【<】【#】【>】【}】
-  concatenation: 【>】【#】【<】【}】 mismatch
-  reverse concatenation: 【<】【}】【>】【#】 mismatch
+operator assignments
+  【!】 = add+1
+  【(】 = maxmod
+  【-】 = mul
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{>}<"}
+The answer in \boxed{-} is \boxed{>}"}

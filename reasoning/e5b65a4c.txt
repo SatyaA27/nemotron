@@ -1,35 +1,26 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【`)<#`】 = 【?%)】
-  input: 【`】【)】【<】【#】【`】
-  left: 【`】【)】
-  operator: 【<】
-  right: 【#】【`】
-  output: 【?】【%】【)】
-  concatenation: 【`】【)】【#】【`】 mismatch
-  reverse concatenation: 【#】【`】【`】【)】 mismatch
+Operator narrowing
+  branch=none:fact0: 66 candidate assignments
+  branch=none:fact1: 1431 candidate assignments
+  branch=none:fact2: 475 candidate assignments
+  branch=rev:fact0: 94 candidate assignments
+  branch=rev:fact1: 1606 candidate assignments
+  branch=rev:fact2: 475 candidate assignments
+  branch=revswap:fact0: 20 candidate assignments
+  branch=revswap:fact1: 1398 candidate assignments
+  branch=revswap:fact2: 475 candidate assignments
+  branch=swap:fact0: 61 candidate assignments
+  branch=swap:fact1: 1472 candidate assignments
+  branch=swap:fact2: 475 candidate assignments
 
-【%^@?`】 = 【|%】
-  input: 【%】【^】【@】【?】【`】
-  left: 【%】【^】
-  operator: 【@】
-  right: 【?】【`】
-  output: 【|】【%】
-  concatenation: 【%】【^】【?】【`】 mismatch
-  reverse concatenation: 【?】【`】【%】【^】 mismatch
+preprocess branch = none
+selected fact0 as the first anchor
+rejection summary
+  no_compatible_candidate: 239
 
-【)!@%?】 = 【`?#】
-  input: 【)】【!】【@】【%】【?】
-  left: 【)】【!】
-  operator: 【@】
-  right: 【%】【?】
-  output: 【`】【?】【#】
-  concatenation: 【)】【!】【%】【?】 mismatch
-  reverse concatenation: 【%】【?】【)】【!】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【!】 = 9
   【#】 = 2
   【%】 = 5
@@ -39,22 +30,11 @@ Symbol-to-digit mapping
   【`】 = 1
   【|】 = 8
 
-Operator assignments
+operator assignments
   【<】 = mul
   【@】 = add
 
-Verifying on examples
-  【`)<#`】 = 【?%)】  =>  17 * 21 = 357
-  【%^@?`】 = 【|%】  =>  54 + 31 = 85
-  【)!@%?】 = 【`?#】  =>  79 + 53 = 132
-
-Question
-  input: 【|】【%】【@】【#】【)】
-  left: 【|】【%】
-  operator: 【@】
-  right: 【#】【)】
-
-  add(85, 27) = 85 + 27 = 112
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{``#}
+The answer in \boxed{-} is \boxed{``#}

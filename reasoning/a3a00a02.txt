@@ -1,45 +1,47 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【]^*&{】 = 【?^/:】
-  input: 【]】【^】【*】【&】【{】
-  left: 【]】【^】
-  operator: 【*】
-  right: 【&】【{】
-  output: 【?】【^】【/】【:】
-  concatenation: 【]】【^】【&】【{】 mismatch
-  reverse concatenation: 【&】【{】【]】【^】 mismatch
+Operator narrowing
+  branch=none:fact0: 83 candidate assignments
+  branch=none:fact1: 475 candidate assignments
+  branch=none:fact2: 1 candidate assignments
+  branch=none:fact3: 100 candidate assignments
+  branch=rev:fact0: 128 candidate assignments
+  branch=rev:fact1: 475 candidate assignments
+  branch=rev:fact2: 1 candidate assignments
+  branch=rev:fact3: 98 candidate assignments
+  branch=revswap:fact0: 99 candidate assignments
+  branch=revswap:fact1: 475 candidate assignments
+  branch=revswap:fact2: 1 candidate assignments
+  branch=revswap:fact3: 98 candidate assignments
+  branch=swap:fact0: 109 candidate assignments
+  branch=swap:fact1: 475 candidate assignments
+  branch=swap:fact2: 1 candidate assignments
+  branch=swap:fact3: 100 candidate assignments
 
-【]&+':】 = 【}]{】
-  input: 【]】【&】【+】【'】【:】
-  left: 【]】【&】
-  operator: 【+】
-  right: 【'】【:】
-  output: 【}】【]】【{】
-  concatenation: 【]】【&】【'】【:】 mismatch
-  reverse concatenation: 【'】【:】【]】【&】 mismatch
+preprocess branch = none
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 4
+  query_unmapped_or_invalid: 1
 
-【::+::】 = 【}}}】
-  input: 【:】【:】【+】【:】【:】
-  left: 【:】【:】
-  operator: 【+】
-  right: 【:】【:】
-  output: 【}】【}】【}】
-  concatenation: 【:】【:】【:】【:】 mismatch
-  reverse concatenation: 【:】【:】【:】【:】 mismatch
+verified unique solution
+  【$】 = 0
+  【&】 = 6
+  【'】 = 9
+  【/】 = 3
+  【:】 = 5
+  【?】 = 4
+  【]】 = 7
+  【^】 = 8
+  【{】 = 2
+  【}】 = 1
 
-【&/+}/】 = 【]]】
-  input: 【&】【/】【+】【}】【/】
-  left: 【&】【/】
-  operator: 【+】
-  right: 【}】【/】
-  output: 【]】【]】
-  concatenation: 【&】【/】【}】【/】 mismatch
-  reverse concatenation: 【}】【/】【&】【/】 mismatch
+operator assignments
+  【*】 = mul-1
+  【+】 = add+1
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{{]:{}
+The answer in \boxed{-} is \boxed{^$}

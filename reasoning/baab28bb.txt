@@ -1,73 +1,48 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【::+!"】 = 【>#】
-  input: 【:】【:】【+】【!】【"】
-  left: 【:】【:】
-  operator: 【+】
-  right: 【!】【"】
-  output: 【>】【#】
-  concatenation: 【:】【:】【!】【"】 mismatch
-  reverse concatenation: 【!】【"】【:】【:】 mismatch
+Operator narrowing
+  branch=none:fact0: 1400 candidate assignments
+  branch=none:fact1: 312 candidate assignments
+  branch=none:fact2: 364 candidate assignments
+  branch=none:fact3: 31 candidate assignments
+  branch=rev:fact0: 1400 candidate assignments
+  branch=rev:fact1: 287 candidate assignments
+  branch=rev:fact2: 102 candidate assignments
+  branch=rev:fact3: 21 candidate assignments
+  branch=revswap:fact0: 1400 candidate assignments
+  branch=revswap:fact1: 287 candidate assignments
+  branch=revswap:fact2: 0 candidate assignments
+  branch=revswap:fact3: 118 candidate assignments
+  branch=swap:fact0: 1400 candidate assignments
+  branch=swap:fact1: 312 candidate assignments
+  branch=swap:fact2: 292 candidate assignments
+  branch=swap:fact3: 35 candidate assignments
 
-【\:-|!】 = 【\\】
-  input: 【\】【:】【-】【|】【!】
-  left: 【\】【:】
-  operator: 【-】
-  right: 【|】【!】
-  output: 【\】【\】
-  concatenation: 【\】【:】【|】【!】 mismatch
-  reverse concatenation: 【|】【!】【\】【:】 mismatch
+preprocess branch = none
+selected fact3 as the first anchor
+rejection summary
+  no_compatible_candidate: 85
+  zero_candidate_fact: 1
 
-【\/+"/】 = 【$/】
-  input: 【\】【/】【+】【"】【/】
-  left: 【\】【/】
-  operator: 【+】
-  right: 【"】【/】
-  output: 【$】【/】
-  concatenation: 【\】【/】【"】【/】 mismatch
-  reverse concatenation: 【"】【/】【\】【/】 mismatch
+verified unique solution
+  【!】 = 3
+  【"】 = 4
+  【#】 = 7
+  【$】 = 6
+  【/】 = 9
+  【:】 = 2
+  【>】 = 5
+  【\】 = 1
+  【{】 = 0
+  【|】 = 8
 
-【:{*##】 = 【\>"{】
-  input: 【:】【{】【*】【#】【#】
-  left: 【:】【{】
-  operator: 【*】
-  right: 【#】【#】
-  output: 【\】【>】【"】【{】
-  concatenation: 【:】【{】【#】【#】 mismatch
-  reverse concatenation: 【#】【#】【:】【{】 mismatch
+operator assignments
+  【*】 = mul
+  【+】 = add+1
+  【-】 = maxmod
 
-Symbol-to-digit mapping
-  【!】 = 1
-  【"】 = 1
-  【#】 = 2
-  【$】 = 3
-  【/】 = 0
-  【:】 = 1
-  【>】 = 2
-  【\】 = 2
-  【{】 = 4
-  【|】 = 0
-
-Operator assignments
-  【*】 = rev_concat
-  【+】 = add
-  【-】 = add
-
-Verifying on examples
-  【::+!"】 = 【>#】  =>  11 + 11 = 22
-  【\:-|!】 = 【\\】  =>  21 + 1 = 22
-  【\/+"/】 = 【$/】  =>  20 + 10 = 30
-  【:{*##】 = 【\>"{】  =>  rev_concat(14, 22) = 2214
-
-Question
-  input: 【>】【/】【+】【\】【!】
-  left: 【>】【/】
-  operator: 【+】
-  right: 【\】【!】
-
-  add(20, 21) = 20 + 21 = 41
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{{:}
+The answer in \boxed{-} is \boxed{#!}

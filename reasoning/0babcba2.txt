@@ -1,72 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【<!-|?】 = 【""】
-  input: 【<】【!】【-】【|】【?】
-  left: 【<】【!】
-  operator: 【-】
-  right: 【|】【?】
-  output: 【"】【"】
-  concatenation: 【<】【!】【|】【?】 mismatch
-  reverse concatenation: 【|】【?】【<】【!】 mismatch
+Operator narrowing
+  branch=none:fact0: 1538 candidate assignments
+  branch=none:fact1: 380 candidate assignments
+  branch=none:fact2: 1398 candidate assignments
+  branch=none:fact3: 21 candidate assignments
+  branch=rev:fact0: 1538 candidate assignments
+  branch=rev:fact1: 430 candidate assignments
+  branch=rev:fact2: 1472 candidate assignments
+  branch=rev:fact3: 21 candidate assignments
+  branch=revswap:fact0: 1538 candidate assignments
+  branch=revswap:fact1: 430 candidate assignments
+  branch=revswap:fact2: 1431 candidate assignments
+  branch=revswap:fact3: 135 candidate assignments
+  branch=swap:fact0: 1538 candidate assignments
+  branch=swap:fact1: 380 candidate assignments
+  branch=swap:fact2: 1606 candidate assignments
+  branch=swap:fact3: 135 candidate assignments
 
-【<`%<|】 = 【?)"】
-  input: 【<】【`】【%】【<】【|】
-  left: 【<】【`】
-  operator: 【%】
-  right: 【<】【|】
-  output: 【?】【)】【"】
-  concatenation: 【<】【`】【<】【|】 mismatch
-  reverse concatenation: 【<】【|】【<】【`】 mismatch
+preprocess branch = revswap
+selected fact3 as the first anchor
+rejection summary
+  no_compatible_candidate: 314
 
-【!\-?"】 = 【"/】
-  input: 【!】【\】【-】【?】【"】
-  left: 【!】【\】
-  operator: 【-】
-  right: 【?】【"】
-  output: 【"】【/】
-  concatenation: 【!】【\】【?】【"】 mismatch
-  reverse concatenation: 【?】【"】【!】【\】 mismatch
+verified unique solution
+  【!】 = 9
+  【"】 = 1
+  【(】 = 2
+  【)】 = 0
+  【/】 = 5
+  【<】 = 4
+  【?】 = 8
+  【\】 = 6
+  【`】 = 7
+  【|】 = 3
 
-【`/%)`】 = 【`("】
-  input: 【`】【/】【%】【)】【`】
-  left: 【`】【/】
-  operator: 【%】
-  right: 【)】【`】
-  output: 【`】【(】【"】
-  concatenation: 【`】【/】【)】【`】 mismatch
-  reverse concatenation: 【)】【`】【`】【/】 mismatch
+operator assignments
+  【%】 = add
+  【-】 = sub
 
-Symbol-to-digit mapping
-  【!】 = 0
-  【"】 = 6
-  【(】 = 7
-  【)】 = 1
-  【/】 = 3
-  【<】 = 2
-  【?】 = 6
-  【\】 = 3
-  【`】 = 2
-  【|】 = 8
-
-Operator assignments
-  【%】 = mul
-  【-】 = abs_diff
-
-Verifying on examples
-  【<!-|?】 = 【""】  =>  |20 - 86| = 66
-  【<`%<|】 = 【?)"】  =>  22 * 28 = 616
-  【!\-?"】 = 【"/】  =>  |3 - 66| = 63
-  【`/%)`】 = 【`("】  =>  23 * 12 = 276
-
-Question
-  input: 【(】【(】【%】【\】【!】
-  left: 【(】【(】
-  operator: 【%】
-  right: 【\】【!】
-
-  mul(77, 30) = 77 * 30 = 2310
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{<\)!}
+The answer in \boxed{-} is \boxed{?""}

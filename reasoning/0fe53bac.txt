@@ -1,73 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【(@+!|】 = 【@"】
-  input: 【(】【@】【+】【!】【|】
-  left: 【(】【@】
-  operator: 【+】
-  right: 【!】【|】
-  output: 【@】【"】
-  concatenation: 【(】【@】【!】【|】 mismatch
-  reverse concatenation: 【!】【|】【(】【@】 mismatch
+Operator narrowing
+  branch=none:fact0: 1398 candidate assignments
+  branch=none:fact1: 37 candidate assignments
+  branch=none:fact2: 475 candidate assignments
+  branch=none:fact3: 8 candidate assignments
+  branch=rev:fact0: 1472 candidate assignments
+  branch=rev:fact1: 37 candidate assignments
+  branch=rev:fact2: 475 candidate assignments
+  branch=rev:fact3: 136 candidate assignments
+  branch=revswap:fact0: 1431 candidate assignments
+  branch=revswap:fact1: 37 candidate assignments
+  branch=revswap:fact2: 475 candidate assignments
+  branch=revswap:fact3: 136 candidate assignments
+  branch=swap:fact0: 1606 candidate assignments
+  branch=swap:fact1: 37 candidate assignments
+  branch=swap:fact2: 475 candidate assignments
+  branch=swap:fact3: 8 candidate assignments
 
-【}(-^}】 = 【}}】
-  input: 【}】【(】【-】【^】【}】
-  left: 【}】【(】
-  operator: 【-】
-  right: 【^】【}】
-  output: 【}】【}】
-  concatenation: 【}】【(】【^】【}】 mismatch
-  reverse concatenation: 【^】【}】【}】【(】 mismatch
+preprocess branch = revswap
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 145
 
-【?"+):】 = 【()@】
-  input: 【?】【"】【+】【)】【:】
-  left: 【?】【"】
-  operator: 【+】
-  right: 【)】【:】
-  output: 【(】【)】【@】
-  concatenation: 【?】【"】【)】【:】 mismatch
-  reverse concatenation: 【)】【:】【?】【"】 mismatch
-
-【@@-"@】 = 【-)】
-  input: 【@】【@】【-】【"】【@】
-  left: 【@】【@】
-  operator: 【-】
-  right: 【"】【@】
-  output: 【-】【)】
-  concatenation: 【@】【@】【"】【@】 mismatch
-  reverse concatenation: 【"】【@】【@】【@】 mismatch
-
-Symbol-to-digit mapping
-  【!】 = 0
-  【"】 = 8
-  【(】 = 2
-  【)】 = 0
-  【-】 = 4
-  【:】 = 3
-  【?】 = 6
-  【@】 = 4
+verified unique solution
+  【!】 = 3
+  【"】 = 7
+  【(】 = 8
+  【)】 = 6
+  【:】 = 9
+  【?】 = 2
+  【@】 = 1
   【^】 = 0
-  【|】 = 2
-  【}】 = 1
+  【|】 = 5
+  【}】 = 4
 
-Operator assignments
-  【+】 = mul
-  【-】 = abs_diff
+operator assignments
+  【+】 = add
+  【-】 = sub
 
-Verifying on examples
-  【(@+!|】 = 【@"】  =>  24 * 2 = 48
-  【}(-^}】 = 【}}】  =>  |12 - 1| = 11
-  【?"+):】 = 【()@】  =>  68 * 3 = 204
-  【@@-"@】 = 【-)】  =>  |44 - 84| = 40
-
-Question
-  input: 【^】【?】【+】【(】【|】
-  left: 【^】【?】
-  operator: 【+】
-  right: 【(】【|】
-
-  mul(6, 22) = 6 * 22 = 132
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{}:(}
+The answer in \boxed{-} is \boxed{("}

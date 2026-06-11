@@ -1,61 +1,44 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【(^}#%】 = 【@$(】
-  input: 【(】【^】【}】【#】【%】
-  left: 【(】【^】
-  operator: 【}】
-  right: 【#】【%】
-  output: 【@】【$】【(】
-  concatenation: 【(】【^】【#】【%】 mismatch
-  reverse concatenation: 【#】【%】【(】【^】 mismatch
+Operator narrowing
+  branch=none:fact0: 488 candidate assignments
+  branch=none:fact1: 0 candidate assignments
+  branch=none:fact2: 2 candidate assignments
+  branch=rev:fact0: 489 candidate assignments
+  branch=rev:fact1: 4 candidate assignments
+  branch=rev:fact2: 15 candidate assignments
+  branch=revswap:fact0: 360 candidate assignments
+  branch=revswap:fact1: 14 candidate assignments
+  branch=revswap:fact2: 628 candidate assignments
+  branch=swap:fact0: 180 candidate assignments
+  branch=swap:fact1: 1 candidate assignments
+  branch=swap:fact2: 7 candidate assignments
 
-【?^*#?】 = 【^@#^】
-  input: 【?】【^】【*】【#】【?】
-  left: 【?】【^】
-  operator: 【*】
-  right: 【#】【?】
-  output: 【^】【@】【#】【^】
-  concatenation: 【?】【^】【#】【?】 mismatch
-  reverse concatenation: 【#】【?】【?】【^】 mismatch
+preprocess branch = revswap
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 19
+  query_unmapped_or_invalid: 4
+  zero_candidate_fact: 1
 
-【{(}&?】 = 【&{(】
-  input: 【{】【(】【}】【&】【?】
-  left: 【{】【(】
-  operator: 【}】
-  right: 【&】【?】
-  output: 【&】【{】【(】
-  concatenation: 【{】【(】【&】【?】 mismatch
-  reverse concatenation: 【&】【?】【{】【(】 mismatch
-
-Symbol-to-digit mapping
-  【#】 = 0
-  【$】 = 8
+verified unique solution
+  【#】 = 3
+  【$】 = 5
   【%】 = 8
-  【&】 = 2
-  【(】 = 8
-  【?】 = 6
-  【@】 = 6
-  【^】 = 6
+  【&】 = 6
+  【(】 = 1
+  【?】 = 9
+  【@】 = 4
+  【]】 = 2
+  【^】 = 7
   【{】 = 0
 
-Operator assignments
-  【*】 = concat
-  【}】 = mul
+operator assignments
+  【*】 = mul
+  【}】 = add
 
-Verifying on examples
-  【(^}#%】 = 【@$(】  =>  86 * 8 = 688
-  【?^*#?】 = 【^@#^】  =>  concat(66, 6) = 6606
-  【{(}&?】 = 【&{(】  =>  8 * 26 = 208
-
-Question
-  input: 【(】【^】【*】【{】【@】
-  left: 【(】【^】
-  operator: 【*】
-  right: 【{】【@】
-
-  concat(86, 6) = concat(86, 6) = 8606
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{(^#^}
+The answer in \boxed{-} is \boxed{{@%]}

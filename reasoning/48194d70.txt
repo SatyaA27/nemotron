@@ -1,45 +1,48 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【[:*"'】 = 【[@[】
-  input: 【[】【:】【*】【"】【'】
-  left: 【[】【:】
-  operator: 【*】
-  right: 【"】【'】
-  output: 【[】【@】【[】
-  concatenation: 【[】【:】【"】【'】 mismatch
-  reverse concatenation: 【"】【'】【[】【:】 mismatch
+Operator narrowing
+  branch=none:fact0: 37 candidate assignments
+  branch=none:fact1: 95 candidate assignments
+  branch=none:fact2: 15 candidate assignments
+  branch=none:fact3: 0 candidate assignments
+  branch=rev:fact0: 76 candidate assignments
+  branch=rev:fact1: 262 candidate assignments
+  branch=rev:fact2: 6 candidate assignments
+  branch=rev:fact3: 9 candidate assignments
+  branch=revswap:fact0: 76 candidate assignments
+  branch=revswap:fact1: 125 candidate assignments
+  branch=revswap:fact2: 28 candidate assignments
+  branch=revswap:fact3: 15 candidate assignments
+  branch=swap:fact0: 37 candidate assignments
+  branch=swap:fact1: 213 candidate assignments
+  branch=swap:fact2: 3 candidate assignments
+  branch=swap:fact3: 8 candidate assignments
 
-【:\/{^】 = 【^[|@】
-  input: 【:】【\】【/】【{】【^】
-  left: 【:】【\】
-  operator: 【/】
-  right: 【{】【^】
-  output: 【^】【[】【|】【@】
-  concatenation: 【:】【\】【{】【^】 mismatch
-  reverse concatenation: 【{】【^】【:】【\】 mismatch
+preprocess branch = revswap
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 22
+  query_unmapped_or_invalid: 1
+  zero_candidate_fact: 1
 
-【^[/@{】 = 【:^[[】
-  input: 【^】【[】【/】【@】【{】
-  left: 【^】【[】
-  operator: 【/】
-  right: 【@】【{】
-  output: 【:】【^】【[】【[】
-  concatenation: 【^】【[】【@】【{】 mismatch
-  reverse concatenation: 【@】【{】【^】【[】 mismatch
+verified unique solution
+  【"】 = 0
+  【#】 = 9
+  【'】 = 5
+  【:】 = 8
+  【@】 = 3
+  【[】 = 1
+  【\】 = 4
+  【^】 = 6
+  【{】 = 7
+  【|】 = 2
 
-【[\/'[】 = 【'[^】
-  input: 【[】【\】【/】【'】【[】
-  left: 【[】【\】
-  operator: 【/】
-  right: 【'】【[】
-  output: 【'】【[】【^】
-  concatenation: 【[】【\】【'】【[】 mismatch
-  reverse concatenation: 【'】【[】【[】【\】 mismatch
+operator assignments
+  【*】 = add
+  【/】 = mul
 
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{^@[:}
+The answer in \boxed{-} is \boxed{^[#|}

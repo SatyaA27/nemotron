@@ -1,54 +1,51 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【[[+]$】 = 【+<@】
-  input: 【[】【[】【+】【]】【$】
-  left: 【[】【[】
-  operator: 【+】
-  right: 【]】【$】
-  output: 【+】【<】【@】
-  concatenation: 【[】【[】【]】【$】 mismatch
-  reverse concatenation: 【]】【$】【[】【[】 mismatch
+Operator narrowing
+  branch=none:fact0: 3322 candidate assignments
+  branch=none:fact1: 31 candidate assignments
+  branch=none:fact2: 140 candidate assignments
+  branch=none:fact3: 287 candidate assignments
+  branch=none:fact4: 128 candidate assignments
+  branch=rev:fact0: 3322 candidate assignments
+  branch=rev:fact1: 32 candidate assignments
+  branch=rev:fact2: 140 candidate assignments
+  branch=rev:fact3: 312 candidate assignments
+  branch=rev:fact4: 83 candidate assignments
+  branch=revswap:fact0: 1777 candidate assignments
+  branch=revswap:fact1: 32 candidate assignments
+  branch=revswap:fact2: 140 candidate assignments
+  branch=revswap:fact3: 312 candidate assignments
+  branch=revswap:fact4: 109 candidate assignments
+  branch=swap:fact0: 1777 candidate assignments
+  branch=swap:fact1: 31 candidate assignments
+  branch=swap:fact2: 140 candidate assignments
+  branch=swap:fact3: 287 candidate assignments
+  branch=swap:fact4: 99 candidate assignments
 
-【^)>@{】 = 【]^^?】
-  input: 【^】【)】【>】【@】【{】
-  left: 【^】【)】
-  operator: 【>】
-  right: 【@】【{】
-  output: 【]】【^】【^】【?】
-  concatenation: 【^】【)】【@】【{】 mismatch
-  reverse concatenation: 【@】【{】【^】【)】 mismatch
+preprocess branch = none
+selected fact1 as the first anchor
+rejection summary
+  no_compatible_candidate: 127
 
-【{^+^{】 = 【?】
-  input: 【{】【^】【+】【^】【{】
-  left: 【{】【^】
-  operator: 【+】
-  right: 【^】【{】
-  output: 【?】
-  concatenation: 【{】【^】【^】【{】 mismatch
-  reverse concatenation: 【^】【{】【{】【^】 mismatch
+verified unique solution
+  【$】 = 0
+  【)】 = 3
+  【/】 = 7
+  【<】 = 1
+  【?】 = 9
+  【@】 = 8
+  【[】 = 2
+  【]】 = 4
+  【^】 = 5
+  【{】 = 6
 
-【)$'{?】 = 【??】
-  input: 【)】【$】【'】【{】【?】
-  left: 【)】【$】
-  operator: 【'】
-  right: 【{】【?】
-  output: 【?】【?】
-  concatenation: 【)】【$】【{】【?】 mismatch
-  reverse concatenation: 【{】【?】【)】【$】 mismatch
+operator assignments
+  【'】 = add
+  【+】 = abs_sub
+  【>】 = mul+1
 
-【@$>/)】 = 【^@]<】
-  input: 【@】【$】【>】【/】【)】
-  left: 【@】【$】
-  operator: 【>】
-  right: 【/】【)】
-  output: 【^】【@】【]】【<】
-  concatenation: 【@】【$】【/】【)】 mismatch
-  reverse concatenation: 【/】【)】【@】【$】 mismatch
-
-No consistent symbol-to-digit mapping found.
-Falling back to concatenation.
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{{^[$}
+The answer in \boxed{-} is \boxed{<)$<}

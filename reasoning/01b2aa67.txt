@@ -1,72 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【:|+>\】 = 【{]】
-  input: 【:】【|】【+】【>】【\】
-  left: 【:】【|】
-  operator: 【+】
-  right: 【>】【\】
-  output: 【{】【]】
-  concatenation: 【:】【|】【>】【\】 mismatch
-  reverse concatenation: 【>】【\】【:】【|】 mismatch
+Operator narrowing
+  branch=none:fact0: 6066 candidate assignments
+  branch=none:fact1: 102 candidate assignments
+  branch=none:fact2: 1400 candidate assignments
+  branch=none:fact3: 5 candidate assignments
+  branch=rev:fact0: 6066 candidate assignments
+  branch=rev:fact1: 102 candidate assignments
+  branch=rev:fact2: 1400 candidate assignments
+  branch=rev:fact3: 3 candidate assignments
+  branch=revswap:fact0: 6066 candidate assignments
+  branch=revswap:fact1: 116 candidate assignments
+  branch=revswap:fact2: 1400 candidate assignments
+  branch=revswap:fact3: 8 candidate assignments
+  branch=swap:fact0: 6066 candidate assignments
+  branch=swap:fact1: 116 candidate assignments
+  branch=swap:fact2: 1400 candidate assignments
+  branch=swap:fact3: 4 candidate assignments
 
-【|}&{>】 = 【""@]】
-  input: 【|】【}】【&】【{】【>】
-  left: 【|】【}】
-  operator: 【&】
-  right: 【{】【>】
-  output: 【"】【"】【@】【]】
-  concatenation: 【|】【}】【{】【>】 mismatch
-  reverse concatenation: 【{】【>】【|】【}】 mismatch
+preprocess branch = revswap
+rejection summary
+  answer_anchored_fallback: 1
+  no_compatible_candidate: 18
 
-【@:^]]】 = 【{|】
-  input: 【@】【:】【^】【]】【]】
-  left: 【@】【:】
-  operator: 【^】
-  right: 【]】【]】
-  output: 【{】【|】
-  concatenation: 【@】【:】【]】【]】 mismatch
-  reverse concatenation: 【]】【]】【@】【:】 mismatch
+verified unique solution
+  【"】 = 0
+  【:】 = 4
+  【>】 = 6
+  【@】 = 7
+  【\】 = 3
+  【]】 = 1
+  【{】 = 8
+  【|】 = 5
+  【}】 = 2
 
-【|{&{{】 = 【"{:@】
-  input: 【|】【{】【&】【{】【{】
-  left: 【|】【{】
-  operator: 【&】
-  right: 【{】【{】
-  output: 【"】【{】【:】【@】
-  concatenation: 【|】【{】【{】【{】 mismatch
-  reverse concatenation: 【{】【{】【|】【{】 mismatch
-
-Symbol-to-digit mapping
-  【"】 = 1
-  【:】 = 1
-  【>】 = 0
-  【@】 = 1
-  【\】 = 1
-  【]】 = 0
-  【{】 = 1
-  【|】 = 1
-  【}】 = 1
-
-Operator assignments
-  【&】 = concat
-  【+】 = abs_diff
+operator assignments
+  【&】 = mul
+  【+】 = abs_sub
   【^】 = add
 
-Verifying on examples
-  【:|+>\】 = 【{]】  =>  |11 - 1| = 10
-  【|}&{>】 = 【""@]】  =>  concat(11, 10) = 1110
-  【@:^]]】 = 【{|】  =>  11 + 0 = 11
-  【|{&{{】 = 【"{:@】  =>  concat(11, 11) = 1111
-
-Question
-  input: 【|】【}】【+】【@】【}】
-  left: 【|】【}】
-  operator: 【+】
-  right: 【@】【}】
-
-  abs_diff(11, 11) = |11 - 11| = 0
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{>}
+The answer in \boxed{-} is \boxed{+}}

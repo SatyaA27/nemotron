@@ -1,72 +1,46 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【!?-?'】 = 【-"】
-  input: 【!】【?】【-】【?】【'】
-  left: 【!】【?】
-  operator: 【-】
-  right: 【?】【'】
-  output: 【-】【"】
-  concatenation: 【!】【?】【?】【'】 mismatch
-  reverse concatenation: 【?】【'】【!】【?】 mismatch
+Operator narrowing
+  branch=none:fact0: 104 candidate assignments
+  branch=none:fact1: 11 candidate assignments
+  branch=none:fact2: 0 candidate assignments
+  branch=none:fact3: 5 candidate assignments
+  branch=rev:fact0: 104 candidate assignments
+  branch=rev:fact1: 5 candidate assignments
+  branch=rev:fact2: 0 candidate assignments
+  branch=rev:fact3: 8 candidate assignments
+  branch=revswap:fact0: 104 candidate assignments
+  branch=revswap:fact1: 13 candidate assignments
+  branch=revswap:fact2: 2 candidate assignments
+  branch=revswap:fact3: 24 candidate assignments
+  branch=swap:fact0: 104 candidate assignments
+  branch=swap:fact1: 4 candidate assignments
+  branch=swap:fact2: 2 candidate assignments
+  branch=swap:fact3: 3 candidate assignments
 
-【?>)?}】 = 【!}$}】
-  input: 【?】【>】【)】【?】【}】
-  left: 【?】【>】
-  operator: 【)】
-  right: 【?】【}】
-  output: 【!】【}】【$】【}】
-  concatenation: 【?】【>】【?】【}】 mismatch
-  reverse concatenation: 【?】【}】【?】【>】 mismatch
+preprocess branch = revswap
+selected fact2 as the first anchor
+rejection summary
+  no_compatible_candidate: 3
+  zero_candidate_fact: 2
 
-【\')\'】 = 【\\'<】
-  input: 【\】【'】【)】【\】【'】
-  left: 【\】【'】
-  operator: 【)】
-  right: 【\】【'】
-  output: 【\】【\】【'】【<】
-  concatenation: 【\】【'】【\】【'】 mismatch
-  reverse concatenation: 【\】【'】【\】【'】 mismatch
-
-【?>)>"】 = 【!!$"】
-  input: 【?】【>】【)】【>】【"】
-  left: 【?】【>】
-  operator: 【)】
-  right: 【>】【"】
-  output: 【!】【!】【$】【"】
-  concatenation: 【?】【>】【>】【"】 mismatch
-  reverse concatenation: 【>】【"】【?】【>】 mismatch
-
-Symbol-to-digit mapping
-  【!】 = 1
-  【"】 = 1
-  【$】 = 1
-  【'】 = 0
-  【-】 = 2
-  【<】 = 0
-  【>】 = 1
-  【?】 = 1
+verified unique solution
+  【!】 = 6
+  【"】 = 8
+  【$】 = 3
+  【'】 = 5
+  【<】 = 2
+  【>】 = 9
+  【?】 = 4
   【\】 = 0
   【}】 = 1
 
-Operator assignments
-  【)】 = concat
-  【-】 = add
+operator assignments
+  【)】 = mul
+  【-】 = sub
 
-Verifying on examples
-  【!?-?'】 = 【-"】  =>  11 + 10 = 21
-  【?>)?}】 = 【!}$}】  =>  concat(11, 11) = 1111
-  【\')\'】 = 【\\'<】  =>  concat(0, 0) = 0
-  【?>)>"】 = 【!!$"】  =>  concat(11, 11) = 1111
-
-Question
-  input: 【}】【>】【)】【\】【?】
-  left: 【}】【>】
-  operator: 【)】
-  right: 【\】【?】
-
-  concat(11, 1) = concat(11, 1) = 1101
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{!!'!}
+The answer in \boxed{-} is \boxed{\?!$}

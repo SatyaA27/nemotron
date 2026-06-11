@@ -1,44 +1,30 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【|'-%>】 = 【'!】
-  input: 【|】【'】【-】【%】【>】
-  left: 【|】【'】
-  operator: 【-】
-  right: 【%】【>】
-  output: 【'】【!】
-  concatenation: 【|】【'】【%】【>】 mismatch
-  reverse concatenation: 【%】【>】【|】【'】 mismatch
+Operator narrowing
+  branch=none:fact0: 1398 candidate assignments
+  branch=none:fact1: 6066 candidate assignments
+  branch=none:fact2: 1431 candidate assignments
+  branch=none:fact3: 37 candidate assignments
+  branch=rev:fact0: 1472 candidate assignments
+  branch=rev:fact1: 6066 candidate assignments
+  branch=rev:fact2: 1606 candidate assignments
+  branch=rev:fact3: 76 candidate assignments
+  branch=revswap:fact0: 1431 candidate assignments
+  branch=revswap:fact1: 6066 candidate assignments
+  branch=revswap:fact2: 1398 candidate assignments
+  branch=revswap:fact3: 76 candidate assignments
+  branch=swap:fact0: 1606 candidate assignments
+  branch=swap:fact1: 6066 candidate assignments
+  branch=swap:fact2: 1472 candidate assignments
+  branch=swap:fact3: 37 candidate assignments
 
-【@"-'}】 = 【`|】
-  input: 【@】【"】【-】【'】【}】
-  left: 【@】【"】
-  operator: 【-】
-  right: 【'】【}】
-  output: 【`】【|】
-  concatenation: 【@】【"】【'】【}】 mismatch
-  reverse concatenation: 【'】【}】【@】【"】 mismatch
+preprocess branch = none
+selected fact3 as the first anchor
+rejection summary
+  no_compatible_candidate: 228
 
-【%>#"}】 = 【|%】
-  input: 【%】【>】【#】【"】【}】
-  left: 【%】【>】
-  operator: 【#】
-  right: 【"】【}】
-  output: 【|】【%】
-  concatenation: 【%】【>】【"】【}】 mismatch
-  reverse concatenation: 【"】【}】【%】【>】 mismatch
-
-【`&-@|】 = 【@!@】
-  input: 【`】【&】【-】【@】【|】
-  left: 【`】【&】
-  operator: 【-】
-  right: 【@】【|】
-  output: 【@】【!】【@】
-  concatenation: 【`】【&】【@】【|】 mismatch
-  reverse concatenation: 【@】【|】【`】【&】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【!】 = 0
   【"】 = 5
   【%】 = 3
@@ -50,23 +36,11 @@ Symbol-to-digit mapping
   【|】 = 2
   【}】 = 7
 
-Operator assignments
-  【#】 = abs_diff
+operator assignments
+  【#】 = rsub
   【-】 = add
 
-Verifying on examples
-  【|'-%>】 = 【'!】  =>  26 + 34 = 60
-  【@"-'}】 = 【`|】  =>  15 + 67 = 82
-  【%>#"}】 = 【|%】  =>  |34 - 57| = 23
-  【`&-@|】 = 【@!@】  =>  89 + 12 = 101
-
-Question
-  input: 【"】【>】【#】【'】【`】
-  left: 【"】【>】
-  operator: 【#】
-  right: 【'】【`】
-
-  abs_diff(54, 68) = |54 - 68| = 14
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{@>}
+The answer in \boxed{-} is \boxed{@>}

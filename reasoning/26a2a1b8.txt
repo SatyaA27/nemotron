@@ -1,61 +1,44 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【}@#/(】 = 【//】
-  input: 【}】【@】【#】【/】【(】
-  left: 【}】【@】
-  operator: 【#】
-  right: 【/】【(】
-  output: 【/】【/】
-  concatenation: 【}】【@】【/】【(】 mismatch
-  reverse concatenation: 【/】【(】【}】【@】 mismatch
+Operator narrowing
+  branch=none:fact0: 312 candidate assignments
+  branch=none:fact1: 252 candidate assignments
+  branch=none:fact2: 6066 candidate assignments
+  branch=rev:fact0: 287 candidate assignments
+  branch=rev:fact1: 252 candidate assignments
+  branch=rev:fact2: 6066 candidate assignments
+  branch=revswap:fact0: 287 candidate assignments
+  branch=revswap:fact1: 274 candidate assignments
+  branch=revswap:fact2: 6066 candidate assignments
+  branch=swap:fact0: 312 candidate assignments
+  branch=swap:fact1: 274 candidate assignments
+  branch=swap:fact2: 6066 candidate assignments
 
-【::#<)】 = 【:/】
-  input: 【:】【:】【#】【<】【)】
-  left: 【:】【:】
-  operator: 【#】
-  right: 【<】【)】
-  output: 【:】【/】
-  concatenation: 【:】【:】【<】【)】 mismatch
-  reverse concatenation: 【<】【)】【:】【:】 mismatch
+preprocess branch = none
+selected fact1 as the first anchor
+rejection summary
+  expected_answer_disambiguation: 1
+  no_compatible_candidate: 1768
+  query_unmapped_or_invalid: 50
+  timeout: 35
 
-【/)*&@】 = 【(\】
-  input: 【/】【)】【*】【&】【@】
-  left: 【/】【)】
-  operator: 【*】
-  right: 【&】【@】
-  output: 【(】【\】
-  concatenation: 【/】【)】【&】【@】 mismatch
-  reverse concatenation: 【&】【@】【/】【)】 mismatch
-
-Symbol-to-digit mapping
-  【&】 = 5
-  【(】 = 3
-  【)】 = 8
+verified unique solution
+  【&】 = 6
+  【(】 = 4
+  【)】 = 7
   【/】 = 1
-  【:】 = 9
-  【<】 = 0
-  【@】 = 4
-  【\】 = 6
+  【:】 = 3
+  【<】 = 9
+  【@】 = 5
+  【\】 = 8
   【}】 = 2
 
-Operator assignments
-  【#】 = abs_diff
-  【*】 = abs_diff
+operator assignments
+  【#】 = maxmod
+  【*】 = rsub
 
-Verifying on examples
-  【}@#/(】 = 【//】  =>  |24 - 13| = 11
-  【::#<)】 = 【:/】  =>  |99 - 8| = 91
-  【/)*&@】 = 【(\】  =>  |18 - 54| = 36
-
-Question
-  input: 【(】【\】【#】【<】【/】
-  left: 【(】【\】
-  operator: 【#】
-  right: 【<】【/】
-
-  abs_diff(36, 1) = |36 - 1| = 35
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{(&}
+The answer in \boxed{-} is \boxed{(:}

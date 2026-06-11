@@ -1,53 +1,35 @@
-We need to infer the transformation rule from the examples.
+We need to infer the encrypted arithmetic rule from the examples.
 I will put my final answer inside \boxed{}.
 
-Examples
-【>@-``】 = 【::``】
-  input: 【>】【@】【-】【`】【`】
-  left: 【>】【@】
-  operator: 【-】
-  right: 【`】【`】
-  output: 【:】【:】【`】【`】
-  concatenation: 【>】【@】【`】【`】 mismatch
-  reverse concatenation: 【`】【`】【>】【@】 mismatch
+Operator narrowing
+  branch=none:fact0: 13 candidate assignments
+  branch=none:fact1: 68 candidate assignments
+  branch=none:fact2: 2 candidate assignments
+  branch=none:fact3: 9 candidate assignments
+  branch=none:fact4: 7 candidate assignments
+  branch=rev:fact0: 13 candidate assignments
+  branch=rev:fact1: 69 candidate assignments
+  branch=rev:fact2: 1 candidate assignments
+  branch=rev:fact3: 8 candidate assignments
+  branch=rev:fact4: 7 candidate assignments
+  branch=revswap:fact0: 0 candidate assignments
+  branch=revswap:fact1: 69 candidate assignments
+  branch=revswap:fact2: 1 candidate assignments
+  branch=revswap:fact3: 9 candidate assignments
+  branch=revswap:fact4: 6 candidate assignments
+  branch=swap:fact0: 0 candidate assignments
+  branch=swap:fact1: 68 candidate assignments
+  branch=swap:fact2: 2 candidate assignments
+  branch=swap:fact3: 3 candidate assignments
+  branch=swap:fact4: 0 candidate assignments
 
-【:}-::】 = 【"|<】
-  input: 【:】【}】【-】【:】【:】
-  left: 【:】【}】
-  operator: 【-】
-  right: 【:】【:】
-  output: 【"】【|】【<】
-  concatenation: 【:】【}】【:】【:】 mismatch
-  reverse concatenation: 【:】【:】【:】【}】 mismatch
+preprocess branch = none
+selected fact2 as the first anchor
+rejection summary
+  no_compatible_candidate: 2
+  zero_candidate_fact: 2
 
-【)>-)>】 = 【>":>】
-  input: 【)】【>】【-】【)】【>】
-  left: 【)】【>】
-  operator: 【-】
-  right: 【)】【>】
-  output: 【>】【"】【:】【>】
-  concatenation: 【)】【>】【)】【>】 mismatch
-  reverse concatenation: 【)】【>】【)】【>】 mismatch
-
-【@>-)<】 = 【@@)\】
-  input: 【@】【>】【-】【)】【<】
-  left: 【@】【>】
-  operator: 【-】
-  right: 【)】【<】
-  output: 【@】【@】【)】【\】
-  concatenation: 【@】【>】【)】【<】 mismatch
-  reverse concatenation: 【)】【<】【@】【>】 mismatch
-
-【)|-<"】 = 【":)<】
-  input: 【)】【|】【-】【<】【"】
-  left: 【)】【|】
-  operator: 【-】
-  right: 【<】【"】
-  output: 【"】【:】【)】【<】
-  concatenation: 【)】【|】【<】【"】 mismatch
-  reverse concatenation: 【<】【"】【)】【|】 mismatch
-
-Symbol-to-digit mapping
+verified unique solution
   【"】 = 6
   【)】 = 7
   【:】 = 2
@@ -59,23 +41,10 @@ Symbol-to-digit mapping
   【|】 = 3
   【}】 = 9
 
-Operator assignments
+operator assignments
   【-】 = mul
 
-Verifying on examples
-  【>@-``】 = 【::``】  =>  51 * 44 = 2244
-  【:}-::】 = 【"|<】  =>  29 * 22 = 638
-  【)>-)>】 = 【>":>】  =>  75 * 75 = 5625
-  【@>-)<】 = 【@@)\】  =>  15 * 78 = 1170
-  【)|-<"】 = 【":)<】  =>  73 * 86 = 6278
-
-Question
-  input: 【>】【|】【-】【}】【|】
-  left: 【>】【|】
-  operator: 【-】
-  right: 【}】【|】
-
-  mul(53, 93) = 53 * 93 = 4929
+official verifier: passed
 
 I will now return the answer in \boxed{}
-The answer in \boxed{–} is \boxed{`}:}}
+The answer in \boxed{-} is \boxed{`}:}}
