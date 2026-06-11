@@ -1,0 +1,100 @@
+{
+  "selection_seed": 20260611,
+  "total_rows": 1600,
+  "requested_row_fractions": {
+    "bit_manipulation": 0.1,
+    "cryptarithm_guess": 0.2,
+    "cryptarithm_deduce": 0.2,
+    "replay_other": 0.5
+  },
+  "requested_row_counts": {
+    "bit_manipulation": 160,
+    "cryptarithm_guess": 320,
+    "cryptarithm_deduce": 320,
+    "replay_other": 800
+  },
+  "selected_row_counts": {
+    "bit_manipulation": 160,
+    "cryptarithm_guess": 320,
+    "cryptarithm_deduce": 320,
+    "replay_other": 800
+  },
+  "realized_row_fractions": {
+    "bit_manipulation": 0.1,
+    "cryptarithm_guess": 0.2,
+    "cryptarithm_deduce": 0.2,
+    "replay_other": 0.5
+  },
+  "selected_token_counts": {
+    "bit_manipulation": 1132229,
+    "cryptarithm_guess": 155950,
+    "cryptarithm_deduce": 167258,
+    "replay_other": 2203980
+  },
+  "realized_token_fractions": {
+    "bit_manipulation": 0.309401,
+    "cryptarithm_guess": 0.042616,
+    "cryptarithm_deduce": 0.045706,
+    "replay_other": 0.602276
+  },
+  "selected_supervised_token_counts": {
+    "bit_manipulation": 1094741,
+    "cryptarithm_guess": 135773,
+    "cryptarithm_deduce": 146324,
+    "replay_other": 2096025
+  },
+  "realized_supervised_token_fractions": {
+    "bit_manipulation": 0.315227,
+    "cryptarithm_guess": 0.039095,
+    "cryptarithm_deduce": 0.042134,
+    "replay_other": 0.603544
+  },
+  "replay_category_breakdown": {
+    "cipher": 183,
+    "equation_numeric_deduce": 62,
+    "equation_numeric_guess": 2,
+    "gravity": 185,
+    "numeral": 183,
+    "unit_conversion": 185
+  },
+  "replay_category_availability": {
+    "cipher": 1576,
+    "equation_numeric_deduce": 540,
+    "equation_numeric_guess": 21,
+    "gravity": 1597,
+    "numeral": 1576,
+    "unit_conversion": 1594
+  },
+  "unique_row_counts": {
+    "bit_manipulation": 600,
+    "cryptarithm_guess": 1200,
+    "cryptarithm_deduce": 1200,
+    "replay_other": 6904
+  },
+  "dedup": {
+    "bit_manipulation": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    },
+    "cryptarithm_guess": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    },
+    "cryptarithm_deduce": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    },
+    "replay_other": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    }
+  },
+  "token_counting": "prompt_tokens/completion_tokens carried from source pools (tokenizer.json counts for new rows; corpus.jsonl masked/unmasked counts for replay rows); supervised tokens = completion tokens",
+  "dataset_manifest_sha256": "573f867f73580263b10609c0330fa5a39a5bebdc3429b8366cb75c54245b1bb4",
+  "source_commit_hashes": {
+    "safe_mix_repo": "c3214bcae032b7eefcba1165d641fba66524471d",
+    "target_pool_rows": [
+      "c3214bcae032b7eefcba1165d641fba66524471d"
+    ]
+  }
+}
