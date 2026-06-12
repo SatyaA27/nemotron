@@ -1,0 +1,42 @@
+{
+  "bit_manipulation": {
+    "accepted": 34,
+    "family_counts": {
+      "0()": 2,
+      "1()": 2,
+      "AND(0,1)": 2,
+      "AND(3,4)": 2,
+      "AND-NOT(0,1)": 2,
+      "CH(0,1,2)": 2,
+      "I(0)": 2,
+      "I(1)": 2,
+      "MAJ(0,1,2)": 2,
+      "NOT(0)": 2,
+      "NOT(3)": 2,
+      "OR(0,1)": 2,
+      "OR-NOT(0,1)": 2,
+      "XOR(0,1)": 2,
+      "XOR(15,16)": 2,
+      "XOR(5,6)": 2,
+      "XOR-NOT(0,1)": 2
+    },
+    "rejected": 0
+  },
+  "config": {
+    "bit_per_family": 2,
+    "cryptarithm_per_family": 3,
+    "seed": 42
+  },
+  "cryptarithm_deduce": {
+    "accepted": 11,
+    "family_counts": {
+      "add": 3,
+      "add+1": 1,
+      "add-1": 1,
+      "bmoda": 1,
+      "gcd": 3,
+      "maxmod": 2
+    },
+    "rejected": 40
+  }
+}

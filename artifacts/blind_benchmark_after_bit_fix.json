@@ -1,0 +1,22 @@
+{
+  "config": {
+    "categories": [
+      "bit_manipulation"
+    ],
+    "cryptarithm_backend": "v2",
+    "limit": null
+  },
+  "results": {
+    "bit_manipulation": {
+      "blind_accuracy": 90.95,
+      "blind_correct_count": 1457,
+      "category": "bit_manipulation",
+      "elapsed_s": 1.26,
+      "status_counts": {
+        "correct": 1457,
+        "wrong": 145
+      },
+      "total": 1602
+    }
+  }
+}

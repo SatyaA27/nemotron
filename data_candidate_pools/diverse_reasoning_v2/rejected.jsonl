@@ -1,0 +1,40 @@
+{"examples_count": 3, "family": "add+1", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "add+1", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "add-1", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "add-1", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "sub", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "sub", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "sub", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "rsub", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "rsub", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "rsub", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "abs_sub", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "abs_sub", "reason": "verification_failed", "seed": 43}
+{"family": "abs_sub", "reason": "duplicate_question", "seed": 44}
+{"examples_count": 3, "family": "neg_abs", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "neg_abs", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "neg_abs", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "maxmod", "reason": "verification_failed", "seed": 44}
+{"family": "amodb", "reason": "duplicate_question", "seed": 42}
+{"family": "amodb", "reason": "duplicate_question", "seed": 43}
+{"family": "amodb", "reason": "duplicate_question", "seed": 44}
+{"examples_count": 3, "family": "bmoda", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "bmoda", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "lcm", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "lcm", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "lcm", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "mul", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "mul", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "mul", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "mul+1", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "mul+1", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "mul+1", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "mul-1", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "mul-1", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "mul-1", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "concat", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "concat", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "concat", "reason": "verification_failed", "seed": 44}
+{"examples_count": 3, "family": "rconcat", "reason": "verification_failed", "seed": 42}
+{"examples_count": 3, "family": "rconcat", "reason": "verification_failed", "seed": 43}
+{"examples_count": 3, "family": "rconcat", "reason": "verification_failed", "seed": 44}

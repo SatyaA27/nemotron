@@ -20,7 +20,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from reasoners.cryptarithm_v2 import (
     Fact,
-    OP_NAMES,
     PREPROCESS_BRANCHES,
     build_fact_candidates,
     solve_v2,

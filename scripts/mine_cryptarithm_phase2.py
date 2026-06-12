@@ -24,8 +24,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from reasoners.cryptarithm_v2 import (
-    ARITHMETIC_OPS,
-    CONCAT_OPS,
     OP_NAMES,
     Fact,
     Query,

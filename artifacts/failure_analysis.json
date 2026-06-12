@@ -1,0 +1,1218 @@
+{
+  "by_class": {
+    "ambiguous_solution": 220,
+    "correct": 296,
+    "length_edge_case": 16,
+    "negative_answer_failure": 3,
+    "no_text": 5,
+    "search_timeout": 2,
+    "unsolved": 80,
+    "wrong_candidate_selected": 37
+  },
+  "examples_by_class": {
+    "ambiguous_solution": [
+      {
+        "answer": "\\:",
+        "id": "017a871e",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#]+\\# = \"!\n#^-{] = ]#\n\\{*\\! = #\\^:\nNow, determine the result for: #!-\"^",
+        "rejection": {
+          "no_compatible_candidate": 126
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "+}",
+        "id": "01b2aa67",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n:|+>\\ = {]\n|}&{> = \"\"@]\n@:^]] = {|\n|{&{{ = \"{:@\nNow, determine the result for: |}+@}",
+        "rejection": {
+          "no_compatible_candidate": 18
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": ":}'",
+        "id": "02664ad5",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`[-^[ = `(\n:'-') = (#\n}#+'} = [}\nNow, determine the result for: !}-(!",
+        "rejection": {
+          "no_compatible_candidate": 775
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "(",
+        "id": "02c15453",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n(\"-]] = '(\n\"%-!@ = \"\n(\"-%' = ])\n\\@-'% = >\"\nNow, determine the result for: >'-]'",
+        "rejection": {
+          "no_compatible_candidate": 712
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "??",
+        "id": "035c4c40",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#>*%< = /(``\n/?-`< = -<\n|`->( = -/?\n##*|# = ((#\n>`*|> = /<|\nNow, determine the result for: ?<-'#",
+        "rejection": {
+          "no_compatible_candidate": 7,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "-!",
+        "id": "03a3437f",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n/>-|/ = ':\n'>+/! = '>/!\n}!-'` = >'\nNow, determine the result for: '}-/>",
+        "rejection": {
+          "no_compatible_candidate": 318,
+          "query_unmapped_or_invalid": 45,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "-}",
+        "id": "042f1e53",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n/%*\"} = /%\"}\n[/+}\" = /%\n&<-[} = [|\n//*<< = //<<\nNow, determine the result for: &&-&?",
+        "rejection": {
+          "no_compatible_candidate": 55,
+          "query_unmapped_or_invalid": 8,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "[))",
+        "id": "05bd2dab",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}/{/& = $}\n}}^(! = ($})\n($[)& = /!\n(}^$$ = (!}?\n(\\^?} = (($/\nNow, determine the result for: '&[?!",
+        "rejection": {
+          "no_compatible_candidate": 26
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "!?'!",
+        "id": "09d5ee68",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n<:+|& = <:|&\n'&+>? = '&>?\n$!*!| = !!:&\n|:-?' = -&$\nNow, determine the result for: |:*>>",
+        "rejection": {
+          "no_compatible_candidate": 18,
+          "query_unmapped_or_invalid": 12,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "\"\"",
+        "id": "0b0a3643",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#/-\\@ = -@#\n\"\"+#) = )/\n'#+/# = %\"\n\\)-)@ = -'\"\nNow, determine the result for: '/-%)",
+        "rejection": {
+          "no_compatible_candidate": 455
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "}<",
+        "id": "0d542478",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n$?\"|/ = $\n?]![/ = }}\n?<*}? = }$??\nNow, determine the result for: </!&{",
+        "rejection": {
+          "no_compatible_candidate": 49
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": ":",
+        "id": "0d90736f",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[|*|` = \\$()\n!|-$) = )/\n/$+|/ = :\\\n\\/+): = [`\n`$*|! = `[|`\nNow, determine the result for: ::-)[",
+        "rejection": {
+          "no_compatible_candidate": 33,
+          "zero_candidate_fact": 1
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "-@/",
+        "id": "0dce4039",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@|^|` = `||\n)'\\#: = )'#:\n/'-!@ = @`\nNow, determine the result for: )!-#>",
+        "rejection": {
+          "no_compatible_candidate": 1,
+          "zero_candidate_fact": 3
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "\"!!",
+        "id": "0df82d52",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n/]@}% = /]}%\n%<@)! = %<)!\n//'%` = )/?\n?!')/ = ]#\n]!\"?/ = #\nNow, determine the result for: /}\"#`",
+        "rejection": {
+          "no_compatible_candidate": 220,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": ":$",
+        "id": "0e3307ba",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n!|[\"\" = |:$\n@<%@! = ||$/\n<|^<\" = &\nNow, determine the result for: $/^{|",
+        "rejection": {
+          "no_compatible_candidate": 153
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "@^",
+        "id": "0f01cece",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@%+`` = :^(\n`:+`{ = :?{\n(:*}% = (:}%\nNow, determine the result for: :@+`\\",
+        "rejection": {
+          "no_compatible_candidate": 11,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "$?",
+        "id": "0f6436da",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>#+>| = #%\n%?+$< = >|$\n|/^%| = |/%|\n%?+'# = >#/\nNow, determine the result for: '>+>$",
+        "rejection": {
+          "no_compatible_candidate": 177,
+          "query_unmapped_or_invalid": 2,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "?'",
+        "id": "10552d46",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n:`+}? = :`}?\n'#*#} = #$?#\n?#-$` = ?`\n}#-(` = ?#\nNow, determine the result for: (?-:(",
+        "rejection": {
+          "no_compatible_candidate": 20,
+          "query_unmapped_or_invalid": 8,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "\"\"\\}",
+        "id": "10a94678",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}<+<< = <<}<\n<}-}} = $\n\"(*!) = \"><$\n$(+!! = !!$(\nNow, determine the result for: \">*)\\",
+        "rejection": {
+          "no_compatible_candidate": 74,
+          "query_unmapped_or_invalid": 6,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      },
+      {
+        "answer": "#}:",
+        "id": "10b71e8a",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>^*?& = >^?&\n&>-\\: = -&#\n]#-\\& = -#:\n@:+\\? = #&}\nNow, determine the result for: ]?+>?",
+        "rejection": {
+          "no_compatible_candidate": 1128,
+          "zero_candidate_fact": 2
+        },
+        "status": "ambiguous"
+      }
+    ],
+    "correct": [
+      {
+        "answer": "@&",
+        "id": "00457d26",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`!*[{ = '\"[`\n\\'*'> = ![@\n\\'-!` = \\\\\n`!*\\& = '@'{\nNow, determine the result for: [[-!'",
+        "rejection": {
+          "no_compatible_candidate": 97,
+          "zero_candidate_fact": 1
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "\\([#",
+        "id": "0133bcec",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n%|*\"| = %|\"|\n\\(*[^ = \\([^\n(%+[@ = (%[@\n|[*([ = |[([\n[^-[( = -^\nNow, determine the result for: \\(*[#",
+        "rejection": {
+          "zero_candidate_fact": 3
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "#>]#",
+        "id": "02a04b59",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#\"*/[ = #\"/[\n]>+\\$ = #[$\n\\/+/[ = #<>\nNow, determine the result for: #>*]#",
+        "rejection": {
+          "no_compatible_candidate": 402,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ">$$>",
+        "id": "02b8d816",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`$+%/ = `$%/\n!$*\"% = \\\\!\"\n%`-\\[ = -`>\nNow, determine the result for: >$+$>",
+        "rejection": {
+          "no_compatible_candidate": 6,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "`>%/",
+        "id": "05109055",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n%')!' = |>\n(()'> = `/\n%':'@ = @!/'\nNow, determine the result for: \\(:|/",
+        "rejection": {
+          "answer_consensus": 1,
+          "no_compatible_candidate": 82
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "(@(]",
+        "id": "053b4c86",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n%&*#$ = $?&&\n#$*#] = ?%]]\n]%-\"] = &@\n$%+\"\\ = $]]\n\\$-?\" = -\\]\nNow, determine the result for: (@*]&",
+        "rejection": {
+          "no_compatible_candidate": 42
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ":::",
+        "id": "06083e68",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n!>+^$ = :`\n\\^*:: = ^!\\!\n$^-!$ = -<\nNow, determine the result for: >\\*:!",
+        "rejection": {
+          "no_compatible_candidate": 7,
+          "zero_candidate_fact": 1
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "&/:\\",
+        "id": "065abaf6",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n/}-\\` = ]\n](-]: = -&/\n\\]+&( = &(\\]\n\\#-{] = -#\n:{*#\\ = ((`{\nNow, determine the result for: :\\+&/",
+        "rejection": {
+          "no_compatible_candidate": 65,
+          "zero_candidate_fact": 3
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ")\"",
+        "id": "08111d57",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n](*>^ = &(:^\n::+$\" = ]^^\n?\"*\"( = ?:(:\n>^*>) = (?\"\nNow, determine the result for: ^?+)]",
+        "rejection": {
+          "no_compatible_candidate": 5,
+          "zero_candidate_fact": 1
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "|>>>",
+        "id": "08f6216d",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n&!-][ = `\n]!*!| = !|`\n`{+>] = >]`{\nNow, determine the result for: >>+|>",
+        "rejection": {
+          "answer_consensus": 1,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "-?:",
+        "id": "0a2b9109",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n|:*%( = ^^\n#|-|# = -?$\n?%)|( = (^^\n|?*(| = ?:!\nNow, determine the result for: $[-^:",
+        "rejection": {
+          "no_compatible_candidate": 240
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "\\@)]",
+        "id": "0a3ee7c7",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[\"+[@ = \"})\n][*!% = \\\\\\@\n]\"-\"% = @\n[}-[\\ = -`@\nNow, determine the result for: }\\*%]",
+        "rejection": {
+          "no_compatible_candidate": 56,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "?\"\"",
+        "id": "0babcba2",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n<!-|? = \"\"\n<`%<| = ?)\"\n!\\-?\" = \"/\n`/%)` = `(\"\nNow, determine the result for: ((%\\!",
+        "rejection": {
+          "no_compatible_candidate": 314
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ":::",
+        "id": "0cdb0aae",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>:-^| = -:(\n(?-^/ = -/?\n|(->? = $$\n^:+`^ = /(\n:/+:` = $::\nNow, determine the result for: :(+/$",
+        "rejection": {
+          "no_compatible_candidate": 48
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ":(|#",
+        "id": "0d4b2baa",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n:$-:[ = }\n'}-|# = <|\n:<*(} = :<(}\nNow, determine the result for: :(*|#",
+        "rejection": {
+          "no_compatible_candidate": 51,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ")@\\{",
+        "id": "0dcfd566",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n\")+\\` = \")\\`\n\\`-#\" = ?(\n`{*(# = ?{){\n(?+@@ = (?@@\nNow, determine the result for: )@+\\{",
+        "rejection": {
+          "no_compatible_candidate": 36,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "`?\\!",
+        "id": "0e009c6d",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>@'>> = )?>\n\\%*\\` = #!\n\\>'@\\ = \\!?>\n`\\*)> = @/\nNow, determine the result for: @?'`?",
+        "rejection": {
+          "no_compatible_candidate": 30
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "|)]",
+        "id": "0e2d6796",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n$'*'/ = '/$'\n<)+$) = <$]\n|)-\\] = ``\n!!+<) = ')]\nNow, determine the result for: !)+'!",
+        "rejection": {
+          "answer_consensus": 1,
+          "no_compatible_candidate": 18,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "(\"",
+        "id": "0fe53bac",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n(@+!| = @\"\n}(-^} = }}\n?\"+): = ()@\n@@-\"@ = -)\nNow, determine the result for: ^?+(|",
+        "rejection": {
+          "no_compatible_candidate": 145
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "$$`",
+        "id": "108067c3",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n<\\|[$ = $:[\n\\)#$' = <[<\n{'#{` = <'`\n{)#`) = $<{[\n$\\]@@ = )<\nNow, determine the result for: ['|<)",
+        "rejection": {
+          "no_compatible_candidate": 30
+        },
+        "status": "solved"
+      }
+    ],
+    "length_edge_case": [
+      {
+        "answer": "<#):",
+        "id": "083ed8fe",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n!(*() = (/<<\n[(*<< = [[//\n\"&-/: = :)\n[!-)! = )\nNow, determine the result for: <&*:/",
+        "rejection": {
+          "no_compatible_candidate": 31,
+          "query_unmapped_or_invalid": 1,
+          "zero_candidate_fact": 1
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "<[{?",
+        "id": "223b2899",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n?[-?> = %\n)!\"?> = %!%%\n`%\"%: = <<!\nNow, determine the result for: ??\">`",
+        "rejection": {
+          "no_compatible_candidate": 24,
+          "query_unmapped_or_invalid": 4
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "){|",
+        "id": "26e48e98",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n%]`]< = ]\"<%\n\"#/|< = {\"%\n]@)@| = @\n#|`({ = {<@#\n#|){( = )#]\nNow, determine the result for: \"])%{",
+        "rejection": {
+          "no_compatible_candidate": 16
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "?^",
+        "id": "2cf042b9",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n!>-)| = ]|\n!|-)@ = -^^\n@|+[| = <[\n>^-<^ = -^\nNow, determine the result for: |>-|[",
+        "rejection": {
+          "no_compatible_candidate": 376,
+          "query_unmapped_or_invalid": 1,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": ":{&",
+        "id": "2d7edafd",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n|?$`( = `/[\n[<$([ = `&?`\n`(}/( = `\n/(}`: = }`?\n{<$[{ = (::?\nNow, determine the result for: |($:{",
+        "rejection": {
+          "no_compatible_candidate": 136
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "[%[",
+        "id": "3559dfc9",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#\"'>$ = [#|\n$#'{[ = >#\n#|'&$ = [|/\n&/@&[ = &\nNow, determine the result for: \"/'#>",
+        "rejection": {
+          "no_compatible_candidate": 2024,
+          "query_unmapped_or_invalid": 4
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "-%]",
+        "id": "3ef9ab02",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n{'-\"( = -$\n&%-({ = -(\n\\'*(( = (\\/%\n&\\*{' = &\"((\n&\\*/% = &%%%\nNow, determine the result for: ({-\"%",
+        "rejection": {
+          "no_compatible_candidate": 2,
+          "query_unmapped_or_invalid": 2,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "}}?)",
+        "id": "5be6a3c1",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@:!?& = @:?&\n&[{?} = '@&[\n@[*@[ = %\n[@{?} = ':[@\nNow, determine the result for: [:{}@",
+        "rejection": {
+          "no_compatible_candidate": 107,
+          "query_unmapped_or_invalid": 14,
+          "zero_candidate_fact": 3
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": ":#<",
+        "id": "6296c317",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@>:@@ = :<\n[>:[\\ = #\n]\":\"\" = :#{\n\\>}>\" = #{[\n@[}|< = #\">\nNow, determine the result for: ##:[\\",
+        "rejection": {
+          "no_compatible_candidate": 623
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "`^$)",
+        "id": "75c8715e",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[)*^/ = [>$)\n[>-$# = -/\n$\\-^/ = -/#\nNow, determine the result for: \\\\*>#",
+        "rejection": {
+          "no_compatible_candidate": 167,
+          "query_unmapped_or_invalid": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "{{&",
+        "id": "7a17137f",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n##+#@ = `%\\\n?{-\\` = @>\n%`*'? = {\\>\\\n%`->` = ->\nNow, determine the result for: %>*`\\",
+        "rejection": {
+          "no_compatible_candidate": 138,
+          "query_unmapped_or_invalid": 1,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "$>@!",
+        "id": "7cb0f4c4",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}^?[< = #\n></<< = $[|}\n^#?<| = |}\n#!&|> = <<|\nNow, determine the result for: $>/|[",
+        "rejection": {
+          "no_compatible_candidate": 183,
+          "query_unmapped_or_invalid": 4
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "}{#",
+        "id": "9081e954",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n:%!:| = :%:|\n`(!(# = `((#\n'{}'\" = \"\n`#>({ = (@(#\n|%}:# = }'\"\nNow, determine the result for: %{}(@",
+        "rejection": {
+          "no_compatible_candidate": 43
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "^/",
+        "id": "912f9786",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n^]-)) = @\n]>+]& = ^>&\n##-&: = [^\n^#+:^ = ^>>\n#:+[@ = ^[]\nNow, determine the result for: :^-&@",
+        "rejection": {
+          "no_compatible_candidate": 32,
+          "query_unmapped_or_invalid": 3
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "[",
+        "id": "9f1ff166",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}#-'> = >\"\n?\"-#' = /\n\"'*'] = '\"}\"\n'/*>' = /'#\"\nNow, determine the result for: \"]-'/",
+        "rejection": {
+          "no_compatible_candidate": 5,
+          "query_unmapped_or_invalid": 2,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": ")/",
+        "id": "d3c1d2fb",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n{]!%/ = %\"!\n\":!#: = /\n^^>:/ = (((\nNow, determine the result for: ^:!]#",
+        "rejection": {
+          "no_compatible_candidate": 95
+        },
+        "status": "unsolved"
+      }
+    ],
+    "negative_answer_failure": [
+      {
+        "answer": "{<<<",
+        "id": "4bfd095a",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n{%*)) = )){\n)/*/\" = [^^{\n)\"-\\[ = -\\\\\n{)*[{ = \\\\@\nNow, determine the result for: @/*[@",
+        "rejection": {
+          "no_compatible_candidate": 89,
+          "query_unmapped_or_invalid": 2,
+          "zero_candidate_fact": 1
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "-<",
+        "id": "54818142",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`\"-@: = -\"}\n}^+@@ = `%%\n}@+\": = ]^\n>\"+@} = `}:\n@:-}\" = -}}\nNow, determine the result for: >^->@",
+        "rejection": {
+          "no_compatible_candidate": 342,
+          "query_unmapped_or_invalid": 1
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "<[<\\",
+        "id": "6a5cd9ec",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n!!%(( = $$\n<$%(| = $!\n$$-|$ = -/[\n(?%|? = //(\n|/#?| = !![^\nNow, determine the result for: <$#|?",
+        "rejection": {
+          "no_compatible_candidate": 33,
+          "query_unmapped_or_invalid": 2,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      }
+    ],
+    "no_text": [
+      {
+        "answer": "[[",
+        "id": "1520013c",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n\\\\/{: = \\\"%[\n[:>\\[ = >`{\n{[/][ = ]]`[\n[%>\\\" = >??\n\"%/\"[ = ?{[\\\nNow, determine the result for: {?>?[",
+        "rejection": {
+          "no_compatible_candidate": 6,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "\"^",
+        "id": "16ddcf94",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n^][!^ = ?&\n!^*{! = *]^\n{\\[!] = \":?\n\\]@{\" = \\]{\"\nNow, determine the result for: !?*&!",
+        "rejection": {
+          "answer_consensus": 1,
+          "no_compatible_candidate": 232,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "!>",
+        "id": "191ac967",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n/|*[} = $<$>\n?@'}> = ?@}>\n|$*[@ = [)>@\n??!>| = [@\n>/'@) = >/@)\nNow, determine the result for: }?!?$",
+        "rejection": {
+          "answer_consensus": 1,
+          "no_compatible_candidate": 115,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "/|'",
+        "id": "a5f1991c",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n'>\"&' = '>&'\n&?/?} = '?\n@'[!' = ''!\n?&\"|| = ?&||\n>^\"@@ = >^@@\nNow, determine the result for: !?/&&",
+        "rejection": {
+          "no_compatible_candidate": 4,
+          "zero_candidate_fact": 3
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}@",
+        "id": "e582df31",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}#[\"' = :@}'\n]]!^\" = #\"\n]/?}] = ?@#\nNow, determine the result for: \"'?]@",
+        "rejection": {
+          "answer_consensus": 1,
+          "no_compatible_candidate": 208
+        },
+        "status": "solved"
+      }
+    ],
+    "search_timeout": [
+      {
+        "answer": ":\"#",
+        "id": "35658269",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n(#|\"[ = (#\"[\n[`|%^ = [`%^\n^(:^> = :(\n({|>% = ({>%\n#$:^` = :#\"\nNow, determine the result for: [#:>(",
+        "rejection": {
+          "no_compatible_candidate": 1089,
+          "timeout": 820
+        },
+        "status": "timeout"
+      },
+      {
+        "answer": ")@/",
+        "id": "6d6d0531",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n$[)/^ = )@^\n\"/+@? = \"/@?\n/@+@? = /@@?\n@'+`[ = @'`[\nNow, determine the result for: /')`&",
+        "rejection": {
+          "no_compatible_candidate": 36,
+          "query_unmapped_or_invalid": 4920,
+          "timeout": 1207
+        },
+        "status": "timeout"
+      }
+    ],
+    "unsolved": [
+      {
+        "answer": "\\^?",
+        "id": "00c032a8",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}`]?( = ())\n}#<)\\ = #?\n?(!&& = #@@#\n(?!@` = )#))\nNow, determine the result for: ))!\\)",
+        "rejection": {
+          "no_compatible_candidate": 73,
+          "query_unmapped_or_invalid": 4
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "|@{",
+        "id": "012cab1f",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`(]&: = %@#:\n&{>`% = {{\n(\"'%: = {@{\n:%>&: = :\"\n`('\"@ = %@{\nNow, determine the result for: {`'(&",
+        "rejection": {
+          "no_compatible_candidate": 693,
+          "query_unmapped_or_invalid": 4
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "!'",
+        "id": "022c4d73",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n//?|[ = ?:/\n)\\?`| = ?':\n[)$|: = !:'\n:)$!: = )!'\nNow, determine the result for: :!?'/",
+        "rejection": {
+          "no_compatible_candidate": 46
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "%%\\",
+        "id": "05c36467",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n%$<`# = <]]\n%\"/(] = #`]$\n`$<(( = <(]\n%\"<\\& = <$$\n#&/]( = ###\"\nNow, determine the result for: \"&/($",
+        "rejection": {
+          "no_compatible_candidate": 37
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "@}`@",
+        "id": "0a94b2de",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n'')<] = $@\n@})$' = <?<\n@]#/$ = <?<'\nNow, determine the result for: ]}#@]",
+        "rejection": {
+          "no_compatible_candidate": 463,
+          "query_unmapped_or_invalid": 1
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "{<",
+        "id": "0cf301cf",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>{%'> = /<@/\n/#`{> = `@>\n<!`)# = )!\n@/]/! = {:\nNow, determine the result for: :#])<",
+        "rejection": {
+          "no_compatible_candidate": 137
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "))\"",
+        "id": "17fe003b",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n/<+/\\ = \"^\n\"\\}// = )#\n<\\'## = ^)#[\n[)+)` = ^)#\n\\\"}[\\ = }/`\nNow, determine the result for: ^<'#`",
+        "rejection": {
+          "no_compatible_candidate": 91
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "]/",
+        "id": "180ddd62",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n)\"'&\" = >\"\"<\n{\"]>< = `<\n``*&) = |&<\n|<'{< = {|<\n&<]`\" = ]>>\nNow, determine the result for: |)][)",
+        "rejection": {
+          "no_compatible_candidate": 21,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "(]",
+        "id": "2affe39c",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`\"-\"' = !`\n`<*:` = (`<?\n?`+`! = (:'\nNow, determine the result for: ':+\"?",
+        "rejection": {
+          "no_compatible_candidate": 26,
+          "query_unmapped_or_invalid": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "))^)",
+        "id": "2d3547af",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#}`)$ = }\\\n$<(>/ = (^/\n!}&#< = $)^}\n>\\`## = )$<\nNow, determine the result for: \\$&\\\\",
+        "rejection": {
+          "no_compatible_candidate": 613
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "<)",
+        "id": "2e9b1b9d",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n)$+>\" = $:\n\"\"*[\" = \"?@?\n@\"+![ = >?!\n[:*\": = \"@!$\nNow, determine the result for: )>+!\"",
+        "rejection": {
+          "no_compatible_candidate": 8,
+          "query_unmapped_or_invalid": 1
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "}\"[}",
+        "id": "3f67321d",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[{!`{ = }^{\n:^/(} = ]{:\n(}<(( = <}\n\\[!(} = ]]\n`\"/\\\\ = :^}^\nNow, determine the result for: ^`/:[",
+        "rejection": {
+          "no_compatible_candidate": 87
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "&?",
+        "id": "420d5352",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>'*'] = )])\n''`#] = ]#\n#>{>( = |)>)\n}?{') = >(#>\nNow, determine the result for: ]]*?)",
+        "rejection": {
+          "no_compatible_candidate": 33,
+          "query_unmapped_or_invalid": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "%&&",
+        "id": "434ca68a",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[<@<$ = %(<\n](|>> = <]}(\n:])}% = ][\n[%|:> = <<&>\n%>):] = )]$\nNow, determine the result for: ]%@>%",
+        "rejection": {
+          "no_compatible_candidate": 60
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "]%]",
+        "id": "47c1d8f5",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n{/*@] = {(\n@%#]] = ]^\n]^#]` = {@]\n>(*^} = *}]\nNow, determine the result for: /`#%`",
+        "rejection": {
+          "no_compatible_candidate": 314
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "#{$",
+        "id": "4b7c076e",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n`/)$@ = #&$\n$]^&` = &/`\"\n&`*]# = *#$\n#])$` = @\"$\nNow, determine the result for: #]){$",
+        "rejection": {
+          "no_compatible_candidate": 163
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "`:{",
+        "id": "4dcd1b40",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@{`#@ = ]#\n!{<{\" = ##@\n}@\\}} = }^)@\n\"\"\\!: = }#]#\n}}`)! = `{@\nNow, determine the result for: }:`]\"",
+        "rejection": {
+          "no_compatible_candidate": 12
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "^:?:",
+        "id": "4e7d1773",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n^|+'\" = \\{:\n?:<^\\ = $\"\n\\^%@: = %|@\n@^+{^ = ?:\"$\n'?+@? = '|'?\nNow, determine the result for: ^\\+$:",
+        "rejection": {
+          "no_compatible_candidate": 6,
+          "zero_candidate_fact": 2
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "\"'",
+        "id": "528b694b",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@>+^\\ = @@^>\n]@<@\\ = <')\n'>+^$ = @]{)\n@'<)> = \")\nNow, determine the result for: >]<])",
+        "rejection": {
+          "no_compatible_candidate": 8
+        },
+        "status": "unsolved"
+      },
+      {
+        "answer": "$[^%",
+        "id": "52f499f4",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n%/&'^ = &^'\n$}>'@ = [^/'\n@!+$[ = %!/\nNow, determine the result for: /(>}@",
+        "rejection": {
+          "no_compatible_candidate": 361,
+          "query_unmapped_or_invalid": 1
+        },
+        "status": "unsolved"
+      }
+    ],
+    "wrong_candidate_selected": [
+      {
+        "answer": "%}|",
+        "id": "0454705a",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n|?'|< = }:%^\n|?+?@ = +}?\n%<+(} = +/(\n<|-<@ = }/|\nNow, determine the result for: (}'}|",
+        "rejection": {
+          "no_compatible_candidate": 271
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}}^",
+        "id": "0d2e94ff",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n\"}]}% = `^\n<|]^< = }::\n&&-&% = -}\n%%?\"} = &&%%\n&`]}^ = ^%\nNow, determine the result for: ^&]%@",
+        "rejection": {
+          "no_compatible_candidate": 19,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}/@",
+        "id": "0e375364",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@\"!\") = ?\n}/{\\\\ = }?\\'\n%']/% = ?)\n'@{%\\ = @}??\nNow, determine the result for: }${/@",
+        "rejection": {
+          "answer_consensus": 1,
+          "no_compatible_candidate": 26
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}>[[",
+        "id": "193c21d5",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n\\>-`\\ = \"{\n{|*|% = `[%{\n}|+[[ = [`\n\\\\-\\\" = ]\n\\`->% = {{\nNow, determine the result for: >|*%{",
+        "rejection": {
+          "no_compatible_candidate": 59
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "|)}",
+        "id": "239771fb",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n$)}/) = $}\n\">?#' = |/>\n#|}$> = ))}\n'|?#$ = ${\n$#\\#> = $#)>\nNow, determine the result for: \"'}|\"",
+        "rejection": {
+          "no_compatible_candidate": 6,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}|^",
+        "id": "28827821",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n|@*]( = ^]]^\n(/+!/ = /(^\n}|*}@ = |@)^\n}!-^( = -!\n()*]} = ^@^|\nNow, determine the result for: !}+|/",
+        "rejection": {
+          "no_compatible_candidate": 9,
+          "zero_candidate_fact": 1
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "`@}",
+        "id": "2a5e45a4",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n}(\\@| = [[}\n[}*|! = `!@\n}(-|< = :\n`:-(} = :}\n!}\\}< = :(\nNow, determine the result for: <@\\@$",
+        "rejection": {
+          "no_compatible_candidate": 317
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "\\}}",
+        "id": "2bca5e57",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n^^)}? = \\}|\n?^/}@ = |:@#\n|:/\\? = @(@\nNow, determine the result for: @})^$",
+        "rejection": {
+          "no_compatible_candidate": 386
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "!{}?",
+        "id": "36557a2e",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n#]*%) = )%}\\\n)?*!! = %}{\n?%*#< = )}!}\nNow, determine the result for: ]%*)?",
+        "rejection": {
+          "no_compatible_candidate": 181,
+          "zero_candidate_fact": 1
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}{",
+        "id": "3d2cb38a",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n))+){ = /)\n$\\*$} = //#<\n<{*!\\ = //!}\n#{*$) = /{$}\nNow, determine the result for: <}+#)",
+        "rejection": {
+          "no_compatible_candidate": 45,
+          "zero_candidate_fact": 1
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}#>",
+        "id": "43674aea",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>\\+>& = ?!\n?%-^! = -#>\n^>*$? = $?^>\n#!-^% = !\n&!+?% = %&>\nNow, determine the result for: &#+&$",
+        "rejection": {
+          "no_compatible_candidate": 148,
+          "query_unmapped_or_invalid": 2,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": ":}",
+        "id": "4e28b132",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n>@%): = /#>\n/]?)# = :)}\n/)&#@ = }\n'#&)> = ''\nNow, determine the result for: //%>:",
+        "rejection": {
+          "no_compatible_candidate": 1071
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}/!}",
+        "id": "5f9f0ed7",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n@/*`/ = }`]`\n@]+}/ = }|\n/]-[| = ->>\n}!*@` = }`@]\n[>*[] = @`!}\nNow, determine the result for: |!*@[",
+        "rejection": {
+          "no_compatible_candidate": 24
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "{(}%",
+        "id": "642c84f0",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n|(-{/ = $\n({*|| = \"$%@\n/}*{{ = |/@\n\"`+(` = /{%\nNow, determine the result for: `}*|}",
+        "rejection": {
+          "no_compatible_candidate": 405
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "'}[",
+        "id": "657bcae9",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[(#]( = '\"&\n($^\"} = >}$\n}}^&| = (>|}\n'|#[' = &$\n>(#([ = '$>\nNow, determine the result for: >|#>}",
+        "rejection": {
+          "no_compatible_candidate": 14,
+          "zero_candidate_fact": 2
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "]}%",
+        "id": "65add53a",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n[?*?\\ = !\\!]\n]%+&& = %[]\n%}+}& = [?\nNow, determine the result for: }^*%]",
+        "rejection": {
+          "no_compatible_candidate": 30
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "?}{",
+        "id": "747dd795",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n(!`(> = ?(@\n$%|/> = ?/@(\n}(`@$ = ?{?\n}@`/{ = ?$@\nNow, determine the result for: >!`!$",
+        "rejection": {
+          "no_compatible_candidate": 316
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "}:",
+        "id": "85dc976c",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n|{*'^ = }%%^\n$\\-^' = >%\n$:+>% = >{\n}^+\\{ = |\\%\n>%+^\\ = $|\nNow, determine the result for: |\\+\\}",
+        "rejection": {
+          "no_compatible_candidate": 195
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "{}",
+        "id": "8e6d01f1",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n']!^} = >>\"\n^^)^: = '?\\>\n^\"-]? = ->{\nNow, determine the result for: ^:!>\"",
+        "rejection": {
+          "no_compatible_candidate": 195
+        },
+        "status": "solved"
+      },
+      {
+        "answer": "]]]}",
+        "id": "9d20c8a7",
+        "prompt": "In Alice's Wonderland, a secret set of transformation rules is applied to equations. Below are a few examples:\n!/\\]/ = !?)]\n]?'|/ = )]\n|/\\![ = |:/]\n]#'|} = )\n/]\\?} = :}:\nNow, determine the result for: [}\\!)",
+        "rejection": {
+          "no_compatible_candidate": 67
+        },
+        "status": "solved"
+      }
+    ]
+  },
+  "per_class_op_gaps": {
+    "ambiguous_solution": {
+      "!": 3,
+      "\"": 7,
+      "#": 3,
+      "$": 6,
+      "%": 4,
+      "&": 10,
+      "'": 11,
+      "(": 4,
+      ")": 6,
+      "*": 142,
+      "+": 137,
+      "-": 149,
+      "/": 5,
+      ":": 6,
+      "<": 4,
+      ">": 5,
+      "?": 3,
+      "@": 5,
+      "[": 5,
+      "\\": 11,
+      "]": 3,
+      "^": 9,
+      "`": 10,
+      "{": 4,
+      "|": 4,
+      "}": 4
+    },
+    "correct": {
+      "!": 4,
+      "\"": 5,
+      "#": 9,
+      "$": 3,
+      "%": 7,
+      "&": 3,
+      "'": 8,
+      "(": 9,
+      ")": 14,
+      "*": 190,
+      "+": 198,
+      "-": 192,
+      "/": 4,
+      ":": 11,
+      "<": 4,
+      ">": 5,
+      "?": 11,
+      "@": 11,
+      "[": 6,
+      "\\": 7,
+      "]": 4,
+      "^": 3,
+      "`": 8,
+      "{": 11,
+      "|": 13,
+      "}": 9
+    },
+    "length_edge_case": {
+      "!": 3,
+      "\"": 1,
+      "$": 1,
+      "&": 1,
+      "'": 1,
+      ")": 1,
+      "*": 6,
+      "+": 3,
+      "-": 8,
+      "/": 2,
+      ":": 1,
+      ">": 2,
+      "?": 1,
+      "@": 1,
+      "`": 1,
+      "{": 1,
+      "}": 3
+    },
+    "negative_answer_failure": {
+      "#": 1,
+      "%": 1,
+      "*": 1,
+      "+": 1,
+      "-": 3
+    },
+    "no_text": {
+      "!": 2,
+      "\"": 1,
+      "'": 1,
+      "*": 2,
+      "/": 2,
+      ">": 1,
+      "?": 1,
+      "@": 1,
+      "[": 3
+    },
+    "search_timeout": {
+      ")": 1,
+      "+": 1,
+      ":": 1,
+      "|": 1
+    },
+    "unsolved": {
+      "!": 8,
+      "\"": 6,
+      "#": 5,
+      "$": 7,
+      "%": 4,
+      "&": 10,
+      "'": 9,
+      "(": 7,
+      ")": 7,
+      "*": 22,
+      "+": 21,
+      "-": 10,
+      "/": 6,
+      ":": 8,
+      "<": 14,
+      ">": 6,
+      "?": 4,
+      "@": 5,
+      "[": 5,
+      "\\": 5,
+      "]": 7,
+      "^": 4,
+      "`": 12,
+      "{": 4,
+      "|": 5,
+      "}": 11
+    },
+    "wrong_candidate_selected": {
+      "!": 3,
+      "\"": 1,
+      "#": 2,
+      "%": 2,
+      "&": 2,
+      "'": 2,
+      "(": 4,
+      ")": 2,
+      "*": 20,
+      "+": 18,
+      "-": 19,
+      "/": 1,
+      "?": 3,
+      "@": 1,
+      "\\": 5,
+      "]": 2,
+      "^": 2,
+      "`": 1,
+      "{": 3,
+      "|": 2,
+      "}": 1
+    }
+  },
+  "total": 659
+}

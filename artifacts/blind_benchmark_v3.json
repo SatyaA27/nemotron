@@ -1,0 +1,71 @@
+{
+  "config": {
+    "categories": [
+      "cryptarithm_deduce",
+      "cryptarithm_guess",
+      "bit_manipulation"
+    ],
+    "limit": null
+  },
+  "results": {
+    "bit_manipulation": {
+      "blind_accuracy": 91.26,
+      "blind_correct_count": 1462,
+      "category": "bit_manipulation",
+      "elapsed_s": 1.32,
+      "status_counts": {
+        "correct": 1462,
+        "wrong": 140
+      },
+      "total": 1602
+    },
+    "cryptarithm_deduce": {
+      "blind_accuracy": 41.73,
+      "blind_correct_count": 275,
+      "category": "cryptarithm_deduce",
+      "elapsed_s": 416.52,
+      "family_distribution": {
+        "abs_sub": 3,
+        "add": 40,
+        "add+1": 13,
+        "add-1": 9,
+        "amodb": 1,
+        "concat": 4,
+        "gcd": 1,
+        "lcm": 1,
+        "maxmod": 4,
+        "mul": 135,
+        "mul+1": 24,
+        "mul-1": 26,
+        "neg_abs": 9,
+        "rconcat": 1,
+        "sub": 4
+      },
+      "first_failures": [],
+      "status_counts": {
+        "ambiguous": 220,
+        "solved": 338,
+        "timeout": 2,
+        "unsolved": 99,
+        "verifier_failed_with_answer": 63
+      },
+      "total": 659,
+      "v3_solved_count": 338
+    },
+    "cryptarithm_guess": {
+      "blind_accuracy": 0.0,
+      "blind_correct_count": 0,
+      "category": "cryptarithm_guess",
+      "elapsed_s": 114.35,
+      "family_distribution": {},
+      "first_failures": [],
+      "status_counts": {
+        "ambiguous": 144,
+        "timeout": 1,
+        "unsolved": 19
+      },
+      "total": 164,
+      "v3_solved_count": 0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "config": {
+    "categories": [
+      "cryptarithm_deduce"
+    ],
+    "limit": null
+  },
+  "results": {
+    "cryptarithm_deduce": {
+      "blind_accuracy": 41.73,
+      "blind_correct_count": 275,
+      "category": "cryptarithm_deduce",
+      "elapsed_s": 395.47,
+      "family_distribution": {
+        "abs_sub": 8,
+        "add": 41,
+        "add+1": 12,
+        "add-1": 9,
+        "concat": 4,
+        "lcm": 1,
+        "maxmod": 1,
+        "mul": 123,
+        "mul+1": 38,
+        "mul-1": 24,
+        "neg_abs": 2,
+        "rconcat": 1,
+        "rsub": 2,
+        "sub": 9
+      },
+      "first_failures": [],
+      "status_counts": {
+        "ambiguous": 220,
+        "solved": 338,
+        "timeout": 2,
+        "unsolved": 99,
+        "verifier_failed_with_answer": 63
+      },
+      "total": 659,
+      "v3_solved_count": 338
+    }
+  }
+}
