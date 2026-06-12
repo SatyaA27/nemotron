@@ -1,0 +1,71 @@
+{"answer": "01011111", "blind_answer": "01011111", "category": "bit_manipulation", "problem_id": "05b5ffe1", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00111111", "blind_answer": "01111111", "category": "bit_manipulation", "problem_id": "0ec17d2e", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10001101", "blind_answer": "10011101", "category": "bit_manipulation", "problem_id": "101410e4", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11011111", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "108e69ef", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10111101", "blind_answer": "11111101", "category": "bit_manipulation", "problem_id": "12154247", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10011111", "blind_answer": "10111111", "category": "bit_manipulation", "problem_id": "177b7d80", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01001010", "blind_answer": "01111110", "category": "bit_manipulation", "problem_id": "2230fad0", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00001001", "blind_answer": "00001111", "category": "bit_manipulation", "problem_id": "257e7158", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10010111", "blind_answer": "11010111", "category": "bit_manipulation", "problem_id": "2841d283", "rejected_reason": "blind-answer mismatch"}
+{"answer": "01111111", "blind_answer": "00111111", "category": "bit_manipulation", "problem_id": "288c7eca", "rejected_reason": "blind-answer mismatch"}
+{"answer": "01100011", "blind_answer": "01111111", "category": "bit_manipulation", "problem_id": "2ce41663", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11111011", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "2f270b32", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00110001", "blind_answer": "00101101", "category": "bit_manipulation", "problem_id": "33e4e9ec", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00101110", "blind_answer": "11111110", "category": "bit_manipulation", "problem_id": "3982cfc6", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01111111", "blind_answer": "01111111", "category": "bit_manipulation", "problem_id": "3abe72f4", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11001111", "blind_answer": "11001111", "category": "bit_manipulation", "problem_id": "3b7dab4c", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11001110", "blind_answer": "11111110", "category": "bit_manipulation", "problem_id": "44fb2f96", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11011101", "blind_answer": "11111101", "category": "bit_manipulation", "problem_id": "45ae41c8", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11010110", "blind_answer": "11010110", "category": "bit_manipulation", "problem_id": "4b8f6727", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11111101", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "4fb6e382", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11111110", "blind_answer": "11111110", "category": "bit_manipulation", "problem_id": "512e1118", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01000001", "blind_answer": "00000001", "category": "bit_manipulation", "problem_id": "5791e7c4", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00001111", "blind_answer": "00111111", "category": "bit_manipulation", "problem_id": "693bb27c", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00101001", "blind_answer": "10101001", "category": "bit_manipulation", "problem_id": "6abc8047", "rejected_reason": "blind-answer mismatch"}
+{"answer": "11110011", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "7bad754f", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11011111", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "7dba5d8b", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11101011", "blind_answer": "11101011", "category": "bit_manipulation", "problem_id": "7e577681", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10110111", "blind_answer": "10111111", "category": "bit_manipulation", "problem_id": "815507cd", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10111111", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "8211fd2f", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11111011", "blind_answer": "11111010", "category": "bit_manipulation", "problem_id": "82d937aa", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00111110", "blind_answer": "00111110", "category": "bit_manipulation", "problem_id": "859a3ca8", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00000000", "blind_answer": "10000000", "category": "bit_manipulation", "problem_id": "8631d7b6", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00010111", "blind_answer": "00011111", "category": "bit_manipulation", "problem_id": "87c4e31b", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01001111", "blind_answer": "01011111", "category": "bit_manipulation", "problem_id": "8b434583", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11100011", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "8bca1334", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10110111", "blind_answer": "10111110", "category": "bit_manipulation", "problem_id": "8dcbf9d4", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11101011", "blind_answer": "11101111", "category": "bit_manipulation", "problem_id": "90f50354", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11010111", "blind_answer": "11010011", "category": "bit_manipulation", "problem_id": "955e8713", "rejected_reason": "blind-answer mismatch"}
+{"answer": "11011111", "blind_answer": "11011111", "category": "bit_manipulation", "problem_id": "97f45beb", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01111110", "blind_answer": "01111110", "category": "bit_manipulation", "problem_id": "98e1a8b4", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10000000", "blind_answer": "00000000", "category": "bit_manipulation", "problem_id": "9b1761fb", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00110101", "blind_answer": "00111111", "category": "bit_manipulation", "problem_id": "a48b8329", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10100010", "blind_answer": "10101111", "category": "bit_manipulation", "problem_id": "a5208b7e", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11111110", "blind_answer": "11111110", "category": "bit_manipulation", "problem_id": "a84ac590", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10011111", "blind_answer": "10111111", "category": "bit_manipulation", "problem_id": "a8f2c2b9", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00000000", "blind_answer": "", "category": "bit_manipulation", "problem_id": "a916a770", "rejected_reason": "overlap"}
+{"answer": "00100110", "blind_answer": "00100111", "category": "bit_manipulation", "problem_id": "aa72ae9f", "rejected_reason": "blind-answer mismatch"}
+{"answer": "11000111", "blind_answer": "11011111", "category": "bit_manipulation", "problem_id": "b1de518a", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00111000", "blind_answer": "00111001", "category": "bit_manipulation", "problem_id": "b275443b", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00101101", "blind_answer": "00111101", "category": "bit_manipulation", "problem_id": "b61afd75", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10111010", "blind_answer": "", "category": "bit_manipulation", "problem_id": "baf66f84", "rejected_reason": "overlap"}
+{"answer": "10001111", "blind_answer": "01111111", "category": "bit_manipulation", "problem_id": "be8de8a1", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10111001", "blind_answer": "10111011", "category": "bit_manipulation", "problem_id": "ccf02dee", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00000001", "blind_answer": "", "category": "bit_manipulation", "problem_id": "cf1cca51", "rejected_reason": "overlap"}
+{"answer": "11101100", "blind_answer": "01101100", "category": "bit_manipulation", "problem_id": "cf5b4ab4", "rejected_reason": "blind-answer mismatch"}
+{"answer": "10011001", "blind_answer": "10111111", "category": "bit_manipulation", "problem_id": "d065968c", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00111010", "blind_answer": "00111110", "category": "bit_manipulation", "problem_id": "d2503f8b", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01010110", "blind_answer": "01010110", "category": "bit_manipulation", "problem_id": "d2fc4490", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00000111", "blind_answer": "10000111", "category": "bit_manipulation", "problem_id": "d9ce7d0d", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00111011", "blind_answer": "", "category": "bit_manipulation", "problem_id": "e11c9f89", "rejected_reason": "overlap"}
+{"answer": "01011001", "blind_answer": "01011001", "category": "bit_manipulation", "problem_id": "e612387f", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00110111", "blind_answer": "00111111", "category": "bit_manipulation", "problem_id": "e821a3ca", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "00011111", "blind_answer": "01011111", "category": "bit_manipulation", "problem_id": "e8970401", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10111111", "blind_answer": "11111111", "category": "bit_manipulation", "problem_id": "ec46d596", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11011110", "blind_answer": "11111110", "category": "bit_manipulation", "problem_id": "eeac10f6", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10100110", "blind_answer": "11110110", "category": "bit_manipulation", "problem_id": "ef1351ad", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "01110100", "blind_answer": "11111100", "category": "bit_manipulation", "problem_id": "f49ec314", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11001100", "blind_answer": "11011100", "category": "bit_manipulation", "problem_id": "f507b7f1", "rejected_reason": "blind-answer mismatch"}
+{"answer": "00001111", "blind_answer": "00011110", "category": "bit_manipulation", "problem_id": "fa3cd146", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "10101101", "blind_answer": "10111101", "category": "bit_manipulation", "problem_id": "fcbb35e3", "rejected_reason": "boxed-answer extraction failure"}
+{"answer": "11100001", "blind_answer": "11100000", "category": "bit_manipulation", "problem_id": "fee5976e", "rejected_reason": "blind-answer mismatch"}
