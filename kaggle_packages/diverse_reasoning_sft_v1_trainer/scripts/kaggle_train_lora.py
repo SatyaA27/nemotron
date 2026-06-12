@@ -22,15 +22,23 @@ import hashlib
 import json
 import math
 import random
+import re
 import shutil
 import stat
 import tempfile
+import time
 import zipfile
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
+
+# Module-scope import: the AdapterCheckpointCallback class below
+# subclasses TrainerCallback, so the symbol must be available at class
+# definition time. The earlier transformers imports in this file are
+# local to the train() function, so they are not in scope here.
+from transformers.trainer_callback import TrainerCallback
 
 DEFAULT_BASE_MODEL_PATH = Path(
     "/kaggle/input/models/metric/nemotron-3-nano-30b-a3b-bf16/transformers/default/1"
@@ -86,6 +94,30 @@ DIVERSE_TARGET_CATEGORIES = (
     "bit_manipulation",
     "cryptarithm_guess",
     "cryptarithm_deduce",
+)
+# Held-out canary evaluation (read-only diagnostic; off by default).
+DEFAULT_CANARY_JSONL = (
+    Path(__file__).resolve().parent.parent / "canary" / "heldout_canary_v1.jsonl"
+)
+DEFAULT_CANARY_STEPS = "0,5,10,20,40"
+DEFAULT_CANARY_MAX_NEW_TOKENS = 512
+DEFAULT_CANARY_RESULTS_JSON = Path("/kaggle/working/diverse_sft_v1_canary_results.json")
+# Adapter-only checkpoint sweep (opt-in, off by default).
+CHECKPOINT_MANIFEST_FILENAME = "checkpoint_manifest.json"
+CHECKPOINT_ZIP_NAME_FORMAT = "step_{step:04d}_submission.zip"
+# Safety threshold for free disk space before a checkpoint save. Kaggle
+# /kaggle/working is ~20 GiB; four 2-3 GiB checkpoint zips need at
+# least 12 GiB after one save. We require 5 GiB headroom before
+# starting a save so the temporary unzipped adapter dir (≈ adapter
+# size, comparable to a final zip) can be staged.
+MIN_FREE_BYTES_BEFORE_CHECKPOINT_SAVE = 5 * 1024**3
+# Matches reasoning.py extract_answer / metric_reference.extract_final_answer.
+BOXED_ANSWER_PATTERN = r"\\boxed\{([^}]*)(?:\}|$)"
+# Must match corpus.py / build_corpus_from_safe_mix.py PROMPT_SUFFIX so canary
+# prompts are formatted exactly like the packaged training prompts.
+CANARY_PROMPT_SUFFIX = (
+    "\nPlease put your final answer inside `\\boxed{}`. "
+    "For example: `\\boxed{your answer}`"
 )
 
 
@@ -1294,16 +1326,23 @@ def tokenize_examples(
 
         if len(tokens) < 2:
             continue
-        labels = tokens[1:]
-        target_mask = mask[1:]
-        labels = [label if train else -100 for label, train in zip(labels, target_mask)]
-        if all(label == -100 for label in labels):
+        # No manual pre-shift: the model's ForCausalLMLoss handles the
+        # internal shift (pad+labels[..., 1:]). input_ids and labels have
+        # the same length; the model's shift drops labels[0] and pads
+        # -100 at the end, so effective supervision lives at indices
+        # 1..N-1 of the original mask.
+        labels = [
+            token if train else -100 for token, train in zip(tokens, mask, strict=True)
+        ]
+        # Skip rows with no effective supervision after the model's shift
+        # (i.e. mask[1:] has no 1s).
+        if not any(mask[1:]):
             continue
         tokenized.append(
             TokenizedExample(
                 problem_id=example.problem_id,
                 category=example.category,
-                input_ids=tokens[:-1],
+                input_ids=tokens,
                 labels=labels,
                 original_length=original_length,
                 truncated_length=truncated_length,
@@ -1528,6 +1567,481 @@ def save_adapter_zip(adapter_dir: Path, output_zip: Path) -> None:
             archive.write(adapter_dir / name, arcname=name)
 
 
+def parse_save_adapter_steps(spec: str) -> tuple[int, ...]:
+    """Parse the comma-separated ``--save-adapter-steps`` value.
+
+    Empty string disables the feature. Non-empty values are sorted and
+    deduplicated, with each step required to be a positive integer.
+    Returns an empty tuple when the feature is disabled.
+    """
+    spec = spec.strip()
+    if not spec:
+        return ()
+    steps: list[int] = []
+    for token in spec.split(","):
+        token = token.strip()
+        if not token:
+            raise ValueError(f"--save-adapter-steps: empty token in {spec!r}")
+        try:
+            step = int(token)
+        except ValueError as exc:
+            raise ValueError(
+                f"--save-adapter-steps: non-integer token {token!r} in {spec!r}"
+            ) from exc
+        if step < 1:
+            raise ValueError(
+                f"--save-adapter-steps: step must be positive (got {step} in {spec!r})"
+            )
+        if step not in steps:
+            steps.append(step)
+    return tuple(sorted(steps))
+
+
+def _free_bytes(path: Path) -> int:
+    """Return free disk bytes on the filesystem that hosts ``path``."""
+    return shutil.disk_usage(str(path)).free
+
+
+def _checkpoint_zip_path(checkpoint_dir: Path, step: int) -> Path:
+    return checkpoint_dir / CHECKPOINT_ZIP_NAME_FORMAT.format(step=step)
+
+
+def copy_checkpoint_zip_to_output(checkpoint_zip: Path, output_zip: Path) -> str:
+    """Copy a saved checkpoint zip to the trainer's final output path and
+    verify the SHA256 of the destination matches the source.
+
+    This is the byte-identical handoff used when ``--save-adapter-steps``
+    includes ``--max-steps``: the step-N checkpoint zip is the final
+    submission zip, so the trainer reuses the bytes rather than
+    re-saving the model.
+    """
+    if not checkpoint_zip.is_file():
+        raise FileNotFoundError(f"final checkpoint zip missing: {checkpoint_zip}")
+    output_zip.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(checkpoint_zip, output_zip)
+    source_sha = sha256_file(checkpoint_zip)
+    output_sha = sha256_file(output_zip)
+    if source_sha != output_sha:
+        raise RuntimeError(
+            "final zip SHA256 mismatch after copy: "
+            f"source={source_sha} output={output_sha}"
+        )
+    return output_sha
+
+
+class AdapterCheckpointCallback(TrainerCallback):
+    """Save the live PEFT adapter to a per-step submission zip at
+    requested optimizer steps.
+
+    Fires from a HuggingFace ``TrainerCallback.on_step_end`` hook — i.e.
+    AFTER the optimizer has applied the weight update and AFTER
+    ``state.global_step`` has been incremented. The saved adapter
+    therefore reflects the requested number of completed optimizer
+    steps. The temporary unzipped adapter directory is staged under
+    the checkpoint dir, packaged into a submission-ready zip, validated,
+    and removed.
+
+    Disabled when ``save_steps`` is empty: the callback is a no-op for
+    every step.
+    """
+
+    def __init__(
+        self,
+        *,
+        save_steps: tuple[int, ...],
+        checkpoint_dir: Path,
+        rows_per_step: int,
+        total_rows: int,
+        max_steps: int,
+        output_zip: Path,
+        min_free_bytes: int = MIN_FREE_BYTES_BEFORE_CHECKPOINT_SAVE,
+    ) -> None:
+        self.save_steps = save_steps
+        self.checkpoint_dir = Path(checkpoint_dir)
+        self.rows_per_step = max(int(rows_per_step), 1)
+        self.total_rows = max(int(total_rows), 1)
+        self.max_steps = int(max_steps)
+        self.output_zip = Path(output_zip)
+        self.min_free_bytes = int(min_free_bytes)
+        self._saved_steps: set[int] = set()
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.save_steps)
+
+    def checkpoint_zip_path(self, step: int) -> Path:
+        return _checkpoint_zip_path(self.checkpoint_dir, step)
+
+    def on_step_end(
+        self, args: Any, state: Any, control: Any, model: Any = None, **kwargs: Any
+    ) -> None:
+        if not self.save_steps:
+            return
+        step = int(state.global_step)
+        if step not in self.save_steps or step in self._saved_steps:
+            return
+        if model is None:
+            raise RuntimeError(
+                "AdapterCheckpointCallback.on_step_end received model=None"
+            )
+        self._save_checkpoint(model, step)
+
+    def _save_checkpoint(self, model: Any, step: int) -> None:
+        self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+        free_before = _free_bytes(self.checkpoint_dir)
+        if free_before < self.min_free_bytes:
+            raise RuntimeError(
+                f"Insufficient disk space for checkpoint save at step {step}: "
+                f"free={free_before:,} bytes < required={self.min_free_bytes:,} bytes"
+            )
+        log(f"[sft-checkpoint] pre-save step={step} free_bytes={free_before:,}")
+
+        checkpoint_zip = self.checkpoint_zip_path(step)
+        # tempfile.TemporaryDirectory cleans itself up on context exit.
+        with tempfile.TemporaryDirectory(
+            dir=self.checkpoint_dir, prefix=f".tmp_step_{step:04d}_"
+        ) as tmp:
+            tmp_path = Path(tmp)
+            model.save_pretrained(tmp_path, safe_serialization=True)
+            save_adapter_zip(tmp_path, checkpoint_zip)
+            zip_bytes = checkpoint_zip.stat().st_size
+            zip_sha = sha256_file(checkpoint_zip)
+            with zipfile.ZipFile(checkpoint_zip) as archive:
+                if archive.testzip() is not None:
+                    raise RuntimeError(
+                        f"checkpoint zip CRC failure at step {step}: {checkpoint_zip}"
+                    )
+                members = sorted(archive.namelist())
+            expected = sorted(["adapter_config.json", "adapter_model.safetensors"])
+            if members != expected:
+                raise RuntimeError(
+                    f"checkpoint zip members at step {step} are {members}, "
+                    f"expected {expected}"
+                )
+            rows_consumed = step * self.rows_per_step
+            coverage = rows_consumed / self.total_rows
+            entry = {
+                "step": step,
+                "rows_consumed": rows_consumed,
+                "dataset_coverage_fraction": coverage,
+                "zip_path": str(checkpoint_zip),
+                "zip_bytes": zip_bytes,
+                "zip_sha256": zip_sha,
+                "zip_member_names": members,
+            }
+            self._append_manifest_entry(entry)
+        # TemporaryDirectory has now been removed; verify.
+        leftovers = sorted(self.checkpoint_dir.glob(f".tmp_step_{step:04d}_*"))
+        if leftovers:
+            raise RuntimeError(
+                f"temporary adapter dir not removed after save at step {step}: "
+                f"{leftovers}"
+            )
+
+        free_after = _free_bytes(self.checkpoint_dir)
+        log(
+            f"[sft-checkpoint] step={step} rows={rows_consumed} "
+            f"coverage={coverage:.4f} zip={checkpoint_zip} "
+            f"sha256={zip_sha} bytes={zip_bytes:,} free_bytes={free_after:,}"
+        )
+        print(
+            f"[sft-checkpoint] step={step} rows={rows_consumed} "
+            f"coverage={coverage:.4f} zip={checkpoint_zip} "
+            f"sha256={zip_sha}",
+            flush=True,
+        )
+        self._saved_steps.add(step)
+
+    def _append_manifest_entry(self, entry: dict[str, Any]) -> None:
+        manifest_path = self.checkpoint_dir / CHECKPOINT_MANIFEST_FILENAME
+        if manifest_path.is_file():
+            manifest = json.loads(manifest_path.read_text())
+        else:
+            manifest = {"checkpoints": []}
+        manifest.setdefault("checkpoints", []).append(entry)
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+
+
+def extract_final_answer(text: str) -> str:
+    """Extract the answer from \\boxed{...}, matching reasoning.py extract_answer."""
+    matches = re.findall(BOXED_ANSWER_PATTERN, text)
+    if matches:
+        non_empty = [m.strip() for m in matches if m.strip()]
+        if non_empty:
+            return non_empty[-1]
+        return matches[-1].strip()
+    return ""
+
+
+def compare_answer(stored_answer: str, predicted: str) -> bool:
+    """Verify a predicted answer, matching reasoning.py compare_answer.
+
+    Binary strings compare strictly; numbers compare with rel_tol=1e-2;
+    everything else compares case-insensitively as strings.
+    """
+    stored_answer = stored_answer.strip()
+    predicted = predicted.strip()
+    if re.fullmatch(r"[01]+", stored_answer):
+        return predicted.lower() == stored_answer.lower()
+    try:
+        stored_num = float(stored_answer)
+        predicted_num = float(predicted)
+        return math.isclose(stored_num, predicted_num, rel_tol=1e-2, abs_tol=1e-5)
+    except Exception:
+        return predicted.lower() == stored_answer.lower()
+
+
+@dataclass(frozen=True)
+class CanaryExample:
+    id: str
+    category: str
+    prompt: str
+    answer: str
+
+
+def load_canary_examples(path: Path) -> list[CanaryExample]:
+    rows = load_jsonl(path)
+    examples: list[CanaryExample] = []
+    seen_ids: set[str] = set()
+    seen_prompts: set[str] = set()
+    for row in rows:
+        missing = [
+            key for key in ("id", "category", "prompt", "answer") if not row.get(key)
+        ]
+        if missing:
+            raise ValueError(f"Canary row is missing {missing}: {row}")
+        example = CanaryExample(
+            id=str(row["id"]),
+            category=str(row["category"]),
+            prompt=str(row["prompt"]),
+            answer=str(row["answer"]),
+        )
+        if example.id in seen_ids:
+            raise ValueError(f"Duplicate canary id: {example.id}")
+        if example.prompt in seen_prompts:
+            raise ValueError(f"Duplicate canary prompt for id: {example.id}")
+        seen_ids.add(example.id)
+        seen_prompts.add(example.prompt)
+        examples.append(example)
+    if not examples:
+        raise ValueError(f"No canary rows found in {path}")
+    return examples
+
+
+def parse_canary_steps(spec: str) -> tuple[int, ...]:
+    try:
+        steps = sorted({int(part.strip()) for part in spec.split(",") if part.strip()})
+    except ValueError as exc:
+        raise ValueError(f"Invalid --canary-steps value: {spec!r}") from exc
+    if not steps:
+        raise ValueError("--canary-steps must list at least one step")
+    if steps[0] < 0:
+        raise ValueError("--canary-steps must be non-negative")
+    return tuple(steps)
+
+
+def generate_canary_text(
+    model: Any, tokenizer: Any, prompt: str, *, max_new_tokens: int
+) -> str:
+    """Greedy, read-only generation with the already-loaded model."""
+    import torch
+
+    messages = [{"role": "user", "content": prompt + CANARY_PROMPT_SUFFIX}]
+    encoded = tokenizer.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=True,
+        enable_thinking=True,
+        return_tensors="pt",
+    )
+    # apply_chat_template may return a bare tensor or a BatchEncoding / mapping
+    # ({"input_ids": ..., "attention_mask": ...}) depending on the tokenizer.
+    if hasattr(encoded, "keys"):
+        input_ids = encoded["input_ids"]
+        attention_mask = encoded.get("attention_mask")
+    else:
+        input_ids = encoded
+        attention_mask = None
+    input_ids = input_ids.to(model.device)
+    if attention_mask is None:
+        attention_mask = torch.ones_like(input_ids)
+    else:
+        attention_mask = attention_mask.to(model.device)
+    with torch.inference_mode():
+        output = model.generate(
+            input_ids=input_ids,
+            attention_mask=attention_mask,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            use_cache=True,
+            pad_token_id=(
+                tokenizer.pad_token_id
+                if tokenizer.pad_token_id is not None
+                else tokenizer.eos_token_id
+            ),
+        )
+    generated = output[0, input_ids.shape[1] :]
+    text = tokenizer.decode(generated, skip_special_tokens=True)
+    del output, generated, input_ids, attention_mask
+    return text
+
+
+def _release_cuda_cache() -> None:
+    try:
+        import torch
+    except ImportError:
+        return
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+
+class CanaryEvaluator:
+    """Read-only held-out accuracy probe; never touches optimizer state."""
+
+    def __init__(
+        self,
+        *,
+        examples: Sequence[CanaryExample],
+        steps: Sequence[int],
+        max_new_tokens: int,
+        results_path: Path | None,
+        fail_fast: bool = False,
+        generate_fn: Any = generate_canary_text,
+    ) -> None:
+        self.examples = list(examples)
+        self.steps = tuple(steps)
+        self.max_new_tokens = max_new_tokens
+        self.results_path = results_path
+        self.fail_fast = fail_fast
+        self.generate_fn = generate_fn
+        self.results: list[dict[str, Any]] = []
+        self.evaluated_steps: set[int] = set()
+        self.baseline_step: int | None = None
+        self.baseline_accuracy: float | None = None
+
+    def pending(self, step: int) -> bool:
+        return step in self.steps and step not in self.evaluated_steps
+
+    def evaluate(self, model: Any, tokenizer: Any, step: int) -> dict[str, Any] | None:
+        if not self.pending(step):
+            return None
+        self.evaluated_steps.add(step)
+        was_training = bool(getattr(model, "training", False))
+        if hasattr(model, "eval"):
+            model.eval()
+        started = time.perf_counter()
+        per_example: list[dict[str, Any]] = []
+        try:
+            for example in self.examples:
+                generated_text = self.generate_fn(
+                    model,
+                    tokenizer,
+                    example.prompt,
+                    max_new_tokens=self.max_new_tokens,
+                )
+                extracted = extract_final_answer(generated_text)
+                format_ok = bool(extracted)
+                correct = format_ok and compare_answer(example.answer, extracted)
+                per_example.append(
+                    {
+                        "id": example.id,
+                        "category": example.category,
+                        "prompt": example.prompt,
+                        "expected_answer": example.answer,
+                        "generated_text": generated_text,
+                        "extracted_answer": extracted,
+                        "correct": correct,
+                        "format_ok": format_ok,
+                    }
+                )
+        finally:
+            if was_training and hasattr(model, "train"):
+                model.train()
+        _release_cuda_cache()
+        runtime_seconds = time.perf_counter() - started
+
+        per_category: dict[str, dict[str, Any]] = {}
+        for row in per_example:
+            entry = per_category.setdefault(row["category"], {"correct": 0, "total": 0})
+            entry["total"] += 1
+            entry["correct"] += int(row["correct"])
+        for entry in per_category.values():
+            entry["accuracy"] = entry["correct"] / entry["total"]
+        overall_correct = sum(int(row["correct"]) for row in per_example)
+        overall_total = len(per_example)
+        result = {
+            "step": step,
+            "overall_correct": overall_correct,
+            "overall_total": overall_total,
+            "overall_accuracy": overall_correct / overall_total,
+            "format_failure_count": sum(
+                1 for row in per_example if not row["format_ok"]
+            ),
+            "runtime_seconds": runtime_seconds,
+            "per_category": dict(sorted(per_category.items())),
+            "per_example": per_example,
+        }
+        self.results.append(result)
+        self.write_results()
+        self.print_result(result)
+        self.check_drop(result)
+        if self.baseline_accuracy is None:
+            self.baseline_step = step
+            self.baseline_accuracy = result["overall_accuracy"]
+        return result
+
+    def print_result(self, result: dict[str, Any]) -> None:
+        step = result["step"]
+        print(
+            f"[canary] step={step} "
+            f"overall={result['overall_correct']}/{result['overall_total']} "
+            f"accuracy={result['overall_accuracy']:.4f} "
+            f"format_failures={result['format_failure_count']} "
+            f"runtime_s={result['runtime_seconds']:.1f}",
+            flush=True,
+        )
+        categories = " ".join(
+            f"{category}={entry['correct']}/{entry['total']}"
+            for category, entry in result["per_category"].items()
+        )
+        print(f"[canary] step={step} {categories}", flush=True)
+
+    def check_drop(self, result: dict[str, Any]) -> str | None:
+        """Warn on catastrophic accuracy collapse relative to the baseline.
+
+        Catastrophic means accuracy < 0.5 * baseline or <= baseline - 0.35.
+        Observational by default; aborts only when fail_fast is enabled.
+        """
+        baseline = self.baseline_accuracy
+        if baseline is None or result["step"] == self.baseline_step:
+            return None
+        accuracy = result["overall_accuracy"]
+        if accuracy < 0.5 * baseline or accuracy <= baseline - 0.35:
+            warning = (
+                f"accuracy dropped from {baseline:.2f} at step "
+                f"{self.baseline_step} to {accuracy:.2f} at step {result['step']}"
+            )
+            print(f"[canary-warning] {warning}", flush=True)
+            if self.fail_fast:
+                raise RuntimeError(f"canary fail-fast: {warning}")
+            return warning
+        return None
+
+    def write_results(self) -> None:
+        if self.results_path is None:
+            return
+        payload = {
+            "canary_steps": list(self.steps),
+            "canary_max_new_tokens": self.max_new_tokens,
+            "canary_example_count": len(self.examples),
+            "results": self.results,
+        }
+        self.results_path.parent.mkdir(parents=True, exist_ok=True)
+        self.results_path.write_text(
+            json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+        )
+
+
 def inspect_adapter_only(args: argparse.Namespace, adapter_dir: Path) -> int:
     original_adapter = inspect_adapter_structure(adapter_dir, label="original")
     report = build_diagnostics_report(
@@ -1652,10 +2166,77 @@ def train(
     tokenized: Sequence[TokenizedExample],
 ) -> int:
     import torch
-    from transformers import AutoTokenizer, Trainer, TrainingArguments
+    from transformers import (
+        AutoTokenizer,
+        Trainer,
+        TrainerCallback,
+        TrainingArguments,
+    )
 
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for Kaggle-local 30B LoRA training")
+
+    class StepLogCallback(TrainerCallback):
+        """Logging-only: one compact line per optimizer step."""
+
+        def __init__(self) -> None:
+            self._step_started: float | None = None
+
+        def on_train_begin(
+            self, args: Any, state: Any, control: Any, **kwargs: Any
+        ) -> None:
+            if torch.cuda.is_available():
+                torch.cuda.reset_peak_memory_stats()
+
+        def on_step_begin(
+            self, args: Any, state: Any, control: Any, **kwargs: Any
+        ) -> None:
+            self._step_started = time.perf_counter()
+
+        def on_log(
+            self,
+            args: Any,
+            state: Any,
+            control: Any,
+            logs: dict[str, float] | None = None,
+            **kwargs: Any,
+        ) -> None:
+            if not logs or "loss" not in logs:
+                return
+            step_seconds = (
+                time.perf_counter() - self._step_started
+                if self._step_started is not None
+                else float("nan")
+            )
+            grad_norm = logs.get("grad_norm")
+            grad_norm_text = "na" if grad_norm is None else f"{grad_norm:.4f}"
+            print(
+                f"[sft-step] step={state.global_step} "
+                f"loss={logs['loss']:.4f} "
+                f"lr={logs.get('learning_rate', float('nan')):.3e} "
+                f"grad_norm={grad_norm_text} "
+                f"step_s={step_seconds:.2f} "
+                f"peak_gpu_gb={cuda_peak_gib():.2f}",
+                flush=True,
+            )
+
+    class CanaryEvalCallback(TrainerCallback):
+        """Read-only held-out eval at configured optimizer steps."""
+
+        def __init__(self, evaluator: CanaryEvaluator, tokenizer: Any) -> None:
+            self.evaluator = evaluator
+            self.tokenizer = tokenizer
+
+        def on_train_begin(
+            self, args: Any, state: Any, control: Any, model: Any = None, **kwargs: Any
+        ) -> None:
+            # Step 0: after model load, before any optimizer update.
+            self.evaluator.evaluate(model, self.tokenizer, step=0)
+
+        def on_step_end(
+            self, args: Any, state: Any, control: Any, model: Any = None, **kwargs: Any
+        ) -> None:
+            self.evaluator.evaluate(model, self.tokenizer, step=state.global_step)
 
     normalized_dir, normalization = normalize_adapter_for_peft(
         adapter_dir,
@@ -1707,23 +2288,70 @@ def train(
         save_strategy="no",
         report_to=[],
     )
+    callbacks: list[Any] = [StepLogCallback()]
+    save_steps = parse_save_adapter_steps(args.save_adapter_steps)
+    checkpoint_callback: AdapterCheckpointCallback | None = None
+    if save_steps:
+        checkpoint_callback = AdapterCheckpointCallback(
+            save_steps=save_steps,
+            checkpoint_dir=args.adapter_checkpoint_dir,
+            rows_per_step=args.gradient_accumulation_steps,
+            total_rows=len(tokenized),
+            max_steps=args.max_steps,
+            output_zip=args.output_zip,
+        )
+        callbacks.append(checkpoint_callback)
+        log(
+            f"Adapter checkpoint saving enabled: steps={list(save_steps)} "
+            f"dir={args.adapter_checkpoint_dir} rows_per_step="
+            f"{args.gradient_accumulation_steps} total_rows={len(tokenized)}"
+        )
+    if args.run_canary_eval:
+        canary_examples = load_canary_examples(args.canary_jsonl)
+        canary_steps = parse_canary_steps(args.canary_steps)
+        evaluator = CanaryEvaluator(
+            examples=canary_examples,
+            steps=canary_steps,
+            max_new_tokens=args.canary_max_new_tokens,
+            results_path=args.canary_results_json,
+            fail_fast=args.canary_fail_fast,
+        )
+        callbacks.append(CanaryEvalCallback(evaluator, tokenizer))
+        log(
+            f"Canary eval enabled: {len(canary_examples)} examples at steps "
+            f"{list(canary_steps)} (max_new_tokens={args.canary_max_new_tokens}, "
+            f"fail_fast={args.canary_fail_fast})"
+        )
+
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=dataset,
         data_collator=collator,
+        callbacks=callbacks,
     )
     trainer.train()
 
-    save_adapter_and_diagnose(
-        mode="training",
-        args=args,
-        model=model,
-        original_adapter=original_adapter,
-        loaded_adapter=loaded_adapter,
-        mounted_adapter=normalization["mounted_adapter"],
-        normalization=normalization,
-    )
+    if checkpoint_callback is not None and args.max_steps in save_steps:
+        # The final step's checkpoint zip IS the final submission. Copy
+        # the bytes rather than re-saving the model so the two artifacts
+        # are guaranteed to be byte-identical.
+        final_zip = checkpoint_callback.checkpoint_zip_path(args.max_steps)
+        final_sha = copy_checkpoint_zip_to_output(final_zip, Path(args.output_zip))
+        log(
+            f"Final submission zip: {args.output_zip} (copied from "
+            f"{final_zip}, sha256={final_sha})"
+        )
+    else:
+        save_adapter_and_diagnose(
+            mode="training",
+            args=args,
+            model=model,
+            original_adapter=original_adapter,
+            loaded_adapter=loaded_adapter,
+            mounted_adapter=normalization["mounted_adapter"],
+            normalization=normalization,
+        )
     return 0
 
 
@@ -1779,6 +2407,47 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--audit-replay-lengths", action="store_true")
     parser.add_argument("--seconds-per-step", type=float, default=None)
     parser.add_argument("--selection-seed", type=int, default=20260605)
+    parser.add_argument(
+        "--run-canary-eval",
+        action="store_true",
+        help="Run the read-only held-out canary evaluation during training.",
+    )
+    parser.add_argument("--canary-jsonl", type=Path, default=DEFAULT_CANARY_JSONL)
+    parser.add_argument("--canary-steps", type=str, default=DEFAULT_CANARY_STEPS)
+    parser.add_argument(
+        "--canary-max-new-tokens", type=int, default=DEFAULT_CANARY_MAX_NEW_TOKENS
+    )
+    parser.add_argument(
+        "--canary-results-json", type=Path, default=DEFAULT_CANARY_RESULTS_JSON
+    )
+    parser.add_argument(
+        "--canary-fail-fast",
+        action="store_true",
+        help=(
+            "Abort training on a catastrophic canary accuracy drop. "
+            "Off by default; warnings are observational."
+        ),
+    )
+    parser.add_argument(
+        "--save-adapter-steps",
+        type=str,
+        default="",
+        help=(
+            "Comma-separated list of optimizer steps at which to save "
+            "an adapter-only submission zip. Empty (the default) "
+            "disables the feature. Example: '50,100,150,200'."
+        ),
+    )
+    parser.add_argument(
+        "--adapter-checkpoint-dir",
+        type=Path,
+        default=None,
+        help=(
+            "Directory to write per-step adapter checkpoint zips and "
+            "checkpoint_manifest.json. Required when "
+            "--save-adapter-steps is non-empty."
+        ),
+    )
     return parser
 
 
@@ -1840,6 +2509,20 @@ def validate_args(args: argparse.Namespace) -> None:
         raise ValueError("--learning-rate must be positive")
     if args.seconds_per_step is not None and args.seconds_per_step <= 0:
         raise ValueError("--seconds-per-step must be positive")
+    if args.run_canary_eval:
+        parse_canary_steps(args.canary_steps)
+        if args.canary_max_new_tokens < 1:
+            raise ValueError("--canary-max-new-tokens must be at least 1")
+    save_steps = parse_save_adapter_steps(args.save_adapter_steps)
+    if save_steps and args.adapter_checkpoint_dir is None:
+        raise ValueError(
+            "--adapter-checkpoint-dir is required when --save-adapter-steps is non-empty"
+        )
+    for step in save_steps:
+        if step > args.max_steps:
+            raise ValueError(
+                f"--save-adapter-steps step {step} is greater than --max-steps {args.max_steps}"
+            )
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -1856,6 +2539,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.diagnostics_json = args.diagnostics_json.expanduser()
     if args.adapter_zip is not None:
         args.adapter_zip = args.adapter_zip.expanduser()
+    args.canary_jsonl = args.canary_jsonl.expanduser()
+    args.canary_results_json = args.canary_results_json.expanduser()
+    if args.run_canary_eval:
+        require_path(args.canary_jsonl, kind="file")
+        canary_preflight = load_canary_examples(args.canary_jsonl)
+        log(f"Canary file OK: {len(canary_preflight)} rows at {args.canary_jsonl}")
 
     if args.inspect_adapter_only:
         if args.adapter_zip is None:
