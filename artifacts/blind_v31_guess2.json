@@ -1,0 +1,37 @@
+{
+  "config": {
+    "categories": [
+      "cryptarithm_guess"
+    ],
+    "limit": null
+  },
+  "results": {
+    "cryptarithm_guess": {
+      "blind_accuracy": 17.86,
+      "blind_correct_count": 25,
+      "category": "cryptarithm_guess",
+      "elapsed_s": 132.0,
+      "family_distribution": {
+        "add": 4,
+        "add+1": 1,
+        "add-1": 1,
+        "concat": 1,
+        "maxmod": 1,
+        "mul": 9,
+        "mul+1": 1,
+        "mul-1": 7
+      },
+      "first_failures": [],
+      "scorable_total": 140,
+      "status_counts": {
+        "solved": 145,
+        "unscoreable_brace": 24,
+        "unsolved": 19,
+        "verifier_failed_with_answer": 98
+      },
+      "total": 164,
+      "unscoreable_total": 24,
+      "v3_solved_count": 145
+    }
+  }
+}

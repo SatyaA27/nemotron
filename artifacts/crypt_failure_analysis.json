@@ -1,0 +1,357 @@
+{
+  "commands_run": [
+    "uv run python scripts/crypt_failure_analysis.py --workers 8",
+    "uv run python -c \"...solve_v3 spot-checks on extraction_mismatch, unsolved, ambiguous\"",
+    "uv run python /tmp/vf_analysis.py",
+    "uv run python -c \"...multi_op_count check (780/823 multi-op, 43 single-op)\""
+  ],
+  "cryptarithm_deduce": {
+    "ambiguous_analysis": {
+      "answer_level_unique": 0,
+      "count": 203,
+      "gt_in_candidates": 156,
+      "gt_in_candidates_pct": 76.85,
+      "majority_vote_acc_pct": 33.0,
+      "majority_vote_correct": 67,
+      "oracle_reachable_additional": 156,
+      "representative_gt_in_cands_ids": [
+        "017a871e",
+        "02c15453",
+        "035c4c40"
+      ],
+      "representative_ids": [
+        "017a871e",
+        "02c15453",
+        "035c4c40"
+      ],
+      "representative_not_in_cands_ids": [
+        "05bd2dab",
+        "0dce4039",
+        "0df82d52"
+      ]
+    },
+    "blind_accuracy_pct": 46.45,
+    "category": "cryptarithm_deduce",
+    "correct": 275,
+    "elapsed_s": 123.42,
+    "oracle_accuracy": {
+      "ambiguous_gt_in_candidates": 156,
+      "comment": "Oracle = correct + ambiguous where GT is among candidates (perfect tie-breaker)",
+      "correct": 275,
+      "oracle_accuracy_pct": 72.8,
+      "oracle_total": 431
+    },
+    "scorable": 592,
+    "status_counts": {
+      "ambiguous": 220,
+      "solved": 338,
+      "timeout": 3,
+      "unsolved": 98
+    },
+    "total": 659,
+    "unsolved_analysis": {
+      "could_not_find_gt_op": 59,
+      "count": 86,
+      "gt_op_distribution": {
+        "abs_sub": 3,
+        "add": 13,
+        "add+1": 3,
+        "add-1": 3,
+        "concat_nopad": 1,
+        "mul": 13,
+        "mul+1": 4,
+        "mul-1": 6,
+        "neg_abs": 2,
+        "rsub": 4,
+        "sub": 10
+      },
+      "missing_op_ids": [
+        "022c4d73",
+        "05c36467",
+        "0cf301cf",
+        "17fe003b",
+        "180ddd62"
+      ],
+      "representative_ids": [
+        "00c032a8",
+        "012cab1f",
+        "022c4d73"
+      ]
+    },
+    "verifier_failed_analysis": {
+      "count": 25,
+      "examples": [
+        {
+          "gt": "`>%/",
+          "id": "05109055",
+          "issues": [
+            "wrong_answer: submitted='\\\\@>' gt='`>%/'"
+          ],
+          "solver": "\\@>",
+          "submission": "\\@>"
+        },
+        {
+          "gt": "|)]",
+          "id": "0e2d6796",
+          "issues": [
+            "wrong_answer: submitted='`)]' gt='|)]'"
+          ],
+          "solver": "`)]",
+          "submission": "`)]"
+        },
+        {
+          "gt": "[[",
+          "id": "1520013c",
+          "issues": [
+            "wrong_answer: submitted='>[[' gt='[['"
+          ],
+          "solver": ">[[",
+          "submission": ">[["
+        },
+        {
+          "gt": "!)>",
+          "id": "1545b8f1",
+          "issues": [
+            "wrong_answer: submitted='!!' gt='!)>'"
+          ],
+          "solver": "!!",
+          "submission": "!!"
+        },
+        {
+          "gt": "{[#",
+          "id": "156e8c2c",
+          "issues": [
+            "wrong_answer: submitted='$#' gt='{[#'"
+          ],
+          "solver": "$#",
+          "submission": "$#"
+        }
+      ],
+      "issue_breakdown": {
+        "extraction_mismatch": 4,
+        "wrong_answer": 25
+      },
+      "representative_ids": [
+        "05109055",
+        "0e2d6796",
+        "1520013c"
+      ]
+    }
+  },
+  "cryptarithm_guess": {
+    "ambiguous_analysis": {
+      "answer_level_unique": 0,
+      "count": 122,
+      "gt_in_candidates": 88,
+      "gt_in_candidates_pct": 72.13,
+      "majority_vote_acc_pct": 19.67,
+      "majority_vote_correct": 24,
+      "oracle_reachable_additional": 88,
+      "representative_gt_in_cands_ids": [
+        "01ef1e3e",
+        "02902eb3",
+        "02e871e4"
+      ],
+      "representative_ids": [
+        "01ef1e3e",
+        "02902eb3",
+        "02e871e4"
+      ],
+      "representative_not_in_cands_ids": [
+        "25e89624",
+        "2d624cab",
+        "2db53c85"
+      ]
+    },
+    "blind_accuracy_pct": 0.0,
+    "category": "cryptarithm_guess",
+    "correct": 0,
+    "elapsed_s": 50.39,
+    "guess_analysis": {
+      "achievable_acc_with_oracle_pct": 62.86,
+      "gt_in_candidates": 88,
+      "gt_in_candidates_pct": 61.11,
+      "majority_vote_acc_pct": 17.14,
+      "majority_vote_correct": 24,
+      "total_ambiguous": 144
+    },
+    "oracle_accuracy": {
+      "ambiguous_gt_in_candidates": 88,
+      "comment": "Oracle = correct + ambiguous where GT is among candidates (perfect tie-breaker)",
+      "correct": 0,
+      "oracle_accuracy_pct": 62.86,
+      "oracle_total": 88
+    },
+    "scorable": 140,
+    "status_counts": {
+      "ambiguous": 144,
+      "timeout": 2,
+      "unsolved": 18
+    },
+    "total": 164,
+    "unsolved_analysis": {
+      "could_not_find_gt_op": 16,
+      "count": 16,
+      "gt_op_distribution": {},
+      "missing_op_ids": [
+        "07b440f0",
+        "27fdca03",
+        "303c84ea",
+        "3f8d5299",
+        "48817fa0"
+      ],
+      "representative_ids": [
+        "07b440f0",
+        "27fdca03",
+        "303c84ea"
+      ]
+    },
+    "verifier_failed_analysis": {
+      "count": 0,
+      "examples": [],
+      "issue_breakdown": {},
+      "representative_ids": []
+    }
+  },
+  "investigation_findings": {
+    "ambiguous_tie_break_sample": {
+      "description": "10 sampled ambiguous problems (cryptarithm_deduce)",
+      "observations": [
+        "All 10 had <= 200 candidates, most had 2-8 unique answers.",
+        "No case had all candidates agreeing on a single answer-string (answer_level_unique=0 confirmed).",
+        "GT was in candidates for 8/10 sampled (consistent with 76.85% overall).",
+        "Majority vote got 1/10 correct in this sample -- low because ties are common.",
+        "For amodb/maxmod/bmoda operator problems, many digit assignments give plausible outputs, causing high ambiguity.",
+        "sub vs neg_abs are often co-ambiguous (one gives positive, other negative answer, so answers differ).",
+        "Tie-break signal: prefer operators with higher prior frequency (mul >> add >> sub > exotic)."
+      ],
+      "representative_ambiguous_samples": [
+        {
+          "candidates": 4,
+          "competing_ops": [
+            "amodb",
+            "maxmod"
+          ],
+          "gt": "\\:",
+          "gt_in": true,
+          "id": "017a871e",
+          "majority_ok": false,
+          "unique_ans": 2
+        },
+        {
+          "candidates": 2,
+          "competing_ops": [
+            "maxmod"
+          ],
+          "gt": "(",
+          "gt_in": true,
+          "id": "02c15453",
+          "majority_ok": false,
+          "unique_ans": 2
+        },
+        {
+          "candidates": 2,
+          "competing_ops": [
+            "sub",
+            "neg_abs"
+          ],
+          "gt": "??",
+          "gt_in": true,
+          "id": "035c4c40",
+          "majority_ok": true,
+          "unique_ans": 2
+        },
+        {
+          "candidates": 200,
+          "competing_ops": [
+            "abs_sub",
+            "add+1",
+            "rsub"
+          ],
+          "gt": "-!",
+          "gt_in": true,
+          "id": "03a3437f",
+          "majority_ok": false,
+          "unique_ans": 54
+        }
+      ]
+    },
+    "commands_run": [
+      "uv run python scripts/crypt_failure_analysis.py --workers 8  # main analysis (123s deduce + 50s guess)",
+      "uv run python -c \"... collect_all_solutions sample on 10 ambiguous cases\"",
+      "uv run python -c \"... brute_force_gt_op on 3 unsolved cases (022c4d73, 05c36467, 0cf301cf)\"",
+      "uv run python /tmp/vf_analysis.py  # check verifier_failed representative cases"
+    ],
+    "extraction_bug_details": {
+      "affected_ids": [
+        "3a6286e9",
+        "898bc85a",
+        "d1c6beb0",
+        "e9aece37"
+      ],
+      "count": 4,
+      "fix": "Use \boxed{<answer>} as the ONLY \boxed on the final line, removing the \boxed{-} placeholder.",
+      "note": "In all 4 cases the solver answer was ALSO wrong (independent bug), so fixing extraction alone does not recover these 4 problems.",
+      "root_cause": "render_trace() in cryptarithm_v2.py line 1027 emits: \"The answer in \\boxed{-} is \\boxed{<answer>}\". When <answer> contains \"}\", extract_answer regex r\"\\boxed\\{([^}]*)\" stops at the first \"}\", so \boxed{-} returns \"-\" as last non-empty match instead of the actual answer."
+    },
+    "guess_category_analysis": {
+      "achievable_with_majority_vote": "17.14% (24/140 scorable)",
+      "achievable_with_oracle": "62.86% (88/140 scorable)",
+      "all_problems_ambiguous_or_unsolved": true,
+      "current_accuracy": 0.0,
+      "gap_explanation": "Majority vote picks the most common final_answer among all candidate solutions. Since the operator is unknown, many spurious solutions exist for diverse operators, diluting the vote. The correct answer often has count=1 among 100-200 solutions.",
+      "reason": "Operator symbol never appears in examples, so solver sees multiple possible operators and returns ambiguous.",
+      "recommended_tie_break": "1. Operator family prior: strongly favor mul > add > sub in choosing among tied answers. 2. For each candidate, score = count * prior_weight(op). 3. This is analogous to a Bayesian prior on operator distribution seen in solved cases.",
+      "unsolved_guess_ids": [
+        "07b440f0",
+        "27fdca03",
+        "303c84ea"
+      ],
+      "unsolved_note": "All 16 unsolved guess problems have infeasible cross-fact constraints even with anchored GT. These may involve operator families not modeled or edge cases in existing ops."
+    },
+    "unsolved_root_causes": {
+      "hypothesis_space_complete": true,
+      "note": "59/86 unsolved deduce problems could NOT have their GT operator recovered by anchored solve. These are likely due to: (a) multiple operator symbols with complex cross-constraints making the backtrack prune all paths, (b) rare digit assignments that fall outside the 50-per-branch solution cap, or (c) genuine timeout at 5s timeout_s. The 27 that DID recover show known ops: mul(13), add(13), sub(10), mul-1(6), mul+1(4), rsub(4), add+1(3), add-1(3), abs_sub(3), neg_abs(2), concat_nopad(1). NO new operators needed -- all are in OP_NAMES.",
+      "zero_candidate_fact_analysis": {
+        "example_id": "27fdca03",
+        "finding": "Fact 1 (output 4-char) has candidates only in branch=none and branch=revswap. Fact 0 (tag_absdiff/add+1 output 3-char) has candidates only in branch=none/rev. Intersection is branch=none only, but cross-fact constraints are infeasible."
+      }
+    }
+  },
+  "recommendations": [
+    {
+      "description": "156/203 ambiguous problems have GT in candidate set. A tie-break that selects the correct candidate would recover these. Strategy: prefer operators in order: mul family > add family > sub > concat > exotic.",
+      "expected_gain_deduce_scorable_pct": 156,
+      "name": "oracle_tie_break_for_ambiguous_deduce",
+      "rank": 1
+    },
+    {
+      "description": "Majority answer vote among all candidate solutions gets 67 /203 ambiguous problems right (33.0%). Already partially implemented as consensus, but need to lower threshold or weight by operator family prior.",
+      "name": "majority_answer_vote_for_ambiguous",
+      "rank": 2
+    },
+    {
+      "description": "Unsolved GT operators found: {'mul': 13, 'add': 13, 'rsub': 4, 'abs_sub': 3, 'sub': 10, 'mul-1': 6, 'add-1': 3, 'mul+1': 4, 'neg_abs': 2, 'add+1': 3, 'concat_nopad': 1}. All are in hypothesis space. Failures likely due to search limits (MAX_PER_BRANCH=50) or timeout (5s). Consider increasing limits or using targeted search.",
+      "gt_op_distribution": {
+        "abs_sub": 3,
+        "add": 13,
+        "add+1": 3,
+        "add-1": 3,
+        "concat_nopad": 1,
+        "mul": 13,
+        "mul+1": 4,
+        "mul-1": 6,
+        "neg_abs": 2,
+        "rsub": 4,
+        "sub": 10
+      },
+      "name": "unsolved_operator_timeout_or_search_limit",
+      "rank": 3
+    },
+    {
+      "description": "cryptarithm_guess: 88/144 ambiguous have GT in candidates (oracle acc=62.86%). Majority vote gets 24/140=17.14%. For guess: since operator is unknown, enumerate all op families and pick the most common answer. Additionally, operator family prior (mul dominant) would help select from ties.",
+      "name": "guess_category_tie_break",
+      "rank": 4
+    }
+  ]
+}

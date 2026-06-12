@@ -1023,6 +1023,6 @@ def render_trace(
         lines.append("")
         lines.append(f"structured status: {result.status}")
     lines.append("")
-    lines.append("I will now return the answer in \\boxed{}")
-    lines.append(f"The answer in \\boxed{{-}} is \\boxed{{{result.final_answer}}}")
+    lines.append("I will now return the answer.")
+    lines.append(f"The final answer is \\boxed{{{result.final_answer}}}")
     return "\n".join(lines)
