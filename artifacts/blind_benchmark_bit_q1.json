@@ -1,0 +1,21 @@
+{
+  "config": {
+    "categories": [
+      "bit_manipulation"
+    ],
+    "limit": null
+  },
+  "results": {
+    "bit_manipulation": {
+      "blind_accuracy": 96.57,
+      "blind_correct_count": 1547,
+      "category": "bit_manipulation",
+      "elapsed_s": 5.42,
+      "status_counts": {
+        "correct": 1547,
+        "wrong": 55
+      },
+      "total": 1602
+    }
+  }
+}

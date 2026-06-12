@@ -441,6 +441,425 @@ def _transform_label(transform_id: int) -> str:
     return f"ROL({transform_id - 14})"
 
 
+# ---------------------------------------------------------------------------
+# Expanded 44-variant composite search (Q1 policy, ported from
+# scripts/bit_policy_experiment2.py).  This is the PRIMARY solver in
+# reasoning_bit_manipulation; the existing per-bit path is the fallback.
+# ---------------------------------------------------------------------------
+
+_N_TRANSFORMS = 22  # identity + SHL(1-7) + SHR(1-7) + ROL(1-7)
+_N_VARIANTS = 44  # 0..21 = T(x), 22..43 = NOT(T(x))
+
+
+def _variant_label(vi: int) -> str:
+    """Human-readable label for one of the 44 operand variants."""
+    if vi < _N_TRANSFORMS:
+        return _transform_label(vi)
+    t = vi - _N_TRANSFORMS
+    inner = _transform_label(t)
+    if inner == "x":
+        return "NOT x"
+    return f"NOT {inner}"
+
+
+def _compute_variants_single(val: int) -> List[int]:
+    """Return list of 44 variant values for a single 8-bit input."""
+    plain = [_apply_transform(val, t) for t in range(_N_TRANSFORMS)]
+    nots = [v ^ 0xFF for v in plain]
+    return plain + nots
+
+
+def _pack_examples(byte_list: List[int]) -> int:
+    """Pack a list of bytes into one big integer (MSB-first)."""
+    result = 0
+    for b in byte_list:
+        result = (result << 8) | (b & 0xFF)
+    return result
+
+
+def _build_packed_variants(inputs_int: List[int]) -> Tuple[List[int], int]:
+    """
+    For each of 44 variants, pack all example input bytes into one big integer.
+    Returns (packed_variants[44], mask) where mask has N*8 bits set.
+    """
+    n = len(inputs_int)
+    mask = (1 << (n * 8)) - 1
+
+    plain_packed = []
+    for t in range(_N_TRANSFORMS):
+        transformed = [_apply_transform(inp, t) for inp in inputs_int]
+        plain_packed.append(_pack_examples(transformed))
+
+    packed = plain_packed + [p ^ mask for p in plain_packed]
+    return packed, mask
+
+
+# Rule tuple type: (tier, canonical_idx, operand_ids_tuple, combiner_label, query_pred_int)
+_Rule = Tuple[int, int, Tuple[int, ...], str, int]
+
+
+def _enumerate_t0t2(
+    packed_variants: List[int],
+    packed_output: int,
+    query_variants: List[int],
+    mask: int,
+) -> List[_Rule]:
+    """Enumerate T0 (constants), T1 (single operand), T2 (pairs AND/OR/XOR)."""
+    rules: List[_Rule] = []
+
+    # T0: constants
+    if packed_output == 0:
+        rules.append((0, 0, (), "CONST0", 0))
+    if packed_output == mask:
+        rules.append((0, 1, (), "CONST1", 0xFF))
+
+    # T1: single operand (44 variants)
+    for vi in range(_N_VARIANTS):
+        if packed_variants[vi] == packed_output:
+            rules.append((1, vi, (vi,), "I", query_variants[vi]))
+
+    # T2: pairs AND/OR/XOR over unordered pairs (vi <= vj)
+    idx2 = 0
+    for vi in range(_N_VARIANTS):
+        pv1 = packed_variants[vi]
+        qv1 = query_variants[vi]
+        for vj in range(vi, _N_VARIANTS):
+            pv2 = packed_variants[vj]
+            qv2 = query_variants[vj]
+            if (pv1 & pv2) == packed_output:
+                rules.append((2, idx2, (vi, vj), "AND", qv1 & qv2))
+            idx2 += 1
+            if (pv1 | pv2) == packed_output:
+                rules.append((2, idx2, (vi, vj), "OR", qv1 | qv2))
+            idx2 += 1
+            if (pv1 ^ pv2) == packed_output:
+                rules.append((2, idx2, (vi, vj), "XOR", qv1 ^ qv2))
+            idx2 += 1
+
+    return rules
+
+
+def _enumerate_t3t4(
+    packed_variants: List[int],
+    packed_output: int,
+    query_variants: List[int],
+    mask: int,
+) -> List[_Rule]:
+    """
+    Enumerate T3 (CH, MAJ triples) and T4 (6 mixed triple forms).
+    Canonical order matches bit_policy_experiment2.py exactly.
+    """
+    rules: List[_Rule] = []
+
+    not_packed = [pv ^ mask for pv in packed_variants]
+
+    # T3 — CH: vi in 0..43, vj in 0..43, vk in vj..43
+    idx3_ch = 0
+    for vi in range(_N_VARIANTS):
+        pv1 = packed_variants[vi]
+        np1 = not_packed[vi]
+        qv1 = query_variants[vi]
+        qnv1 = qv1 ^ 0xFF
+        for vj in range(_N_VARIANTS):
+            pv2 = packed_variants[vj]
+            qv2 = query_variants[vj]
+            ab = pv1 & pv2
+            qab = qv1 & qv2
+            for vk in range(vj, _N_VARIANTS):
+                pv3 = packed_variants[vk]
+                qv3 = query_variants[vk]
+                ch_val = ab | (np1 & pv3)
+                if ch_val == packed_output:
+                    qch = qab | (qnv1 & qv3)
+                    rules.append((3, idx3_ch, (vi, vj, vk), "CH", qch))
+                idx3_ch += 1
+
+    # T3 — MAJ: vi <= vj <= vk (symmetric)
+    idx3_maj = 0
+    for vi in range(_N_VARIANTS):
+        pv1 = packed_variants[vi]
+        qv1 = query_variants[vi]
+        for vj in range(vi, _N_VARIANTS):
+            pv2 = packed_variants[vj]
+            qv2 = query_variants[vj]
+            ab = pv1 & pv2
+            qab = qv1 & qv2
+            for vk in range(vj, _N_VARIANTS):
+                pv3 = packed_variants[vk]
+                qv3 = query_variants[vk]
+                maj_val = ab | (pv1 & pv3) | (pv2 & pv3)
+                if maj_val == packed_output:
+                    qmaj = qab | (qv1 & qv3) | (qv2 & qv3)
+                    rules.append((3, idx3_maj, (vi, vj, vk), "MAJ", qmaj))
+                idx3_maj += 1
+
+    # T4 — 6 mixed triple forms; (vi < vj) unordered inner pair, vk distinct
+    _T4_LABELS = ["XOR_AND", "AND_XOR", "OR_XOR", "XOR_OR", "AND_OR", "OR_AND"]
+    idx4 = 0
+    for vi in range(_N_VARIANTS):
+        pv1 = packed_variants[vi]
+        qv1 = query_variants[vi]
+        for vj in range(vi + 1, _N_VARIANTS):
+            pv2 = packed_variants[vj]
+            qv2 = query_variants[vj]
+            inner_xor_p = pv1 ^ pv2
+            inner_and_p = pv1 & pv2
+            inner_or_p = pv1 | pv2
+            inner_xor_q = qv1 ^ qv2
+            inner_and_q = qv1 & qv2
+            inner_or_q = qv1 | qv2
+            for vk in range(_N_VARIANTS):
+                if vk == vi or vk == vj:
+                    continue
+                pv3 = packed_variants[vk]
+                qv3 = query_variants[vk]
+                # (a XOR b) AND c
+                if (inner_xor_p & pv3) == packed_output:
+                    rules.append((4, idx4, (vi, vj, vk), "XOR_AND", inner_xor_q & qv3))
+                idx4 += 1
+                # (a AND b) XOR c
+                if (inner_and_p ^ pv3) == packed_output:
+                    rules.append((4, idx4, (vi, vj, vk), "AND_XOR", inner_and_q ^ qv3))
+                idx4 += 1
+                # (a OR b) XOR c
+                if (inner_or_p ^ pv3) == packed_output:
+                    rules.append((4, idx4, (vi, vj, vk), "OR_XOR", inner_or_q ^ qv3))
+                idx4 += 1
+                # (a XOR b) OR c
+                if (inner_xor_p | pv3) == packed_output:
+                    rules.append((4, idx4, (vi, vj, vk), "XOR_OR", inner_xor_q | qv3))
+                idx4 += 1
+                # (a AND b) OR c
+                if (inner_and_p | pv3) == packed_output:
+                    rules.append((4, idx4, (vi, vj, vk), "AND_OR", inner_and_q | qv3))
+                idx4 += 1
+                # (a OR b) AND c
+                if (inner_or_p & pv3) == packed_output:
+                    rules.append((4, idx4, (vi, vj, vk), "OR_AND", inner_or_q & qv3))
+                idx4 += 1
+
+    return rules
+
+
+def _expanded_rule_to_readable(
+    tier: int,
+    operand_ids: Tuple[int, ...],
+    combiner: str,
+) -> str:
+    """Return a human-readable description of a found rule."""
+    if tier == 0:
+        return "constant 0x00" if combiner == "CONST0" else "constant 0xFF"
+    if tier == 1:
+        vi = operand_ids[0]
+        return f"{_variant_label(vi)}"
+    if tier == 2:
+        vi, vj = operand_ids
+        la, lb = _variant_label(vi), _variant_label(vj)
+        return f"({la}) {combiner} ({lb})"
+    if tier == 3:
+        if combiner == "CH":
+            vi, vj, vk = operand_ids
+            return (
+                f"CH({_variant_label(vi)}, {_variant_label(vj)}, {_variant_label(vk)})"
+            )
+        else:  # MAJ
+            vi, vj, vk = operand_ids
+            return (
+                f"MAJ({_variant_label(vi)}, {_variant_label(vj)}, {_variant_label(vk)})"
+            )
+    if tier == 4:
+        vi, vj, vk = operand_ids
+        la, lb, lc = _variant_label(vi), _variant_label(vj), _variant_label(vk)
+        if combiner == "XOR_AND":
+            return f"(({la}) XOR ({lb})) AND ({lc})"
+        if combiner == "AND_XOR":
+            return f"(({la}) AND ({lb})) XOR ({lc})"
+        if combiner == "OR_XOR":
+            return f"(({la}) OR ({lb})) XOR ({lc})"
+        if combiner == "XOR_OR":
+            return f"(({la}) XOR ({lb})) OR ({lc})"
+        if combiner == "AND_OR":
+            return f"(({la}) AND ({lb})) OR ({lc})"
+        if combiner == "OR_AND":
+            return f"(({la}) OR ({lb})) AND ({lc})"
+    return combiner
+
+
+def _apply_expanded_rule_to_byte(
+    tier: int,
+    operand_ids: Tuple[int, ...],
+    combiner: str,
+    query_variants: List[int],
+) -> int:
+    """Evaluate a found rule on query_variants, returning the answer byte."""
+    if tier == 0:
+        return 0 if combiner == "CONST0" else 0xFF
+    if tier == 1:
+        return query_variants[operand_ids[0]]
+    if tier == 2:
+        a, b = query_variants[operand_ids[0]], query_variants[operand_ids[1]]
+        if combiner == "AND":
+            return a & b
+        if combiner == "OR":
+            return a | b
+        return a ^ b  # XOR
+    if tier == 3:
+        a = query_variants[operand_ids[0]]
+        b = query_variants[operand_ids[1]]
+        c = query_variants[operand_ids[2]]
+        if combiner == "CH":
+            return (a & b) | ((a ^ 0xFF) & c)
+        return (a & b) | (a & c) | (b & c)  # MAJ
+    if tier == 4:
+        a = query_variants[operand_ids[0]]
+        b = query_variants[operand_ids[1]]
+        c = query_variants[operand_ids[2]]
+        if combiner == "XOR_AND":
+            return (a ^ b) & c
+        if combiner == "AND_XOR":
+            return (a & b) ^ c
+        if combiner == "OR_XOR":
+            return (a | b) ^ c
+        if combiner == "XOR_OR":
+            return (a ^ b) | c
+        if combiner == "AND_OR":
+            return (a & b) | c
+        return (a | b) & c  # OR_AND
+    return 0
+
+
+def _generate_expanded_trace(
+    inputs: List[str],
+    outputs: List[str],
+    question_bits: str,
+    tier: int,
+    operand_ids: Tuple[int, ...],
+    combiner: str,
+    query_pred: int,
+) -> str:
+    """Generate a clean reasoning trace for a rule found by the expanded search."""
+    lines: List[str] = []
+    lines.append("We infer the transformation rule from the examples.")
+    lines.append("I will put my final answer inside \\boxed{}.")
+    lines.append("")
+
+    rule_desc = _expanded_rule_to_readable(tier, operand_ids, combiner)
+    lines.append(f"Rule: {rule_desc}")
+    lines.append("")
+
+    # Verify on examples
+    lines.append("Verifying rule on examples:")
+    for inp_str, out_str in zip(inputs, outputs):
+        inp_int = _bits_str_to_int(inp_str)
+        qv = _compute_variants_single(inp_int)
+        pred_int = _apply_expanded_rule_to_byte(tier, operand_ids, combiner, qv)
+        pred_str = _int_to_bits_str(pred_int)
+        match = "✓" if pred_str == out_str else "✗"
+        lines.append(f"  {inp_str} -> computed {pred_str} = {out_str} {match}")
+    lines.append("")
+
+    # Apply to query
+    lines.append(f"Applying rule to query {question_bits}:")
+    query_int = _bits_str_to_int(question_bits)
+    query_variants = _compute_variants_single(query_int)
+
+    if tier == 0:
+        lines.append(f"  Result: {_int_to_bits_str(query_pred)}")
+    elif tier == 1:
+        vi = operand_ids[0]
+        lines.append(
+            f"  {_variant_label(vi)} of {question_bits} = {_int_to_bits_str(query_variants[vi])}"
+        )
+    elif tier == 2:
+        vi, vj = operand_ids
+        la, lb = _variant_label(vi), _variant_label(vj)
+        va, vb = query_variants[vi], query_variants[vj]
+        lines.append(f"  {la} of {question_bits} = {_int_to_bits_str(va)}")
+        lines.append(f"  {lb} of {question_bits} = {_int_to_bits_str(vb)}")
+        lines.append(
+            f"  {combiner}({_int_to_bits_str(va)}, {_int_to_bits_str(vb)}) = {_int_to_bits_str(query_pred)}"
+        )
+    elif tier == 3:
+        vi, vj, vk = operand_ids
+        va, vb, vc = query_variants[vi], query_variants[vj], query_variants[vk]
+        lines.append(
+            f"  {_variant_label(vi)} of {question_bits} = {_int_to_bits_str(va)}"
+        )
+        lines.append(
+            f"  {_variant_label(vj)} of {question_bits} = {_int_to_bits_str(vb)}"
+        )
+        lines.append(
+            f"  {_variant_label(vk)} of {question_bits} = {_int_to_bits_str(vc)}"
+        )
+        lines.append(
+            f"  {combiner}({_int_to_bits_str(va)}, {_int_to_bits_str(vb)}, {_int_to_bits_str(vc)}) = {_int_to_bits_str(query_pred)}"
+        )
+    elif tier == 4:
+        vi, vj, vk = operand_ids
+        la, lb, lc = _variant_label(vi), _variant_label(vj), _variant_label(vk)
+        va, vb, vc = query_variants[vi], query_variants[vj], query_variants[vk]
+        lines.append(f"  {la} of {question_bits} = {_int_to_bits_str(va)}")
+        lines.append(f"  {lb} of {question_bits} = {_int_to_bits_str(vb)}")
+        lines.append(f"  {lc} of {question_bits} = {_int_to_bits_str(vc)}")
+        inner_op = combiner.split("_")[0]
+        outer_op = combiner.split("_")[1]
+        if inner_op == "XOR":
+            inner_val = va ^ vb
+        elif inner_op == "AND":
+            inner_val = va & vb
+        else:
+            inner_val = va | vb
+        lines.append(
+            f"  ({_int_to_bits_str(va)}) {inner_op} ({_int_to_bits_str(vb)}) = {_int_to_bits_str(inner_val)}"
+        )
+        lines.append(
+            f"  {_int_to_bits_str(inner_val)} {outer_op} {_int_to_bits_str(vc)} = {_int_to_bits_str(query_pred)}"
+        )
+
+    lines.append("")
+    lines.append(f"\\boxed{{{_int_to_bits_str(query_pred)}}}")
+    return "\n".join(lines)
+
+
+def _try_expanded_rule(
+    inputs: List[str],
+    outputs: List[str],
+    question_bits: str,
+) -> Optional[str]:
+    """Q1 policy: find the first consistent rule in canonical expanded order.
+
+    Returns a trace string if a rule is found, None otherwise.
+    Tiers: T0 (constants), T1 (single 44-variant), T2 (pairs AND/OR/XOR),
+    T3 (CH/MAJ triples), T4 (6 mixed triple forms).
+    """
+    inputs_int = [_bits_str_to_int(b) for b in inputs]
+    outputs_int = [_bits_str_to_int(b) for b in outputs]
+
+    packed_variants, mask = _build_packed_variants(inputs_int)
+    packed_output = _pack_examples(outputs_int)
+
+    query_int = _bits_str_to_int(question_bits)
+    query_variants = _compute_variants_single(query_int)
+
+    # T0 + T1 + T2
+    rules_t0t2 = _enumerate_t0t2(packed_variants, packed_output, query_variants, mask)
+    if rules_t0t2:
+        tier, _, operand_ids, combiner, query_pred = rules_t0t2[0]
+        return _generate_expanded_trace(
+            inputs, outputs, question_bits, tier, operand_ids, combiner, query_pred
+        )
+
+    # T3 + T4 (only if T0-T2 failed)
+    rules_t3t4 = _enumerate_t3t4(packed_variants, packed_output, query_variants, mask)
+    if rules_t3t4:
+        tier, _, operand_ids, combiner, query_pred = rules_t3t4[0]
+        return _generate_expanded_trace(
+            inputs, outputs, question_bits, tier, operand_ids, combiner, query_pred
+        )
+
+    return None
+
+
 def _composite_apply_byte(
     family: str, transformed_values: Tuple[int, ...]
 ) -> Optional[int]:
@@ -603,7 +1022,8 @@ def _emit_composite_apply(
             f"Applying {family} with {_transform_label(transforms[0])} of {question_bits} = {result_bits}"
         )
     elif family in ("0", "1"):
-        result_bits = family
+        # Constant byte: 8 copies of the family digit.
+        result_bits = family * N_BITS
         lines.append(f"Applying constant {family}")
     elif family in PAIR_FAMILIES:
         a_bits, b_bits = tv_bits[0], tv_bits[1]
@@ -735,6 +1155,16 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
 
     if len(outputs) != len(inputs):
         return None
+
+    # --- Expanded composite search (Q1 policy): PRIMARY solver ---
+    # Run the 44-variant T0-T4 enumeration FIRST.  If a consistent rule is
+    # found, emit a clean trace and return immediately.  This gives the
+    # 1547/1602 blind accuracy target.  On failure, fall through to the
+    # per-bit matching path unchanged (preserving the 41 problems only it
+    # answers, and all behaviour on unusual inputs).
+    expanded = _try_expanded_rule(inputs, outputs, question_bits)
+    if expanded is not None:
+        return expanded
 
     n_examples = len(outputs)
 
@@ -1119,8 +1549,6 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
 
     left_fam = left_run[0].family if left_run else None
     right_fam = right_run[0].family if right_run else None
-    left_is_const = left_fam in CONSTANT_FAMILIES if left_fam else False
-    right_is_const = right_fam in CONSTANT_FAMILIES if right_fam else False
     left_is_binary = left_fam in PAIR_FAMILIES if left_fam else False
     right_is_binary = right_fam in PAIR_FAMILIES if right_fam else False
     left_is_unary = left_fam in UNARY_FAMILIES if left_fam else False
@@ -1346,12 +1774,14 @@ def reasoning_bit_manipulation(problem: Problem) -> Optional[str]:
         return None
 
     # Composite rule fallback: if the per-bit matcher found any defaults
-    # (i.e., the rule is composite like a shift/rotation-based op that the
-    # per-bit matcher cannot express), try the composite-rule search. If
-    # found, return a clean trace for it. This keeps existing well-matched
-    # per-bit traces byte-stable (no defaults -> unchanged).
+    # or any constant-0/1 results (i.e., the rule is composite like a
+    # shift/rotation-based op that the per-bit matcher cannot express),
+    # try the composite-rule search. If found, return a clean trace for
+    # it. This keeps existing well-matched per-bit traces byte-stable
+    # (no defaults -> unchanged).
     n_defaults = sum(1 for r in best if r.is_default)
-    if n_defaults >= 1:
+    n_constants = sum(1 for r in best if r.family in CONSTANT_FAMILIES)
+    if n_defaults + n_constants >= 1:
         inputs_int = [_bits_str_to_int(bits) for bits in inputs]
         outputs_int = [_bits_str_to_int(bits) for bits in outputs]
         composite = _try_composite_rule(inputs_int, outputs_int)
