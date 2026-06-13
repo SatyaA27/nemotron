@@ -1,0 +1,86 @@
+{
+  "preset": "cryptarithm_replay_30_70_v1",
+  "selection_seed": 20260612,
+  "total_rows": 1600,
+  "requested_row_counts": {
+    "cryptarithm_deduce": 320,
+    "cryptarithm_guess": 160,
+    "cryptarithm_total": 480,
+    "replay": 1120
+  },
+  "selected_row_counts": {
+    "cryptarithm_deduce": 320,
+    "cryptarithm_guess": 160,
+    "replay": 1120
+  },
+  "cryptarithm_total": 480,
+  "replay_category_breakdown": {
+    "bit_manipulation": 254,
+    "cipher": 293,
+    "equation_numeric_deduce": 100,
+    "equation_numeric_guess": 4,
+    "gravity": 176,
+    "numeral": 113,
+    "unit_conversion": 180
+  },
+  "replay_category_availability": {
+    "bit_manipulation": 1364,
+    "cipher": 1576,
+    "equation_numeric_deduce": 540,
+    "equation_numeric_guess": 21,
+    "gravity": 947,
+    "numeral": 609,
+    "unit_conversion": 965
+  },
+  "selected_token_counts": {
+    "cryptarithm_deduce": 166706,
+    "cryptarithm_guess": 77294,
+    "replay": 4477784
+  },
+  "selected_supervised_token_counts": {
+    "cryptarithm_deduce": 145680,
+    "cryptarithm_guess": 67345,
+    "replay": 4288476
+  },
+  "realized_row_fractions": {
+    "cryptarithm_deduce": 0.2,
+    "cryptarithm_guess": 0.1,
+    "replay": 0.7
+  },
+  "realized_token_fractions": {
+    "cryptarithm_deduce": 0.035306,
+    "cryptarithm_guess": 0.01637,
+    "replay": 0.948325
+  },
+  "realized_supervised_token_fractions": {
+    "cryptarithm_deduce": 0.032363,
+    "cryptarithm_guess": 0.014961,
+    "replay": 0.952677
+  },
+  "unique_row_counts": {
+    "cryptarithm_deduce": 1200,
+    "cryptarithm_guess": 1200,
+    "replay": 6022
+  },
+  "dedup": {
+    "cryptarithm_deduce": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    },
+    "cryptarithm_guess": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    },
+    "replay": {
+      "duplicates_removed": 0,
+      "conflicts_removed": 0
+    }
+  },
+  "selected_rows_sha256": "0a079774ca71c579be68a48e5c74a527f26c60a63e7c11b775c51d4713a06b24",
+  "source_commit_hashes": {
+    "repo": "27a0a96e5feb22686980c54f384bf2b2eb5e111a",
+    "target_pool_rows": [
+      "c3214bcae032b7eefcba1165d641fba66524471d"
+    ]
+  }
+}
