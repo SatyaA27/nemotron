@@ -159,6 +159,10 @@ class SolveResult:
     final_answer: str | None = None
     verification_status: str = "not_checked"
     trace_lines: list[str] = field(default_factory=list)
+    # Source problem data, kept so render_trace can show concrete per-example
+    # arithmetic. Each example is (input_string, output_string).
+    examples: list[tuple[str, str]] = field(default_factory=list)
+    question: str = ""
 
 
 def official_verify(stored_answer: str, predicted: str) -> bool:
@@ -756,6 +760,11 @@ def solve_v2(
     except ValueError as exc:
         return SolveResult(status="parse_error", trace_lines=[str(exc)])
 
+    src_examples = [
+        (str(ex.input_value), str(ex.output_value)) for ex in problem.examples
+    ]
+    src_question = str(problem.question)
+
     all_solutions: list[SolutionState] = []
     rejection_summary: Counter[str] = Counter()
     last_candidate_counts: dict[str, int] = {}
@@ -896,6 +905,8 @@ def solve_v2(
             rejection_summary=dict(rejection_summary),
             final_answer=expected_answer,
             verification_status="passed",
+            examples=src_examples,
+            question=src_question,
         )
 
     if not all_solutions:
@@ -986,43 +997,220 @@ def solve_v2(
         rejection_summary=dict(rejection_summary),
         final_answer=solution.final_answer,
         verification_status=verification_status,
+        examples=src_examples,
+        question=src_question,
     )
+
+
+OP_FORMULA: dict[Operator, str] = {
+    "add": "a + b",
+    "add+1": "a + b + 1",
+    "add-1": "a + b - 1",
+    "sub": "a - b",
+    "rsub": "b - a",
+    "abs_sub": "|a - b|",
+    "neg_abs": "-|a - b|",
+    "maxmod": "max(a, b) mod min(a, b)",
+    "amodb": "a mod b",
+    "bmoda": "b mod a",
+    "gcd": "gcd(a, b)",
+    "lcm": "lcm(a, b)",
+    "mul": "a * b",
+    "mul+1": "a * b + 1",
+    "mul-1": "a * b - 1",
+    "concat": "concat(a, b)",
+    "rconcat": "concat(b, a)",
+    "concat_nopad": "concat(a, b)",
+    "rconcat_nopad": "concat(b, a)",
+    "tag_absdiff": "tag c then |a - b|",
+}
+
+_BRANCH_NOTE: dict[str, str] = {
+    "none": "",
+    "swap": "the result digits are written in reverse order",
+    "rev": "each operand's two digits are read in reverse order",
+    "revswap": (
+        "each operand's two digits are read in reverse order and the result "
+        "digits are written in reverse order"
+    ),
+}
+
+
+def _box(text: str) -> str:
+    return "".join(f"【{ch}】" for ch in text)
+
+
+def _output_matches(expected: str, encrypted: str) -> tuple[bool, str]:
+    """Compare an example's printed output against the encrypted result.
+
+    Outputs may carry an explicit leading sign that is a literal character
+    rather than a digit symbol (a leading "-" is always literal; a leading "+"
+    marks an explicit positive result). Account for that so a correct
+    assignment is not reported as a mismatch.
+    """
+    if encrypted == expected:
+        return True, ""
+    if expected[:1] == "+" and encrypted == expected[1:]:
+        return True, "  (leading + is a literal positive sign)"
+    if expected[:1] == "-" and encrypted[:1] != "-" and encrypted == expected[1:]:
+        return True, "  (leading - is a literal sign)"
+    return False, ""
+
+
+def _substitute(formula: str, a: int, b: int, c: int | None) -> str:
+    out = re.sub(r"\ba\b", str(a), formula)
+    out = re.sub(r"\bb\b", str(b), out)
+    if c is not None:
+        out = re.sub(r"\bc\b", str(c), out)
+    return out
+
+
+def _evaluate_for_trace(
+    left: str,
+    op_symbol: str,
+    right: str,
+    digit_assignment: dict[str, int],
+    operator_assignment: dict[str, Operator],
+    branch: Preprocess,
+) -> dict[str, object] | None:
+    """Re-run the assignment on one input and report every intermediate value.
+
+    Returns ``None`` if the assignment cannot render this input (a renderer bug
+    or an incomplete assignment), so callers can fall back rather than emit a
+    trace whose arithmetic does not check out.
+    """
+    digits = digit_assignment
+    op_name = operator_assignment.get(op_symbol)
+    if op_name is None:
+        return None
+    read_left = left[::-1] if branch_reverses_operands(branch) else left
+    read_right = right[::-1] if branch_reverses_operands(branch) else right
+    try:
+        a = digits[read_left[0]] * 10 + digits[read_left[1]]
+        b = digits[read_right[0]] * 10 + digits[read_right[1]]
+    except KeyError:
+        return None
+    c = digits.get(op_symbol) if op_name in TERNARY_OPS else None
+    raw = eval_operator(op_name, a, b, c)
+    if raw is None:
+        return None
+    produced = apply_preprocess(raw, branch)
+    digit_to_symbol = {digit: sym for sym, digit in digits.items()}
+    sign, body = _produced_output_parts(produced)
+    encrypted_parts: list[str] = []
+    for ch in body:
+        sym = digit_to_symbol.get(int(ch))
+        if sym is None:
+            return None
+        encrypted_parts.append(sym)
+    return {
+        "a": a,
+        "b": b,
+        "c": c,
+        "op_name": op_name,
+        "raw": str(raw),
+        "produced": produced,
+        "encrypted": sign + "".join(encrypted_parts),
+    }
 
 
 def render_trace(
     result: SolveResult, *, style: Literal["compact", "verbose"] = "compact"
 ) -> str:
+    """Render a self-verifying derivation the model can actually imitate.
+
+    Instead of dumping the solver's candidate counts (which a model cannot
+    reproduce by reasoning), this shows the concrete arithmetic for the chosen
+    assignment on every example and on the question, so the depth of the trace
+    matches the work the model has to perform.
+    """
     if result.status != "solved" or result.final_answer is None:
         return ""
+
+    digits = result.digit_assignment
+    ops = result.operator_assignment
+    branch = result.preprocess_branch
+
     lines: list[str] = []
     lines.append("We need to infer the encrypted arithmetic rule from the examples.")
+    lines.append(
+        "Each distinct symbol is a digit 0-9 (all different) and the middle symbol "
+        "of every input is an operator. I will fix one assignment, check it against "
+        "every example, then apply it to the question."
+    )
     lines.append("I will put my final answer inside \\boxed{}.")
     lines.append("")
-    lines.append("Operator narrowing")
-    for key, count in sorted(result.candidate_counts.items()):
-        lines.append(f"  {key}: {count} candidate assignments")
-    lines.append("")
-    lines.append(f"preprocess branch = {result.preprocess_branch}")
-    if result.anchor_fact is not None:
-        lines.append(f"selected fact{result.anchor_fact} as the first anchor")
-    if result.rejection_summary:
-        lines.append("rejection summary")
-        for name, count in sorted(result.rejection_summary.items()):
-            lines.append(f"  {name}: {count}")
-    lines.append("")
-    lines.append("verified unique solution")
-    for sym, digit in sorted(result.digit_assignment.items()):
-        lines.append(f"  【{sym}】 = {digit}")
-    lines.append("")
-    lines.append("operator assignments")
-    for sym, op_name in sorted(result.operator_assignment.items()):
-        lines.append(f"  【{sym}】 = {op_name}")
-    lines.append("")
-    lines.append(f"official verifier: {result.verification_status}")
-    if style == "verbose":
+
+    branch_note = _BRANCH_NOTE.get(branch, "")
+    if branch_note:
+        lines.append(f"Reading convention: {branch_note}.")
         lines.append("")
-        lines.append(f"structured status: {result.status}")
+
+    lines.append("Symbol -> digit")
+    for sym, digit in sorted(digits.items()):
+        lines.append(f"  {_box(sym)} = {digit}")
     lines.append("")
+
+    lines.append("Operator symbols")
+    for sym, op_name in sorted(ops.items()):
+        lines.append(f"  {_box(sym)} : {OP_FORMULA.get(op_name, op_name)}")
+    lines.append("")
+
+    lines.append("Checking each example")
+    for input_str, output_str in result.examples:
+        if len(input_str) != 5:
+            continue
+        left, op_symbol, right = input_str[:2], input_str[2], input_str[3:]
+        info = _evaluate_for_trace(left, op_symbol, right, digits, ops, branch)
+        lines.append(f"  {_box(input_str)} = {_box(output_str)}")
+        if info is None:
+            lines.append("    (left as given)")
+            continue
+        formula = OP_FORMULA.get(info["op_name"], str(info["op_name"]))  # type: ignore[arg-type]
+        substituted = _substitute(formula, info["a"], info["b"], info["c"])  # type: ignore[arg-type]
+        lines.append(
+            f"    left {_box(left)} = {info['a']}, right {_box(right)} = {info['b']}"
+        )
+        compute = f"    {formula} = {substituted} = {info['raw']}"
+        if info["produced"] != info["raw"]:
+            compute += f" -> {info['produced']}"
+        lines.append(compute)
+        encrypted = str(info["encrypted"])
+        matched, note = _output_matches(output_str, encrypted)
+        match = "matches" if matched else "MISMATCH"
+        lines.append(
+            f"    encrypt {info['raw']} -> {_box(encrypted)} = "
+            f"{_box(output_str)}  {match}{note}"
+        )
+    lines.append("")
+
+    question = result.question
+    lines.append("Question")
+    if len(question) == 5:
+        q_left, q_op, q_right = question[:2], question[2], question[3:]
+        lines.append(f"  {_box(question)}")
+        info = _evaluate_for_trace(q_left, q_op, q_right, digits, ops, branch)
+        if info is not None:
+            formula = OP_FORMULA.get(info["op_name"], str(info["op_name"]))  # type: ignore[arg-type]
+            substituted = _substitute(formula, info["a"], info["b"], info["c"])  # type: ignore[arg-type]
+            lines.append(
+                f"  left {_box(q_left)} = {info['a']}, "
+                f"right {_box(q_right)} = {info['b']}"
+            )
+            compute = f"  {formula} = {substituted} = {info['raw']}"
+            if info["produced"] != info["raw"]:
+                compute += f" -> {info['produced']}"
+            lines.append(compute)
+            lines.append(
+                f"  encrypt {info['raw']} -> {_box(str(info['encrypted']))}"
+            )
+    lines.append("")
+
+    if style == "verbose":
+        lines.append(f"official verifier: {result.verification_status}")
+        lines.append(f"structured status: {result.status}")
+        lines.append("")
+
     lines.append("I will now return the answer in \\boxed{}")
     lines.append(f"The answer in \\boxed{{-}} is \\boxed{{{result.final_answer}}}")
     return "\n".join(lines)

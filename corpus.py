@@ -42,6 +42,54 @@ PROMPT_SUFFIX = (
 
 TOKEN_LIMIT = 8192
 
+# Matches the answer span inside any \boxed{...} (same shape as the official
+# extractor, which stops at the first '}').
+BOXED_SPAN_RE = re.compile(r"\\boxed\{[^}]*\}")
+_BOXED_PREFIX = "\\boxed{"
+
+
+def encode_with_char_boxed(tokenizer: Tokenizer, text: str) -> list[int]:
+    """Encode ``text``, tokenizing the answer inside every ``\\boxed{...}`` span
+    one character at a time.
+
+    The boxed answer is an arbitrary symbol string whose context-dependent BPE
+    is unpredictable, so the model has to learn a token-merge boundary instead
+    of copying characters. Forcing one-char-per-token makes generation a
+    deterministic copy. The surrounding ``\\boxed{ }`` delimiters and all
+    non-boxed text keep their normal tokenization; only the answer characters
+    are split. Decoded text is unchanged (byte-level BPE round-trips each
+    piece) -- this is asserted by the caller.
+    """
+    ids: list[int] = []
+    pos = 0
+    for match in BOXED_SPAN_RE.finditer(text):
+        inner_start = match.start() + len(_BOXED_PREFIX)
+        inner_end = match.end() - 1  # index of the closing '}'
+        prefix = text[pos:inner_start]  # up to and including "\boxed{"
+        if prefix:
+            ids += tokenizer.encode(prefix, add_special_tokens=False).ids
+        for ch in text[inner_start:inner_end]:
+            ids += tokenizer.encode(ch, add_special_tokens=False).ids
+        pos = inner_end  # leave the closing '}' for the next chunk
+    tail = text[pos:]
+    if tail:
+        ids += tokenizer.encode(tail, add_special_tokens=False).ids
+    return ids
+
+
+def encode_completion(
+    tokenizer: Tokenizer, text: str, *, problem_id: str
+) -> list[int]:
+    """Char-box-aware encoding with a decode-invariance self-check."""
+    ids = encode_with_char_boxed(tokenizer, text)
+    if BOXED_SPAN_RE.search(text):
+        baseline = tokenizer.encode(text, add_special_tokens=False).ids
+        if tokenizer.decode(ids) != tokenizer.decode(baseline):
+            raise AssertionError(
+                f"char-boxed tokenization changed decoded text for {problem_id}"
+            )
+    return ids
+
 
 def load_jsonl(path: Path) -> list[dict]:
     entries = []
@@ -185,7 +233,9 @@ def main() -> None:
         completion_text = (
             f"{reasoning_text}\n</think>\n\\boxed{{{reasoning_answer}}}<|im_end|>"
         )
-        completion_ids = tokenizer.encode(completion_text, add_special_tokens=False).ids
+        completion_ids = encode_completion(
+            tokenizer, completion_text, problem_id=problem_id
+        )
 
         # Tokenize prompt directly (no raw/ dependency)
         prompt_ids = tokenize_prompt(prompts[problem_id], chat_tokenizer)
@@ -238,9 +288,9 @@ def main() -> None:
             problem_id = aug_path.stem
 
             completion_text = f"{completion}\n</think><|im_end|>"
-            completion_ids = tokenizer.encode(
-                completion_text, add_special_tokens=False
-            ).ids
+            completion_ids = encode_completion(
+                tokenizer, completion_text, problem_id=problem_id
+            )
 
             prompt_ids = tokenize_prompt(prompt_text, chat_tokenizer, suffix="")
 

@@ -122,7 +122,14 @@ def main() -> None:
     )
     parser.add_argument(
         "--cryptarithm-reasoner",
-        choices=("v1", "v2", "v2-with-v1-fallback"),
+        choices=(
+            "v1",
+            "v2",
+            "v2-with-v1-fallback",
+            "v2-blind",
+            "v2-blind-with-v1-fallback",
+            "v2-gated",
+        ),
         default="v2-with-v1-fallback",
         help="Cryptarithm backend used for cryptarithm_deduce and cryptarithm_guess.",
     )

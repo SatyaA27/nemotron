@@ -159,7 +159,14 @@ def _solve_full(
 
 
 def set_cryptarithm_reasoner_backend(backend: str) -> None:
-    allowed = {"v1", "v2", "v2-with-v1-fallback"}
+    allowed = {
+        "v1",
+        "v2",
+        "v2-with-v1-fallback",
+        "v2-blind",
+        "v2-blind-with-v1-fallback",
+        "v2-gated",
+    }
     if backend not in allowed:
         raise ValueError(f"unknown cryptarithm reasoner backend: {backend}")
     global CRYPTARITHM_REASONER_BACKEND
@@ -346,6 +353,32 @@ def reasoning_cryptarithm_v2(problem: Problem) -> Optional[str]:
     return render_v2_trace(result, style="compact")
 
 
+def reasoning_cryptarithm_v2_blind(problem: Problem) -> Optional[str]:
+    """Generate a trace only when the solver finds the answer *blind*.
+
+    Passing ``expected_answer=None`` forbids the answer-anchored fallback and
+    expected-answer disambiguation, so every emitted trace corresponds to a
+    deduction the model could in principle reproduce at inference. The known
+    answer is still used afterwards purely as a correctness gate, and
+    consensus-derived (non-unique) answers are rejected to avoid spurious SFT
+    targets.
+    """
+    result = solve_v2(problem, expected_answer=None)
+    if result.status != "solved" or result.final_answer is None:
+        return None
+    if "answer_consensus" in result.rejection_summary:
+        return None
+    if not official_verify(problem.answer, result.final_answer):
+        return None
+    trace = render_v2_trace(result, style="compact")
+    # The official metric extracts the last non-empty \boxed{[^}]*} group, so an
+    # answer containing '}' (a valid symbol) cannot be represented and would be
+    # mis-scored. Drop anything the official extractor cannot round-trip.
+    if not official_verify(problem.answer, _extract_answer(trace)):
+        return None
+    return trace
+
+
 def solve_cryptarithm_v2(problem: Problem) -> SolveResult:
     return solve_v2(problem, expected_answer=problem.answer)
 
@@ -357,6 +390,25 @@ def reasoning_cryptarithm(problem: Problem) -> Optional[str]:
 
     if CRYPTARITHM_REASONER_BACKEND == "v2":
         return reasoning_cryptarithm_v2(problem)
+
+    if CRYPTARITHM_REASONER_BACKEND == "v2-gated":
+        from reasoners.cryptarithm_gated import reasoning_cryptarithm_gated
+
+        return reasoning_cryptarithm_gated(problem)
+
+    if CRYPTARITHM_REASONER_BACKEND == "v2-blind":
+        return reasoning_cryptarithm_v2_blind(problem)
+
+    if CRYPTARITHM_REASONER_BACKEND == "v2-blind-with-v1-fallback":
+        blind_text = reasoning_cryptarithm_v2_blind(problem)
+        if blind_text is not None:
+            return blind_text
+        v1_text = reasoning_cryptarithm_v1(problem)
+        if v1_text is None:
+            return None
+        if official_verify(problem.answer, _extract_answer(v1_text)):
+            return v1_text
+        return None
 
     result = solve_v2(problem, expected_answer=problem.answer)
     if result.status == "solved":
