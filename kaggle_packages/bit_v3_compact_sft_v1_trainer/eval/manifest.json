@@ -1,0 +1,39 @@
+{
+  "contract_version": "nemotron_multi_adapter_eval_v1",
+  "canary_version": "heldout_canary_v1",
+  "status": "unmaterialized",
+  "canary_path": "heldout_canary_v1.jsonl",
+  "canary_sha256": null,
+  "record_count": null,
+  "selection_rule": {
+    "baseline_label": "baseline_086",
+    "minimum_target_bit_improvement_pp": 3.0,
+    "bootstrap_confidence": 0.95,
+    "bootstrap_seed": 20260612,
+    "bootstrap_samples": 10000,
+    "maximum_retained_macro_accuracy_loss_pp": 1.0,
+    "candidate_labels": ["step12", "step24", "step36", "step48", "step60"]
+  },
+  "materialization_requirements": [
+    "Use only an existing verified held-out source artifact; do not synthesize examples for this file.",
+    "Record source artifact path or identifier, immutable source SHA-256, source problem ID, and canonical rule ID for every row.",
+    "Produce and hash an overlap report proving every canary prompt is absent from the exact training prompt set and every canonical rule/seed is excluded from training.",
+    "Set each row's training_prompt_overlap and canonical_rule_overlap to false only after the overlap report is produced.",
+    "Freeze the final JSONL SHA-256, record count, source provenance, train-corpus SHA-256, training-prompt-set SHA-256, and overlap-report SHA-256 in this manifest before changing status to frozen."
+  ],
+  "required_canary_row_fields": [
+    "example_id",
+    "category",
+    "evaluation_slice",
+    "prompt",
+    "prompt_sha256",
+    "expected_answer",
+    "provenance.source_artifact",
+    "provenance.source_sha256",
+    "provenance.source_problem_id",
+    "provenance.source_rule_id",
+    "provenance.overlap_report_sha256",
+    "provenance.training_prompt_overlap=false",
+    "provenance.canonical_rule_overlap=false"
+  ]
+}

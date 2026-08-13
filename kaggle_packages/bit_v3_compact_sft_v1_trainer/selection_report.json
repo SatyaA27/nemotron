@@ -1,0 +1,337 @@
+{
+  "accepted_bit_candidates": 1531,
+  "accounting": {
+    "by_category": {
+      "bit_manipulation": {
+        "alias": null,
+        "dropped_over_cap": 160,
+        "max_token_length": 844,
+        "p50_token_length": 711,
+        "p90_token_length": 777,
+        "p95_token_length": 815,
+        "p99_token_length": 844,
+        "row_count": 800,
+        "row_share": 0.5,
+        "supervised_token_count": 349204,
+        "supervised_token_share": 0.222235,
+        "token_share": 0.299169,
+        "total_token_count": 563890
+      },
+      "cipher": {
+        "alias": "text_cipher",
+        "dropped_over_cap": 44,
+        "max_token_length": 3593,
+        "p50_token_length": 2706,
+        "p90_token_length": 3328,
+        "p95_token_length": 3490,
+        "p99_token_length": 3546,
+        "row_count": 121,
+        "row_share": 0.075625,
+        "supervised_token_count": 313732,
+        "supervised_token_share": 0.199661,
+        "token_share": 0.176547,
+        "total_token_count": 332766
+      },
+      "cryptarithm_deduce": {
+        "alias": null,
+        "dropped_over_cap": 0,
+        "max_token_length": 640,
+        "p50_token_length": 603,
+        "p90_token_length": 624,
+        "p95_token_length": 628,
+        "p99_token_length": 638,
+        "row_count": 250,
+        "row_share": 0.15625,
+        "supervised_token_count": 120980,
+        "supervised_token_share": 0.076992,
+        "token_share": 0.078002,
+        "total_token_count": 147023
+      },
+      "cryptarithm_guess": {
+        "alias": null,
+        "dropped_over_cap": 0,
+        "max_token_length": 639,
+        "p50_token_length": 577,
+        "p90_token_length": 619,
+        "p95_token_length": 624,
+        "p99_token_length": 629,
+        "row_count": 152,
+        "row_share": 0.095,
+        "supervised_token_count": 72183,
+        "supervised_token_share": 0.045938,
+        "token_share": 0.046747,
+        "total_token_count": 88112
+      },
+      "equation_numeric_deduce": {
+        "alias": null,
+        "dropped_over_cap": 62,
+        "max_token_length": 0,
+        "p50_token_length": null,
+        "p90_token_length": null,
+        "p95_token_length": null,
+        "p99_token_length": null,
+        "row_count": 0,
+        "row_share": 0.0,
+        "supervised_token_count": 0,
+        "supervised_token_share": 0.0,
+        "token_share": 0.0,
+        "total_token_count": 0
+      },
+      "equation_numeric_guess": {
+        "alias": null,
+        "dropped_over_cap": 2,
+        "max_token_length": 0,
+        "p50_token_length": null,
+        "p90_token_length": null,
+        "p95_token_length": null,
+        "p99_token_length": null,
+        "row_count": 0,
+        "row_share": 0.0,
+        "supervised_token_count": 0,
+        "supervised_token_share": 0.0,
+        "token_share": 0.0,
+        "total_token_count": 0
+      },
+      "gravity": {
+        "alias": "physics_gravity",
+        "dropped_over_cap": 69,
+        "max_token_length": 4094,
+        "p50_token_length": 3282,
+        "p90_token_length": 3860,
+        "p95_token_length": 3990,
+        "p99_token_length": 4092,
+        "row_count": 108,
+        "row_share": 0.0675,
+        "supervised_token_count": 332547,
+        "supervised_token_share": 0.211635,
+        "token_share": 0.185501,
+        "total_token_count": 349643
+      },
+      "numeral": {
+        "alias": "roman_numeral",
+        "dropped_over_cap": 0,
+        "max_token_length": 173,
+        "p50_token_length": 173,
+        "p90_token_length": 173,
+        "p95_token_length": 173,
+        "p99_token_length": 173,
+        "row_count": 1,
+        "row_share": 0.000625,
+        "supervised_token_count": 84,
+        "supervised_token_share": 5.3e-05,
+        "token_share": 9.2e-05,
+        "total_token_count": 173
+      },
+      "unit_conversion": {
+        "alias": null,
+        "dropped_over_cap": 6,
+        "max_token_length": 3570,
+        "p50_token_length": 2408,
+        "p90_token_length": 3112,
+        "p95_token_length": 3322,
+        "p99_token_length": 3438,
+        "row_count": 168,
+        "row_share": 0.105,
+        "supervised_token_count": 382595,
+        "supervised_token_share": 0.243486,
+        "token_share": 0.21394,
+        "total_token_count": 403246
+      }
+    },
+    "totals": {
+      "row_count": 1600,
+      "supervised_token_count": 1571325,
+      "total_token_count": 1884853
+    }
+  },
+  "bit_rejected_counts": {
+    "blind-answer mismatch": 14,
+    "boxed-answer extraction failure": 53,
+    "overlap": 4
+  },
+  "prefixes": {
+    "12": {
+      "category_counts": {
+        "bit_manipulation": 56,
+        "cipher": 7,
+        "cryptarithm_deduce": 13,
+        "cryptarithm_guess": 4,
+        "gravity": 6,
+        "numeral": 1,
+        "unit_conversion": 9
+      },
+      "rows": 96,
+      "source_counts": {
+        "bit_v3_compact": 56,
+        "replay": 40
+      },
+      "supervised_token_share_by_category": {
+        "bit_manipulation": 0.285767,
+        "cipher": 0.198328,
+        "cryptarithm_deduce": 0.074411,
+        "cryptarithm_guess": 0.023367,
+        "gravity": 0.205351,
+        "numeral": 0.000995,
+        "unit_conversion": 0.211782
+      },
+      "supervised_tokens_by_category": {
+        "bit_manipulation": 24129,
+        "cipher": 16746,
+        "cryptarithm_deduce": 6283,
+        "cryptarithm_guess": 1973,
+        "gravity": 17339,
+        "numeral": 84,
+        "unit_conversion": 17882
+      }
+    },
+    "24": {
+      "category_counts": {
+        "bit_manipulation": 112,
+        "cipher": 13,
+        "cryptarithm_deduce": 26,
+        "cryptarithm_guess": 10,
+        "gravity": 12,
+        "numeral": 1,
+        "unit_conversion": 18
+      },
+      "rows": 192,
+      "source_counts": {
+        "bit_v3_compact": 112,
+        "replay": 80
+      },
+      "supervised_token_share_by_category": {
+        "bit_manipulation": 0.284217,
+        "cipher": 0.175939,
+        "cryptarithm_deduce": 0.072966,
+        "cryptarithm_guess": 0.028306,
+        "gravity": 0.219676,
+        "numeral": 0.000488,
+        "unit_conversion": 0.218409
+      },
+      "supervised_tokens_by_category": {
+        "bit_manipulation": 48920,
+        "cipher": 30283,
+        "cryptarithm_deduce": 12559,
+        "cryptarithm_guess": 4872,
+        "gravity": 37811,
+        "numeral": 84,
+        "unit_conversion": 37593
+      }
+    },
+    "36": {
+      "category_counts": {
+        "bit_manipulation": 160,
+        "cipher": 21,
+        "cryptarithm_deduce": 39,
+        "cryptarithm_guess": 16,
+        "gravity": 24,
+        "numeral": 1,
+        "unit_conversion": 27
+      },
+      "rows": 288,
+      "source_counts": {
+        "bit_v3_compact": 160,
+        "replay": 128
+      },
+      "supervised_token_share_by_category": {
+        "bit_manipulation": 0.249431,
+        "cipher": 0.18741,
+        "cryptarithm_deduce": 0.066743,
+        "cryptarithm_guess": 0.02723,
+        "gravity": 0.25318,
+        "numeral": 0.000297,
+        "unit_conversion": 0.215709
+      },
+      "supervised_tokens_by_category": {
+        "bit_manipulation": 70461,
+        "cipher": 52941,
+        "cryptarithm_deduce": 18854,
+        "cryptarithm_guess": 7692,
+        "gravity": 71520,
+        "numeral": 84,
+        "unit_conversion": 60935
+      }
+    },
+    "48": {
+      "category_counts": {
+        "bit_manipulation": 200,
+        "cipher": 31,
+        "cryptarithm_deduce": 55,
+        "cryptarithm_guess": 22,
+        "gravity": 30,
+        "numeral": 1,
+        "unit_conversion": 45
+      },
+      "rows": 384,
+      "source_counts": {
+        "bit_v3_compact": 200,
+        "replay": 184
+      },
+      "supervised_token_share_by_category": {
+        "bit_manipulation": 0.221415,
+        "cipher": 0.196573,
+        "cryptarithm_deduce": 0.066906,
+        "cryptarithm_guess": 0.026697,
+        "gravity": 0.228747,
+        "numeral": 0.000212,
+        "unit_conversion": 0.259451
+      },
+      "supervised_tokens_by_category": {
+        "bit_manipulation": 87846,
+        "cipher": 77990,
+        "cryptarithm_deduce": 26545,
+        "cryptarithm_guess": 10592,
+        "gravity": 90755,
+        "numeral": 84,
+        "unit_conversion": 102937
+      }
+    },
+    "60": {
+      "category_counts": {
+        "bit_manipulation": 240,
+        "cipher": 37,
+        "cryptarithm_deduce": 78,
+        "cryptarithm_guess": 34,
+        "gravity": 36,
+        "numeral": 1,
+        "unit_conversion": 54
+      },
+      "rows": 480,
+      "source_counts": {
+        "bit_v3_compact": 240,
+        "replay": 240
+      },
+      "supervised_token_share_by_category": {
+        "bit_manipulation": 0.21551,
+        "cipher": 0.192768,
+        "cryptarithm_deduce": 0.077051,
+        "cryptarithm_guess": 0.033295,
+        "gravity": 0.224444,
+        "numeral": 0.000172,
+        "unit_conversion": 0.25676
+      },
+      "supervised_tokens_by_category": {
+        "bit_manipulation": 105454,
+        "cipher": 94326,
+        "cryptarithm_deduce": 37703,
+        "cryptarithm_guess": 16292,
+        "gravity": 109826,
+        "numeral": 84,
+        "unit_conversion": 125639
+      }
+    }
+  },
+  "preset": "bit_v3_compact_sft_v1",
+  "replay_rejected_counts": {
+    "legacy bit row": 160,
+    "tokenized row too long": 183
+  },
+  "replay_source": "/Users/satya_anandh/Developer/nemotron-mythos-data/kaggle_packages/diverse_reasoning_sft_v1_trainer",
+  "selected_bit_rows": 800,
+  "selected_replay_rows": 800,
+  "selected_rows_over_4096_tokens": 0,
+  "selection_seed": 20260612,
+  "source_branch": "reasoner-v3-improvements",
+  "source_commit": "bf6261f70f5dff6ea02b72e26ffda3f1547d0345",
+  "truncated_row_count": 0
+}
